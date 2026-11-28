@@ -30,7 +30,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
-import { ChatbotNode, ChatbotEdge, MessageNodeData, FlowNodeData, ConditionNodeData } from '@/types/nodes'
+import { ChatbotNode, ChatbotEdge, MessageNodeData, FlowNodeData, ConditionNodeData, AiNodeData } from '@/types/nodes'
 import {
   PlusCircle,
   ArrowLeft,
@@ -61,11 +61,13 @@ import api from '@/lib/api/client'
 import MessageNode from '@/components/reactflow/MessageNode'
 import ConditionNode from '@/components/reactflow/ConditionNode'
 import FlowNode from '@/components/reactflow/FlowNode'
+import AiNode from '@/components/reactflow/AiNode'
 
 const nodeTypes: NodeTypes = {
   message: MessageNode,
   condition: ConditionNode,
   flow: FlowNode,
+  ai: AiNode,
 }
 
 const initialNodes: ChatbotNode[] = [
@@ -476,6 +478,133 @@ const NodeProperties = memo(({
     )
   }
 
+  if (node.type === 'ai') {
+    const data = node.data as AiNodeData
+    return (
+      <div className="space-y-4">
+        {/* Tab switcher: Config vs Preview */}
+        <div className="flex bg-slate-100 dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <button
+            onClick={() => setActiveTab('config')}
+            className={cn(
+              "flex-1 py-1.5 text-xs font-bold rounded-lg transition-all",
+              activeTab === 'config'
+                ? "bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 shadow-sm"
+                : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+            )}
+          >
+            Config
+          </button>
+          <button
+            onClick={() => setActiveTab('preview')}
+            className={cn(
+              "flex-1 py-1.5 text-xs font-bold rounded-lg transition-all",
+              activeTab === 'preview'
+                ? "bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 shadow-sm"
+                : "text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+            )}
+          >
+            Preview
+          </button>
+        </div>
+
+        {activeTab === 'config' ? (
+          <div className="space-y-4">
+            <div>
+              <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                AI Node Label
+              </Label>
+              <Input
+                value={data.label || ''}
+                onChange={(e) => onChange({ ...data, label: e.target.value })}
+                placeholder="e.g. Sales & FAQ Assistant"
+                className="mt-1 h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              />
+            </div>
+
+            <div>
+              <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                <span>System Instructions / Persona</span>
+                <span className="text-[10px] text-purple-600 dark:text-purple-400 font-normal">Supports {'{{name}}'}</span>
+              </Label>
+              <Textarea
+                value={data.system_prompt || data.prompt || ''}
+                onChange={(e) => onChange({ ...data, system_prompt: e.target.value, prompt: e.target.value })}
+                placeholder="You are an intelligent assistant for LeadBajaar. Answer the user courteously and concisely in 2-3 sentences based on your business context."
+                className="mt-1 h-28 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 resize-none font-mono"
+              />
+            </div>
+
+            <div>
+              <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                <span>Business Knowledge / FAQs</span>
+                <span className="text-[10px] text-indigo-500 font-normal">Context</span>
+              </Label>
+              <Textarea
+                value={data.knowledge_base || ''}
+                onChange={(e) => onChange({ ...data, knowledge_base: e.target.value })}
+                placeholder="Paste product details, pricing tiers, business hours, or policies that the AI should use to answer inquiries..."
+                className="mt-1 h-24 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 resize-none"
+              />
+            </div>
+
+            <div>
+              <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Fallback Message (On Timeout / Error)
+              </Label>
+              <Input
+                value={data.fallback_message || ''}
+                onChange={(e) => onChange({ ...data, fallback_message: e.target.value })}
+                placeholder="e.g. Thanks for reaching out! A representative will connect with you shortly."
+                className="mt-1 h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+              />
+            </div>
+
+            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 mt-auto">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => onDelete(node.id)}
+                className="w-full text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-rose-200 dark:border-rose-900/40 h-9 rounded-xl"
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Delete AI Agent Node
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="p-3 bg-purple-50/50 dark:bg-purple-950/20 rounded-xl border border-purple-100 dark:border-purple-900/40 text-[11px] text-purple-700 dark:text-purple-300 space-y-1">
+              <p className="font-semibold flex items-center gap-1.5 mb-1">
+                <Sparkles className="w-3.5 h-3.5" /> Multi-Turn AI Agent Execution
+              </p>
+              <p>When a user reaches this node, the AI Agent conducts the conversation across multiple turns using your prompt and business context.</p>
+              <p className="text-[10px] text-purple-600/90 dark:text-purple-400/90 pt-1 border-t border-purple-200/50 dark:border-purple-800/50">
+                <strong>Next Step Trigger:</strong> To advance to connected subsequent nodes once the conversation finishes, instruct your prompt: <em>"Output FLOW_COMPLETED when the goal is achieved."</em>
+              </p>
+            </div>
+
+            <div className="bg-[#EFEAE2] dark:bg-[#0b141a] p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-[10px] text-center text-slate-500 my-1 font-sans">
+                WhatsApp Preview
+              </div>
+              <div className="bg-white dark:bg-[#1f2c34] p-3 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] space-y-1">
+                <div className="flex items-center gap-1 text-[10px] text-purple-600 dark:text-purple-400 font-bold">
+                  <Sparkles className="w-3 h-3" /> AI Generated Reply
+                </div>
+                <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                  {data.system_prompt
+                    ? `[AI replies intelligently according to your prompt: "${data.system_prompt.slice(0, 80)}..."]`
+                    : "Hello! Based on your query, here is the information from our catalog..."}
+                </p>
+                <div className="text-[9px] text-right text-slate-400">10:00 AM</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div className="text-xs text-slate-400 italic py-8 text-center">
       Click on any node in the canvas to configure its content and logic.
@@ -593,6 +722,13 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
       data:
         type === 'message'
           ? ({ label: 'New Message', content: 'Type your message...', messageType: 'text' } as MessageNodeData)
+          : type === 'ai'
+          ? ({
+              label: 'AI Agent',
+              content: 'Intelligent AI Reply',
+              system_prompt: 'You are a helpful assistant for LeadBajaar. Answer the user courteously and concisely in 2-3 sentences based on your business context.',
+              fallback_message: 'Thanks for reaching out! A representative will connect with you shortly.',
+            } as AiNodeData)
           : type === 'condition'
           ? ({ label: 'Branch Condition', condition: '1' } as ConditionNodeData)
           : ({ label: 'New Step', content: '' } as FlowNodeData),
@@ -725,6 +861,36 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
         
         {/* ReactFlow Visual Canvas */}
         <div className="flex-1 h-full relative">
+          {/* Quick Add Floating Dock */}
+          <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-white/95 dark:bg-[#10182D]/95 backdrop-blur-md p-1.5 rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => addNode('message')}
+              className="h-8 px-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
+            >
+              <MessageSquare className="w-3.5 h-3.5 mr-1.5 text-crm-btn-primary dark:text-indigo-400" />
+              Message
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => addNode('ai')}
+              className="h-8 px-2.5 text-xs font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 rounded-xl shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+              AI Agent
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => addNode('condition')}
+              className="h-8 px-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
+            >
+              <GitBranch className="w-3.5 h-3.5 mr-1.5 text-amber-500" />
+              Branch
+            </Button>
+          </div>
+
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -834,13 +1000,30 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                     Click any node on the canvas to edit message copy, preview WhatsApp bubbles, or add a new step below.
                   </p>
                 </div>
-                <Button
-                  onClick={() => addNode('message')}
-                  className="mt-4 bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all"
-                >
-                  <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
-                  + Message Step
-                </Button>
+                <div className="flex flex-col gap-2 w-full max-w-[210px] mt-4">
+                  <Button
+                    onClick={() => addNode('message')}
+                    className="w-full bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                  >
+                    <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
+                    + Message Step
+                  </Button>
+                  <Button
+                    onClick={() => addNode('ai')}
+                    className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                    + AI Agent Node
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => addNode('condition')}
+                    className="w-full border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-xl h-9 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                  >
+                    <GitBranch className="w-3.5 h-3.5 mr-1.5 text-amber-500" />
+                    + Branch Condition
+                  </Button>
+                </div>
               </div>
             )}
           </div>
@@ -922,16 +1105,39 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                       Tap any node on the canvas to edit its properties or add a new step.
                     </p>
                   </div>
-                  <Button
-                    onClick={() => {
-                      addNode('message')
-                      setIsSidebarOpen(false)
-                    }}
-                    className="mt-4 bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all"
-                  >
-                    <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
-                    + Message Step
-                  </Button>
+                  <div className="flex flex-col gap-2 w-full max-w-[210px] mt-4">
+                    <Button
+                      onClick={() => {
+                        addNode('message')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                    >
+                      <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
+                      + Message Step
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        addNode('ai')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                      + AI Agent Node
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        addNode('condition')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-xl h-9 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                    >
+                      <GitBranch className="w-3.5 h-3.5 mr-1.5 text-amber-500" />
+                      + Branch Condition
+                    </Button>
+                  </div>
                 </div>
               )}
             </div>

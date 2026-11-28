@@ -10,8 +10,8 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ChatbotNode, ChatbotEdge, MessageNodeData, TriggerConfig, NodeData, FlowNodeData, FunctionNodeData, BaseNodeData } from '@/types/nodes'
-import { Paperclip, Smile, X, PlusCircle, Tag, ArrowLeft, LayoutTemplate } from 'lucide-react'
+import { ChatbotNode, ChatbotEdge, MessageNodeData, TriggerConfig, NodeData, FlowNodeData, FunctionNodeData, BaseNodeData, AiNodeData } from '@/types/nodes'
+import { Paperclip, Smile, X, PlusCircle, Tag, ArrowLeft, LayoutTemplate, Sparkles } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
@@ -21,6 +21,7 @@ import ConditionNode from '@/components/reactflow/ConditionNode'
 import ApiNode from '@/components/reactflow/ApiNode'
 import FunctionNode from '@/components/reactflow/FunctionNode'
 import FlowNode from '@/components/reactflow/FlowNode'
+import AiNode from '@/components/reactflow/AiNode'
 import { ChatbotFlow, chatbotService } from '@/services/chatbot'
 import { useToast } from '@/components/ui/use-toast'
 import { integrationApi } from '@/lib/api'
@@ -46,6 +47,7 @@ const nodeTypes: NodeTypes = {
   api: ApiNode,
   function: FunctionNode,
   flow: FlowNode,
+  ai: AiNode,
 }
 
 const TRIGGER_TYPES = {
@@ -520,9 +522,13 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
           y: centerY - 50
         },
         data: {
-          label: `New ${type}`,
+          label: type === 'ai' ? 'AI Agent' : `New ${type}`,
           content: '',
-          ...(type === 'flow' ? { trigger: 'message' } : {})
+          ...(type === 'flow' ? { trigger: 'message' } : {}),
+          ...(type === 'ai' ? {
+            system_prompt: 'You are a helpful assistant for LeadBajaar. Answer customer inquiries politely and concisely in 2-3 sentences based on your business context.',
+            fallback_message: 'Thanks for reaching out! A representative will connect with you shortly.'
+          } : {})
         } as any,
       }
       setNodes((nds) => [...nds, newNode])
@@ -660,6 +666,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                   <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 mb-6">
                     <Button onClick={() => addNode('flow')} variant="outline" size="sm" className="justify-start"><Tag className="w-4 h-4 mr-2 text-primary" /> Flow</Button>
                     <Button onClick={() => addNode('message')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-emerald-500" /> Message</Button>
+                    <Button onClick={() => addNode('ai')} variant="outline" size="sm" className="justify-start border-purple-200 dark:border-purple-900/60 bg-purple-50/50 dark:bg-purple-950/20 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/40"><Sparkles className="w-4 h-4 mr-2 text-purple-600" /> AI Agent</Button>
                     <Button onClick={() => addNode('input')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-violet-500" /> Input</Button>
                     <Button onClick={() => addNode('condition')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-amber-500" /> Condition</Button>
                     <Button onClick={() => addNode('api')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-primary" /> API</Button>
@@ -796,6 +803,53 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                           className="h-8 text-xs"
                         />
                       </div>
+
+                      {selectedNode.type === 'ai' && (
+                        <div className="space-y-4">
+                          <div className="p-2.5 bg-purple-50 dark:bg-purple-950/20 rounded-lg border border-purple-100 dark:border-purple-900/40 text-[11px] text-purple-700 dark:text-purple-300">
+                            <strong>Multi-Turn Chat:</strong> AI handles back-and-forth conversation. To advance to connected next steps when finished, end instructions with <em>"Output FLOW_COMPLETED when done."</em>
+                          </div>
+                          <div>
+                            <Label className="text-xs">System Instructions / Persona</Label>
+                            <Textarea
+                              value={(selectedNode.data as AiNodeData).system_prompt || (selectedNode.data as AiNodeData).prompt || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                system_prompt: e.target.value,
+                                prompt: e.target.value,
+                              })}
+                              placeholder="Describe how the AI should respond..."
+                              className="h-28 text-xs font-mono"
+                            />
+                          </div>
+
+                          <div>
+                            <Label className="text-xs">Business Knowledge / Context</Label>
+                            <Textarea
+                              value={(selectedNode.data as AiNodeData).knowledge_base || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                knowledge_base: e.target.value,
+                              })}
+                              placeholder="Add FAQs or company info for the AI..."
+                              className="h-24 text-xs"
+                            />
+                          </div>
+
+                          <div>
+                            <Label className="text-xs">Fallback Message</Label>
+                            <Input
+                              value={(selectedNode.data as AiNodeData).fallback_message || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                fallback_message: e.target.value,
+                              })}
+                              placeholder="Fallback if AI fails..."
+                              className="h-8 text-xs"
+                            />
+                          </div>
+                        </div>
+                      )}
 
                       {selectedNode.type === 'flow' && (
                         <div>

@@ -17,6 +17,7 @@ import { api, subscriptionApi } from '@/lib/api'
 import { toast } from 'sonner'
 import { RoleGuard } from '@/components/RoleGuard'
 import { PageHeader } from '@/components/page-header/PageHeader'
+import { ChangePasswordDialog } from '@/components/settings/ChangePasswordDialog'
 import {
   User, Bell, Shield, Mail,
   Settings, ChevronRight, Camera,
@@ -44,6 +45,7 @@ const SECTIONS: SettingsSection[] = [
 export default function SettingsPage() {
   const { user } = useUser()
   const [activeTab, setActiveTab] = useState('profile')
+  const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -725,8 +727,19 @@ export default function SettingsPage() {
                         <p className="text-[11px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider pt-0.5">Last updated 3 months ago</p>
                       </div>
                     </div>
-                    <Button variant="outline" className="h-9 w-full sm:w-auto px-6 rounded-xl font-bold border-[var(--crm-border)]">Change</Button>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setIsChangePasswordOpen(true)}
+                      className="h-9 w-full sm:w-auto px-6 rounded-xl font-bold border-[var(--crm-border)] hover:bg-[var(--crm-surface-2)]"
+                    >
+                      Change
+                    </Button>
                   </div>
+
+                  <ChangePasswordDialog
+                    open={isChangePasswordOpen}
+                    onOpenChange={setIsChangePasswordOpen}
+                  />
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4">
                     <div className="flex items-center gap-4">

@@ -58,16 +58,18 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
 }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[900px] max-h-[85vh]">
-        <DialogHeader>
-          <DialogTitle>Send Broadcast Message</DialogTitle>
-          <DialogDescription>
-            Select a template and customize variables to send to {selectedCount} leads.
-          </DialogDescription>
-        </DialogHeader>
+      <DialogContent className="max-w-[900px] w-[95vw] h-[82vh] max-h-[82vh] flex flex-col p-0 gap-0 overflow-hidden">
+        <div className="p-6 pb-4 border-b shrink-0">
+          <DialogHeader>
+            <DialogTitle>Send Broadcast Message</DialogTitle>
+            <DialogDescription>
+              Select a template and customize variables to send to {selectedCount} leads.
+            </DialogDescription>
+          </DialogHeader>
+        </div>
 
-        <ScrollArea className="flex-1 h-[calc(85vh-180px)]">
-          <div className="flex flex-col lg:flex-row gap-6 p-4">
+        <ScrollArea className="flex-1 min-h-0">
+          <div className="flex flex-col lg:flex-row gap-6 p-6">
             {/* Left side - Template selection and variables */}
             <div className="flex-1 space-y-4">
               <div className="space-y-2">
@@ -309,20 +311,20 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
           </div>
         </ScrollArea>
 
-        <DialogFooter className="border-t p-4 mt-4">
-          <div className="flex flex-col w-full gap-4">
+        <div className="p-4 px-6 border-t bg-muted/20 shrink-0 mt-auto">
+          <div className="flex flex-col w-full gap-3">
             {broadcastResponse && (
               <div className={cn(
-                "p-4 rounded-lg w-full animate-in slide-in-from-bottom-2",
+                "p-3 rounded-lg w-full animate-in fade-in-50 duration-200",
                 broadcastResponse.success
-                  ? "bg-green-50 border border-green-200 text-green-800"
-                  : "bg-red-50 border border-red-200 text-red-800"
+                  ? "bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
+                  : "bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300"
               )}>
                 <div className="flex items-center gap-2">
                   {broadcastResponse.success ? (
-                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <CheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 text-red-500" />
+                    <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0" />
                   )}
                   <p className="text-xs font-medium">
                     {broadcastResponse.message || broadcastResponse.error}
@@ -331,7 +333,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
               </div>
             )}
 
-            <div className="flex justify-between items-center w-full">
+            <DialogFooter className="flex flex-row justify-between items-center w-full sm:justify-between p-0 gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -360,9 +362,9 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                   </>
                 )}
               </Button>
-            </div>
+            </DialogFooter>
           </div>
-        </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   )

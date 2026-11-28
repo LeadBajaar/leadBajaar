@@ -83,6 +83,29 @@ export const resetPassword = async (token: string, email: string, password: stri
   }
 };
 
+export const changePassword = async (
+  current_password: string,
+  password: string,
+  password_confirmation: string
+): Promise<MessageResponse> => {
+  try {
+    const response = await api.post('/change-password', {
+      current_password,
+      password,
+      password_confirmation
+    });
+    return response.data;
+  } catch (error: any) {
+    const message =
+      error.response?.data?.errors?.current_password?.[0] ||
+      error.response?.data?.errors?.password?.[0] ||
+      error.response?.data?.message ||
+      error.message ||
+      'Failed to change password';
+    throw new Error(message);
+  }
+};
+
 export const logout = async (): Promise<boolean> => {
   try {
     const session = await getSession();

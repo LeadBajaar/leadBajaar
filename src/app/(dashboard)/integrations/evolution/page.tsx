@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { evolutionApi } from '@/lib/api'
 import { useToast } from "@/hooks/use-toast"
 import { useRouter } from 'next/navigation'
-import { ChevronLeft, QrCode, Loader2, CheckCircle2, Phone, Trash2 } from 'lucide-react'
+import { ChevronLeft, QrCode, Loader2, CheckCircle2, Phone, Trash2, AlertCircle, RefreshCcw } from 'lucide-react'
 import { PageHeader } from "@/components/page-header/PageHeader"
 
 export default function EvolutionIntegrationPage() {
@@ -21,10 +21,12 @@ export default function EvolutionIntegrationPage() {
   const [profileName, setProfileName] = useState<string | null>(null)
   const [step, setStep] = useState<'loading' | 'input' | 'creating' | 'qr' | 'connected' | 'disconnected'>('loading')
   const [qrBase64, setQrBase64] = useState<string | null>(null)
+  const [qrError, setQrError] = useState<string | null>(null)
   
-  // Refs for polling intervals
+  // Refs for polling intervals and error counters
   const qrPollRef = useRef<NodeJS.Timeout | null>(null)
   const statusPollRef = useRef<NodeJS.Timeout | null>(null)
+  const qrErrorCountRef = useRef(0)
 
   const stopPolling = () => {
     if (qrPollRef.current) clearInterval(qrPollRef.current)
@@ -76,6 +78,9 @@ export default function EvolutionIntegrationPage() {
 
   const handleConnect = async () => {
     setStep('creating')
+    setQrError(null)
+    setQrBase64(null)
+    qrErrorCountRef.current = 0
 
     try {
       // 1. Create DB record (no phone number required now)
@@ -114,6 +119,9 @@ export default function EvolutionIntegrationPage() {
 
   const handleReconnect = async () => {
     setStep('creating')
+    setQrError(null)
+    setQrBase64(null)
+    qrErrorCountRef.current = 0
     try {
       await evolutionApi.connectInstance(instanceName)
       toast({ title: 'Instance ready', description: 'Generating QR code...' })
@@ -133,32 +141,56 @@ export default function EvolutionIntegrationPage() {
   const handleDelete = async () => {
     if (!confirm('Delete this WhatsApp account? You will be able to connect a different account.')) return
     try {
-      await evolutionApi.deleteAccount(instanceName)
+      stopPolling()
+      if (instanceName) {
+        await evolutionApi.deleteAccount(instanceName)
+      }
       toast({ title: 'Account Deleted', description: 'You can now connect a new WhatsApp account.' })
-      // Reset all state so the user can connect a fresh account
+    } catch (error) {
+      // Even if API returns error (e.g. instance was already deleted in Evolution API),
+      // gracefully reset local state so the user can start over.
+      toast({ title: 'Account Reset', description: 'State reset. You can now connect a new WhatsApp account.' })
+    } finally {
+      stopPolling()
       setInstanceName('')
       setProfileName(null)
       setProfilePic(null)
       setPhoneNumber('')
       setQrBase64(null)
+      setQrError(null)
+      qrErrorCountRef.current = 0
       setStep('input')
-    } catch (error) {
-      toast({ title: 'Error', description: 'Could not delete the account.', variant: 'destructive' })
     }
   }
 
   const startQrPolling = (instance: string) => {
     if (qrPollRef.current) clearInterval(qrPollRef.current)
+    qrErrorCountRef.current = 0
+    setQrError(null)
+
     qrPollRef.current = setInterval(async () => {
       try {
         const res = await evolutionApi.getQrCode(instance)
         if (res && res.data && res.data.qrcode) {
           setQrBase64(res.data.qrcode)
+          setQrError(null)
+          qrErrorCountRef.current = 0
           // Once we have the QR, we can stop polling for it
           if (qrPollRef.current) clearInterval(qrPollRef.current)
         }
-      } catch (e) {
+      } catch (e: any) {
+        qrErrorCountRef.current += 1
         console.error('QR poll error', e)
+
+        const isNotFound = e?.response?.status === 404 || e?.response?.data?.code === 'INSTANCE_NOT_FOUND'
+        if (isNotFound || qrErrorCountRef.current >= 6) {
+          if (qrPollRef.current) clearInterval(qrPollRef.current)
+          setQrError(
+            isNotFound
+              ? 'This WhatsApp instance was deleted or not found in Evolution. Please reset and create a fresh instance.'
+              : 'Could not load QR code after multiple attempts. The instance may be offline or restarting.'
+          )
+        }
       }
     }, 3000)
   }
@@ -184,9 +216,16 @@ export default function EvolutionIntegrationPage() {
               setProfileName(acc.whatsapp.profileName || acc.whatsapp.name || null)
             }
           }
+        } else if (status === 'disconnected') {
+          stopPolling()
+          setStep('disconnected')
         }
-      } catch (e) {
+      } catch (e: any) {
         console.error('Status poll error', e)
+        if (e?.response?.status === 404) {
+          stopPolling()
+          setStep('disconnected')
+        }
       }
     }, 4000)
   }
@@ -248,7 +287,27 @@ export default function EvolutionIntegrationPage() {
 
           {step === 'qr' && (
             <div className="flex flex-col items-center justify-center py-6 space-y-6">
-              {qrBase64 ? (
+              {qrError ? (
+                <div className="flex flex-col items-center py-6 space-y-4 text-center max-w-sm">
+                  <div className="p-3 bg-destructive/10 text-destructive rounded-full">
+                    <AlertCircle className="h-8 w-8" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">Connection Issue</p>
+                    <p className="text-sm text-muted-foreground">{qrError}</p>
+                  </div>
+                  <div className="flex gap-2 pt-2">
+                    <Button variant="outline" size="sm" onClick={handleDelete}>
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Delete & Start Fresh
+                    </Button>
+                    <Button size="sm" onClick={handleReconnect}>
+                      <RefreshCcw className="h-4 w-4 mr-2" />
+                      Retry
+                    </Button>
+                  </div>
+                </div>
+              ) : qrBase64 ? (
                 <div className="flex flex-col items-center space-y-4">
                   <div className="p-4 bg-white rounded-xl shadow-sm border">
                     <img src={qrBase64} alt="WhatsApp QR Code" className="w-64 h-64" />
@@ -262,6 +321,7 @@ export default function EvolutionIntegrationPage() {
                 <div className="flex flex-col items-center py-12 space-y-4">
                   <QrCode className="h-12 w-12 animate-pulse text-muted-foreground" />
                   <p className="text-sm text-muted-foreground">Generating QR code...</p>
+                  <p className="text-xs text-muted-foreground/60">Waiting for WhatsApp gateway session...</p>
                 </div>
               )}
             </div>
@@ -331,6 +391,19 @@ export default function EvolutionIntegrationPage() {
             <Button onClick={handleConnect}>
               Generate QR Code
             </Button>
+          )}
+
+          {step === 'qr' && (
+            <div className="flex gap-3 w-full justify-end">
+              <Button 
+                variant="outline" 
+                className="border-destructive/50 text-destructive hover:bg-destructive hover:text-white" 
+                onClick={handleDelete}
+              >
+                <Trash2 className="h-4 w-4 mr-2" />
+                Delete & Reset
+              </Button>
+            </div>
           )}
 
           {step === 'connected' && (

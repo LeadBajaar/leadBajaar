@@ -71,6 +71,7 @@ import {
   ArrowDownRight,
   RefreshCw,
   Mail,
+  Phone,
   Smartphone,
   Facebook,
   Globe,
@@ -202,7 +203,7 @@ const AVAILABLE_PLATFORM_FEATURES = [
   { id: 'account_settings', label: 'Settings' },
 ]
 
-export interface PremiumAddonItem {
+interface PremiumAddonItem {
   id: string
   name: string
   description: string
@@ -213,7 +214,7 @@ export interface PremiumAddonItem {
   comingSoon?: boolean
 }
 
-export const PLATFORM_PREMIUM_ADDONS: PremiumAddonItem[] = [
+const PLATFORM_PREMIUM_ADDONS: PremiumAddonItem[] = [
   {
     id: 'is_email_enabled',
     name: 'Platform Email Sending & Campaigns',
@@ -267,6 +268,8 @@ interface AdminUser {
   id: number | string
   name: string
   email: string
+  phone?: string | null
+  phone_number?: string | null
   company?: { name: string }
   company_id?: number
   role: string
@@ -274,6 +277,13 @@ interface AdminUser {
   user_type?: string
   tags?: string[]
 }
+
+const getUserPhone = (user: AdminUser | null | undefined): string | null => {
+  if (!user) return null;
+  if (user.phone) return String(user.phone).trim();
+  if (user.phone_number) return String(user.phone_number).trim();
+  return null;
+};
 
 
 
@@ -1307,7 +1317,7 @@ export default function SuperAdminPage() {
                     <Search className="h-4 w-4" />
                   </div>
                   <Input
-                    placeholder="Search users by name, email..."
+                    placeholder="Search users by name, email, phone..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="h-10 bg-[var(--crm-surface-1)] border-[var(--crm-border)] rounded-xl text-sm shadow-sm pl-10"
@@ -1419,7 +1429,25 @@ export default function SuperAdminPage() {
                             <TableCell className="py-4 pl-6">
                               <div>
                                 <p className="font-bold text-sm text-[var(--crm-text-primary)]">{u.name}</p>
-                                <p className="text-[10px] text-[var(--crm-text-secondary)] font-medium">{u.email}</p>
+                                <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5">
+                                  {u.email && (
+                                    <p className="text-[10px] text-[var(--crm-text-secondary)] font-medium">{u.email}</p>
+                                  )}
+                                  {getUserPhone(u) && (
+                                    <>
+                                      {u.email && <span className="text-slate-300 dark:text-slate-600 text-[10px]">•</span>}
+                                      <a
+                                        href={`tel:${getUserPhone(u)}`}
+                                        className="text-[10px] text-[var(--crm-text-secondary)] hover:text-primary transition-colors font-medium flex items-center gap-1"
+                                        onClick={(e) => e.stopPropagation()}
+                                        title="Call phone number"
+                                      >
+                                        <Phone className="h-2.5 w-2.5 text-primary shrink-0" />
+                                        <span>{getUserPhone(u)}</span>
+                                      </a>
+                                    </>
+                                  )}
+                                </div>
                               </div>
                             </TableCell>
                             <TableCell className="text-sm font-medium text-[var(--crm-text-secondary)]">{u.company?.name || 'No Company'}</TableCell>
@@ -3617,7 +3645,9 @@ export default function SuperAdminPage() {
               <DialogHeader>
                 <DialogTitle className="text-xl font-black text-[var(--crm-text-primary)]">User Permissions</DialogTitle>
                 <DialogDescription className="font-medium text-[var(--crm-text-secondary)]">
-                  Modify role and access status for <strong>{editingUser?.name}</strong>.
+                  Modify role and access status for <strong>{editingUser?.name}</strong>
+                  {editingUser?.email && ` (${editingUser.email})`}
+                  {editingUser && getUserPhone(editingUser) && ` • ${getUserPhone(editingUser)}`}.
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-6 py-4">
