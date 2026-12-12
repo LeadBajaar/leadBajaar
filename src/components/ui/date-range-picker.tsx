@@ -167,7 +167,7 @@ export function DateRangePicker({
           <div
             key={day.toString()}
             className={cn(
-              "h-9 w-9 flex items-center justify-center text-sm cursor-pointer rounded-md transition-colors",
+ "h-9 w-9 flex items-center justify-center text-sm cursor-pointer rounded-md transition-colors",
               !isSameMonth(day, monthStart) && "text-muted-foreground opacity-50",
               isSameMonth(day, monthStart) && "hover:bg-accent hover:text-accent-foreground",
               // Selected range styling (pending application)
@@ -176,9 +176,9 @@ export function DateRangePicker({
               isEndDate(day) && "rounded-r-md",
               isDateInRange(day) && !isStartDate(day) && !isEndDate(day) && "bg-accent/80 text-accent-foreground border border-accent",
               // Hover preview styling
-              isDateInHoverRange(day) && !isDateSelected(day) && "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100",
-              isHoverStartDate(day) && !isDateSelected(day) && "bg-blue-200 text-blue-900 dark:bg-blue-800 dark:text-blue-100 rounded-l-md font-medium",
-              isHoverEndDate(day) && !isDateSelected(day) && "bg-blue-200 text-blue-900 dark:bg-blue-800 dark:text-blue-100 rounded-r-md font-medium"
+              isDateInHoverRange(day) && !isDateSelected(day) && "bg-info-bg text-info ",
+              isHoverStartDate(day) && !isDateSelected(day) && "bg-info-bg text-info rounded-l-md font-medium",
+              isHoverEndDate(day) && !isDateSelected(day) && "bg-info-bg text-info rounded-r-md font-medium"
             )}
             onClick={() => handleDateClick(cloneDay)}
             onMouseEnter={() => handleDateHover(cloneDay)}
@@ -274,26 +274,26 @@ export function DateRangePicker({
             id="date"
             variant="outline"
             className={cn(
-              "px-0 flex items-center justify-start rounded-xl bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 font-bold text-[10px] uppercase transition-all duration-300 overflow-hidden group/picker",
+ "px-0 flex items-center justify-start rounded-xl bg-card border-border font-bold text-[10px] uppercase transition-all duration-300 overflow-hidden group/picker",
               !className?.includes('h-') && "h-10",
               isIconTriggerOnly && "w-10 [&:has(.icon-trigger:hover)]:w-auto [&:has(.icon-trigger:hover)]:px-4 hover:w-auto hover:px-4 delay-75 [&:has(.icon-trigger:hover)]:delay-0",
               isHoverExpand && !isIconTriggerOnly && "w-10 hover:w-auto hover:px-4",
               selectedRange?.from && "w-auto px-4",
               !selectedRange?.from && !isIconTriggerOnly && !isHoverExpand && !className?.includes('w-') && "w-10",
-              !selectedRange?.from && "text-slate-500",
+              !selectedRange?.from && "text-text-secondary",
               className
             )}
             disabled={disabled}
           >
             <div className="flex items-center justify-start w-full h-full">
               <div className={cn(
-                "w-10 h-10 flex-shrink-0 flex items-center justify-center icon-trigger peer/icon",
+ "w-10 h-10 flex-shrink-0 flex items-center justify-center icon-trigger peer/icon",
                 isIconTriggerOnly && "icon-trigger"
               )}>
                 {icon ? icon : <CalendarIcon className="h-3.5 w-3.5 text-primary" />}
               </div>
               <span className={cn(
-                "transition-all duration-300 whitespace-nowrap overflow-hidden",
+ "transition-all duration-300 whitespace-nowrap overflow-hidden",
                 (!isIconTriggerOnly && !isHoverExpand) ? "max-w-[150px] opacity-100 ml-2" : "max-w-0 opacity-0 ml-0",
                 isIconTriggerOnly && "peer-hover/icon:max-w-[150px] peer-hover/icon:opacity-100 peer-hover/icon:ml-2 group-hover/picker:max-w-[150px] group-hover/picker:opacity-100 group-hover/picker:ml-2",
                 isHoverExpand && !isIconTriggerOnly && "group-hover/picker:max-w-[150px] group-hover/picker:opacity-100 group-hover/picker:ml-2",
@@ -306,14 +306,14 @@ export function DateRangePicker({
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0 flex flex-col md:flex-row" align="start" side="bottom">
           {/* Presets Sidebar */}
-          <div className="border-r p-2 flex flex-col gap-1 min-w-[140px] bg-slate-50/50 dark:bg-slate-900/50">
-            <p className="text-[10px] font-bold uppercase text-slate-400 p-2">Quick Presets</p>
+          <div className="border-r p-2 flex flex-col gap-1 min-w-[140px] bg-muted ">
+            <p className="text-[10px] font-bold uppercase text-text-tertiary p-2">Quick Presets</p>
             {presets.map((p) => (
               <Button
                 key={p.label}
                 variant="ghost"
                 size="sm"
-                className="justify-start text-[10px] font-bold h-8 px-2 hover:bg-primary/10 hover:text-primary dark:hover:bg-indigo-950"
+                className="justify-start text-[10px] font-bold h-8 px-2 hover:bg-primary/10 hover:text-primary "
                 onClick={() => {
                   setSelectedRange(p.range)
                   onChange?.(p.range)

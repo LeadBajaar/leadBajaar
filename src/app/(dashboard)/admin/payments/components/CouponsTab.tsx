@@ -115,7 +115,7 @@ export function CouponsTab() {
   }
 
   return (
-    <Card className="border-none shadow-sm bg-[var(--crm-surface-1)] rounded-xl ring-1 ring-[var(--crm-border)] overflow-hidden">
+    <Card className="border-none shadow-sm bg-card rounded-xl ring-1 ring-border overflow-hidden">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <CardTitle>Discount Coupons</CardTitle>
@@ -127,11 +127,11 @@ export function CouponsTab() {
       </CardHeader>
       <CardContent>
         {isLoading ? (
-          <div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-[var(--crm-text-secondary)]" /></div>
+          <div className="flex justify-center p-8"><Loader2 className="w-8 h-8 animate-spin text-text-secondary" /></div>
         ) : coupons.length === 0 ? (
-          <div className="text-center p-8 text-[var(--crm-text-secondary)]">No coupons found.</div>
+          <div className="text-center p-8 text-text-secondary">No coupons found.</div>
         ) : (
-          <div className="border border-[var(--crm-border)] rounded-md overflow-x-auto no-scrollbar">
+          <div className="border border-border rounded-md overflow-x-auto no-scrollbar">
             <Table>
               <TableHeader className="bg-[var(--crm-surface-active)]">
                 <TableRow>
@@ -164,7 +164,7 @@ export function CouponsTab() {
                         <Edit className="w-4 h-4 text-primary hover:text-primary transition-colors" />
                       </Button>
                       <Button variant="ghost" size="icon" onClick={() => handleDelete(c.id)}>
-                        <Trash2 className="w-4 h-4 text-red-500 hover:text-red-600 transition-colors" />
+                        <Trash2 className="w-4 h-4 text-destructive hover:text-destructive transition-colors" />
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -178,7 +178,7 @@ export function CouponsTab() {
       {/* Basic Modal implementation */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-[var(--crm-surface-1)] rounded-lg shadow-xl w-full max-w-md border border-[var(--crm-border)]">
+          <div className="bg-card rounded-lg shadow-xl w-full max-w-md border border-border">
             <div className="p-6">
               <h2 className="text-xl font-semibold mb-4">{editingId ? 'Edit Coupon' : 'Create Coupon'}</h2>
               <div className="space-y-4">

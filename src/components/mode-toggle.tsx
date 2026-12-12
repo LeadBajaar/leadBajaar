@@ -8,7 +8,7 @@ export function ModeToggle() {
 
   return (
     <button
-      className="flex items-center justify-center h-10 w-10 rounded-full text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] transition-all bg-transparent hover:bg-transparent"
+      className="flex items-center justify-center h-10 w-10 rounded-full text-text-secondary hover:text-foreground transition-all bg-transparent hover:bg-transparent"
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
       aria-label="Toggle theme"
     >

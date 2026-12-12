@@ -39,31 +39,31 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#020617] p-6 antialiased">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted p-6 antialiased">
       {/* ── Background Detail ── */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-15%] right-[-10%] w-[50%] h-[50%] bg-violet-500/5 blur-[120px] rounded-full" />
+        <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-brand-soft blur-[120px] rounded-full" />
+        <div className="absolute bottom-[-15%] right-[-10%] w-[50%] h-[50%] bg-purple-bg blur-[120px] rounded-full" />
       </div>
 
       <div className="w-full max-w-[420px] relative z-10 flex flex-col gap-8">
         {/* Branding */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="h-12 w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-center shadow-sm">
-            <Zap className="h-6 w-6 text-primary dark:text-indigo-400 fill-indigo-600/10" />
+          <div className="h-12 w-12 bg-card border border-border rounded-2xl flex items-center justify-center shadow-sm">
+            <Zap className="h-6 w-6 text-primary fill-info/10" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Reset Password</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
-              <span className="text-primary dark:text-indigo-400 font-semibold tracking-tight uppercase italic text-xs">LeadBajaar</span>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground ">Reset Password</h2>
+            <p className="text-text-secondary text-sm">
+              <span className="text-primary font-semibold tracking-tight uppercase text-xs">LeadBajaar</span>
             </p>
           </div>
         </div>
 
-        <Card className="border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-[24px]">
+        <Card className="border-border shadow-xl dark:shadow-none bg-card backdrop-blur-sm rounded-[24px]">
           <CardHeader className="space-y-1 pb-6 pt-8 px-8 text-center">
             <CardTitle className="text-lg font-semibold tracking-tight">Forgot your password?</CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-text-secondary">
               {isSuccess 
                 ? "We've sent a password reset link to your email."
                 : "Enter your email address and we'll send you a link to reset your password."}
@@ -71,7 +71,7 @@ export default function ForgotPasswordPage() {
           </CardHeader>
           <CardContent className="px-8 pb-8">
             {apiError && (
-              <div className="mb-4 flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 p-3 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/20">
+              <div className="mb-4 flex items-start gap-2 rounded-lg bg-destructive-bg p-3 text-destructive border border-destructive-border ">
                 <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                 <p className="text-xs font-medium">{apiError}</p>
               </div>
@@ -80,14 +80,14 @@ export default function ForgotPasswordPage() {
             {!isSuccess ? (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="email" className="text-xs font-semibold text-slate-700 dark:text-slate-300 ml-0.5">Email Address</Label>
+                  <Label htmlFor="email" className="text-xs font-semibold text-foreground ml-0.5">Email Address</Label>
                   <div className="relative group transition-all">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary group-focus-within:text-info transition-colors" />
                     <Input
                       id="email"
                       type="email"
                       placeholder="name@company.com"
-                      className="h-11 pl-10 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm"
+                      className="h-11 pl-10 bg-muted border-border rounded-xl focus:border-info   transition-all text-sm"
                       {...register('email', {
                         required: 'Email is required',
                         pattern: {
@@ -97,12 +97,12 @@ export default function ForgotPasswordPage() {
                       })}
                     />
                   </div>
-                  {errors.email && <p className="text-[10px] text-red-500 font-medium ml-1">{errors.email.message}</p>}
+                  {errors.email && <p className="text-[10px] text-destructive font-medium ml-1">{errors.email.message}</p>}
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full h-11 rounded-xl bg-slate-900 dark:bg-primary hover:bg-slate-800 dark:hover:bg-primary/90 text-white font-semibold text-sm transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2 group"
+                  className="w-full h-11 rounded-xl bg-shell-bg dark:bg-primary hover:bg-shell-bg dark:hover:bg-brand-hover text-white font-semibold text-sm transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2 group"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -119,7 +119,7 @@ export default function ForgotPasswordPage() {
               <Button
                 type="button"
                 onClick={() => router.push('/signin')}
-                className="w-full h-11 rounded-xl bg-slate-900 dark:bg-primary hover:bg-slate-800 dark:hover:bg-primary/90 text-white font-semibold text-sm transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2 group"
+                className="w-full h-11 rounded-xl bg-shell-bg dark:bg-primary hover:bg-shell-bg dark:hover:bg-brand-hover text-white font-semibold text-sm transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2 group"
               >
                 Back to Login
               </Button>
@@ -127,9 +127,9 @@ export default function ForgotPasswordPage() {
           </CardContent>
         </Card>
 
-        <p className="text-center text-xs text-slate-500 font-medium">
+        <p className="text-center text-xs text-text-secondary font-medium">
           Remember your password?{' '}
-          <Link href="/signin" className="text-primary dark:text-indigo-400 font-bold hover:underline">
+          <Link href="/signin" className="text-primary font-bold hover:underline">
             Sign in
           </Link>
         </p>

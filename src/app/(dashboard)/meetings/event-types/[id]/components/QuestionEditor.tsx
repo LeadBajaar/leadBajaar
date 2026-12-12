@@ -33,8 +33,8 @@ interface Props {
   onCancel: () => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputBase = "text-sm bg-[var(--crm-surface-2)]  border-[var(--crm-border)]  focus:bg-[var(--crm-surface-1)] focus:border-[var(--crm-accent)] focus:ring-0 transition-all rounded-lg outline-none text-[var(--crm-text-primary)] "
+const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const inputBase = "text-sm bg-muted  border-border  focus:bg-card focus:border-brand  transition-all rounded-lg outline-none text-foreground "
 const inputStyle = cn(inputBase, "h-10")
 
 export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: Props) => {
@@ -118,15 +118,15 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
         return (
           <div className="space-y-2 mt-2">
             {question.options?.length ? question.options.map((option, i) => (
-              <div key={i} className="flex items-center space-x-2.5 bg-[var(--crm-surface-2)] p-2.5 rounded-lg border border-[var(--crm-border)]">
+              <div key={i} className="flex items-center space-x-2.5 bg-muted p-2.5 rounded-lg border border-border">
                 <div className={cn(
-                  "h-4 w-4 rounded-full border border-slate-300 ",
+ "h-4 w-4 rounded-full border border-border ",
                   question.type === 'checkbox' ? 'rounded-sm' : 'rounded-full'
                 )} />
-                <span className="text-xs font-semibold text-[var(--crm-text-primary)]">{option || `Option ${i + 1}`}</span>
+                <span className="text-xs font-semibold text-foreground">{option || `Option ${i + 1}`}</span>
               </div>
             )) : (
-              <p className="text-[10px] text-[var(--crm-text-secondary)] font-bold uppercase tracking-widest text-center py-4 border-2 border-dashed border-[var(--crm-border)] rounded-lg">No options defined</p>
+              <p className="text-[10px] text-text-secondary font-bold uppercase tracking-widest text-center py-4 border-2 border-dashed border-border rounded-lg">No options defined</p>
             )}
           </div>
         )
@@ -154,7 +154,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
   }
 
   return (
-    <div className="bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl overflow-hidden shadow-sm animate-in fade-in zoom-in-95 duration-200 z-50">
+    <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm animate-in fade-in zoom-in-95 duration-200 z-50">
       <AlertDialog open={showEmailWarning} onOpenChange={setShowEmailWarning}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -177,7 +177,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
         {/* Editor (Left Column) */}
         <div className="flex-1 p-5 sm:p-6 space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-widest text-[var(--crm-text-secondary)]">Question Configuration</h4>
+            <h4 className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">Question Configuration</h4>
             <div className="flex items-center gap-2">
               <Switch
                 id="required-editor"
@@ -190,10 +190,10 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                   }
                 }}
                 disabled={question.isLocked && question.id !== 'invitee_email'}
-                className="scale-75 data-[state=checked]:bg-[var(--crm-accent)]"
+                className="scale-75 data-[state=checked]:bg-brand"
               />
               <Label htmlFor="required-editor" className={cn(
-                "text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest cursor-pointer select-none",
+ "text-[10px] font-bold text-text-secondary uppercase tracking-widest cursor-pointer select-none",
                 (question.isLocked && question.id !== 'invitee_email') && "opacity-50 cursor-default"
               )}>Required</Label>
             </div>
@@ -202,7 +202,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
           <div className="space-y-5">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label className={labelStyle}>Question Text <span className="text-red-500">*</span></Label>
+                <Label className={labelStyle}>Question Text <span className="text-destructive">*</span></Label>
                 <Input
                   value={question.question}
                   onChange={(e) => updateQuestion('question', e.target.value)}
@@ -233,7 +233,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                     {questionTypes.map((type) => (
                       <SelectItem key={type.value} value={type.value}>
                         <div className="flex items-center gap-2">
-                          <span className="text-[var(--crm-text-secondary)] shrink-0">{type.icon}</span>
+                          <span className="text-text-secondary shrink-0">{type.icon}</span>
                           <span className="text-xs font-bold uppercase tracking-widest">{type.label}</span>
                         </div>
                       </SelectItem>
@@ -261,7 +261,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                     variant="ghost" 
                     size="sm" 
                     onClick={handleAddOption}
-                    className="h-6 px-2 text-[var(--crm-accent)] hover:opacity-90 hover:bg-[var(--crm-accent-soft)] font-bold text-[9px] uppercase tracking-widest gap-1 rounded-md transition-all"
+                    className="h-6 px-2 text-brand hover:opacity-90 hover:bg-brand-soft font-bold text-[9px] uppercase tracking-widest gap-1 rounded-md transition-all"
                   >
                     <Plus className="h-3 w-3" />
                     Add Option
@@ -276,19 +276,19 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                           value={option}
                           onChange={(e) => handleUpdateOption(idx, e.target.value)}
                           placeholder={`Option ${idx + 1}`}
-                          className={cn(inputStyle, "flex-1", optionErrors.includes(idx) && "border-red-500 focus:border-red-500 ring-1 ring-red-500/20")}
+                          className={cn(inputStyle, "flex-1", optionErrors.includes(idx) && "border-destructive focus:border-destructive")}
                           autoFocus={idx === (question.options?.length || 0) - 1 && option === ''}
                         />
                         <button
                           onClick={() => handleRemoveOption(idx)}
-                          className="text-[var(--crm-text-secondary)] hover:text-red-500 transition-colors p-2 shrink-0"
+                          className="text-text-secondary hover:text-destructive transition-colors p-2 shrink-0"
                           title="Remove option"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                       {optionErrors.includes(idx) && (
-                        <p className="text-[10px] text-red-500 font-bold ml-1">Option cannot be empty</p>
+                        <p className="text-[10px] text-destructive font-bold ml-1">Option cannot be empty</p>
                       )}
                     </div>
                   ))}
@@ -296,10 +296,10 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                   {(!question.options || question.options.length === 0) && (
                     <div 
                       onClick={handleAddOption}
-                      className="group cursor-pointer py-4 border-2 border-dashed border-[var(--crm-border)] rounded-xl flex flex-col items-center justify-center bg-[var(--crm-surface-2)] hover:bg-[var(--crm-surface-1)] hover:border-primary/20 transition-all"
+                      className="group cursor-pointer py-4 border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center bg-muted hover:bg-card hover:border-brand-soft transition-all"
                     >
-                      <Plus className="h-4 w-4 text-[var(--crm-text-secondary)] group-hover:text-primary mb-1" />
-                      <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest group-hover:text-primary">Add first option</span>
+                      <Plus className="h-4 w-4 text-text-secondary group-hover:text-primary mb-1" />
+                      <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest group-hover:text-primary">Add first option</span>
                     </div>
                   )}
                 </div>
@@ -307,18 +307,18 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--crm-border)]">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">
             <Button
               variant="ghost"
               size="sm"
               onClick={onCancel}
-              className="h-9 px-4 text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2"
+              className="h-9 px-4 text-text-secondary hover:text-foreground font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSaveClick}
-              className="h-9 px-5 bg-[var(--crm-accent)] hover:opacity-90 text-white font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2 shadow-sm transition-all"
+              className="h-9 px-5 bg-brand hover:opacity-90 text-white font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2 shadow-sm transition-all"
               disabled={!question.question.trim() || isSaving}
             >
               {isSaving ? (
@@ -337,18 +337,18 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
         </div>
 
         {/* Live Preview (Right Column) */}
-        <div className="hidden md:flex w-[320px] shrink-0 p-6 bg-[var(--crm-surface-2)] flex-col">
-          <h4 className="text-[11px] font-bold uppercase tracking-widest text-[var(--crm-text-secondary)] mb-4">Live Preview</h4>
+        <div className="hidden md:flex w-[320px] shrink-0 p-6 bg-muted flex-col">
+          <h4 className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-4">Live Preview</h4>
 
-          <div className="bg-[var(--crm-surface-1)] border border-[var(--crm-border)] shadow-sm rounded-xl p-5">
+          <div className="bg-card border border-border shadow-sm rounded-xl p-5">
             <div className="space-y-4">
               <div>
-                <Label className="text-[13px] font-bold text-[var(--crm-text-primary)] leading-tight mb-1">
+                <Label className="text-[13px] font-bold text-foreground leading-tight mb-1">
                   {question.question || 'Untitled Question'}
-                  {question.required && <span className="text-red-500 ml-1 font-black">*</span>}
+                  {question.required && <span className="text-destructive ml-1 font-bold">*</span>}
                 </Label>
                 {question.description && (
-                  <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium leading-relaxed mt-1">{question.description}</p>
+                  <p className="text-[11px] text-text-secondary font-medium leading-relaxed mt-1">{question.description}</p>
                 )}
               </div>
               

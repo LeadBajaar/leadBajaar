@@ -10,7 +10,7 @@ interface ButtonNodeProps {
 
 export default function ButtonNode({ data }: ButtonNodeProps) {
   return (
-    <div className="px-4 py-2 shadow-md rounded-md bg-white border-2 border-gray-200">
+    <div className="px-4 py-2 shadow-md rounded-md bg-card border-2 border-border">
       <Handle type="target" position={Position.Top} />
       <Button variant="secondary" size="sm" className="w-full">
         {data.content || 'Button Text'}

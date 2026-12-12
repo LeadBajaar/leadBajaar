@@ -187,17 +187,17 @@ export function CreateCampaignDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[700px] w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-2xl">
-        <DialogHeader className="space-y-1 text-left pb-4 border-b border-gray-100 dark:border-slate-800">
+      <DialogContent className="max-w-[700px] w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 bg-card border border-border shadow-2xl">
+        <DialogHeader className="space-y-1 text-left pb-4 border-b border-border ">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-[#2A3ED6]/10 text-[#2A3ED6]">
+            <span className="p-2 rounded-xl bg-brand-soft text-brand">
               <Send className="h-5 w-5" />
             </span>
             <div>
-              <DialogTitle className="text-xl font-black text-slate-900 dark:text-white satoshi-heading">
+              <DialogTitle className="text-xl font-bold text-foreground satoshi-heading">
                 Create Email Campaign
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-500 font-medium">
+              <DialogDescription className="text-xs text-text-secondary font-medium">
                 Broadcast marketing emails, updates, and offers directly to your CRM contacts.
               </DialogDescription>
             </div>
@@ -208,26 +208,26 @@ export function CreateCampaignDialog({
           {/* Campaign Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                Campaign Name <span className="text-rose-500">*</span>
+              <Label className="text-xs font-bold text-foreground ">
+                Campaign Name <span className="text-destructive">*</span>
               </Label>
               <Input
                 placeholder="e.g. Q4 Festive Offer Blast"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="h-10 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-sm font-semibold"
+                className="h-10 rounded-xl bg-muted border-border text-sm font-semibold"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                Email Subject Line <span className="text-rose-500">*</span>
+              <Label className="text-xs font-bold text-foreground ">
+                Email Subject Line <span className="text-destructive">*</span>
               </Label>
               <Input
                 placeholder="e.g. Exclusive 20% off for you, {{name}}!"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="h-10 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-sm font-semibold"
+                className="h-10 rounded-xl bg-muted border-border text-sm font-semibold"
               />
             </div>
           </div>
@@ -235,23 +235,23 @@ export function CreateCampaignDialog({
           {/* Template Selection */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                Select Email Template <span className="text-rose-500">*</span>
+              <Label className="text-xs font-bold text-foreground ">
+                Select Email Template <span className="text-destructive">*</span>
               </Label>
               {selectedTemplateObj && (
-                <span className="text-[11px] text-blue-600 dark:text-indigo-400 font-bold">
+                <span className="text-[11px] text-info font-bold">
                   Using: {selectedTemplateObj.name}
                 </span>
               )}
             </div>
 
             {templates.length === 0 ? (
-              <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-warning-bg border border-warning-border text-xs text-warning flex items-center justify-between">
                 <span>No email templates found yet. Please create a template first!</span>
               </div>
             ) : (
               <Select value={templateId} onValueChange={handleTemplateChange}>
-                <SelectTrigger className="h-11 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-xs font-semibold">
+                <SelectTrigger className="h-11 rounded-xl bg-muted border-border text-xs font-semibold">
                   <SelectValue placeholder="Choose a template..." />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
@@ -266,8 +266,8 @@ export function CreateCampaignDialog({
 
             {/* Template Preview Snippet */}
             {selectedTemplateObj?.content && (
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 text-[11px] text-slate-600 dark:text-slate-300 max-h-24 overflow-y-auto">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+              <div className="p-3 rounded-xl bg-muted border border-border text-[11px] text-text-tertiary max-h-24 overflow-y-auto">
+                <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block mb-1">
                   Template Preview:
                 </span>
                 <p className="line-clamp-3 whitespace-pre-wrap font-sans">
@@ -278,12 +278,12 @@ export function CreateCampaignDialog({
           </div>
 
           {/* Target Audience */}
-          <div className="space-y-3 pt-2 border-t border-gray-100 dark:border-slate-800">
+          <div className="space-y-3 pt-2 border-t border-border ">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <Label className="text-xs font-bold text-foreground ">
                 Target Audience & Recipients
               </Label>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 rounded-lg text-[11px] font-bold border border-emerald-200/60">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-success-bg text-success rounded-lg text-[11px] font-bold border border-success-border">
                 <Users className="h-3.5 w-3.5" />
                 <span>
                   {isLoadingLeads ? "Counting..." : `${estimatedRecipients.length} Recipient(s) Targeted`}
@@ -297,10 +297,10 @@ export function CreateCampaignDialog({
                 type="button"
                 onClick={() => setAudienceType("all")}
                 className={cn(
-                  "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
+ "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
                   audienceType === "all"
-                    ? "bg-[#2A3ED6]/10 text-[#2A3ED6] border-[#2A3ED6]/40 shadow-2xs"
-                    : "bg-white dark:bg-slate-800 text-slate-600 border-gray-200 dark:border-slate-700 hover:bg-slate-50"
+                    ? "bg-brand-soft text-brand border-brand shadow-2xs"
+                    : "bg-card text-text-secondary border-border hover:bg-muted"
                 )}
               >
                 All CRM Leads
@@ -310,10 +310,10 @@ export function CreateCampaignDialog({
                 type="button"
                 onClick={() => setAudienceType("stage")}
                 className={cn(
-                  "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
+ "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
                   audienceType === "stage"
-                    ? "bg-[#2A3ED6]/10 text-[#2A3ED6] border-[#2A3ED6]/40 shadow-2xs"
-                    : "bg-white dark:bg-slate-800 text-slate-600 border-gray-200 dark:border-slate-700 hover:bg-slate-50"
+                    ? "bg-brand-soft text-brand border-brand shadow-2xs"
+                    : "bg-card text-text-secondary border-border hover:bg-muted"
                 )}
               >
                 Filter by Stage
@@ -323,10 +323,10 @@ export function CreateCampaignDialog({
                 type="button"
                 onClick={() => setAudienceType("custom")}
                 className={cn(
-                  "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
+ "p-2.5 rounded-xl border text-xs font-bold text-center transition-all",
                   audienceType === "custom"
-                    ? "bg-[#2A3ED6]/10 text-[#2A3ED6] border-[#2A3ED6]/40 shadow-2xs"
-                    : "bg-white dark:bg-slate-800 text-slate-600 border-gray-200 dark:border-slate-700 hover:bg-slate-50"
+                    ? "bg-brand-soft text-brand border-brand shadow-2xs"
+                    : "bg-card text-text-secondary border-border hover:bg-muted"
                 )}
               >
                 Custom Email List
@@ -336,11 +336,11 @@ export function CreateCampaignDialog({
             {/* Stage filter dropdown */}
             {audienceType === "stage" && (
               <div className="space-y-1.5 pt-1">
-                <Label className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                <Label className="text-[11px] font-bold text-text-secondary ">
                   Select Stage
                 </Label>
                 <Select value={selectedStage} onValueChange={setSelectedStage}>
-                  <SelectTrigger className="h-10 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-xs font-semibold">
+                  <SelectTrigger className="h-10 rounded-xl bg-muted border-border text-xs font-semibold">
                     <SelectValue placeholder="Choose a lead stage..." />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
@@ -357,14 +357,14 @@ export function CreateCampaignDialog({
             {/* Custom Emails Textarea */}
             {audienceType === "custom" && (
               <div className="space-y-1.5 pt-1">
-                <Label className="text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                <Label className="text-[11px] font-bold text-text-secondary ">
                   Paste Email Addresses (comma or line separated)
                 </Label>
                 <Textarea
                   placeholder="alex@acme.com, sarah@company.org, contact@brand.com"
                   value={customEmails}
                   onChange={(e) => setCustomEmails(e.target.value)}
-                  className="rounded-xl bg-[#F8FAFC] dark:bg-slate-800/80 border-gray-200 dark:border-slate-700 text-xs font-mono min-h-[80px]"
+                  className="rounded-xl bg-muted border-border text-xs font-mono min-h-[80px]"
                 />
               </div>
             )}
@@ -372,12 +372,12 @@ export function CreateCampaignDialog({
         </div>
 
         {/* Dialog Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 mt-4 border-t border-gray-100 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 mt-4 border-t border-border ">
           <Button
             type="button"
             variant="ghost"
             onClick={() => onOpenChange(false)}
-            className="w-full sm:w-auto text-xs font-bold text-slate-500 hover:text-slate-800"
+            className="w-full sm:w-auto text-xs font-bold text-text-secondary hover:text-foreground"
           >
             Cancel
           </Button>
@@ -388,7 +388,7 @@ export function CreateCampaignDialog({
               variant="outline"
               disabled={isSubmitting}
               onClick={() => handleCreateAndSend(false)}
-              className="flex-1 sm:flex-none h-10 px-4 rounded-xl border-gray-200 text-xs font-bold text-slate-700"
+              className="flex-1 sm:flex-none h-10 px-4 rounded-xl border-border text-xs font-bold text-foreground"
             >
               Save as Draft
             </Button>
@@ -397,7 +397,7 @@ export function CreateCampaignDialog({
               type="button"
               disabled={isSubmitting || templates.length === 0}
               onClick={() => handleCreateAndSend(true)}
-              className="flex-1 sm:flex-none h-10 px-5 rounded-xl bg-gradient-to-r from-[#2A3ED6] to-[#4054E6] hover:opacity-95 text-white text-xs font-extrabold flex items-center gap-2 shadow-md shadow-blue-600/10"
+              className="flex-1 sm:flex-none h-10 px-5 rounded-xl  hover:opacity-95 text-white text-xs font-extrabold flex items-center gap-2 shadow-md "
             >
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

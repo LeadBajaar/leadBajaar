@@ -134,32 +134,32 @@ export default function PayrollPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">Total Payout</p>
+              <p className="text-xs text-text-secondary">Total Payout</p>
               <p className="text-xl font-bold">{fmt(summary.total_amount ?? 0)}</p>
-              <p className="text-xs text-muted-foreground mt-1">{summary.total_employees ?? 0} employees</p>
+              <p className="text-xs text-text-secondary mt-1">{summary.total_employees ?? 0} employees</p>
             </CardContent>
           </Card>
-          <Card className="border-emerald-200/50">
+          <Card className="border-success-border">
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">Paid</p>
-              <p className="text-xl font-bold text-emerald-600">{summary.paid ?? 0}</p>
-              <p className="text-xs text-muted-foreground mt-1">{fmt(summary.paid_amount ?? 0)}</p>
+              <p className="text-xs text-text-secondary">Paid</p>
+              <p className="text-xl font-bold text-success">{summary.paid ?? 0}</p>
+              <p className="text-xs text-text-secondary mt-1">{fmt(summary.paid_amount ?? 0)}</p>
             </CardContent>
           </Card>
-          <Card className="border-amber-200/50">
+          <Card className="border-warning-border">
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">Pending</p>
-              <p className="text-xl font-bold text-amber-600">{summary.pending ?? 0}</p>
-              <p className="text-xs text-muted-foreground mt-1">{fmt(summary.pending_amount ?? 0)}</p>
+              <p className="text-xs text-text-secondary">Pending</p>
+              <p className="text-xl font-bold text-warning">{summary.pending ?? 0}</p>
+              <p className="text-xs text-text-secondary mt-1">{fmt(summary.pending_amount ?? 0)}</p>
             </CardContent>
           </Card>
-          <Card className={summary.cycle_closed ? 'border-emerald-300 bg-emerald-50/30' : 'border-amber-200/50'}>
+          <Card className={summary.cycle_closed ? 'border-success-border bg-success-bg' : 'border-warning-border'}>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">Cycle Status</p>
+              <p className="text-xs text-text-secondary">Cycle Status</p>
               <div className="flex items-center gap-2 mt-1">
                 {summary.cycle_closed
-                  ? <><CheckCircle className="h-5 w-5 text-emerald-600" /><span className="font-semibold text-emerald-600">Closed</span></>
-                  : <><Clock className="h-5 w-5 text-amber-500" /><span className="font-semibold text-amber-600">Open</span></>}
+                  ? <><CheckCircle className="h-5 w-5 text-success" /><span className="font-semibold text-success">Closed</span></>
+                  : <><Clock className="h-5 w-5 text-warning" /><span className="font-semibold text-warning">Open</span></>}
               </div>
             </CardContent>
           </Card>
@@ -168,12 +168,12 @@ export default function PayrollPage() {
 
       {/* Generate / Action Bar */}
       {!loading && payouts.length === 0 && (
-        <Card className="border-dashed border-2 bg-muted/20">
+        <Card className="border-dashed border-2 bg-muted">
           <CardContent className="py-12 text-center">
-            <Wand2 className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
+            <Wand2 className="h-10 w-10 text-text-secondary mx-auto mb-4" />
             <p className="font-semibold mb-2">No payroll generated for {MONTHS[month-1]} {year}</p>
-            <p className="text-sm text-muted-foreground mb-6">Click below to auto-generate pending payouts for all active employees</p>
-            <Button onClick={handleGenerate} disabled={generating} className="bg-primary hover:bg-primary/90 text-white gap-2">
+            <p className="text-sm text-text-secondary mb-6">Click below to auto-generate pending payouts for all active employees</p>
+            <Button onClick={handleGenerate} disabled={generating} className="bg-primary hover:bg-brand-hover text-white gap-2">
               <Wand2 className="h-4 w-4" />
               {generating ? 'Generating...' : `Generate Payroll — ${MONTHS[month-1]} ${year}`}
             </Button>
@@ -198,56 +198,56 @@ export default function PayrollPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b bg-muted/30">
-                      <th className="text-left p-3 font-medium text-muted-foreground">Employee</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Gross</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">TDS</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Bonus</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Net Pay</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Status</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Actions</th>
+                    <tr className="border-b bg-muted">
+                      <th className="text-left p-3 font-medium text-text-secondary">Employee</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Gross</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">TDS</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Bonus</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Net Pay</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Status</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {payouts.map((payout: any) => (
-                      <tr key={payout.id} className="border-b hover:bg-muted/20 transition-colors">
+                      <tr key={payout.id} className="border-b hover:bg-muted transition-colors">
                         <td className="p-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xs font-bold">
+                            <div className="h-7 w-7 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                               {payout.employee?.name?.charAt(0)}
                             </div>
                             <div>
                               <p className="font-medium text-sm">{payout.employee?.name}</p>
-                              <p className="text-[10px] text-muted-foreground capitalize">{payout.employee?.department}</p>
+                              <p className="text-[10px] text-text-secondary capitalize">{payout.employee?.department}</p>
                             </div>
                           </div>
                         </td>
                         <td className="p-3 text-right">{fmt(payout.gross_salary)}</td>
-                        <td className="p-3 text-right text-red-400">{fmt(payout.tds_deducted)}</td>
-                        <td className="p-3 text-right text-emerald-600">{payout.bonus > 0 ? fmt(payout.bonus) : '—'}</td>
+                        <td className="p-3 text-right text-destructive">{fmt(payout.tds_deducted)}</td>
+                        <td className="p-3 text-right text-success">{payout.bonus > 0 ? fmt(payout.bonus) : '—'}</td>
                         <td className="p-3 text-right font-bold">{fmt(payout.net_salary)}</td>
                         <td className="p-3">
                           <Badge variant="outline" className={`text-[10px] capitalize ${
-                            payout.status === 'paid' ? 'text-emerald-600 border-emerald-300 bg-emerald-50'
-                            : payout.status === 'hold' ? 'text-red-500 border-red-300 bg-red-50'
-                            : 'text-amber-600 border-amber-300 bg-amber-50'
+                            payout.status === 'paid' ? 'text-success border-success-border bg-success-bg'
+                            : payout.status === 'hold' ? 'text-destructive border-destructive-border bg-destructive-bg'
+                            : 'text-warning border-warning-border bg-warning-bg'
                           }`}>
                             {payout.status === 'paid' ? '✓ Paid' : payout.status === 'hold' ? '⏸ Hold' : '⏳ Pending'}
                           </Badge>
                           {payout.status === 'paid' && payout.paid_at && (
-                            <p className="text-[10px] text-muted-foreground mt-0.5">{payout.paid_at?.split('T')[0]}</p>
+                            <p className="text-[10px] text-text-secondary mt-0.5">{payout.paid_at?.split('T')[0]}</p>
                           )}
                         </td>
                         <td className="p-3">
                           <div className="flex items-center justify-end gap-1">
                             {payout.status !== 'paid' && (
-                              <Button size="sm" variant="outline" className="h-7 text-xs text-emerald-600 border-emerald-300 hover:bg-emerald-50"
+                              <Button size="sm" variant="outline" className="h-7 text-xs text-success border-success-border hover:bg-success-bg"
                                 onClick={() => openPayModal(payout)}>
                                 Pay
                               </Button>
                             )}
                             {payout.status === 'pending' && (
-                              <Button size="sm" variant="ghost" className="h-7 text-xs text-muted-foreground"
+                              <Button size="sm" variant="ghost" className="h-7 text-xs text-text-secondary"
                                 onClick={() => handleStatusToggle(payout, 'hold')}>
                                 Hold
                               </Button>
@@ -269,7 +269,7 @@ export default function PayrollPage() {
                             )}
                             {payout.proof_url && (
                               <a href={payout.proof_url} target="_blank" rel="noopener noreferrer">
-                                <Button size="icon" variant="ghost" className="h-7 w-7 text-emerald-600">
+                                <Button size="icon" variant="ghost" className="h-7 w-7 text-success">
                                   <CheckCircle className="h-3.5 w-3.5" />
                                 </Button>
                               </a>
@@ -280,11 +280,11 @@ export default function PayrollPage() {
                     ))}
                   </tbody>
                   <tfoot>
-                    <tr className="bg-muted/30 font-semibold">
+                    <tr className="bg-muted font-semibold">
                       <td className="p-3">Total</td>
                       <td className="p-3 text-right">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.gross_salary), 0))}</td>
-                      <td className="p-3 text-right text-red-400">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.tds_deducted), 0))}</td>
-                      <td className="p-3 text-right text-emerald-600">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.bonus), 0))}</td>
+                      <td className="p-3 text-right text-destructive">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.tds_deducted), 0))}</td>
+                      <td className="p-3 text-right text-success">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.bonus), 0))}</td>
                       <td className="p-3 text-right">{fmt(payouts.reduce((s: number, p: any) => s + parseFloat(p.net_salary), 0))}</td>
                       <td colSpan={2}></td>
                     </tr>
@@ -305,10 +305,10 @@ export default function PayrollPage() {
           {payModal && (
             <div className="space-y-4 py-2">
               {/* Net preview */}
-              <div className="bg-primary/10 dark:bg-indigo-950/30 rounded-lg p-4 text-center">
-                <p className="text-xs text-muted-foreground mb-1">Net Salary</p>
+              <div className="bg-brand-soft rounded-lg p-4 text-center">
+                <p className="text-xs text-text-secondary mb-1">Net Salary</p>
                 <p className="text-3xl font-bold text-primary">{fmt(previewNet)}</p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-text-secondary mt-1">
                   {fmt(payModal.gross_salary)} gross + {fmt(parseFloat(payForm.bonus || 0))} bonus − {fmt(payModal.tds_deducted)} TDS − {fmt(parseFloat(payForm.other_deductions || 0))} deductions
                 </p>
               </div>
@@ -347,8 +347,8 @@ export default function PayrollPage() {
 
               {/* Bank details hint */}
               {payModal.employee?.bank_ifsc && (
-                <div className="bg-muted/50 rounded p-3 text-xs space-y-1">
-                  <p className="font-semibold text-muted-foreground">Employee Bank Details</p>
+                <div className="bg-muted rounded p-3 text-xs space-y-1">
+                  <p className="font-semibold text-text-secondary">Employee Bank Details</p>
                   <p>Account: <span className="font-mono">{payModal.employee.masked_bank_account ?? 'XXXX XXXX ****'}</span></p>
                   <p>IFSC: <span className="font-mono">{payModal.employee.bank_ifsc}</span></p>
                   <p>Bank: {payModal.employee.bank_name}</p>
@@ -359,7 +359,7 @@ export default function PayrollPage() {
           )}
           <DialogFooter>
             <Button variant="ghost" onClick={() => setPayModal(null)}>Cancel</Button>
-            <Button onClick={handleMarkPaid} disabled={!!markingId} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+            <Button onClick={handleMarkPaid} disabled={!!markingId} className="bg-success hover:bg-success text-white">
               {markingId ? 'Saving...' : `Confirm Payment — ${fmt(previewNet)}`}
             </Button>
           </DialogFooter>

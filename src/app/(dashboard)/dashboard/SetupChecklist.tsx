@@ -31,7 +31,7 @@ export function SetupChecklist({ items, variant = "hero" }: SetupChecklistProps)
     return (
       <p className="text-[13px]">
         Finish setup ({remaining.length} of {items.length} left):{" "}
-        <Link href={next.href} className="font-medium text-[var(--crm-accent)] hover:underline">
+        <Link href={next.href} className="font-medium text-brand hover:underline">
           {next.ctaLabel}
         </Link>
       </p>
@@ -39,20 +39,20 @@ export function SetupChecklist({ items, variant = "hero" }: SetupChecklistProps)
   }
 
   return (
-    <div className="flex flex-col rounded-[var(--r-lg)] border border-[var(--crm-border)] overflow-hidden bg-[var(--crm-surface-1)]">
+    <div className="flex flex-col rounded-[var(--r-lg)] border border-border overflow-hidden bg-card">
       {items.map((item, i) => (
         <div
           key={item.key}
           className={cn(
-            "flex items-center gap-3 px-4 h-14",
-            i > 0 && "border-t border-[var(--crm-border)]",
-            !item.done && "hover:bg-[var(--crm-surface-2)]/60 transition-colors"
+ "flex items-center gap-3 px-4 h-14",
+            i > 0 && "border-t border-border",
+            !item.done && "hover:bg-muted transition-colors"
           )}
         >
           <span
             aria-hidden="true"
             className={cn(
-              "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+ "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
               item.done
                 ? "bg-success border-success text-white"
                 : "border-[var(--crm-border-hover)] text-transparent"
@@ -62,8 +62,8 @@ export function SetupChecklist({ items, variant = "hero" }: SetupChecklistProps)
           </span>
           <span
             className={cn(
-              "flex-1 text-[13px]",
-              item.done ? "text-[var(--crm-text-tertiary)]" : "text-[var(--crm-text-primary)] font-medium"
+ "flex-1 text-[13px]",
+              item.done ? "text-text-tertiary" : "text-foreground font-medium"
             )}
           >
             {item.label}
@@ -71,7 +71,7 @@ export function SetupChecklist({ items, variant = "hero" }: SetupChecklistProps)
           {!item.done && (
             <Link
               href={item.href}
-              className="text-[12px] font-medium text-[var(--crm-accent)] hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--crm-accent)] rounded-[var(--r-sm)] px-1"
+              className="text-[12px] font-medium text-brand hover:underline shrink-0 focus-visible:outline-none  focus-visible:ring-[var(--crm-accent)] rounded-[var(--r-sm)] px-1"
             >
               {item.ctaLabel} →
             </Link>

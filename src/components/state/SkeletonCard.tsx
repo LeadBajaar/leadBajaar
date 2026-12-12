@@ -20,7 +20,7 @@ export interface SkeletonCardProps extends React.HTMLAttributes<HTMLDivElement> 
 function StatSkeleton() {
   // Matches a stat-card shell: eyebrow label, big figure, caption.
   return (
-    <div className="flex flex-col gap-1.5 rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-3 h-[100px] shadow-sm">
+    <div className="flex flex-col gap-1.5 rounded-[var(--r-sm)] border border-border bg-card p-3 h-[100px] shadow-sm">
       <Block className="h-[10px] w-16" />
       <Block className="h-6 w-20" />
       <Block className="h-[10px] w-24 mt-auto" />
@@ -30,11 +30,11 @@ function StatSkeleton() {
 
 function ListSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="flex flex-col rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] overflow-hidden shadow-sm">
+    <div className="flex flex-col rounded-[var(--r-sm)] border border-border bg-card overflow-hidden shadow-sm">
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center gap-3 px-4 h-14 border-b border-[var(--crm-border)] last:border-b-0"
+          className="flex items-center gap-3 px-4 h-14 border-b border-border last:border-b-0"
         >
           <Block className="h-8 w-8 shrink-0 rounded-full" />
           <div className="flex flex-col gap-1.5 flex-1">
@@ -50,8 +50,8 @@ function ListSkeleton({ rows = 4 }: { rows?: number }) {
 
 function TableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="rounded-[var(--r-sm)] border border-[var(--crm-border)] overflow-hidden shadow-sm">
-      <div className="flex gap-4 px-4 h-10 items-center bg-[var(--crm-surface-2)] border-b border-[var(--crm-border)]">
+    <div className="rounded-[var(--r-sm)] border border-border overflow-hidden shadow-sm">
+      <div className="flex gap-4 px-4 h-10 items-center bg-muted border-b border-border">
         <Block className="h-2.5 w-20" />
         <Block className="h-2.5 w-28" />
         <Block className="h-2.5 w-16 ml-auto" />
@@ -59,7 +59,7 @@ function TableSkeleton({ rows = 5 }: { rows?: number }) {
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="flex gap-4 px-4 h-12 items-center border-b border-[var(--crm-border)] last:border-b-0 bg-[var(--crm-surface-1)]"
+          className="flex gap-4 px-4 h-12 items-center border-b border-border last:border-b-0 bg-card"
         >
           <Block className="h-3 w-24" />
           <Block className="h-3 w-32" />
@@ -72,7 +72,7 @@ function TableSkeleton({ rows = 5 }: { rows?: number }) {
 
 function ActivitySkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-3 shadow-sm">
+    <div className="flex flex-col gap-3 rounded-[var(--r-sm)] border border-border bg-card p-3 shadow-sm">
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex items-start gap-2.5 h-11">
           <Block className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" />
@@ -88,7 +88,7 @@ function ActivitySkeleton({ rows = 4 }: { rows?: number }) {
 
 function FormSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-4 shadow-sm">
+    <div className="flex flex-col gap-4 rounded-[var(--r-sm)] border border-border bg-card p-4 shadow-sm">
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="flex flex-col gap-1.5">
           <Block className="h-2.5 w-20" />

@@ -109,7 +109,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
   n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
+ 'https://connect.facebook.net/en_US/fbevents.js');
 
   fbq('init', '${createdPixel.pixel_id}');
   fbq('track', 'PageView');
@@ -151,10 +151,10 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
     const StepDot = ({ idx, label, active, done }: { idx: number; label: string; active: boolean; done: boolean }) => (
         <div className="flex items-center gap-1.5">
             <div className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all
-                ${done ? 'bg-green-500 text-white' : active ? 'bg-primary text-white ring-4 ring-blue-100' : 'bg-slate-200 text-slate-400'}`}>
+                ${done ? 'bg-success text-white' : active ? 'bg-primary text-white ring-4 ' : 'bg-secondary text-text-tertiary'}`}>
                 {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : idx}
             </div>
-            <span className={`text-xs font-semibold hidden sm:block ${active ? 'text-slate-800' : done ? 'text-green-600' : 'text-slate-400'}`}>{label}</span>
+            <span className={`text-xs font-semibold hidden sm:block ${active ? 'text-foreground' : done ? 'text-success' : 'text-text-tertiary'}`}>{label}</span>
         </div>
     )
 
@@ -162,12 +162,12 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
         <Dialog open={open} onOpenChange={handleClose}>
             <DialogContent className="max-w-lg p-0 overflow-hidden rounded-2xl">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-5 text-white">
+                <div className="bg-info px-6 py-5 text-white">
                     <DialogHeader>
                         <DialogTitle className="text-white flex items-center gap-2 text-lg">
                             <Plus className="h-5 w-5" /> Create New Pixel
                         </DialogTitle>
-                        <DialogDescription className="text-blue-100 text-sm mt-1">
+                        <DialogDescription className="text-white/80 text-sm mt-1">
                             Follow the steps below to create a Meta Pixel and get your install script.
                         </DialogDescription>
                     </DialogHeader>
@@ -175,9 +175,9 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                     {/* Step indicator */}
                     <div className="flex items-center gap-2 mt-4">
                         <StepDot idx={1} label="Ad Account" active={step === 'select-account'} done={step !== 'select-account'} />
-                        <div className="flex-1 h-px bg-blue-400/40 mx-1" />
+                        <div className="flex-1 h-px bg-info-bg mx-1" />
                         <StepDot idx={2} label="Name Pixel" active={step === 'name-pixel'} done={step === 'success'} />
-                        <div className="flex-1 h-px bg-blue-400/40 mx-1" />
+                        <div className="flex-1 h-px bg-info-bg mx-1" />
                         <StepDot idx={3} label="Install Script" active={step === 'success'} done={false} />
                     </div>
                 </div>
@@ -187,18 +187,18 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                     {/* ─── STEP 1: Select Ad Account ─────────────────────── */}
                     {step === 'select-account' && (
                         <div className="space-y-4">
-                            <p className="text-sm text-slate-600">
+                            <p className="text-sm text-text-secondary">
                                 Pixels are created inside an Ad Account. Select the Ad Account where this pixel should live.
                             </p>
 
                             {adAccounts.length === 0 ? (
-                                <div className="flex flex-col items-center justify-center py-10 text-center space-y-3 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                                    <AlertCircle className="h-8 w-8 text-amber-400" />
+                                <div className="flex flex-col items-center justify-center py-10 text-center space-y-3 bg-muted rounded-xl border border-dashed border-border">
+                                    <AlertCircle className="h-8 w-8 text-warning" />
                                     <div>
-                                        <p className="font-semibold text-slate-700">No Ad Accounts Found</p>
-                                        <p className="text-xs text-slate-500 mt-1">
+                                        <p className="font-semibold text-foreground">No Ad Accounts Found</p>
+                                        <p className="text-xs text-text-secondary mt-1">
                                             Sync your Meta assets first, or check your OAuth permissions
-                                            (<code className="bg-slate-100 px-1 rounded">ads_management</code>).
+                                            (<code className="bg-muted px-1 rounded">ads_management</code>).
                                         </p>
                                     </div>
                                     <a
@@ -216,13 +216,13 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                         <button
                                             key={account.id}
                                             onClick={() => handleSelectAccount(account)}
-                                            className="w-full flex items-center justify-between p-3.5 rounded-xl  border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition-all text-left group"
+                                            className="w-full flex items-center justify-between p-3.5 rounded-xl  border border-border hover:border-info-border hover:bg-info-bg transition-all text-left group"
                                         >
                                             <div>
-                                                <p className="font-semibold text-sm text-slate-800">{account.name}</p>
-                                                <p className="text-[11px] text-slate-400 font-mono mt-0.5">{account.id}</p>
+                                                <p className="font-semibold text-sm text-foreground">{account.name}</p>
+                                                <p className="text-[11px] text-text-tertiary font-mono mt-0.5">{account.id}</p>
                                             </div>
-                                            <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-primary transition-colors" />
+                                            <ChevronRight className="h-4 w-4 text-text-tertiary group-hover:text-primary transition-colors" />
                                         </button>
                                     ))}
                                 </div>
@@ -234,19 +234,19 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                     {step === 'name-pixel' && selectedAccount && (
                         <div className="space-y-5">
                             {/* Selected account pill */}
-                            <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                                <div className="h-2 w-2 rounded-full bg-green-500 shrink-0" />
+                            <div className="flex items-center gap-2 p-3 rounded-xl bg-muted border border-border">
+                                <div className="h-2 w-2 rounded-full bg-success shrink-0" />
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-xs text-slate-500">Ad Account</p>
-                                    <p className="font-semibold text-sm text-slate-800 truncate">{selectedAccount.name}</p>
-                                    <p className="text-[10px] font-mono text-slate-400">{selectedAccount.id}</p>
+                                    <p className="text-xs text-text-secondary">Ad Account</p>
+                                    <p className="font-semibold text-sm text-foreground truncate">{selectedAccount.name}</p>
+                                    <p className="text-[10px] font-mono text-text-tertiary">{selectedAccount.id}</p>
                                 </div>
                                 <button onClick={() => setStep('select-account')} className="text-xs text-primary hover:underline shrink-0">Change</button>
                             </div>
 
                             {/* Pixel name input */}
                             <div className="space-y-1.5">
-                                <Label className="text-sm font-bold text-slate-700">Pixel Name</Label>
+                                <Label className="text-sm font-bold text-foreground">Pixel Name</Label>
                                 <Input
                                     id="create-pixel-name"
                                     placeholder="e.g. LeadBajaar Main Pixel"
@@ -256,16 +256,16 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                     className="h-10"
                                     autoFocus
                                 />
-                                <p className="text-[11px] text-slate-400">This name appears in Meta Events Manager.</p>
+                                <p className="text-[11px] text-text-tertiary">This name appears in Meta Events Manager.</p>
                             </div>
 
                             {/* Hierarchy reminder */}
-                            <div className="p-3 bg-blue-50 rounded-xl border border-blue-100 text-[11px] text-blue-700 space-y-1">
+                            <div className="p-3 bg-info-bg rounded-xl border border-info-border text-[11px] text-info space-y-1">
                                 <p className="font-bold text-xs">Pixel Hierarchy</p>
                                 <div className="flex items-center gap-1 flex-wrap">
-                                    <span className="bg-blue-100 px-2 py-0.5 rounded-full">Business Manager</span>
+                                    <span className="bg-info-bg px-2 py-0.5 rounded-full">Business Manager</span>
                                     <ArrowRight className="h-3 w-3" />
-                                    <span className="bg-blue-100 px-2 py-0.5 rounded-full">{selectedAccount.name}</span>
+                                    <span className="bg-info-bg px-2 py-0.5 rounded-full">{selectedAccount.name}</span>
                                     <ArrowRight className="h-3 w-3" />
                                     <span className="bg-primary text-white px-2 py-0.5 rounded-full">{pixelName || 'New Pixel'}</span>
                                 </div>
@@ -275,7 +275,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                 id="create-pixel-submit"
                                 onClick={handleCreate}
                                 disabled={!pixelName.trim() || isCreating}
-                                className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11"
+                                className="w-full bg-primary hover:bg-brand-hover text-white font-bold h-11"
                             >
                                 {isCreating ? (
                                     <><Loader2 className="h-4 w-4 animate-spin mr-2" /> Creating in Meta...</>
@@ -290,26 +290,26 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                     {step === 'success' && createdPixel && (
                         <div className="space-y-5">
                             {/* Success header */}
-                            <div className="flex items-center gap-3 p-4 bg-green-50 rounded-xl border border-green-200">
-                                <CheckCircle2 className="h-7 w-7 text-green-500 shrink-0" />
+                            <div className="flex items-center gap-3 p-4 bg-success-bg rounded-xl border border-success-border">
+                                <CheckCircle2 className="h-7 w-7 text-success shrink-0" />
                                 <div>
-                                    <p className="font-bold text-green-800">{createdPixel.name}</p>
-                                    <p className="text-[11px] text-green-600 font-mono mt-0.5">ID: {createdPixel.pixel_id}</p>
-                                    <p className="text-[11px] text-green-600">Account: {createdPixel.ad_account_id}</p>
+                                    <p className="font-bold text-success">{createdPixel.name}</p>
+                                    <p className="text-[11px] text-success font-mono mt-0.5">ID: {createdPixel.pixel_id}</p>
+                                    <p className="text-[11px] text-success">Account: {createdPixel.ad_account_id}</p>
                                 </div>
                             </div>
 
                             {/* Install instructions */}
                             <div>
                                 <div className="flex items-center justify-between mb-2">
-                                    <p className="flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                                    <p className="flex items-center gap-1.5 text-sm font-bold text-foreground">
                                         <Code2 className="h-4 w-4" /> Install Script
                                     </p>
                                     <Button
                                         variant="outline"
                                         size="sm"
                                         onClick={copyScript}
-                                        className={`h-7 text-xs gap-1.5 transition-all ${scriptCopied ? 'bg-green-600 text-white border-green-600' : ''}`}
+                                        className={`h-7 text-xs gap-1.5 transition-all ${scriptCopied ? 'bg-success text-white border-success' : ''}`}
                                     >
                                         {scriptCopied
                                             ? <><CheckCircle2 className="h-3 w-3" /> Copied!</>
@@ -318,14 +318,14 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                 </div>
 
                                 {/* Code block */}
-                                <div className="bg-slate-950 rounded-xl overflow-hidden">
-                                    <div className="flex items-center gap-1.5 px-4 py-2 bg-slate-900">
-                                        <div className="h-2.5 w-2.5 rounded-full bg-red-400 opacity-70" />
-                                        <div className="h-2.5 w-2.5 rounded-full bg-amber-400 opacity-70" />
-                                        <div className="h-2.5 w-2.5 rounded-full bg-green-400 opacity-70" />
-                                        <span className="ml-2 text-slate-500 text-[10px] font-mono">tracking-script.html</span>
+                                <div className="bg-shell-bg rounded-xl overflow-hidden">
+                                    <div className="flex items-center gap-1.5 px-4 py-2 bg-shell-bg">
+                                        <div className="h-2.5 w-2.5 rounded-full bg-destructive-bg opacity-70" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-warning-bg opacity-70" />
+                                        <div className="h-2.5 w-2.5 rounded-full bg-success-bg opacity-70" />
+                                        <span className="ml-2 text-text-secondary text-[10px] font-mono">tracking-script.html</span>
                                     </div>
-                                    <pre className="p-4 text-[10px] font-mono text-slate-300 overflow-auto max-h-56 leading-relaxed">
+                                    <pre className="p-4 text-[10px] font-mono text-text-tertiary overflow-auto max-h-56 leading-relaxed">
                                         {getInstallScript()}
                                     </pre>
                                 </div>
@@ -333,12 +333,12 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                 {/* Steps */}
                                 <div className="mt-3 space-y-1.5">
                                     {[
-                                        'Copy the script above',
-                                        'Paste it inside <head> on every page of your website',
-                                        'Call lbTrack(\'Lead\', { email, phone }) on form submissions',
-                                        'Verify in Meta Events Manager → Test Events tab',
+ 'Copy the script above',
+ 'Paste it inside <head> on every page of your website',
+ 'Call lbTrack(\'Lead\', { email, phone }) on form submissions',
+ 'Verify in Meta Events Manager → Test Events tab',
                                     ].map((s, i) => (
-                                        <div key={i} className="flex items-start gap-2 text-[11px] text-slate-500">
+                                        <div key={i} className="flex items-start gap-2 text-[11px] text-text-secondary">
                                             <span className="h-4 w-4 rounded-full bg-primary text-white text-[9px] flex items-center justify-center shrink-0 font-bold mt-0.5">{i + 1}</span>
                                             <span>{s}</span>
                                         </div>
@@ -348,7 +348,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
 
                             <div className="flex gap-3">
                                 <Button variant="outline" onClick={handleClose} className="flex-1">Done</Button>
-                                <Button onClick={() => { setStep('select-account'); setPixelName(''); setCreatedPixel(null) }} className="flex-1 bg-primary hover:bg-primary/90 text-white">
+                                <Button onClick={() => { setStep('select-account'); setPixelName(''); setCreatedPixel(null) }} className="flex-1 bg-primary hover:bg-brand-hover text-white">
                                     <Plus className="h-4 w-4 mr-1" /> Create Another
                                 </Button>
                             </div>

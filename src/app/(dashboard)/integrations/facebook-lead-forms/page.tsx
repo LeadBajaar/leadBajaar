@@ -137,7 +137,7 @@ export default function FacebookLeadFormsPage() {
   if (isLoading) {
     return (
       <div className="flex flex-1 min-h-[350px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-400 dark:text-slate-500" />
+        <Loader2 className="h-8 w-8 animate-spin text-text-tertiary " />
       </div>
     );
   }
@@ -152,7 +152,7 @@ export default function FacebookLeadFormsPage() {
         icon={<Globe className="h-6 w-6 text-primary" />}
         actions={
           <Button
-            className="bg-primary hover:bg-primary/90 text-white rounded-md font-semibold h-9 px-4 shadow-sm"
+            className="bg-primary hover:bg-brand-hover text-white rounded-md font-semibold h-9 px-4 shadow-sm"
             onClick={() => {
               setConfig({ leadFormName: "", pageId: "", formId: "", accessToken: "", routingOnly: false });
               setErrors({});
@@ -171,35 +171,35 @@ export default function FacebookLeadFormsPage() {
           
           {/* ── Main Column: Connected Forms ───────────────────────────────────── */}
           <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-sm font-semibold text-[var(--crm-text-primary)] px-1">Connected Forms</h2>
+            <h2 className="text-sm font-semibold text-foreground px-1">Connected Forms</h2>
             {forms.length === 0 ? (
-              <div className="text-center py-12 text-slate-500 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+              <div className="text-center py-12 text-text-secondary border border-dashed border-border rounded-2xl bg-muted ">
                 No forms connected yet. Click "Add New Form" to get started.
               </div>
             ) : (
               <div className="flex flex-col gap-3">
                 {forms.map((form) => (
-                  <div key={form.id} className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-200 gap-4 shadow-sm">
+                  <div key={form.id} className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-card border border-border rounded-2xl hover:border-border hover:shadow-md transition-all duration-200 gap-4 shadow-sm">
                     <div className="flex items-center gap-4 flex-1 min-w-0">
-                      <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30 shadow-sm text-blue-600 dark:text-blue-400">
+                      <div className="h-11 w-11 rounded-xl bg-info-bg flex items-center justify-center shrink-0 border border-info-border shadow-sm text-info ">
                         <Globe className="h-5 w-5" />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-[15px] font-bold text-slate-900 dark:text-white truncate">
+                          <h3 className="text-[15px] font-bold text-foreground truncate">
                             {form.config?.project_name || form.config?.leadFormName || "Unnamed Form"}
                           </h3>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 truncate max-w-[200px]">
+                          <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
                             PAGE: {form.config?.page_id || form.config?.pageId}
                           </span>
                           {form.config?.routingOnly ? (
-                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800/50 text-purple-600 dark:text-purple-400 truncate max-w-[200px]">
+                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-purple-bg border border-purple text-purple truncate max-w-[200px]">
                               ROUTING ONLY
                             </span>
                           ) : (
-                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 truncate max-w-[200px]">
+                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
                               FORM: {form.config?.form_id || form.config?.formId}
                             </span>
                           )}
@@ -208,14 +208,14 @@ export default function FacebookLeadFormsPage() {
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto mt-2 sm:mt-0 justify-between sm:justify-end">
-                      <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/50 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <span className={cn("text-[11px] font-bold tracking-wider", form.is_active ? "text-emerald-600 dark:text-emerald-500" : "text-slate-400")}>
+                      <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-xl border border-border ">
+                        <span className={cn("text-[11px] font-bold tracking-wider", form.is_active ? "text-success " : "text-text-tertiary")}>
                           {form.is_active ? "ACTIVE" : "INACTIVE"}
                         </span>
                         <Switch
                           checked={form.is_active}
                           onCheckedChange={() => toggleStatus(form.id, form.is_active)}
-                          className="scale-90 data-[state=checked]:bg-emerald-500"
+                          className="scale-90 data-[state=checked]:bg-success"
                         />
                       </div>
                       
@@ -235,14 +235,14 @@ export default function FacebookLeadFormsPage() {
                             setSelectedFormId(form.id);
                             setIsCreatingNew(true); // Open modal
                           }}
-                          className="h-9 w-9 rounded-xl border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="h-9 w-9 rounded-xl border-border text-text-secondary hover:text-foreground hover:bg-muted "
                         >
                           <Settings className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="outline"
                           size="icon"
-                          className="h-9 w-9 rounded-xl border-rose-200 dark:border-rose-900/50 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                          className="h-9 w-9 rounded-xl border-destructive-border text-destructive hover:bg-destructive-bg "
                           onClick={() => handleDelete(form.id)}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -257,32 +257,32 @@ export default function FacebookLeadFormsPage() {
 
           {/* ── Side Column: Meta Config ───────────────────────────────────────── */}
           <div className="lg:col-span-1 space-y-4">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white px-1">Meta Configuration</h2>
-            <div className="p-5 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-                <Label className="text-[13px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-blue-500" /> Webhook Setup
+            <h2 className="text-sm font-semibold text-foreground px-1">Meta Configuration</h2>
+            <div className="p-5 sm:p-6 bg-card rounded-2xl border border-border shadow-sm space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-border ">
+                <Label className="text-[13px] font-bold text-foreground flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-info" /> Webhook Setup
                 </Label>
-                <Badge variant="secondary" className="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border-none font-bold text-[10px] px-2 py-0.5 rounded-md">
+                <Badge variant="secondary" className="bg-info-bg text-info border-none font-bold text-[10px] px-2 py-0.5 rounded-md">
                   REQUIRED
                 </Badge>
               </div>
 
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <Label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider ml-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider ml-1">
                     Webhook URL
                   </Label>
                   <div className="relative flex items-center group">
                     <input 
                       readOnly 
                       value={`https://api.leadbajaar.com/api/webhook/leadform?id=${user?.id || 1}`}
-                      className="w-full text-[13px] pl-4 pr-12 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl font-mono text-slate-700 dark:text-slate-300 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full text-[13px] pl-4 pr-12 py-2.5 bg-muted border border-border rounded-xl font-mono text-foreground shadow-inner focus:outline-none "
                     />
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="absolute right-1.5 h-8 w-8 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors"
+                      className="absolute right-1.5 h-8 w-8 rounded-lg text-text-tertiary hover:text-foreground hover:bg-secondary transition-colors"
                       onClick={() => {
                         navigator.clipboard.writeText(`https://api.leadbajaar.com/api/webhook/leadform?id=${user?.id || 1}`);
                         toast.success("Webhook URL Copied!");
@@ -294,19 +294,19 @@ export default function FacebookLeadFormsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider ml-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider ml-1">
                     Verify Token
                   </Label>
                   <div className="relative flex items-center group">
                     <input 
                       readOnly 
                       value="123abc"
-                      className="w-full text-[13px] pl-4 pr-12 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl font-mono text-slate-700 dark:text-slate-300 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full text-[13px] pl-4 pr-12 py-2.5 bg-muted border border-border rounded-xl font-mono text-foreground shadow-inner focus:outline-none "
                     />
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="absolute right-1.5 h-8 w-8 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors"
+                      className="absolute right-1.5 h-8 w-8 rounded-lg text-text-tertiary hover:text-foreground hover:bg-secondary transition-colors"
                       onClick={() => {
                         navigator.clipboard.writeText("123abc");
                         toast.success("Verify Token Copied!");
@@ -318,9 +318,9 @@ export default function FacebookLeadFormsPage() {
                 </div>
               </div>
 
-              <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-xl p-4 flex items-start gap-3">
-                <Globe className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
-                <p className="text-[13px] text-blue-900 dark:text-blue-200 leading-relaxed">
+              <div className="bg-info-bg border border-info-border rounded-xl p-4 flex items-start gap-3">
+                <Globe className="h-5 w-5 text-info shrink-0 mt-0.5" />
+                <p className="text-[13px] text-info leading-relaxed">
                   Copy these values into your Meta Developer Dashboard under{" "}
                   <strong className="font-bold">Webhooks → Leadgen</strong> to enable real-time
                   lead capture from your forms.
@@ -342,43 +342,43 @@ export default function FacebookLeadFormsPage() {
           }
         }}
       >
-        <DialogContent className="sm:max-w-[500px] bg-[var(--crm-bg)] border-[var(--crm-border)]">
+        <DialogContent className="sm:max-w-[500px] bg-[var(--crm-bg)] border-border">
           <DialogHeader>
-            <DialogTitle className="text-[var(--crm-text-primary)]">
+            <DialogTitle className="text-foreground">
               {selectedFormId ? "Edit Form Connection" : "Add New Form"}
             </DialogTitle>
-            <DialogDescription className="text-[var(--crm-text-secondary)]">
+            <DialogDescription className="text-text-secondary">
               Enter your Facebook Page ID and Form ID to sync leads into LeadBajaar.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label className="text-[var(--crm-text-primary)] text-xs font-semibold">Lead Form Name / Project Name</Label>
+              <Label className="text-foreground text-xs font-semibold">Lead Form Name / Project Name</Label>
               <Input
                 placeholder="E.g., Summer Campaign Leads"
                 value={config.leadFormName}
                 onChange={(e) => setConfig({ ...config, leadFormName: e.target.value })}
-                className={errors.leadFormName ? "border-red-500 bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] h-9" : "bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] border-[var(--crm-border)] h-9"}
+                className={errors.leadFormName ? "border-destructive bg-card text-foreground h-9" : "bg-card text-foreground border-border h-9"}
               />
-              {errors.leadFormName && <p className="text-[10px] text-red-500 font-medium">{errors.leadFormName}</p>}
+              {errors.leadFormName && <p className="text-[10px] text-destructive font-medium">{errors.leadFormName}</p>}
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[var(--crm-text-primary)] text-xs font-semibold">Page ID</Label>
+              <Label className="text-foreground text-xs font-semibold">Page ID</Label>
               <Input
                 placeholder="Enter your Facebook Page ID"
                 value={config.pageId}
                 onChange={(e) => setConfig({ ...config, pageId: e.target.value })}
-                className={errors.pageId ? "border-red-500 bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] h-9 font-mono text-sm" : "bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] border-[var(--crm-border)] h-9 font-mono text-sm"}
+                className={errors.pageId ? "border-destructive bg-card text-foreground h-9 font-mono text-sm" : "bg-card text-foreground border-border h-9 font-mono text-sm"}
               />
-              {errors.pageId && <p className="text-[10px] text-red-500 font-medium">{errors.pageId}</p>}
+              {errors.pageId && <p className="text-[10px] text-destructive font-medium">{errors.pageId}</p>}
             </div>
 
-            <div className="flex items-center justify-between border border-[var(--crm-border)] rounded-md p-3 bg-[var(--crm-surface-1)]">
+            <div className="flex items-center justify-between border border-border rounded-md p-3 bg-card">
               <div className="space-y-0.5">
-                <Label className="text-[var(--crm-text-primary)] text-xs font-semibold">HubSpot Routing Only</Label>
-                <p className="text-[10px] text-[var(--crm-text-secondary)]">Use this only for routing HubSpot webhook leads (No Access Token or Form ID required).</p>
+                <Label className="text-foreground text-xs font-semibold">HubSpot Routing Only</Label>
+                <p className="text-[10px] text-text-secondary">Use this only for routing HubSpot webhook leads (No Access Token or Form ID required).</p>
               </div>
               <Switch
                 checked={config.routingOnly}
@@ -389,55 +389,55 @@ export default function FacebookLeadFormsPage() {
             {!config.routingOnly && (
               <>
                 <div className="space-y-2">
-                  <Label className="text-[var(--crm-text-primary)] text-xs font-semibold">Form ID</Label>
+                  <Label className="text-foreground text-xs font-semibold">Form ID</Label>
                   <Input
                     placeholder="Enter your Lead Form ID"
                     value={config.formId}
                     onChange={(e) => setConfig({ ...config, formId: e.target.value })}
-                    className={errors.formId ? "border-red-500 bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] h-9 font-mono text-sm" : "bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] border-[var(--crm-border)] h-9 font-mono text-sm"}
+                    className={errors.formId ? "border-destructive bg-card text-foreground h-9 font-mono text-sm" : "bg-card text-foreground border-border h-9 font-mono text-sm"}
                   />
-                  {errors.formId && <p className="text-[10px] text-red-500 font-medium">{errors.formId}</p>}
+                  {errors.formId && <p className="text-[10px] text-destructive font-medium">{errors.formId}</p>}
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-[var(--crm-text-primary)] text-xs font-semibold">Page Access Token</Label>
+                  <Label className="text-foreground text-xs font-semibold">Page Access Token</Label>
                   <div className="relative">
                     <Input
                       type={showToken ? "text" : "password"}
                       placeholder="Enter Long-lived Page Access Token"
                       value={config.accessToken}
                       onChange={(e) => setConfig({ ...config, accessToken: e.target.value })}
-                      className={errors.accessToken ? "border-red-500 bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] h-9 font-mono text-sm pr-10" : "bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] border-[var(--crm-border)] h-9 font-mono text-sm pr-10"}
+                      className={errors.accessToken ? "border-destructive bg-card text-foreground h-9 font-mono text-sm pr-10" : "bg-card text-foreground border-border h-9 font-mono text-sm pr-10"}
                     />
                     <button
                       type="button"
                       onClick={() => setShowToken(!showToken)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground"
                     >
                       {showToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {errors.accessToken && <p className="text-[10px] text-red-500 font-medium">{errors.accessToken}</p>}
+                  {errors.accessToken && <p className="text-[10px] text-destructive font-medium">{errors.accessToken}</p>}
                 </div>
               </>
             )}
           </div>
 
-          <DialogFooter className="border-t border-[var(--crm-border)] pt-4 mt-2">
+          <DialogFooter className="border-t border-border pt-4 mt-2">
             <Button 
               variant="ghost" 
               onClick={() => {
                 setIsCreatingNew(false);
                 setSelectedFormId(null);
               }}
-              className="text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)]"
+              className="text-text-secondary hover:text-foreground"
             >
               Cancel
             </Button>
             <Button 
               onClick={handleSave} 
               disabled={isSaving}
-              className="bg-primary hover:bg-primary/90 text-white font-semibold"
+              className="bg-primary hover:bg-brand-hover text-white font-semibold"
             >
               {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
               {selectedFormId ? "Update Configuration" : "Save Configuration"}

@@ -89,8 +89,8 @@ export const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
           <AlertTriangle className="h-5 w-5" strokeWidth={1.75} />
         </div>
         <div className="flex flex-col gap-1">
-          <p className="text-[14px] font-medium text-[var(--crm-text-primary)]">{title}</p>
-          <p className="text-[12px] leading-relaxed text-[var(--crm-text-secondary)]">
+          <p className="text-[14px] font-medium text-foreground">{title}</p>
+          <p className="text-[12px] leading-relaxed text-text-secondary">
             {description}
             {retryCount > 1 && supportHref
               ? " If this keeps happening, support can help."
@@ -113,7 +113,7 @@ export const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
           ) : null}
         </div>
         {lastUpdatedLabel ? (
-          <p className="text-[11px] text-[var(--crm-text-tertiary)]">
+          <p className="text-[11px] text-text-tertiary">
             Showing data from {lastUpdatedLabel}
           </p>
         ) : null}

@@ -21,8 +21,8 @@ interface Props {
   updateEventField?: (field: string, value: any) => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputStyle = "h-10 text-sm bg-[var(--crm-surface-2)]  border-[var(--crm-border)]  focus:bg-[var(--crm-surface-1)] transition-all rounded-lg no-scrollbar"
+const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar"
 
 export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }: Props) => {
   return (
@@ -31,15 +31,15 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
         {/* Availability Settings */}
         <div className="space-y-3">
           <div>
-            <h3 className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-wider mb-0.5">Availability Protocol</h3>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight">Define when you are available for bookings.</p>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Availability Protocol</h3>
+            <p className="text-[11px] text-text-secondary font-medium tracking-tight">Define when you are available for bookings.</p>
           </div>
 
-          <Card className="border-[var(--crm-border)] shadow-sm rounded-xl overflow-hidden bg-[var(--crm-surface-1)]">
+          <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
             <CardContent className="p-4 space-y-6">
               <div>
                 <Label className={labelStyle}>Weekly Hours</Label>
-                <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight -mt-1 mb-2">
+                <p className="text-[11px] text-text-secondary font-medium tracking-tight -mt-1 mb-2">
                   Bookable every week on these days/hours.
                 </p>
                 <TimeSlotManager
@@ -48,9 +48,9 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                 />
               </div>
 
-              <div className="pt-3.5 border-t border-[var(--crm-border)]">
+              <div className="pt-3.5 border-t border-border">
                 <Label className={labelStyle}>Date Overrides</Label>
-                <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight -mt-1 mb-2">
+                <p className="text-[11px] text-text-secondary font-medium tracking-tight -mt-1 mb-2">
                   Give specific dates their own hours — these replace the weekly hours above for that date only.
                 </p>
                 <SpecificDateManager
@@ -59,11 +59,11 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                 />
               </div>
 
-              <div className="pt-3.5 border-t border-[var(--crm-border)]">
+              <div className="pt-3.5 border-t border-border">
                 <div className="flex items-center justify-between gap-4 mb-3.5">
                   <div>
-                    <Label className="text-sm font-bold text-[var(--crm-text-primary)] mb-0.5">Recurring Availability</Label>
-                    <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight">Set this schedule to repeat automatically.</p>
+                    <Label className="text-sm font-bold text-foreground mb-0.5">Recurring Availability</Label>
+                    <p className="text-[11px] text-text-secondary font-medium tracking-tight">Set this schedule to repeat automatically.</p>
                   </div>
                   <Switch
                     checked={!!eventType.scheduling.recurring}
@@ -74,12 +74,12 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                         timeslots: []
                       } : null)
                     }}
-                    className="scale-90 data-[state=checked]:bg-[var(--crm-accent)]"
+                    className="scale-90 data-[state=checked]:bg-brand"
                   />
                 </div>
 
                 {eventType.scheduling.recurring && (
-                  <div className="grid sm:grid-cols-2 gap-4 p-3.5 bg-[var(--crm-surface-2)] rounded-xl border border-[var(--crm-border)] animate-in fade-in slide-in-from-top-1 duration-200">
+                  <div className="grid sm:grid-cols-2 gap-4 p-3.5 bg-muted rounded-xl border border-border animate-in fade-in slide-in-from-top-1 duration-200">
                     <div className="space-y-1.5">
                       <Label className={labelStyle}>Frequency</Label>
                       <Select
@@ -113,7 +113,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                           })}
                           className={cn(inputStyle, "w-16 text-center font-bold")}
                         />
-                        <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">
+                        <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">
                           {eventType.scheduling.recurring.frequency === 'daily' ? 'Days' : 
                            eventType.scheduling.recurring.frequency === 'weekly' ? 'Weeks' : 'Months'}
                         </span>
@@ -129,11 +129,11 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
         {/* Booking Rules */}
         <div className="space-y-3">
           <div>
-            <h3 className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-wider mb-0.5">Booking Limits</h3>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight">Control the frequency and timing of meetings.</p>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Booking Limits</h3>
+            <p className="text-[11px] text-text-secondary font-medium tracking-tight">Control the frequency and timing of meetings.</p>
           </div>
 
-          <Card className="border-[var(--crm-border)] shadow-sm rounded-xl overflow-hidden bg-[var(--crm-surface-1)]">
+          <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
             <CardContent className="p-4 space-y-5">
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
                 <div className="space-y-1.5">
@@ -176,7 +176,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       <SelectItem value="60">60 minutes</SelectItem>
                     </SelectContent>
                   </Select>
-                  <p className="text-[9px] text-[var(--crm-accent)] font-bold italic mt-2 uppercase tracking-tight">
+                  <p className="text-[9px] text-brand font-bold mt-2 uppercase tracking-tight">
                     Tip: Set a 30 min buffer here to ensure a gap after every meeting. 
                     The next available slot will automatically jump forward.
                   </p>
@@ -192,7 +192,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       onChange={(e) => updateScheduling('minimumNotice', parseInt(e.target.value))}
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                     />
-                    <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">Hours</span>
+                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Hours</span>
                   </div>
                 </div>
 
@@ -206,7 +206,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       onChange={(e) => updateScheduling('dateRange', parseInt(e.target.value))}
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                     />
-                    <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">Days</span>
+                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Days</span>
                   </div>
                 </div>
 
@@ -221,7 +221,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">Count</span>
+                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 
@@ -236,7 +236,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">Count</span>
+                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 
@@ -270,7 +270,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">Count</span>
+                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 

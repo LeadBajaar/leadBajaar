@@ -94,11 +94,11 @@ function CalendarSkeleton() {
       <div className="grid grid-cols-7 gap-y-2 gap-x-1">
         {/* Week days */}
         {[...Array(7)].map((_, i) => (
-          <div key={i} className="h-4 w-full max-w-6 mx-auto bg-muted/50 rounded animate-pulse mb-2" />
+          <div key={i} className="h-4 w-full max-w-6 mx-auto bg-muted rounded animate-pulse mb-2" />
         ))}
         {/* Date cells */}
         {[...Array(35)].map((_, i) => (
-          <div key={i} className="aspect-square w-full max-w-10 rounded-full bg-muted/30 animate-pulse mx-auto" />
+          <div key={i} className="aspect-square w-full max-w-10 rounded-full bg-muted animate-pulse mx-auto" />
         ))}
       </div>
     </div>
@@ -132,11 +132,11 @@ export default function BookingPage() {
     const fetchEventType = async () => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/event-types/${eventTypeId}`,
+ `${API_BASE_URL}/event-types/${eventTypeId}`,
           {
             headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
+ 'Content-Type': 'application/json',
+ 'Accept': 'application/json',
             }
           }
         );
@@ -225,14 +225,14 @@ export default function BookingPage() {
       });
       
       const response = await fetch(
-        `${API_BASE_URL}/event-types/${eventType?.id}/availability?${queryParams.toString()}&_t=${Date.now()}`,
+ `${API_BASE_URL}/event-types/${eventType?.id}/availability?${queryParams.toString()}&_t=${Date.now()}`,
         {
           cache: 'no-store',
           headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
-            'Pragma': 'no-cache',
+ 'Content-Type': 'application/json',
+ 'Accept': 'application/json',
+ 'Cache-Control': 'no-cache, no-store, must-revalidate',
+ 'Pragma': 'no-cache',
           }
         }
       );
@@ -459,12 +459,12 @@ export default function BookingPage() {
       console.log('Submitting booking with data:', bookingData);
 
       const response = await fetch(
-        `${API_BASE_URL}/bookings`, 
+ `${API_BASE_URL}/bookings`, 
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
+ 'Content-Type': 'application/json',
+ 'Accept': 'application/json',
           },
           body: JSON.stringify(bookingData)
         }
@@ -578,11 +578,11 @@ export default function BookingPage() {
     return (
       <div className={cn(isEmbed ? "p-0 bg-transparent w-full" : "min-h-screen flex flex-col items-center justify-center bg-[var(--lb-bg)] py-6 px-4")}>
         <div className="w-full max-w-md mx-auto text-center space-y-4">
-          <div className="mx-auto w-16 h-16 bg-red-50 rounded-full flex items-center justify-center text-red-500">
+          <div className="mx-auto w-16 h-16 bg-destructive-bg rounded-full flex items-center justify-center text-destructive">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-[var(--crm-text-primary)]">Event Not Found</h2>
-          <p className="text-[var(--crm-text-secondary)]">The event type you are looking for does not exist or has been removed.</p>
+          <h2 className="text-2xl font-bold text-foreground">Event Not Found</h2>
+          <p className="text-text-secondary">The event type you are looking for does not exist or has been removed.</p>
         </div>
       </div>
     );
@@ -591,7 +591,7 @@ export default function BookingPage() {
   if (!eventType) return (
     <div className={cn(isEmbed ? "p-0 bg-transparent w-full" : "min-h-screen flex flex-col items-center justify-center bg-[var(--lb-bg)] py-6 px-4")}>
       <div className="w-full max-w-[820px] mx-auto">
-        <Card className="border-[0.5px] border-[var(--lb-border)] bg-white shadow-sm rounded-[16px] overflow-hidden w-full">
+        <Card className="border-[0.5px] border-[var(--lb-border)] bg-card shadow-sm rounded-[16px] overflow-hidden w-full">
           <CardContent className="p-0 relative overflow-hidden">
           <div className="grid sm:grid-cols-[220px,1fr]">
             {/* Left Section Skeleton */}
@@ -720,7 +720,7 @@ export default function BookingPage() {
                   </div>
 
                   {eventType?.redirect_url && (
-                    <p className="text-xs text-muted-foreground animate-pulse mt-2">
+                    <p className="text-xs text-text-secondary animate-pulse mt-2">
                       Redirecting you in a few seconds...
                     </p>
                   )}
@@ -758,7 +758,7 @@ export default function BookingPage() {
                           </span>
                         </>
                       ) : (
-                        'Select date & time'
+ 'Select date & time'
                       )}
                     </h3>
                     <div className="flex items-center gap-[5px] text-[11px] text-[var(--lb-t2)] bg-[var(--lb-s2)] border-[0.5px] border-[var(--lb-border)] rounded-full px-2.5 py-1 whitespace-nowrap shrink-0">
@@ -773,7 +773,7 @@ export default function BookingPage() {
                       {/* Calendar View */}
                       <div
                         className={cn(
-                          "transition-all duration-300",
+ "transition-all duration-300",
                           selectedDate ? "opacity-0 -translate-y-2 pointer-events-none h-0 overflow-hidden" : "opacity-100 translate-y-0 flex-1 sm:flex-none flex flex-col justify-center sm:justify-start"
                         )}
                         aria-hidden={!!selectedDate}
@@ -787,7 +787,7 @@ export default function BookingPage() {
                           isDateAvailable={(date) => isDateAvailable(date, eventType)}
                         />
                         {!selectedDate && (
-                          <div className="pt-6 text-center text-sm text-[var(--crm-text-secondary)]">
+                          <div className="pt-6 text-center text-sm text-text-secondary">
                             Select a date to view available times
                           </div>
                         )}
@@ -797,7 +797,7 @@ export default function BookingPage() {
                       <div
                         ref={slotsRef}
                         className={cn(
-                          "transition-all duration-300",
+ "transition-all duration-300",
                           selectedDate ? "opacity-100 translate-y-0 flex-1 flex flex-col sm:flex-none sm:block" : "opacity-0 translate-y-2 pointer-events-none h-0 overflow-hidden"
                         )}
                         aria-hidden={!selectedDate}
@@ -824,7 +824,7 @@ export default function BookingPage() {
                         {isLoadingSlots ? (
                           <div className="grid grid-cols-3 gap-2">
                             {[...Array(6)].map((_, i) => (
-                              <div key={i} className="h-10 bg-muted/50 rounded animate-pulse" />
+                              <div key={i} className="h-10 bg-muted rounded animate-pulse" />
                             ))}
                           </div>
                         ) : availableSlots.length > 0 ? (
@@ -833,7 +833,7 @@ export default function BookingPage() {
                               <Button variant="outline"
                                 key={slot.startTime}
                                 className={cn(
-                                  "w-full h-auto min-h-[44px] transition-all duration-200 border-[0.5px] rounded-full font-medium text-[14px] sm:text-[13px] p-[12px] sm:p-[10px] flex flex-col items-center justify-center gap-0.5",
+ "w-full h-auto min-h-[44px] transition-all duration-200 border-[0.5px] rounded-full font-medium text-[14px] sm:text-[13px] p-[12px] sm:p-[10px] flex flex-col items-center justify-center gap-0.5",
                                   !slot.available && "opacity-50 cursor-not-allowed bg-[var(--lb-s2)] border-[var(--lb-border)] text-[var(--lb-t3)]",
                                   selectedTime !== slot.startTime && slot.available && "bg-[var(--lb-s2)] border-[var(--lb-border)] text-[var(--lb-t1)] hover:border-[var(--lb-navy)]",
                                   selectedTime === slot.startTime && "bg-[var(--lb-navy)] text-white border-[var(--lb-navy)]"
@@ -843,7 +843,7 @@ export default function BookingPage() {
                               >
                                 <span>{format(new Date(slot.startTime), 'h:mm a')}</span>
                                 {slot.maxInvitees && slot.maxInvitees > 1 && (
-                                  <span className={cn("text-[9px] font-bold uppercase tracking-widest", selectedTime === slot.startTime ? "text-white/80" : "text-emerald-600 dark:text-emerald-400")}>
+                                  <span className={cn("text-[9px] font-bold uppercase tracking-widest", selectedTime === slot.startTime ? "text-success" : "text-success ")}>
                                     {slot.spotsRemaining} spot{slot.spotsRemaining !== 1 ? 's' : ''} left
                                   </span>
                                 )}
@@ -858,7 +858,7 @@ export default function BookingPage() {
 
                         {/* Next Button — pinned to the bottom / sticky within the scroll on mobile */}
                         {selectedDate && selectedTime && (
-                          <div className="mt-auto pt-4 -mx-4 px-4 pb-3 sticky bottom-0 bg-gradient-to-t from-[var(--lb-s1)] via-[var(--lb-s1)] to-transparent sm:static sm:mt-4 sm:pt-0 sm:mx-0 sm:px-0 sm:pb-0 sm:bg-none">
+                          <div className="mt-auto pt-4 -mx-4 px-4 pb-3 sticky bottom-0  sm:static sm:mt-4 sm:pt-0 sm:mx-0 sm:px-0 sm:pb-0 sm:bg-none">
                             <Button
                               ref={nextButtonRef}
                               className="w-full bg-[var(--lb-navy)] text-white border-none rounded-full p-[13px] text-[14px] font-medium cursor-pointer hover:opacity-90 transition-opacity shadow-sm h-auto"
@@ -894,7 +894,7 @@ export default function BookingPage() {
                               <React.Fragment key={index}>
                                 <div
                                   className={cn(
-                                    "flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-[12px] font-medium transition-all duration-300 shrink-0",
+ "flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-[12px] font-medium transition-all duration-300 shrink-0",
                                     isCompleted
                                       ? "bg-[var(--lb-green)] text-white border border-[var(--lb-green)]"
                                       : isCurrent
@@ -907,7 +907,7 @@ export default function BookingPage() {
                                 {index < eventType.questions.length - 1 && (
                                   <div
                                     className={cn(
-                                      "flex-1 h-[2px] mx-0.5 sm:mx-1.5 rounded-full transition-colors duration-300 min-w-[2px] max-w-[24px] sm:max-w-[32px]",
+ "flex-1 h-[2px] mx-0.5 sm:mx-1.5 rounded-full transition-colors duration-300 min-w-[2px] max-w-[24px] sm:max-w-[32px]",
                                       isCompleted ? "bg-[var(--lb-green)]" : "bg-[var(--lb-s3)]"
                                     )}
                                   />
@@ -993,16 +993,16 @@ export default function BookingPage() {
       )}
       </div>
       <Dialog open={!!bookingError} onOpenChange={(open) => !open && setBookingError(null)}>
-        <DialogContent className="sm:max-w-md rounded-2xl p-6 bg-white dark:bg-slate-900 shadow-2xl border-none">
+        <DialogContent className="sm:max-w-md rounded-2xl p-6 bg-card shadow-2xl border-none">
           <div className="flex flex-col items-center justify-center text-center space-y-4">
-            <div className="h-12 w-12 bg-red-100 dark:bg-red-900/40 rounded-full flex items-center justify-center">
-              <AlertCircle className="h-6 w-6 text-red-600 dark:text-red-400" />
+            <div className="h-12 w-12 bg-destructive-bg rounded-full flex items-center justify-center">
+              <AlertCircle className="h-6 w-6 text-destructive " />
             </div>
             <div>
-              <DialogTitle className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+              <DialogTitle className="text-lg font-bold text-foreground mb-2">
                 Booking Issue
               </DialogTitle>
-              <DialogDescription className="text-sm font-medium text-slate-500 dark:text-slate-400">
+              <DialogDescription className="text-sm font-medium text-text-secondary ">
                 {bookingError}
               </DialogDescription>
             </div>

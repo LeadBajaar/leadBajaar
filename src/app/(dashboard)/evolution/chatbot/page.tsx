@@ -182,10 +182,10 @@ export default function EvolutionChatbotPage() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 py-4">
           <div className="flex items-center gap-4">
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white font-['Satoshi'] tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-foreground font-['Satoshi'] tracking-tight">
                 Evolution Chatbots
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs sm:text-sm text-text-secondary mt-1">
                 Design automated conversation flows and funnel sequences.
               </p>
             </div>
@@ -195,14 +195,14 @@ export default function EvolutionChatbotPage() {
             <Button
               variant="outline"
               onClick={() => setIsTemplateModalOpen(true)}
-              className="flex-1 md:flex-none h-10 px-4 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="flex-1 md:flex-none h-10 px-4 text-xs font-semibold rounded-xl border-border hover:bg-muted "
             >
-              <LayoutTemplate className="w-3.5 h-3.5 mr-2 text-crm-btn-primary dark:text-indigo-400" />
+              <LayoutTemplate className="w-3.5 h-3.5 mr-2 text-brand " />
               Templates
             </Button>
             <Button
               onClick={() => setIsTemplateModalOpen(true)}
-              className="flex-1 md:flex-none bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white dark:bg-indigo-600 dark:hover:bg-indigo-700 h-10 px-5 rounded-xl text-xs font-bold shadow-sm shadow-[#1e2d6b]/20 transition-all cursor-pointer active:scale-95"
+              className="flex-1 md:flex-none bg-brand hover:bg-brand-hover text-white h-10 px-5 rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <PlusCircle className="w-4 h-4 mr-2" />
               Create Flow
@@ -213,7 +213,7 @@ export default function EvolutionChatbotPage() {
 
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-2 border-b border-slate-200/80 dark:border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-2 border-b border-border pb-4">
           {/* Status Tabs */}
           <div role="tablist" aria-label="Filter flows by status" className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto no-scrollbar">
             {/* TODO: Segment Control */}
@@ -223,10 +223,10 @@ export default function EvolutionChatbotPage() {
               aria-controls="filter-panel"
               onClick={() => setActiveFilter('all')}
               className={cn(
-                'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap p-0 h-auto w-auto hover:bg-transparent',
+ 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap h-auto w-auto hover:bg-transparent',
                 activeFilter === 'all'
-                  ? 'bg-crm-btn-primary text-white dark:bg-indigo-600 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-brand text-white shadow-xs'
+                  : 'text-text-secondary hover:bg-muted '
               )}
             >
               All Flows ({flows.length})
@@ -238,10 +238,10 @@ export default function EvolutionChatbotPage() {
               aria-controls="filter-panel"
               onClick={() => setActiveFilter('active')}
               className={cn(
-                'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap p-0 h-auto w-auto hover:bg-transparent',
+ 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap h-auto w-auto hover:bg-transparent',
                 activeFilter === 'active'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-success text-white shadow-xs'
+                  : 'text-text-secondary hover:bg-muted '
               )}
             >
               Active ({activeCount})
@@ -253,10 +253,10 @@ export default function EvolutionChatbotPage() {
               aria-controls="filter-panel"
               onClick={() => setActiveFilter('inactive')}
               className={cn(
-                'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap p-0 h-auto w-auto hover:bg-transparent',
+ 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap h-auto w-auto hover:bg-transparent',
                 activeFilter === 'inactive'
-                  ? 'bg-slate-800 text-white dark:bg-slate-700 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-shell-bg text-white shadow-xs'
+                  : 'text-text-secondary hover:bg-muted '
               )}
             >
               Paused ({inactiveCount})
@@ -265,12 +265,12 @@ export default function EvolutionChatbotPage() {
 
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by flow or trigger keyword..."
-              className="pl-9 h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-1 focus-visible:ring-[#1e2d6b] dark:focus-visible:ring-indigo-500"
+              className="pl-9 h-9 text-xs rounded-xl bg-muted border-border "
             />
           </div>
         </div>
@@ -278,33 +278,33 @@ export default function EvolutionChatbotPage() {
         {/* Content area */}
         {loading ? (
           <div className="flex flex-col justify-center items-center h-[350px]">
-            <Loader2 className="w-8 h-8 animate-spin text-crm-btn-primary dark:text-indigo-400 mb-3" />
-            <p className="text-xs text-slate-400 font-medium">Loading automation flows...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-brand mb-3" />
+            <p className="text-xs text-text-tertiary font-medium">Loading automation flows...</p>
           </div>
         ) : (
           <>
             {flows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 px-4 text-center">
-                <div className="h-16 w-16 mb-4 flex items-center justify-center text-slate-500">
+                <div className="h-16 w-16 mb-4 flex items-center justify-center text-text-secondary">
                   <Workflow className="h-8 w-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-['Satoshi']">
+                <h3 className="text-lg sm:text-xl font-bold text-foreground font-['Satoshi']">
                   No chatbot flows created yet
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mt-1.5 mb-6 leading-relaxed">
+                <p className="text-xs sm:text-sm text-text-secondary max-w-md mt-1.5 mb-6 leading-relaxed">
                   Automate inbound conversations, qualify leads, and provide 24/7 instant support on Evolution API WhatsApp.
                 </p>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Button
                     onClick={() => setIsTemplateModalOpen(true)}
-                    className="bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white dark:bg-indigo-600 dark:hover:bg-indigo-700 rounded-lg h-10 px-5 text-xs font-semibold shadow-sm transition-all"
+                    className="bg-brand hover:bg-brand-hover text-white rounded-lg h-10 px-5 text-xs font-semibold shadow-sm transition-all"
                   >
                     <LayoutTemplate className="w-4 h-4 mr-2" /> Start from Template
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => router.push('/evolution/chatbot/builder/new')}
-                    className="rounded-lg h-10 px-4 text-xs font-semibold border-slate-200 dark:border-slate-800"
+                    className="rounded-lg h-10 px-4 text-xs font-semibold border-border "
                   >
                     Start Blank Flow
                   </Button>
@@ -312,14 +312,14 @@ export default function EvolutionChatbotPage() {
               </div>
             ) : filteredFlows.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 px-4 text-center">
-                <Search className="w-10 h-10 text-slate-300 dark:text-slate-600 mb-3" />
-                <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">No matching flows found</h4>
-                <p className="text-xs text-slate-400 mt-1">Try adjusting your search query or status filter.</p>
+                <Search className="w-10 h-10 text-text-tertiary mb-3" />
+                <h4 className="text-sm font-bold text-foreground ">No matching flows found</h4>
+                <p className="text-xs text-text-tertiary mt-1">Try adjusting your search query or status filter.</p>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => { setSearchQuery(''); setActiveFilter('all'); }}
-                  className="mt-3 text-xs font-semibold text-crm-btn-primary dark:text-indigo-400"
+                  className="mt-3 text-xs font-semibold text-brand "
                 >
                   Clear Filters
                 </Button>
@@ -330,8 +330,8 @@ export default function EvolutionChatbotPage() {
                   <div
                     key={flow.id}
                     className={cn(
-                      'flex flex-col bg-white dark:bg-[#10182D] border border-slate-200/80 dark:border-slate-800 rounded-xl transition-all duration-300 group hover:border-slate-300 dark:hover:border-slate-700',
-                      !flow.is_active && 'bg-slate-50 dark:bg-[#0f172a]'
+ 'flex flex-col bg-card border border-border rounded-xl transition-all duration-300 group hover:border-border ',
+                      !flow.is_active && 'bg-muted '
                     )}
                   >
                     {/* Card Body */}
@@ -341,10 +341,10 @@ export default function EvolutionChatbotPage() {
                       <div className="flex items-start justify-between gap-3 mb-3.5">
                         <div className="flex items-center gap-3 min-w-0">
                           <div className={cn(
-                            'h-10 w-10 shrink-0 rounded-lg flex items-center justify-center border transition-colors',
+ 'h-10 w-10 shrink-0 rounded-lg flex items-center justify-center border transition-colors',
                             flow.is_active
-                              ? 'bg-crm-btn-primary dark:bg-indigo-600 border-crm-btn-primary text-white'
-                              : 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400'
+                              ? 'bg-brand border-brand text-white'
+                              : 'bg-secondary border-border text-text-secondary '
                           )}>
                             <Workflow className="h-4 w-4" />
                           </div>
@@ -352,13 +352,13 @@ export default function EvolutionChatbotPage() {
                             <h3 className="m-0">
                               <Button variant="ghost"
                                 onClick={() => router.push(`/evolution/chatbot/builder/${flow.id}`)}
-                                className="text-base font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-crm-btn-primary dark:hover:text-indigo-400 transition-colors font-satoshi text-left w-full block h-auto p-0 hover:bg-transparent"
+                                className="text-base font-bold text-foreground truncate cursor-pointer hover:text-brand transition-colors font-satoshi text-left w-full block h-auto p-0 hover:bg-transparent"
                                 aria-label={`Edit flow: ${flow.name}`}
                               >
                                 {flow.name}
                               </Button>
                             </h3>
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium mt-0.5">
+                            <div className="flex items-center gap-1.5 text-[11px] text-text-tertiary font-medium mt-0.5">
                               <Clock className="w-3 h-3" />
                               <span>{formatUpdatedDate(flow.updatedAt)}</span>
                             </div>
@@ -377,32 +377,32 @@ export default function EvolutionChatbotPage() {
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+                      <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed mb-4">
                         {flow.description || 'Automated multi-step WhatsApp conversation funnel.'}
                       </p>
 
                       {/* Chips row */}
-                      <div className="flex flex-wrap items-center gap-2 mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                      <div className="flex flex-wrap items-center gap-2 mt-auto pt-3 border-t border-border ">
                         <Badge
                           variant="outline"
-                          className="bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-lg flex items-center gap-1"
+                          className="bg-muted text-foreground border-border text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-lg flex items-center gap-1"
                         >
-                          <span className="text-slate-400 font-normal">Trigger:</span> {flow.trigger}
+                          <span className="text-text-tertiary font-normal">Trigger:</span> {flow.trigger}
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 text-[10.5px] font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1"
+                          className="bg-muted text-text-secondary border-border text-[10.5px] font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1"
                         >
-                          <GitFork className="h-3 w-3 text-crm-btn-primary dark:text-indigo-400" />
+                          <GitFork className="h-3 w-3 text-brand " />
                           <span>{flow.nodes?.length || 0} Steps</span>
                         </Badge>
                         <span className={cn(
-                          'ml-auto inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider',
-                          flow.is_active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
+ 'ml-auto inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider',
+                          flow.is_active ? 'text-success ' : 'text-text-tertiary'
                         )}>
                           <span className={cn(
-                            'w-1.5 h-1.5 rounded-full',
-                            flow.is_active ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)]' : 'bg-slate-300 dark:bg-slate-600'
+ 'w-1.5 h-1.5 rounded-full',
+                            flow.is_active ? 'bg-success shadow-[0_0_6px_rgba(16,185,129,0.7)]' : 'bg-secondary '
                           )} />
                           {flow.is_active ? 'Active' : 'Paused'}
                         </span>
@@ -410,18 +410,18 @@ export default function EvolutionChatbotPage() {
                     </div>
 
                     {/* Actions Strip */}
-                    <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <div className="px-5 py-3 border-t border-border flex items-center justify-between gap-2">
                       <Button
                         size="sm"
                         variant="outline"
                         disabled={editingId === flow.id}
                         onClick={() => handleEdit(flow.id)}
-                        className="flex-1 h-8 text-xs font-bold rounded-lg border-slate-200 dark:border-slate-700 hover:border-crm-btn-primary dark:hover:border-indigo-500/30 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
+                        className="flex-1 h-8 text-xs font-bold rounded-lg border-border hover:border-brand hover:bg-muted transition-colors"
                       >
                         {editingId === flow.id ? (
                           <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
                         ) : (
-                          <Edit2 className="w-3.5 h-3.5 mr-1.5 text-crm-btn-primary dark:text-indigo-400" />
+                          <Edit2 className="w-3.5 h-3.5 mr-1.5 text-brand " />
                         )}
                         Edit Canvas
                       </Button>
@@ -434,10 +434,10 @@ export default function EvolutionChatbotPage() {
                           onClick={() => handleCopyId(flow.id)}
                           title="Copy Flow ID"
                           className={cn(
-                            "h-8 w-8 rounded-lg transition-colors",
+ "h-8 w-8 rounded-lg transition-colors",
                             copiedId === flow.id 
-                              ? "text-emerald-600 bg-emerald-50 dark:bg-emerald-950/30" 
-                              : "text-slate-500 hover:text-crm-btn-primary hover:bg-slate-100 dark:hover:bg-slate-800"
+                              ? "text-success bg-success-bg " 
+                              : "text-text-secondary hover:text-brand hover:bg-muted "
                           )}
                         >
                           {copiedId === flow.id ? (
@@ -451,7 +451,7 @@ export default function EvolutionChatbotPage() {
                           size="icon"
                           onClick={() => setDeleteTarget({ id: flow.id, name: flow.name })}
                           aria-label={`Delete flow: ${flow.name}`}
-                          className="h-8 w-8 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+                          className="h-8 w-8 text-text-tertiary hover:text-destructive hover:bg-destructive-bg rounded-lg transition-colors"
                         >
                           <Trash className="w-3.5 h-3.5" />
                         </Button>
@@ -486,7 +486,7 @@ export default function EvolutionChatbotPage() {
             <AlertDialogTitle>Delete flow?</AlertDialogTitle>
             <AlertDialogDescription>
               Are you sure you want to delete{' '}
-              <span className="font-semibold text-slate-900 dark:text-white">
+              <span className="font-semibold text-foreground ">
                 &ldquo;{deleteTarget?.name}&rdquo;
               </span>?
               {' '}This action cannot be undone.
@@ -496,7 +496,7 @@ export default function EvolutionChatbotPage() {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => deleteTarget && handleDelete(deleteTarget.id)}
-              className="bg-rose-600 hover:bg-rose-700 text-white"
+              className="bg-destructive hover:bg-destructive text-white"
             >
               Delete
             </AlertDialogAction>

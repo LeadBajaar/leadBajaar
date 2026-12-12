@@ -31,6 +31,7 @@ export interface Lead {
     color?: string;
   } | null;
   new_note?: string;
+  expected_close?: string | null;
 }
 
 export interface NewLead {

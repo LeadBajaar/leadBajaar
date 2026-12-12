@@ -70,13 +70,13 @@ export const DealValueDialog: React.FC<DealValueDialogProps> = ({
         </DialogHeader>
         <div className="grid gap-6 py-4 max-sm:flex-1 max-sm:content-start">
           <div className="grid gap-2">
-            <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">Total Deal Amount (Contract Value)</Label>
+            <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">Total Deal Amount (Contract Value)</Label>
             <div className="relative">
-              <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-text-tertiary" />
               <Input
                 type="number"
                 placeholder="0.00"
-                className="pl-9 h-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 transition-colors font-bold text-lg"
+                className="pl-9 h-11 bg-muted border-border focus:bg-card transition-colors font-bold text-lg"
                 value={dealValueAmount}
                 onChange={(e) => setDealValueAmount(e.target.value)}
                 autoFocus
@@ -84,39 +84,39 @@ export const DealValueDialog: React.FC<DealValueDialogProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-700">
+          <div className="flex items-center space-x-3 p-3 rounded-xl bg-muted border border-border ">
             <input
               type="checkbox"
               id="recordPayment"
-              className="h-4 w-4 rounded border-slate-300 accent-indigo-600"
+              className="h-4 w-4 rounded border-border accent-brand"
               checked={recordInitialPayment}
               onChange={(e) => setRecordInitialPayment(e.target.checked)}
             />
-            <Label htmlFor="recordPayment" className="flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-300">
-              <Wallet className="h-4 w-4 text-primary dark:text-indigo-400" />
+            <Label htmlFor="recordPayment" className="flex items-center gap-2 cursor-pointer text-sm font-semibold text-foreground ">
+              <Wallet className="h-4 w-4 text-primary " />
               Record an initial payment now
             </Label>
           </div>
 
           {recordInitialPayment && (
-            <div className="grid gap-4 p-5 bg-primary/5 dark:bg-indigo-900/10 rounded-2xl border border-indigo-100 dark:border-indigo-900/30 animate-in slide-in-from-top-2 duration-300">
+            <div className="grid gap-4 p-5 bg-brand-soft rounded-2xl border border-brand-soft animate-in slide-in-from-top-2 duration-300">
               <div className="grid gap-2">
-                <Label className="text-xs font-bold text-primary dark:text-indigo-400">Initial Paid Amount</Label>
+                <Label className="text-xs font-bold text-primary ">Initial Paid Amount</Label>
                 <div className="relative">
-                  <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-indigo-400" />
+                  <IndianRupee className="absolute left-3 top-2.5 h-4 w-4 text-brand" />
                   <Input
                     type="number"
                     placeholder="0.00"
-                    className="pl-9 h-10 bg-white dark:bg-slate-900 border-primary/20 dark:border-indigo-800 focus:bg-white dark:focus:bg-slate-900 text-sm"
+                    className="pl-9 h-10 bg-card border-brand-soft focus:bg-card text-sm"
                     value={initialPaymentAmount}
                     onChange={(e) => setInitialPaymentAmount(e.target.value)}
                   />
                 </div>
               </div>
               <div className="grid gap-2">
-                <Label className="text-xs font-bold text-primary dark:text-indigo-400">Payment Method</Label>
+                <Label className="text-xs font-bold text-primary ">Payment Method</Label>
                 <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                  <SelectTrigger className="bg-white dark:bg-slate-900 border-primary/20 dark:border-indigo-800 h-10 text-sm">
+                  <SelectTrigger className="bg-card border-brand-soft h-10 text-sm">
                     <SelectValue placeholder="Select method" />
                   </SelectTrigger>
                   <SelectContent>
@@ -136,7 +136,7 @@ export const DealValueDialog: React.FC<DealValueDialogProps> = ({
           <Button
             onClick={onSave}
             disabled={!dealValueAmount || isSaving}
-            className="bg-primary hover:bg-primary/90 font-bold max-sm:flex-1 max-sm:h-12 max-sm:rounded-xl"
+            className="bg-primary hover:bg-brand-hover font-bold max-sm:flex-1 max-sm:h-12 max-sm:rounded-xl"
           >
             {isSaving ? (
               <>
@@ -144,7 +144,7 @@ export const DealValueDialog: React.FC<DealValueDialogProps> = ({
                 Saving...
               </>
             ) : (
-              'Confirm Contract'
+ 'Confirm Contract'
             )}
           </Button>
         </DialogFooter>

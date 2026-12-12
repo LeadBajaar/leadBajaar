@@ -82,17 +82,17 @@ interface Meeting {
 // Mock team members removed - using real team data from API
 
 const meetingTypeConfig = {
-  video: { icon: Video, label: 'Video Call', color: 'text-[#FE4548]', bg: 'bg-[#FE4548]/10 border border-[#FE4548]/15 dark:bg-[#FE4548]/5 dark:border-[#FE4548]/10' },
-  phone: { icon: Phone, label: 'Phone Call', color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 border border-emerald-200/50 dark:bg-emerald-900/20 dark:border-emerald-800/30' },
-  'in-person': { icon: MapPin, label: 'In Person', color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 border border-purple-250/40 dark:bg-purple-900/20 dark:border-purple-800/30' },
+  video: { icon: Video, label: 'Video Call', color: 'text-brand', bg: 'bg-brand border border-transparent dark:border-transparent' },
+  phone: { icon: Phone, label: 'Phone Call', color: 'text-success ', bg: 'bg-success-bg border border-success-border ' },
+ 'in-person': { icon: MapPin, label: 'In Person', color: 'text-purple ', bg: 'bg-purple-bg border border-purple ' },
 }
 
 const statusConfig: Record<string, { label: string; className: string }> = {
-  confirmed: { label: 'Confirmed', className: 'bg-emerald-600 text-white border-none font-extrabold shadow-sm' },
-  pending: { label: 'Pending', className: 'bg-amber-500 text-white border-none font-extrabold shadow-sm' },
-  completed: { label: 'Completed', className: 'bg-blue-600 text-white border-none font-extrabold shadow-sm' },
-  cancelled: { label: 'Cancelled', className: 'bg-red-600 text-white border-none font-extrabold shadow-sm' },
-  rescheduled: { label: 'Rescheduled', className: 'bg-purple-600 text-white border-none font-extrabold shadow-sm' },
+  confirmed: { label: 'Confirmed', className: 'bg-success text-white border-none font-extrabold shadow-sm' },
+  pending: { label: 'Pending', className: 'bg-warning text-white border-none font-extrabold shadow-sm' },
+  completed: { label: 'Completed', className: 'bg-info text-white border-none font-extrabold shadow-sm' },
+  cancelled: { label: 'Cancelled', className: 'bg-destructive text-white border-none font-extrabold shadow-sm' },
+  rescheduled: { label: 'Rescheduled', className: 'bg-purple text-white border-none font-extrabold shadow-sm' },
 }
 
 const isBlackOrDark = (c?: string | null) => {
@@ -151,7 +151,7 @@ function MeetingsSkeleton() {
   return (
     <div className="space-y-3">
       {[1, 2, 3].map(i => (
-        <div key={i} className="rounded-xl border border-slate-100 dark:border-slate-800 p-4 flex items-center gap-4">
+        <div key={i} className="rounded-xl border border-border p-4 flex items-center gap-4">
           <Skeleton className="h-10 w-10 rounded-full shrink-0" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-4 w-48" />
@@ -177,13 +177,13 @@ const TIME_SLOTS = Array.from({ length: 96 }, (_, i) => {
 function TimeSlotPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-sm font-medium">
+      <SelectTrigger className="h-11 rounded-xl bg-muted border-border text-sm font-medium">
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary shrink-0" />
           <SelectValue placeholder="Select time" />
         </div>
       </SelectTrigger>
-      <SelectContent className="rounded-xl border-[var(--crm-border)] z-[110] max-h-[240px]">
+      <SelectContent className="rounded-xl border-border z-[110] max-h-[240px]">
         {TIME_SLOTS.map(slot => (
           <SelectItem key={slot.value} value={slot.value} className="rounded-lg text-sm">
             {slot.label}
@@ -337,39 +337,39 @@ function MeetingDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-screen h-[100dvh] max-w-none sm:w-full sm:max-w-4xl sm:h-auto p-0 bg-white dark:bg-slate-900 border-none shadow-none sm:shadow-[0_24px_80px_-16px_rgba(30,45,107,0.35)] rounded-none sm:rounded-[24px] gap-0 [&>button]:hidden flex flex-col">
+      <DialogContent className="w-screen h-[100dvh] max-w-none sm:w-full sm:max-w-4xl sm:h-auto p-0 bg-card border-none shadow-none sm:shadow-[0_24px_80px_-16px_rgba(30,45,107,0.35)] rounded-none sm:rounded-[24px] gap-0 [&>button]:hidden flex flex-col">
 
         {/* Premium Clean Header */}
-        <div className="relative p-4 sm:p-6 sm:pb-7 bg-white dark:bg-slate-900 border-b border-[var(--crm-border)] sm:rounded-t-[24px]">
+        <div className="relative p-4 sm:p-6 sm:pb-7 bg-card border-b border-border sm:rounded-t-[24px]">
           <div className="flex items-start gap-3 pr-10">
             <div className="relative shrink-0">
-              <div className="flex items-center justify-center h-11 w-11 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-center h-11 w-11 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-card shadow-sm ring-1 ring-border text-text-secondary ">
                 <TypeIcon className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <div className="flex flex-wrap items-center gap-2">
-                <DialogTitle className="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                <DialogTitle className="text-base sm:text-xl font-bold tracking-tight text-foreground leading-tight">
                   {meeting.title}
                 </DialogTitle>
                 <Badge className={cn('rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-bold shadow-none border shrink-0', statusInfo.className)}>
                   {statusInfo.label}
                 </Badge>
               </div>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1.5 text-[12px] sm:text-[13px] text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1.5 text-[12px] sm:text-[13px] text-text-secondary ">
                 {getPlatformBadge(meeting)}
-                <span className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="h-1 w-1 rounded-full bg-secondary " />
                 <span className="flex items-center gap-1 font-medium">
-                  <TypeIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-slate-500" /> {typeInfo.label}
+                  <TypeIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-text-secondary" /> {typeInfo.label}
                 </span>
-                <span className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="h-1 w-1 rounded-full bg-secondary " />
                 <span className="flex items-center gap-1 font-medium">
-                  <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-slate-500" /> {meeting.time} · {meeting.duration}
+                  <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-text-secondary" /> {meeting.time} · {meeting.duration}
                 </span>
               </div>
             </div>
           </div>
-          <DialogClose className="absolute right-3 top-3 sm:right-5 sm:top-5 h-8 w-8 rounded-full flex items-center justify-center bg-white/70 dark:bg-slate-800/70 backdrop-blur hover:bg-white dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white shadow-sm ring-1 ring-black/[0.04] dark:ring-white/[0.06] transition-all">
+          <DialogClose className="absolute right-3 top-3 sm:right-5 sm:top-5 h-8 w-8 rounded-full flex items-center justify-center bg-card backdrop-blur hover:bg-card text-text-secondary hover:text-foreground shadow-sm ring-1 ring-border transition-all">
             <X className="h-4 w-4" />
             <span className="sr-only">Close</span>
           </DialogClose>
@@ -383,14 +383,14 @@ function MeetingDetailDialog({
             <div className="lg:col-span-7 space-y-3 sm:space-y-4 lg:h-full lg:overflow-y-auto custom-scrollbar lg:pr-1">
 
               {/* Participant/Attendees Section */}
-              <div className="border border-[var(--crm-border)] rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
-                <div className="px-5 py-3.5 border-b border-[var(--crm-border)] flex items-center gap-2.5">
-                  <div className="h-7 w-7 rounded-lg bg-slate-100 flex items-center justify-center">
+              <div className="border border-border rounded-2xl overflow-hidden bg-card shadow-sm">
+                <div className="px-5 py-3.5 border-b border-border flex items-center gap-2.5">
+                  <div className="h-7 w-7 rounded-lg bg-muted flex items-center justify-center">
                     {meeting.attendees && meeting.attendees.length > 0
-                      ? <Users className="h-4 w-4 text-slate-600" />
-                      : <User className="h-4 w-4 text-slate-600" />}
+                      ? <Users className="h-4 w-4 text-text-secondary" />
+                      : <User className="h-4 w-4 text-text-secondary" />}
                   </div>
-                  <h3 className="text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
+                  <h3 className="text-[13px] font-bold text-foreground tracking-tight">
                     {meeting.attendees && meeting.attendees.length > 0 ? `Attendees (${meeting.attendees.length})` : 'Participant'}
                   </h3>
                 </div>
@@ -399,19 +399,19 @@ function MeetingDetailDialog({
                   {meeting.attendees && meeting.attendees.length > 0 ? (
                     <div className="space-y-4">
                       {meeting.attendees.map((attendee, i) => (
-                        <div key={i} className="flex flex-col gap-3 pb-4 border-b border-slate-100 dark:border-slate-800 last:border-0 last:pb-0">
+                        <div key={i} className="flex flex-col gap-3 pb-4 border-b border-border last:border-0 last:pb-0">
                           <div className="flex items-center gap-3">
                             <div className="h-10 w-10 rounded-full flex items-center justify-center text-white text-sm font-bold shadow-sm" style={{ backgroundColor: meeting.eventType?.color && !isBlackOrDark(meeting.eventType.color) ? meeting.eventType.color : getAgentColor(attendee.id || i).bg }}>
                               {initials(attendee.lead.name)}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-bold text-slate-900 dark:text-white">{attendee.lead.name}</p>
+                              <p className="text-sm font-bold text-foreground ">{attendee.lead.name}</p>
                               <div className="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">
-                                <a href={`mailto:${attendee.lead.email}`} className="text-xs text-slate-500 hover:text-primary transition-colors flex items-center gap-1">
+                                <a href={`mailto:${attendee.lead.email}`} className="text-xs text-text-secondary hover:text-primary transition-colors flex items-center gap-1">
                                   <Mail className="h-3 w-3" />{attendee.lead.email}
                                 </a>
                                 {attendee.lead.phone && (
-                                  <span className="flex items-center gap-1 text-xs text-slate-500">
+                                  <span className="flex items-center gap-1 text-xs text-text-secondary">
                                     <Phone className="h-3 w-3" />{attendee.lead.phone}
                                   </span>
                                 )}
@@ -419,11 +419,11 @@ function MeetingDetailDialog({
                             </div>
                           </div>
                           {attendee.questionnaire && attendee.questionnaire.length > 0 && (
-                            <div className="ml-13 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 space-y-2">
+                            <div className="ml-13 bg-muted rounded-xl p-3 space-y-2">
                               {attendee.questionnaire.map((qa, j) => (
                                 <div key={j}>
-                                  <p className="text-xs font-medium text-slate-500">{qa.question}</p>
-                                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{qa.answer}</p>
+                                  <p className="text-xs font-medium text-text-secondary">{qa.question}</p>
+                                  <p className="text-sm font-semibold text-foreground ">{qa.answer}</p>
                                 </div>
                               ))}
                             </div>
@@ -439,31 +439,31 @@ function MeetingDetailDialog({
                             {initials(meeting.lead.name)}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{meeting.lead.name}</p>
+                            <p className="text-sm font-bold text-foreground truncate">{meeting.lead.name}</p>
                             {(meeting.lead.profession || meeting.lead.company) && (
-                              <p className="text-xs text-slate-500 truncate">{meeting.lead.profession} {meeting.lead.company ? `· ${meeting.lead.company}` : ''}</p>
+                              <p className="text-xs text-text-secondary truncate">{meeting.lead.profession} {meeting.lead.company ? `· ${meeting.lead.company}` : ''}</p>
                             )}
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 sm:ml-auto">
                           {meeting.lead.email && (
-                            <a href={`mailto:${meeting.lead.email}`} className="bg-slate-50 dark:bg-slate-800/50 hover:bg-primary/5 rounded-lg px-2 py-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors min-w-0 max-w-full">
-                              <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" /><span className="truncate">{meeting.lead.email}</span>
+                            <a href={`mailto:${meeting.lead.email}`} className="bg-muted hover:bg-brand-hover rounded-lg px-2 py-1.5 flex items-center gap-1.5 text-xs font-medium text-text-tertiary hover:text-primary transition-colors min-w-0 max-w-full">
+                              <Mail className="h-3.5 w-3.5 text-text-tertiary shrink-0" /><span className="truncate">{meeting.lead.email}</span>
                             </a>
                           )}
                           {meeting.lead.phone && (
-                            <span className="bg-slate-50 dark:bg-slate-800/50 rounded-lg px-2 py-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                              <Phone className="h-3.5 w-3.5 text-slate-400 shrink-0" /><span className="truncate">{meeting.lead.phone}</span>
+                            <span className="bg-muted rounded-lg px-2 py-1.5 flex items-center gap-1.5 text-xs font-medium text-text-tertiary ">
+                              <Phone className="h-3.5 w-3.5 text-text-tertiary shrink-0" /><span className="truncate">{meeting.lead.phone}</span>
                             </span>
                           )}
                         </div>
                       </div>
                       {meeting.questionnaire && meeting.questionnaire.length > 0 && (
-                        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 space-y-2.5">
+                        <div className="bg-muted border border-border rounded-xl p-3.5 space-y-2.5">
                           {meeting.questionnaire.map((qa, i) => (
                             <div key={i}>
-                              <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{qa.question}</p>
-                              <p className="text-sm text-slate-900 dark:text-white mt-0.5">{qa.answer}</p>
+                              <p className="text-sm font-medium text-text-secondary ">{qa.question}</p>
+                              <p className="text-sm text-foreground mt-0.5">{qa.answer}</p>
                             </div>
                           ))}
                         </div>
@@ -474,15 +474,15 @@ function MeetingDetailDialog({
               </div>
 
               {/* Notes — inline editable */}
-              <div className="border border-[var(--crm-border)] rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
-                <div className="px-5 py-3.5 border-b border-[var(--crm-border)] flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <FileText className="h-4 w-4 text-slate-500" /> Meeting Notes
+              <div className="border border-border rounded-2xl overflow-hidden bg-card shadow-sm">
+                <div className="px-5 py-3.5 border-b border-border flex items-center justify-between gap-2">
+                  <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                    <FileText className="h-4 w-4 text-text-secondary" /> Meeting Notes
                   </h4>
                   {editingField !== 'notes' && (
                     <Button variant="ghost" size="icon"
                       onClick={() => startEdit('notes')}
-                      className="h-6 w-6 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all shrink-0 p-0"
+                      className="h-6 w-6 rounded-md flex items-center justify-center text-text-tertiary hover:text-foreground hover:bg-muted transition-all shrink-0 p-0"
                       title="Edit notes"
                     >
                       <Edit className="h-3 w-3" />
@@ -494,8 +494,8 @@ function MeetingDetailDialog({
                     <>
                       <Textarea value={draftNotes} onChange={e => setDraftNotes(e.target.value)} placeholder="Add meeting notes..." className="min-h-[100px] text-sm rounded-xl" />
                       {confirmingField === 'notes' ? (
-                        <div className="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 space-y-2">
-                          <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">Save these notes?</p>
+                        <div className="rounded-xl bg-warning-bg border border-warning-border p-3 space-y-2">
+                          <p className="text-xs font-semibold text-warning ">Save these notes?</p>
                           <div className="flex gap-2">
                             <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold" onClick={cancelEdit} disabled={isSubmitting}>Cancel</Button>
                             <Button size="sm" className="flex-1 h-8 rounded-lg text-xs font-bold bg-[var(--lb-navy)] text-white hover:opacity-90" onClick={() => handleFieldSave('notes')} disabled={isSubmitting}>
@@ -505,7 +505,7 @@ function MeetingDetailDialog({
                         </div>
                       ) : (
                         <div className="flex gap-2">
-                          <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-slate-500" onClick={cancelEdit}>Discard</Button>
+                          <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-text-secondary" onClick={cancelEdit}>Discard</Button>
                           <Button size="sm" className="flex-1 h-8 rounded-lg text-xs font-bold bg-[var(--lb-navy)] text-white hover:opacity-90" onClick={() => setConfirmingField('notes')}>
                             <Save className="h-3 w-3 mr-1" /> Save
                           </Button>
@@ -513,9 +513,9 @@ function MeetingDetailDialog({
                       )}
                     </>
                   ) : (
-                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4">
-                      <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
-                        {notes || <span className="text-slate-400 italic">No notes added yet. Click the pencil to add.</span>}
+                    <div className="bg-muted rounded-xl p-4">
+                      <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
+                        {notes || <span className="text-text-tertiary ">No notes added yet. Click the pencil to add.</span>}
                       </p>
                     </div>
                   )}
@@ -523,15 +523,15 @@ function MeetingDetailDialog({
               </div>
 
               {/* Outcome — inline editable */}
-              <div className="border border-[var(--crm-border)] rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-sm">
-                <div className="px-5 py-3.5 border-b border-[var(--crm-border)] flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-slate-500" /> Outcome
+              <div className="border border-border rounded-2xl overflow-hidden bg-card shadow-sm">
+                <div className="px-5 py-3.5 border-b border-border flex items-center justify-between gap-2">
+                  <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                    <CheckCircle2 className="h-4 w-4 text-text-secondary" /> Outcome
                   </h4>
                   {editingField !== 'outcome' && (
                     <Button variant="ghost" size="icon"
                       onClick={() => startEdit('outcome')}
-                      className="h-6 w-6 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all shrink-0 p-0"
+                      className="h-6 w-6 rounded-md flex items-center justify-center text-text-tertiary hover:text-foreground hover:bg-muted transition-all shrink-0 p-0"
                       title="Edit outcome"
                     >
                       <Edit className="h-3 w-3" />
@@ -543,8 +543,8 @@ function MeetingDetailDialog({
                     <>
                       <Textarea value={draftOutcome} onChange={e => setDraftOutcome(e.target.value)} placeholder="Add meeting outcome..." className="min-h-[80px] text-sm rounded-xl" />
                       {confirmingField === 'outcome' ? (
-                        <div className="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 space-y-2">
-                          <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">Save this outcome?</p>
+                        <div className="rounded-xl bg-warning-bg border border-warning-border p-3 space-y-2">
+                          <p className="text-xs font-semibold text-warning ">Save this outcome?</p>
                           <div className="flex gap-2">
                             <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold" onClick={cancelEdit} disabled={isSubmitting}>Cancel</Button>
                             <Button size="sm" className="flex-1 h-8 rounded-lg text-xs font-bold bg-[var(--lb-navy)] text-white hover:opacity-90" onClick={() => handleFieldSave('outcome')} disabled={isSubmitting}>
@@ -554,7 +554,7 @@ function MeetingDetailDialog({
                         </div>
                       ) : (
                         <div className="flex gap-2">
-                          <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-slate-500" onClick={cancelEdit}>Discard</Button>
+                          <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-text-secondary" onClick={cancelEdit}>Discard</Button>
                           <Button size="sm" className="flex-1 h-8 rounded-lg text-xs font-bold bg-[var(--lb-navy)] text-white hover:opacity-90" onClick={() => setConfirmingField('outcome')}>
                             <Save className="h-3 w-3 mr-1" /> Save
                           </Button>
@@ -562,9 +562,9 @@ function MeetingDetailDialog({
                       )}
                     </>
                   ) : (
-                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4">
-                      <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">
-                        {outcome || <span className="text-slate-400 italic">No outcome recorded yet. Click the pencil to add.</span>}
+                    <div className="bg-muted rounded-xl p-4">
+                      <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
+                        {outcome || <span className="text-text-tertiary ">No outcome recorded yet. Click the pencil to add.</span>}
                       </p>
                     </div>
                   )}
@@ -575,32 +575,32 @@ function MeetingDetailDialog({
 
             {/* Right Column: Schedule & Actions */}
             <div className="lg:col-span-5 lg:h-full lg:min-h-0">
-              <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-[20px] p-4 flex flex-col lg:h-full">
+              <div className="bg-muted border border-border rounded-[20px] p-4 flex flex-col lg:h-full">
 
                 <div className="flex items-center gap-3 mb-4 shrink-0">
-                  <div className="h-9 w-9 rounded-xl bg-white dark:bg-slate-900 border flex items-center justify-center text-slate-600 dark:text-slate-400 shrink-0 shadow-sm">
+                  <div className="h-9 w-9 rounded-xl bg-card border flex items-center justify-center text-text-secondary shrink-0 shadow-sm">
                     <CalendarDays className="h-4 w-4" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-[14px] font-bold tracking-tight text-slate-900 dark:text-white">Schedule</h3>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">When and how this meeting happens.</p>
+                    <h3 className="text-[14px] font-bold tracking-tight text-foreground ">Schedule</h3>
+                    <p className="text-[11px] text-text-secondary ">When and how this meeting happens.</p>
                   </div>
                   {/* No global Edit button — fields are individually editable */}
                 </div>
 
                 <div className="space-y-2.5 flex-1 min-h-0 overflow-hidden">
                   {/* Assigned Host — inline editable */}
-                  <div className="bg-white dark:bg-slate-900 border border-[var(--crm-border)] rounded-2xl px-3.5 py-2.5 shadow-sm space-y-2">
+                  <div className="bg-card border border-border rounded-2xl px-3.5 py-2.5 shadow-sm space-y-2">
                     {editingField === 'host' ? (
                       <>
                         <Select value={draftAssignedTo?.email || ''} onValueChange={(v) => {
                           const m = team.find(t => t.email === v)
                           if (m) setDraftAssignedTo(m)
                         }}>
-                          <SelectTrigger className="h-10 rounded-xl border-[var(--crm-border)] bg-white dark:bg-slate-900">
+                          <SelectTrigger className="h-10 rounded-xl border-border bg-card ">
                             <SelectValue placeholder="Select Host" />
                           </SelectTrigger>
-                          <SelectContent className="rounded-xl border-[var(--crm-border)] z-[200]" position="popper">
+                          <SelectContent className="rounded-xl border-border z-[200]" position="popper">
                             {team.filter(m => !m.status || m.status.toLowerCase() !== 'invited').map(m => (
                               <SelectItem key={m.id} value={m.email} className="rounded-lg py-2">
                                 <div className="flex items-center gap-3">
@@ -608,8 +608,8 @@ function MeetingDetailDialog({
                                     {initials(m.name)}
                                   </div>
                                   <div className="text-left">
-                                    <p className="text-sm font-bold text-slate-900 dark:text-white">{m.name || m.email}</p>
-                                    <p className="text-xs text-slate-500">{m.role}</p>
+                                    <p className="text-sm font-bold text-foreground ">{m.name || m.email}</p>
+                                    <p className="text-xs text-text-secondary">{m.role}</p>
                                   </div>
                                 </div>
                               </SelectItem>
@@ -617,8 +617,8 @@ function MeetingDetailDialog({
                           </SelectContent>
                         </Select>
                         {confirmingField === 'host' ? (
-                          <div className="rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 space-y-2">
-                            <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                          <div className="rounded-xl bg-warning-bg border border-warning-border p-3 space-y-2">
+                            <p className="text-xs font-semibold text-warning ">
                               Change host to <span className="font-bold">{draftAssignedTo?.name ?? 'Unassigned'}</span>?
                             </p>
                             <div className="flex gap-2">
@@ -630,7 +630,7 @@ function MeetingDetailDialog({
                           </div>
                         ) : (
                           <div className="flex gap-2">
-                            <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-slate-500" onClick={cancelEdit}>Discard</Button>
+                            <Button size="sm" variant="ghost" className="flex-1 h-8 rounded-lg text-xs font-bold text-text-secondary" onClick={cancelEdit}>Discard</Button>
                             <Button size="sm" className="flex-1 h-8 rounded-lg text-xs font-bold bg-[var(--lb-navy)] text-white hover:opacity-90" onClick={() => setConfirmingField('host')}>
                               <Save className="h-3 w-3 mr-1" /> Save
                             </Button>
@@ -643,16 +643,16 @@ function MeetingDetailDialog({
                           {assignedTo ? initials(assignedTo.name) : '?'}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                          <p className="text-sm font-bold text-foreground truncate">
                             {assignedTo && assignedTo.id !== 0 ? assignedTo.name : 'Unassigned'}
                           </p>
-                          <p className="text-[11px] text-slate-500 truncate">
+                          <p className="text-[11px] text-text-secondary truncate">
                             {assignedTo && assignedTo.id !== 0 ? assignedTo.role : 'Waiting for host'}
                           </p>
                         </div>
                         <Button variant="ghost" size="icon"
                           onClick={() => startEdit('host')}
-                          className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/10 transition-all shrink-0 p-0"
+                          className="h-7 w-7 rounded-lg flex items-center justify-center text-text-tertiary hover:text-primary hover:bg-brand-hover transition-all shrink-0 p-0"
                           title="Change host"
                         >
                           <Edit className="h-3.5 w-3.5" />
@@ -661,23 +661,23 @@ function MeetingDetailDialog({
                     )}
                   </div>
                   {/* Schedule Card */}
-                  <div className="bg-white dark:bg-slate-900 border border-[var(--crm-border)] rounded-2xl shadow-sm divide-y divide-[var(--crm-border)]">
+                  <div className="bg-card border border-border rounded-2xl shadow-sm divide-y divide-[var(--crm-border)]">
                     <div className="flex items-center justify-between px-3.5 py-2.5">
-                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-slate-400">Date</span>
-                      <span className="text-[13px] font-bold text-slate-900 dark:text-white">{meeting.date}</span>
+                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-text-tertiary">Date</span>
+                      <span className="text-[13px] font-bold text-foreground ">{meeting.date}</span>
                     </div>
                     <div className="flex items-center justify-between px-3.5 py-2.5">
-                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-slate-400">Time</span>
-                      <span className="text-[13px] font-bold text-slate-900 dark:text-white">{meeting.time}</span>
+                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-text-tertiary">Time</span>
+                      <span className="text-[13px] font-bold text-foreground ">{meeting.time}</span>
                     </div>
                     <div className="flex items-center justify-between px-3.5 py-2.5">
-                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-slate-400">Duration</span>
-                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">{meeting.duration}</span>
+                      <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-text-tertiary">Duration</span>
+                      <span className="text-[11px] font-bold text-primary bg-brand-soft px-2.5 py-0.5 rounded-full">{meeting.duration}</span>
                     </div>
                     {meeting.eventType && (
                       <div className="flex items-center justify-between px-3.5 py-2.5">
-                        <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-slate-400">Format</span>
-                        <span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-900 dark:text-white">
+                        <span className="text-[10px] uppercase tracking-[0.08em] font-bold text-text-tertiary">Format</span>
+                        <span className="flex items-center gap-1.5 text-[13px] font-bold text-foreground ">
                           {meeting.eventType.type === 'group' ? <Users className="h-3.5 w-3.5 text-primary" /> : <User className="h-3.5 w-3.5 text-primary" />}
                           {meeting.eventType.type === 'group' ? 'Group Event' : '1-on-1'}
                         </span>
@@ -688,16 +688,16 @@ function MeetingDetailDialog({
                 </div>
 
                 {/* Actions Bottom Area — pinned to rail bottom */}
-                <div className="shrink-0 mt-auto pt-4 border-t border-primary/10">
+                <div className="shrink-0 mt-auto pt-4 border-t border-brand-soft">
                   {isRescheduling ? (
-                    <div className="space-y-4 bg-white dark:bg-slate-900 border border-[var(--crm-border)] rounded-2xl p-5 shadow-sm">
-                      <h4 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                    <div className="space-y-4 bg-card border border-border rounded-2xl p-5 shadow-sm">
+                      <h4 className="text-sm font-bold tracking-tight text-foreground flex items-center gap-2">
                         <CalendarRange className="h-4 w-4 text-primary" /> Reschedule Meeting
                       </h4>
                       <div className="space-y-3">
                         <Popover modal={true} open={popoverOpen} onOpenChange={setPopoverOpen}>
                           <PopoverTrigger asChild>
-                            <Button variant="outline" className="w-full justify-start h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-sm font-medium">
+                            <Button variant="outline" className="w-full justify-start h-11 rounded-xl bg-muted border-border text-sm font-medium">
                               <CalendarDays className="h-4 w-4 mr-2 text-primary" />
                               {newDate ? format(newDate, 'PPP') : 'Select Date'}
                             </Button>
@@ -716,18 +716,18 @@ function MeetingDetailDialog({
                       </div>
                       <div className="flex gap-2 pt-2">
                         <Button variant="ghost" className="flex-1 h-11 rounded-xl font-bold" onClick={() => { resetReschedule(); setIsRescheduling(false) }} disabled={isSubmitting}>Cancel</Button>
-                        <Button className="flex-1 h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-600/20 cursor-pointer" onClick={handleRescheduleSubmit} disabled={isSubmitting || !newDate || !newTime}>
+                        <Button className="flex-1 h-11 rounded-xl bg-info hover:bg-info text-white font-bold shadow-md cursor-pointer" onClick={handleRescheduleSubmit} disabled={isSubmitting || !newDate || !newTime}>
                           {isSubmitting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Saving...</> : 'Confirm'}
                         </Button>
                       </div>
                     </div>
                   ) : isDeleting ? (
-                    <div className="space-y-4 bg-red-50/70 dark:bg-red-900/10 border border-red-200/60 dark:border-red-900/50 rounded-2xl p-5">
-                      <h4 className="text-sm font-bold text-red-800 dark:text-red-200">Cancel Appointment?</h4>
-                      <p className="text-xs text-red-600/80 dark:text-red-300/80">This action cannot be undone.</p>
+                    <div className="space-y-4 bg-destructive-bg border border-destructive-border rounded-2xl p-5">
+                      <h4 className="text-sm font-bold text-destructive ">Cancel Appointment?</h4>
+                      <p className="text-xs text-destructive ">This action cannot be undone.</p>
                       <div className="flex gap-2 pt-2">
-                        <Button variant="ghost" className="flex-1 h-11 rounded-xl font-bold text-red-600 hover:bg-red-100" onClick={() => setIsDeleting(false)} disabled={isSubmitting}>Keep It</Button>
-                        <Button variant="destructive" className="flex-1 h-11 rounded-xl font-bold shadow-md bg-red-600 hover:bg-red-700 text-white cursor-pointer" onClick={handleConfirmDelete} disabled={isSubmitting}>
+                        <Button variant="ghost" className="flex-1 h-11 rounded-xl font-bold text-destructive hover:bg-destructive-bg" onClick={() => setIsDeleting(false)} disabled={isSubmitting}>Keep It</Button>
+                        <Button variant="danger" className="flex-1 h-11 rounded-xl font-bold shadow-md text-white cursor-pointer" onClick={handleConfirmDelete} disabled={isSubmitting}>
                           {isSubmitting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Cancelling...</> : 'Yes, Cancel'}
                         </Button>
                       </div>
@@ -735,17 +735,17 @@ function MeetingDetailDialog({
                   ) : (
                     <div className="space-y-3">
                       {isMeetingPast && (
-                        <p className="text-[11px] font-medium text-slate-400 text-center pb-1">This meeting has already happened and can no longer be changed.</p>
+                        <p className="text-[11px] font-medium text-text-tertiary text-center pb-1">This meeting has already happened and can no longer be changed.</p>
                       )}
-                      <Button className="w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all cursor-pointer" onClick={() => setIsRescheduling(true)} disabled={isMeetingPast || (meeting.attendees?.length ?? 0) > 0}>
+                      <Button className="w-full h-11 rounded-xl bg-info hover:bg-info text-white font-bold text-sm shadow-md transition-all cursor-pointer" onClick={() => setIsRescheduling(true)} disabled={isMeetingPast || (meeting.attendees?.length ?? 0) > 0}>
                         <CalendarRange className="h-4 w-4 mr-2" /> Reschedule Meeting
                       </Button>
                       <div className="flex items-center gap-3 px-1">
                         <span className="h-px flex-1 bg-[var(--crm-border)]" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">or</span>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-text-tertiary">or</span>
                         <span className="h-px flex-1 bg-[var(--crm-border)]" />
                       </div>
-                      <Button variant="outline" className="w-full h-11 rounded-xl font-bold text-sm text-red-600 dark:text-red-400 border-red-200/70 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/15 hover:text-red-700 bg-white dark:bg-slate-900 cursor-pointer" onClick={handleDeleteClick} disabled={isMeetingPast || (meeting.attendees?.length ?? 0) > 0}>
+                      <Button variant="outline" className="w-full h-11 rounded-xl font-bold text-sm text-destructive border-destructive-border hover:bg-destructive-bg hover:text-destructive bg-card cursor-pointer" onClick={handleDeleteClick} disabled={isMeetingPast || (meeting.attendees?.length ?? 0) > 0}>
                         Cancel Meeting
                       </Button>
                     </div>
@@ -766,21 +766,21 @@ function MeetingDetailDialog({
 
 const getMeetingAccent = (meeting: Meeting, index: number = 0) => {
   const predefinedAccents = [
-    { color: '#8B5CF6', bgLight: 'bg-purple-50/80 dark:bg-purple-950/30', textLight: 'text-purple-700 dark:text-purple-300', borderLight: 'border-purple-200/60 dark:border-purple-900/40', avatarBg: '#8B5CF6' },
-    { color: '#0D9488', bgLight: 'bg-teal-50/80 dark:bg-teal-950/30', textLight: 'text-teal-700 dark:text-teal-300', borderLight: 'border-teal-200/60 dark:border-teal-900/40', avatarBg: '#0D9488' },
-    { color: '#2563EB', bgLight: 'bg-blue-50/80 dark:bg-blue-950/30', textLight: 'text-blue-700 dark:text-blue-300', borderLight: 'border-blue-200/60 dark:border-blue-900/40', avatarBg: '#2563EB' },
-    { color: '#EA580C', bgLight: 'bg-orange-50/80 dark:bg-orange-950/30', textLight: 'text-orange-700 dark:text-orange-300', borderLight: 'border-orange-200/60 dark:border-orange-900/40', avatarBg: '#EA580C' },
-    { color: '#6366F1', bgLight: 'bg-indigo-50/80 dark:bg-indigo-950/30', textLight: 'text-indigo-700 dark:text-indigo-300', borderLight: 'border-indigo-200/60 dark:border-indigo-900/40', avatarBg: '#6366F1' },
-    { color: '#059669', bgLight: 'bg-emerald-50/80 dark:bg-emerald-950/30', textLight: 'text-emerald-700 dark:text-emerald-300', borderLight: 'border-emerald-200/60 dark:border-emerald-900/40', avatarBg: '#059669' },
+    { color: '#8B5CF6', bgLight: 'bg-purple-bg ', textLight: 'text-purple ', borderLight: 'border-purple ', avatarBg: '#8B5CF6' },
+    { color: '#0D9488', bgLight: 'bg-cyan-bg ', textLight: 'text-cyan ', borderLight: 'border-cyan ', avatarBg: '#0D9488' },
+    { color: '#2563EB', bgLight: 'bg-info-bg ', textLight: 'text-info ', borderLight: 'border-info-border ', avatarBg: '#2563EB' },
+    { color: '#EA580C', bgLight: 'bg-warning-bg ', textLight: 'text-warning ', borderLight: 'border-warning-border ', avatarBg: '#EA580C' },
+    { color: '#6366F1', bgLight: 'bg-brand-soft ', textLight: 'text-brand ', borderLight: 'border-brand-soft ', avatarBg: '#6366F1' },
+    { color: '#059669', bgLight: 'bg-success-bg ', textLight: 'text-success ', borderLight: 'border-success-border ', avatarBg: '#059669' },
   ];
 
   const customColor = meeting.eventType?.color;
   if (customColor && !isBlackOrDark(customColor)) {
     return {
       color: customColor,
-      bgLight: 'bg-blue-50/60 dark:bg-blue-950/30',
-      textLight: 'text-blue-700 dark:text-blue-300',
-      borderLight: 'border-blue-200/60 dark:border-blue-900/40',
+      bgLight: 'bg-info-bg ',
+      textLight: 'text-info ',
+      borderLight: 'border-info-border ',
       avatarBg: customColor,
     };
   }
@@ -795,7 +795,7 @@ const getPlatformBadge = (meeting: Meeting) => {
 
   if (link.includes('zoom.us') || (type === 'video' && link.toLowerCase().includes('zoom'))) {
     return (
-      <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 text-[11px] font-extrabold uppercase tracking-wide">
+      <div className="flex items-center gap-1.5 text-info text-[11px] font-extrabold uppercase tracking-wide">
         <svg className="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24">
           <path d="M4.5 7.5A2.5 2.5 0 0 1 7 5h7a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 16.5v-9zm12.94 2.35 3.56-2.37A1 1 0 0 1 22.5 8.3v7.4a1 1 0 0 1-1.5.83l-3.56-2.38v-4.3z" />
         </svg>
@@ -806,7 +806,7 @@ const getPlatformBadge = (meeting: Meeting) => {
 
   if (link.includes('meet.google.com') || link.includes('google.com') || (type === 'video' && !link)) {
     return (
-      <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[11px] font-extrabold uppercase tracking-wide">
+      <div className="flex items-center gap-1.5 text-success text-[11px] font-extrabold uppercase tracking-wide">
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24">
           <path d="M12 7v10l8.5 5V2L12 7z" fill="#00832d" />
           <path d="M0 5.5v13C0 20 1.5 21.5 3 21.5h9V2.5H3C1.5 2.5 0 4 0 5.5z" fill="#0066da" />
@@ -820,7 +820,7 @@ const getPlatformBadge = (meeting: Meeting) => {
 
   if (type === 'phone') {
     return (
-      <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-[11px] font-extrabold uppercase tracking-wide">
+      <div className="flex items-center gap-1.5 text-text-secondary text-[11px] font-extrabold uppercase tracking-wide">
         <Phone className="h-3.5 w-3.5 shrink-0" />
         <span>PHONE CALL</span>
       </div>
@@ -829,7 +829,7 @@ const getPlatformBadge = (meeting: Meeting) => {
 
   if (type === 'in-person') {
     return (
-      <div className="flex items-center gap-1.5 text-purple-600 dark:text-purple-400 text-[11px] font-extrabold uppercase tracking-wide">
+      <div className="flex items-center gap-1.5 text-purple text-[11px] font-extrabold uppercase tracking-wide">
         <MapPin className="h-3.5 w-3.5 shrink-0" />
         <span>IN PERSON</span>
       </div>
@@ -837,7 +837,7 @@ const getPlatformBadge = (meeting: Meeting) => {
   }
 
   return (
-    <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 text-[11px] font-extrabold uppercase tracking-wide">
+    <div className="flex items-center gap-1.5 text-info text-[11px] font-extrabold uppercase tracking-wide">
       <Video className="h-3.5 w-3.5 shrink-0" />
       <span>VIDEO CALL</span>
     </div>
@@ -848,38 +848,38 @@ const getStatusPill = (status: string) => {
   switch (status?.toLowerCase()) {
     case 'confirmed':
       return (
-        <span className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-900/50 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-success-bg text-success border border-success-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
           Confirmed
         </span>
       );
     case 'pending':
       return (
-        <span className="bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/70 dark:border-amber-900/50 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-warning-bg text-warning border border-warning-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
           Pending
         </span>
       );
     case 'completed':
       return (
-        <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-muted text-foreground border border-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
           Completed
         </span>
       );
     case 'rescheduled':
       return (
-        <span className="bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/70 dark:border-blue-900/50 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-info-bg text-info border border-info-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
           Rescheduled
         </span>
       );
     case 'cancelled':
     case 'declined':
       return (
-        <span className="bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/70 dark:border-rose-900/50 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
+        <span className="bg-destructive-bg text-destructive border border-destructive-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap">
           Cancelled
         </span>
       );
     default:
       return (
-        <span className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap capitalize">
+        <span className="bg-muted text-text-secondary border border-border font-bold text-xs px-3.5 py-1 rounded-full whitespace-nowrap capitalize">
           {status || 'Confirmed'}
         </span>
       );
@@ -900,7 +900,7 @@ const getCategoryTag = (meeting: Meeting) => {
   else if (meeting.eventType?.title) tag = meeting.eventType.title.toUpperCase().slice(0, 12);
 
   return (
-    <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0">
+    <span className="bg-muted text-foreground border border-border text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase tracking-wider shrink-0">
       {tag}
     </span>
   );
@@ -959,7 +959,7 @@ function MeetingCard({
   return (
     <div
       onClick={() => onSelect(meeting)}
-      className="group relative flex flex-col md:flex-row md:items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#10182D] hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-200 cursor-pointer overflow-hidden gap-2.5 sm:gap-4 shadow-2xs"
+      className="group relative flex flex-col md:flex-row md:items-center justify-between p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-border hover:shadow-md transition-all duration-200 cursor-pointer overflow-hidden gap-2.5 sm:gap-4 shadow-2xs"
     >
       {/* Left accent bar */}
       <div
@@ -971,7 +971,7 @@ function MeetingCard({
       <div className="flex items-start gap-2.5 sm:gap-3.5 flex-1 min-w-0 pl-1.5 sm:pl-2">
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <h4 className="font-bold text-[13px] sm:text-[15px] text-slate-900 dark:text-white truncate">
+            <h4 className="font-bold text-[13px] sm:text-[15px] text-foreground truncate">
               {meeting.title}
             </h4>
             {getCategoryTag(meeting)}
@@ -984,7 +984,7 @@ function MeetingCard({
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 font-medium flex-wrap">
+          <div className="flex items-center gap-2.5 text-xs text-text-secondary font-medium flex-wrap">
             {meeting.lead?.email && (
               <span className="truncate max-w-[200px] sm:max-w-[260px]">
                 {meeting.lead.email}
@@ -992,7 +992,7 @@ function MeetingCard({
             )}
             {meeting.lead?.phone && (
               <span className="flex items-center gap-1 shrink-0">
-                <Phone className="h-3 w-3 text-slate-400" />
+                <Phone className="h-3 w-3 text-text-tertiary" />
                 {meeting.lead.phone}
               </span>
             )}
@@ -1033,7 +1033,7 @@ function MeetingCard({
                   disabled={isUpdatingHost}
                 >
                   <SelectTrigger
-                    className="h-6 py-0 px-2 sm:h-6.5 sm:px-2.5 rounded-md focus:ring-0 shadow-2xs text-[9px] sm:text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 sm:gap-1.5 w-auto hover:brightness-105 transition-all outline-none"
+                    className="h-6 py-0 px-2 sm:h-6.5 sm:px-2.5 rounded-md  shadow-2xs text-[9px] sm:text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 sm:gap-1.5 w-auto hover:brightness-105 transition-all outline-none"
                     style={{
                       backgroundColor: meeting.agent ? (isDark ? hostColor.bgDark : hostColor.bg) : (isDark ? '#334155' : '#e2e8f0'),
                       color: meeting.agent ? '#ffffff' : (isDark ? '#cbd5e1' : '#475569'),
@@ -1049,7 +1049,7 @@ function MeetingCard({
                       Host: {meeting.agent?.name || 'Unassigned'}
                     </span>
                   </SelectTrigger>
-                  <SelectContent className="rounded-xl border-slate-200 dark:border-slate-800 z-[200]" position="popper">
+                  <SelectContent className="rounded-xl border-border z-[200]" position="popper">
                     {team
                       .filter((m) => !m.status || m.status.toLowerCase() !== 'invited')
                       .map((m) => (
@@ -1061,7 +1061,7 @@ function MeetingCard({
                             >
                               {initials(m.name)}
                             </div>
-                            <span className="text-xs font-bold text-slate-900 dark:text-white">
+                            <span className="text-xs font-bold text-foreground ">
                               {m.name || m.email}
                             </span>
                           </div>
@@ -1076,7 +1076,7 @@ function MeetingCard({
       </div>
 
       {/* Right Group: Status + Actions */}
-      <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-4 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800/80">
+      <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-4 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-border ">
 
         {/* Status Pill */}
         <div className="shrink-0">
@@ -1089,7 +1089,7 @@ function MeetingCard({
           {meeting.lead?.phone ? (
             <a
               href={toTelHref(meeting.lead.phone)}
-              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95"
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-border bg-card text-info hover:bg-info-bg flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95"
               title={`Call ${meeting.lead.name}`}
             >
               <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1102,7 +1102,7 @@ function MeetingCard({
               href={`https://wa.me/${toWhatsAppPhone(meeting.lead.phone)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95"
+              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-border bg-card text-success hover:bg-success-bg flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95"
               title={`WhatsApp ${meeting.lead.name}`}
             >
               <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current" viewBox="0 0 24 24">
@@ -1114,7 +1114,7 @@ function MeetingCard({
           {/* Calendar / Detail View Action */}
           <Button variant="outline" size="icon"
             onClick={() => onSelect(meeting)}
-            className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95 p-0"
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg sm:rounded-xl border border-border bg-card text-info hover:bg-info-bg flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95 p-0"
             title="View Details & Reschedule"
           >
             <CalendarIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1124,7 +1124,7 @@ function MeetingCard({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon"
-                className="h-9 w-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95 p-0"
+                className="h-9 w-9 rounded-xl border border-border bg-card hover:bg-muted text-text-secondary hover:text-foreground flex items-center justify-center transition-colors shadow-2xs cursor-pointer active:scale-95 p-0"
                 title="More Actions"
               >
                 <MoreHorizontal className="h-4 w-4" />
@@ -1132,21 +1132,21 @@ function MeetingCard({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48 z-[200]">
               <DropdownMenuItem onClick={() => onSelect(meeting)} className="cursor-pointer">
-                <FileText className="h-4 w-4 mr-2 text-slate-500" /> View Details
+                <FileText className="h-4 w-4 mr-2 text-text-secondary" /> View Details
               </DropdownMenuItem>
               {meeting.meetingLink && (
                 <DropdownMenuItem onClick={() => window.open(meeting.meetingLink, '_blank')} className="cursor-pointer">
-                  <Video className="h-4 w-4 mr-2 text-blue-500" /> Join Meeting
+                  <Video className="h-4 w-4 mr-2 text-info" /> Join Meeting
                 </DropdownMenuItem>
               )}
               {meeting.lead?.phone && (
                 <DropdownMenuItem onClick={() => window.open(toTelHref(meeting.lead.phone))} className="cursor-pointer">
-                  <Phone className="h-4 w-4 mr-2 text-emerald-500" /> Call Lead
+                  <Phone className="h-4 w-4 mr-2 text-success" /> Call Lead
                 </DropdownMenuItem>
               )}
               {meeting.lead?.email && (
                 <DropdownMenuItem onClick={() => window.open(`mailto:${meeting.lead.email}`)} className="cursor-pointer">
-                  <Mail className="h-4 w-4 mr-2 text-indigo-500" /> Send Email
+                  <Mail className="h-4 w-4 mr-2 text-brand" /> Send Email
                 </DropdownMenuItem>
               )}
             </DropdownMenuContent>
@@ -1639,12 +1639,12 @@ export default function MeetingsPage() {
           {activeTab !== 'event-types' && (
             <div className="flex items-center gap-2 pt-1 pl-1 pb-3 sm:pb-4">
               <div className="relative w-full sm:w-[320px] md:w-[400px]">
-                <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-3 h-4 w-4 text-text-tertiary" />
                 <input
                   placeholder="Search by name, phone..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 h-10 text-[14px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 outline-none transition-all shadow-sm"
+                  className="w-full pl-10 pr-4 h-10 text-[14px] bg-card border border-border rounded-full focus:border-brand  text-foreground placeholder:text-text-tertiary outline-none transition-all shadow-sm"
                 />
               </div>
             </div>
@@ -1652,17 +1652,17 @@ export default function MeetingsPage() {
 
           {/* KPI Row — meeting-specific, so hidden on the Event types tab */}
           {activeTab === 'upcoming' && (
-            <div className="flex overflow-x-auto gap-2 sm:gap-3 shrink-0 pb-3 border-b border-slate-200 dark:border-slate-800 custom-scrollbar mb-2 px-1">
+            <div className="flex overflow-x-auto gap-2 sm:gap-3 shrink-0 pb-3 border-b border-border custom-scrollbar mb-2 px-1">
               {[
-                { label: 'Upcoming', value: totalUpcoming, color: 'text-[#FE4548]' },
-                { label: 'Confirmed', value: totalConfirmed, color: 'text-emerald-600 dark:text-emerald-400' },
-                { label: 'Completed', value: totalCompleted, color: 'text-blue-600 dark:text-blue-400' },
-                { label: 'Total', value: totalUpcoming + totalHistory, color: 'text-purple-600 dark:text-purple-400' },
+                { label: 'Upcoming', value: totalUpcoming, color: 'text-brand' },
+                { label: 'Confirmed', value: totalConfirmed, color: 'text-success ' },
+                { label: 'Completed', value: totalCompleted, color: 'text-info ' },
+                { label: 'Total', value: totalUpcoming + totalHistory, color: 'text-purple ' },
               ].map(({ label, value, color }) => (
-                <div key={label} className="flex items-center justify-between sm:justify-start sm:gap-3 px-3.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xs min-w-[110px]">
-                  <span className="font-semibold text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">{label}</span>
+                <div key={label} className="flex items-center justify-between sm:justify-start sm:gap-3 px-3.5 py-1.5 bg-card border border-border rounded-lg shadow-xs min-w-[110px]">
+                  <span className="font-semibold text-[11px] text-text-secondary uppercase tracking-wider">{label}</span>
                   <span className={cn("font-bold font-heading text-sm tabular-nums", color)}>
-                    {isLoading ? <Skeleton className="h-4 w-6 bg-slate-200 dark:bg-slate-800 inline-block" /> : value}
+                    {isLoading ? <Skeleton className="h-4 w-6 bg-secondary inline-block" /> : value}
                   </span>
                 </div>
               ))}
@@ -1672,23 +1672,23 @@ export default function MeetingsPage() {
 
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative font-sans">
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)} className="flex-1 flex flex-col min-h-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 dark:border-slate-800 shrink-0 bg-transparent">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border shrink-0 bg-transparent">
               <div className="overflow-x-auto custom-scrollbar">
-                <TabsList className="h-11 bg-transparent p-0 gap-2 sm:gap-4 w-max px-1">
-                  <TabsTrigger value="upcoming" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-[#FE4548] data-[state=active]:text-[#FE4548] data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
+                <TabsList className="h-11 bg-transparent gap-2 sm:gap-4 w-max px-1">
+                  <TabsTrigger value="upcoming" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-brand data-[state=active]:text-brand data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
                     <span className="hidden sm:inline">Upcoming Meetings</span>
                     <span className="sm:hidden">Upcoming</span>
                     {totalUpcoming > 0 && (
-                      <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px] bg-[#FE4548] text-white border-transparent rounded-full font-semibold">
+                      <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px] bg-brand text-white border-transparent rounded-full font-semibold">
                         {totalUpcoming}
                       </Badge>
                     )}
                   </TabsTrigger>
-                  <TabsTrigger value="history" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-[#FE4548] data-[state=active]:text-[#FE4548] data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
+                  <TabsTrigger value="history" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-brand data-[state=active]:text-brand data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
                     <span className="hidden sm:inline">Past Meetings</span>
                     <span className="sm:hidden">Past</span>
                   </TabsTrigger>
-                  <TabsTrigger value="event-types" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-[#FE4548] data-[state=active]:text-[#FE4548] data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
+                  <TabsTrigger value="event-types" className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-brand data-[state=active]:text-brand data-[state=active]:shadow-none data-[state=active]:bg-transparent px-2 text-xs sm:text-sm font-semibold font-heading whitespace-nowrap">
                     Booking Links
                   </TabsTrigger>
                 </TabsList>
@@ -1696,10 +1696,10 @@ export default function MeetingsPage() {
               {activeTab !== 'event-types' && (
                 <div className="py-2 flex items-center gap-2 overflow-x-auto custom-scrollbar px-1 pb-2 sm:pb-2">
                   <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="h-8 w-[110px] sm:w-[140px] border-slate-200 bg-white text-slate-800 font-medium text-xs rounded-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-xs">
+                    <SelectTrigger className="h-8 w-[110px] sm:w-[140px] border-border bg-card text-foreground font-medium text-xs rounded-lg hover:bg-muted shadow-xs">
                       <SelectValue placeholder="Filter" />
                     </SelectTrigger>
-                    <SelectContent className="rounded-xl border-slate-200 dark:border-slate-800">
+                    <SelectContent className="rounded-xl border-border ">
                       <SelectItem value="all">All Statuses</SelectItem>
                       <SelectItem value="confirmed">Confirmed</SelectItem>
                       <SelectItem value="pending">Pending</SelectItem>
@@ -1711,10 +1711,10 @@ export default function MeetingsPage() {
                   {activeTab === 'history' && (
                     <>
                       <Select value={historyMonthFilter} onValueChange={setHistoryMonthFilter}>
-                        <SelectTrigger className="h-8 w-[110px] sm:w-[150px] border-slate-300 bg-white text-slate-800 font-extrabold text-[12px] rounded-[6px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm">
+                        <SelectTrigger className="h-8 w-[110px] sm:w-[150px] border-border bg-card text-foreground font-extrabold text-[12px] rounded-[6px] hover:bg-muted shadow-sm">
                           <SelectValue placeholder="Month" />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl border-slate-200 dark:border-slate-800">
+                        <SelectContent className="rounded-xl border-border ">
                           <SelectItem value="all">All Months</SelectItem>
                           {historyMonthOptions.map(key => (
                             <SelectItem key={key} value={key}>{format(new Date(`${key}-01T00:00:00`), 'MMMM yyyy')}</SelectItem>
@@ -1724,9 +1724,9 @@ export default function MeetingsPage() {
                       <Button variant="outline" size="sm"
                         onClick={exportHistoryCsv}
                         disabled={filteredHistory.length === 0}
-                        className="h-8 px-3 gap-1.5 flex items-center justify-center bg-white hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700/80 dark:text-slate-200 text-[12px] font-extrabold rounded-[6px] border border-slate-300 dark:border-slate-650 hover:scale-[1.02] active:scale-[0.98] disabled:scale-100 transition-all shadow-sm cursor-pointer disabled:cursor-not-allowed"
+                        className="h-8 px-3 gap-1.5 flex items-center justify-center bg-card hover:bg-muted disabled:opacity-40 disabled:hover:bg-card text-foreground text-[12px] font-extrabold rounded-[6px] border border-border hover:scale-[1.02] active:scale-[0.98] disabled:scale-100 transition-all shadow-sm cursor-pointer disabled:cursor-not-allowed"
                       >
-                        <Download className="h-3.5 w-3.5 text-slate-600 dark:text-slate-400" />
+                        <Download className="h-3.5 w-3.5 text-text-secondary " />
                         <span className="hidden sm:inline">Export</span>
                       </Button>
                     </>
@@ -1737,28 +1737,28 @@ export default function MeetingsPage() {
 
             {/* ── Upcoming Tab ── */}
             <TabsContent value="upcoming" className="flex-1 data-[state=active]:flex flex-col min-h-0 m-0 mt-0 overflow-hidden outline-none">
-              <div className="flex-1 overflow-auto px-2 py-3 sm:p-5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+              <div className="flex-1 overflow-auto px-2 py-3 sm:p-5 scrollbar-thin scrollbar-thumb-border">
                 {isLoading ? (
                   <div className="space-y-4">
                     <MeetingsSkeleton />
                   </div>
                 ) : filteredUpcoming.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-24 text-center">
-                    <div className="h-16 w-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-6 shadow-inner">
-                      <CalendarCheck className="h-8 w-8 text-slate-400" />
+                    <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-6 shadow-inner">
+                      <CalendarCheck className="h-8 w-8 text-text-tertiary" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">No upcoming meetings</h3>
-                    <p className="text-sm text-slate-500 mt-2 max-w-xs mx-auto">Meetings booked via your booking links will appear here</p>
+                    <h3 className="text-lg font-semibold text-foreground ">No upcoming meetings</h3>
+                    <p className="text-sm text-text-secondary mt-2 max-w-xs mx-auto">Meetings booked via your booking links will appear here</p>
                   </div>
                 ) : (
                   <div className="space-y-6">
                     {Object.entries(groupMeetingsByDate(filteredUpcoming)).map(([date, dayMeetings]) => (
                       <div key={date}>
                         <div className="flex items-center justify-between gap-3 mb-3.5 mt-2">
-                          <span className="bg-[#EBF3FF] dark:bg-blue-950/40 text-[#1877F2] dark:text-blue-400 font-bold px-3.5 py-1 rounded-full text-[11px] tracking-wider uppercase border border-blue-100 dark:border-blue-900/40 shadow-2xs">
+                          <span className="bg-info-bg text-info font-bold px-3.5 py-1 rounded-full text-[11px] tracking-wider uppercase border border-info-border shadow-2xs">
                             {formatDateHeader(date)}
                           </span>
-                          <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                          <span className="text-xs font-semibold text-text-tertiary ">
                             {dayMeetings.length} {dayMeetings.length === 1 ? 'meeting' : 'meetings'}
                           </span>
                         </div>
@@ -1782,11 +1782,11 @@ export default function MeetingsPage() {
                       {pagination.upcoming.hasMore && (
                         <>
                           <Loader2 className="h-6 w-6 text-primary animate-spin" />
-                          <p className="text-xs text-slate-500 font-medium">Loading more meetings...</p>
+                          <p className="text-xs text-text-secondary font-medium">Loading more meetings...</p>
                         </>
                       )}
                       {!pagination.upcoming.hasMore && totalUpcoming > 0 && (
-                        <p className="text-xs text-slate-400 font-medium bg-slate-50 dark:bg-slate-800/50 px-4 py-1.5 rounded-full">You've reached the end of the list</p>
+                        <p className="text-xs text-text-tertiary font-medium bg-muted px-4 py-1.5 rounded-full">You've reached the end of the list</p>
                       )}
                     </div>
                   </div>
@@ -1796,28 +1796,28 @@ export default function MeetingsPage() {
 
             {/* ── History Tab ── */}
             <TabsContent value="history" className="flex-1 data-[state=active]:flex flex-col min-h-0 m-0 mt-0 overflow-hidden outline-none">
-              <div className="flex-1 overflow-auto px-2 py-3 sm:p-5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
+              <div className="flex-1 overflow-auto px-2 py-3 sm:p-5 scrollbar-thin scrollbar-thumb-border">
                 {isLoading ? (
                   <div className="space-y-4">
                     <MeetingsSkeleton />
                   </div>
                 ) : filteredHistory.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-24 text-center">
-                    <div className="h-16 w-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-6 shadow-inner">
-                      <AlignLeft className="h-8 w-8 text-slate-400" />
+                    <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-6 shadow-inner">
+                      <AlignLeft className="h-8 w-8 text-text-tertiary" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">No meeting history</h3>
-                    <p className="text-sm text-slate-500 mt-2 max-w-xs mx-auto">Past meetings will appear here</p>
+                    <h3 className="text-lg font-semibold text-foreground ">No meeting history</h3>
+                    <p className="text-sm text-text-secondary mt-2 max-w-xs mx-auto">Past meetings will appear here</p>
                   </div>
                 ) : (
                   <div className="space-y-6">
                     {Object.entries(groupMeetingsByDate(filteredHistory, true)).map(([date, dayMeetings]) => (
                       <div key={date}>
                         <div className="flex items-center justify-between gap-3 mb-3.5 mt-2">
-                          <span className="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-bold px-3.5 py-1 rounded-full text-[11px] tracking-wider uppercase border border-slate-200/80 dark:border-slate-700/80 shadow-2xs">
+                          <span className="bg-muted text-text-tertiary font-bold px-3.5 py-1 rounded-full text-[11px] tracking-wider uppercase border border-border shadow-2xs">
                             {formatDateHeader(date)}
                           </span>
-                          <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                          <span className="text-xs font-semibold text-text-tertiary ">
                             {dayMeetings.length} {dayMeetings.length === 1 ? 'meeting' : 'meetings'}
                           </span>
                         </div>
@@ -1841,11 +1841,11 @@ export default function MeetingsPage() {
                       {pagination.history.hasMore && (
                         <>
                           <Loader2 className="h-6 w-6 text-primary animate-spin" />
-                          <p className="text-xs text-slate-500 font-medium">Loading history...</p>
+                          <p className="text-xs text-text-secondary font-medium">Loading history...</p>
                         </>
                       )}
                       {!pagination.history.hasMore && totalHistory > 0 && (
-                        <p className="text-xs text-slate-400 font-medium bg-slate-50 dark:bg-slate-800/50 px-4 py-1.5 rounded-full">You've reached the end of the list</p>
+                        <p className="text-xs text-text-tertiary font-medium bg-muted px-4 py-1.5 rounded-full">You've reached the end of the list</p>
                       )}
                     </div>
                   </div>

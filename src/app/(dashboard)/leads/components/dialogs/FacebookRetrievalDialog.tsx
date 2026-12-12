@@ -63,7 +63,7 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
       <Dialog open={showFacebookRetrieval} onOpenChange={setShowFacebookRetrieval}>
         <DialogContent className="max-w-[500px]">
           <DialogHeader>
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-900/30 text-primary dark:text-blue-400 mb-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-info-bg text-primary mb-4">
               <Facebook className="h-6 w-6" />
             </div>
             <DialogTitle className="text-xl font-bold">Sync Facebook Leads</DialogTitle>
@@ -74,20 +74,20 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
 
           <div className="space-y-6 py-4">
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">Select Form</Label>
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">Select Form</Label>
               <Select 
                 value={selectedForm || undefined} 
                 onValueChange={setSelectedForm}
               >
-                <SelectTrigger className="h-11 bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700">
+                <SelectTrigger className="h-11 bg-muted border-border ">
                   <SelectValue placeholder="Chose a lead form" />
                 </SelectTrigger>
-                <SelectContent position="popper" sideOffset={5} className="z-[100] max-h-[300px] bg-white dark:bg-slate-900">
+                <SelectContent position="popper" sideOffset={5} className="z-[100] max-h-[300px] bg-card ">
                   {facebookForms.map((form) => (
                     <SelectItem key={String(form.id)} value={String(form.id)} className="py-2">
                       <div className="flex flex-col">
                         <span className="font-medium">{form.name}</span>
-                        <span className="text-[10px] text-slate-500">{form.page_id}</span>
+                        <span className="text-[10px] text-text-secondary">{form.page_id}</span>
                       </div>
                     </SelectItem>
                   ))}
@@ -97,32 +97,32 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">From Date</Label>
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">From Date</Label>
                 <Input
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="h-11 bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700"
+                  className="h-11 bg-muted border-border "
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase tracking-wider text-slate-500">To Date</Label>
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">To Date</Label>
                 <Input
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="h-11 bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700"
+                  className="h-11 bg-muted border-border "
                 />
               </div>
             </div>
 
             {showProgress && (
-              <div className="space-y-3 p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/30 bg-primary/5 dark:bg-indigo-900/10">
+              <div className="space-y-3 p-4 rounded-xl border border-brand-soft bg-brand-soft ">
                 <div className="flex justify-between text-xs font-medium">
-                  <span className="text-primary dark:text-indigo-400">{progressMessage}</span>
-                  <span className="text-primary dark:text-indigo-400">{progress}%</span>
+                  <span className="text-primary ">{progressMessage}</span>
+                  <span className="text-primary ">{progress}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-secondary rounded-full overflow-hidden">
                   <div
                     className="h-full bg-primary transition-all duration-300"
                     style={{ width: `${progress}%` }}
@@ -137,7 +137,7 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
               Cancel
             </Button>
             <Button
-              className="min-w-[140px] bg-primary hover:bg-primary/90 h-10 shadow-lg shadow-blue-200 dark:shadow-none font-bold"
+              className="min-w-[140px] bg-primary hover:bg-brand-hover h-10 shadow-lg dark:shadow-none font-bold"
               onClick={handleRetrieveLeads}
               disabled={isRetrievingLeads || !selectedForm}
             >
@@ -147,7 +147,7 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
                   Syncing...
                 </>
               ) : (
-                'Start Sync'
+ 'Start Sync'
               )}
             </Button>
           </DialogFooter>
@@ -157,54 +157,54 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
       {/* Results View */}
       <Dialog open={showResults} onOpenChange={setShowResults}>
         <DialogContent className="max-w-[600px] h-[80vh] flex flex-col p-0 overflow-hidden">
-          <div className="shrink-0 border-b p-6 bg-white dark:bg-slate-900 shadow-sm">
+          <div className="shrink-0 border-b p-6 bg-card shadow-sm">
              <div className="flex items-center gap-4 mb-2">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-success-bg text-success ">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <div>
                    <h3 className="text-xl font-bold">Sync Completed</h3>
-                   <p className="text-sm text-slate-500 font-medium font-sans">Successfully processed Facebook leads</p>
+                   <p className="text-sm text-text-secondary font-medium font-sans">Successfully processed Facebook leads</p>
                 </div>
              </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-6 space-y-8 bg-slate-50/30 dark:bg-slate-950/30 no-scrollbar">
+          <div className="flex-1 overflow-y-auto p-6 space-y-8 bg-muted no-scrollbar">
              <div className="grid grid-cols-3 gap-6">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 shadow-sm transition-all hover:scale-105">
-                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Processed</div>
-                   <div className="text-2xl font-black text-slate-900 dark:text-white">{retrievalResults?.total_processed || 0}</div>
+                <div className="bg-card rounded-2xl p-6 border border-border shadow-sm transition-all hover:scale-105">
+                   <div className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mb-1">Processed</div>
+                   <div className="text-2xl font-bold text-foreground ">{retrievalResults?.total_processed || 0}</div>
                 </div>
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-emerald-100 dark:border-emerald-900/30 shadow-sm transition-all hover:scale-105">
-                   <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">New</div>
-                   <div className="text-2xl font-black text-emerald-600">{retrievalResults?.new_leads || 0}</div>
+                <div className="bg-card rounded-2xl p-6 border border-success-border shadow-sm transition-all hover:scale-105">
+                   <div className="text-[10px] font-bold text-success uppercase tracking-widest mb-1">New</div>
+                   <div className="text-2xl font-bold text-success">{retrievalResults?.new_leads || 0}</div>
                 </div>
-                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-blue-100 dark:border-blue-900/30 shadow-sm transition-all hover:scale-105">
+                <div className="bg-card rounded-2xl p-6 border border-info-border shadow-sm transition-all hover:scale-105">
                    <div className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Existing</div>
-                   <div className="text-2xl font-black text-primary">{retrievalResults?.existing_leads || 0}</div>
+                   <div className="text-2xl font-bold text-primary">{retrievalResults?.existing_leads || 0}</div>
                 </div>
              </div>
 
              <div className="space-y-4">
-                <h4 className="text-sm font-bold flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                <h4 className="text-sm font-bold flex items-center gap-2 text-text-secondary ">
                    Recent Operations
                 </h4>
-                <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm overflow-hidden">
+                <div className="rounded-2xl border border-border bg-card shadow-sm overflow-hidden">
                    <div className="max-h-[300px] overflow-y-auto p-2 space-y-1.5 scrollbar-thin">
                       {retrievalResults?.processed_leads.map((log: any, index: number) => (
-                         <div key={index} className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                         <div key={index} className="flex items-center justify-between p-3 rounded-xl hover:bg-muted transition-colors">
                             <div className="flex items-center gap-3">
-                               <div className="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-xs">
+                               <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center font-bold text-xs">
                                   {log.name.charAt(0)}
                                </div>
                                <div>
                                   <div className="text-xs font-bold">{log.name}</div>
-                                  <div className="text-[10px] text-slate-400">ID: {log.facebook_lead_id}</div>
+                                  <div className="text-[10px] text-text-tertiary">ID: {log.facebook_lead_id}</div>
                                </div>
                             </div>
                             <Badge variant="secondary" className={cn(
-                               "text-[10px] sm:text-[11px] font-bold border-none px-2 rounded-full",
-                               log.status === 'created' ? "bg-green-50 text-green-600" : "bg-blue-50 text-primary"
+ "text-[10px] sm:text-[11px] font-bold border-none px-2 rounded-full",
+                               log.status === 'created' ? "bg-success-bg text-success" : "bg-info-bg text-primary"
                             )}>
                                {log.status === 'created' ? 'NEW LEAD' : 'EXISTING'}
                             </Badge>
@@ -215,13 +215,13 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
              </div>
           </div>
 
-          <DialogFooter className="shrink-0 border-t p-6 bg-white dark:bg-slate-900">
+          <DialogFooter className="shrink-0 border-t p-6 bg-card ">
              <Button
                 onClick={() => {
                    setShowResults(false);
                    fetchLeads();
                 }}
-                className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold h-11"
+                className="w-full bg-shell-bg hover:bg-shell-bg text-white font-bold h-11"
              >
                 Awesome, Done!
              </Button>

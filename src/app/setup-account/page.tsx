@@ -75,24 +75,24 @@ function SetupAccount() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#020617] p-6 antialiased text-center">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-muted p-6 antialiased text-center">
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-emerald-500/5 blur-[120px] rounded-full" />
+          <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-success-bg blur-[120px] rounded-full" />
         </div>
         
         <div className="w-full max-w-[420px] relative z-10 flex flex-col items-center gap-6 animate-in zoom-in-95 duration-500">
-          <div className="h-20 w-20 bg-emerald-50 dark:bg-emerald-950/20 rounded-full flex items-center justify-center border-4 border-white dark:border-slate-900 shadow-xl">
-            <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+          <div className="h-20 w-20 bg-success-bg rounded-full flex items-center justify-center border-4 border-white shadow-xl">
+            <CheckCircle2 className="h-10 w-10 text-success" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Account Active!</h2>
-            <p className="text-slate-500 dark:text-slate-400 font-medium">
+            <h2 className="text-3xl font-bold text-foreground tracking-tight">Account Active!</h2>
+            <p className="text-text-secondary font-medium">
               Welcome to the team at <span className="text-primary font-bold">{companyName}</span>.
             </p>
           </div>
-          <div className="w-full p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3">
+          <div className="w-full p-4 bg-card rounded-2xl border border-border shadow-sm flex items-center gap-3">
              <Loader2 className="h-4 w-4 animate-spin text-primary" />
-             <p className="text-xs font-bold text-slate-600 dark:text-slate-400 italic">Redirecting you to workspace...</p>
+             <p className="text-xs font-bold text-text-secondary ">Redirecting you to workspace...</p>
           </div>
         </div>
       </div>
@@ -100,59 +100,59 @@ function SetupAccount() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#020617] p-6 antialiased">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted p-6 antialiased">
       {/* ── Background Detail ── */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-primary/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-15%] right-[-10%] w-[50%] h-[50%] bg-violet-500/5 blur-[120px] rounded-full" />
+        <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-brand-soft blur-[120px] rounded-full" />
+        <div className="absolute bottom-[-15%] right-[-10%] w-[50%] h-[50%] bg-purple-bg blur-[120px] rounded-full" />
       </div>
 
       <div className="w-full max-w-[420px] relative z-10 flex flex-col gap-8">
         {/* Branding */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="h-12 w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-center shadow-sm">
-            <ShieldCheck className="h-6 w-6 text-primary dark:text-indigo-400" />
+          <div className="h-12 w-12 bg-card border border-border rounded-2xl flex items-center justify-center shadow-sm">
+            <ShieldCheck className="h-6 w-6 text-primary " />
           </div>
           <div className="space-y-1">
-            <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Join the Workspace</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">
-              Invited to <span className="text-primary dark:text-indigo-400 font-bold uppercase tracking-tight italic text-xs px-1.5 py-0.5 bg-primary/10 dark:bg-indigo-900/30 rounded-md">{companyName}</span>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground ">Join the Workspace</h2>
+            <p className="text-text-secondary text-sm font-medium">
+              Invited to <span className="text-primary font-bold uppercase tracking-tight text-xs px-1.5 py-0.5 bg-brand-soft rounded-md">{companyName}</span>
             </p>
           </div>
         </div>
 
-        <Card className="border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none bg-white dark:bg-slate-900/50 backdrop-blur-sm rounded-[32px] overflow-hidden">
-          <CardHeader className="space-y-1 pb-6 pt-8 px-8 border-b border-slate-100 dark:border-slate-800">
+        <Card className="border-border shadow-xl dark:shadow-none bg-card backdrop-blur-sm rounded-[32px] overflow-hidden">
+          <CardHeader className="space-y-1 pb-6 pt-8 px-8 border-b border-border ">
             <CardTitle className="text-lg font-bold tracking-tight">Setup Your Account</CardTitle>
-            <CardDescription className="text-[11px] text-slate-500 font-medium">
+            <CardDescription className="text-[11px] text-text-secondary font-medium">
               You are joining as <span className="text-primary font-bold">{invitedEmail}</span>
             </CardDescription>
           </CardHeader>
           <CardContent className="px-8 py-8">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="fullName" className="text-xs font-bold text-slate-600 dark:text-slate-400 ml-0.5">Your Full Name</Label>
+                <Label htmlFor="fullName" className="text-xs font-bold text-text-secondary ml-0.5">Your Full Name</Label>
                 <div className="relative group transition-all">
-                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary group-focus-within:text-info transition-colors" />
                   <Input
                     id="fullName"
                     placeholder="E.g. Alex Johnson"
-                    className="h-12 pl-10 bg-slate-50/50 dark:bg-slate-950 border-slate-200/60 dark:border-slate-800 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm font-medium"
+                    className="h-12 pl-10 bg-muted border-border rounded-xl focus:border-info   transition-all text-sm font-medium"
                     {...register('fullName', { required: 'Name is required' })}
                   />
                 </div>
-                {errors.fullName && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1">{errors.fullName.message}</p>}
+                {errors.fullName && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.fullName.message}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-xs font-bold text-slate-600 dark:text-slate-400 ml-0.5">Set Password</Label>
+                <Label htmlFor="password" className="text-xs font-bold text-text-secondary ml-0.5">Set Password</Label>
                 <div className="relative group transition-all">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary group-focus-within:text-info transition-colors" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••"
-                    className="h-12 pl-10 pr-10 bg-slate-50/50 dark:bg-slate-950 border-slate-200/60 dark:border-slate-800 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm font-medium"
+                    className="h-12 pl-10 pr-10 bg-muted border-border rounded-xl focus:border-info   transition-all text-sm font-medium"
                     {...register('password', { 
                       required: 'Password is required',
                       minLength: { value: 8, message: 'Must be at least 8 characters' }
@@ -161,36 +161,36 @@ function SetupAccount() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors rounded-lg"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-text-tertiary hover:text-text-secondary transition-colors rounded-lg"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1">{errors.password.message}</p>}
+                {errors.password && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.password.message}</p>}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmPassword" className="text-xs font-bold text-slate-600 dark:text-slate-400 ml-0.5">Confirm Password</Label>
+                <Label htmlFor="confirmPassword" className="text-xs font-bold text-text-secondary ml-0.5">Confirm Password</Label>
                 <div className="relative group transition-all">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary group-focus-within:text-info transition-colors" />
                   <Input
                     id="confirmPassword"
                     type="password"
                     placeholder="••••••••"
-                    className="h-12 pl-10 bg-slate-50/50 dark:bg-slate-950 border-slate-200/60 dark:border-slate-800 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm font-medium"
+                    className="h-12 pl-10 bg-muted border-border rounded-xl focus:border-info   transition-all text-sm font-medium"
                     {...register('confirmPassword', { 
                       required: 'Please confirm your password',
                       validate: (val: string) => val === password || 'Passwords do not match'
                     })}
                   />
                 </div>
-                {errors.confirmPassword && <p className="text-[10px] text-red-500 font-bold mt-1 ml-1">{errors.confirmPassword.message}</p>}
+                {errors.confirmPassword && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.confirmPassword.message}</p>}
               </div>
 
               <div className="pt-2">
                 <Button
                   type="submit"
-                  className="w-full h-12 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm transition-all active:scale-[0.98] shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 group"
+                  className="w-full h-12 rounded-2xl bg-primary hover:bg-brand-hover text-white font-bold text-sm transition-all active:scale-[0.98] shadow-lg flex items-center justify-center gap-2 group"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -210,13 +210,13 @@ function SetupAccount() {
         {/* Footer info */}
         <div className="flex flex-col items-center gap-4">
           <div className="flex items-center gap-6">
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Workspace Invite</span>
-            <div className="h-1 w-1 bg-slate-300 dark:bg-slate-800 rounded-full" />
-            <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Direct Access</span>
+            <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest">Workspace Invite</span>
+            <div className="h-1 w-1 bg-secondary rounded-full" />
+            <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest">Direct Access</span>
           </div>
-          <p className="text-[11px] text-slate-400 dark:text-slate-500 text-center font-medium opacity-80">
+          <p className="text-[11px] text-text-tertiary text-center font-medium opacity-80">
             By activating your account, you agree to LeadBajaar's <br className="hidden sm:block" /> 
-            <span className="text-slate-500 cursor-pointer hover:underline">Terms of Service</span> and <span className="text-slate-500 cursor-pointer hover:underline">Privacy Policy</span>.
+            <span className="text-text-secondary cursor-pointer hover:underline">Terms of Service</span> and <span className="text-text-secondary cursor-pointer hover:underline">Privacy Policy</span>.
           </p>
         </div>
       </div>
@@ -227,7 +227,7 @@ function SetupAccount() {
 export default function SetupAccountPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#020617] p-6">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-muted p-6">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     }>

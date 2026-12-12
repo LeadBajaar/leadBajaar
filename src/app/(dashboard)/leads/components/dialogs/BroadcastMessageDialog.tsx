@@ -76,10 +76,10 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                 <Label>Select Template</Label>
                 {isLoadingTemplates ? (
                   <div className="flex items-center justify-center py-4">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                    <Loader2 className="h-6 w-6 animate-spin text-text-secondary" />
                   </div>
                 ) : templates.length === 0 ? (
-                  <div className="text-center py-4 text-muted-foreground">
+                  <div className="text-center py-4 text-text-secondary">
                     No templates available
                   </div>
                 ) : (
@@ -206,7 +206,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                                     className="max-h-full rounded-md object-contain"
                                   />
                                 ) : (
-                                  <p className="text-sm text-muted-foreground">Image Header</p>
+                                  <p className="text-sm text-text-secondary">Image Header</p>
                                 )}
                               </div>
                             </div>
@@ -221,7 +221,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                                     className="max-h-full rounded-md"
                                   />
                                 ) : (
-                                  <p className="text-sm text-muted-foreground">Video Header</p>
+                                  <p className="text-sm text-text-secondary">Video Header</p>
                                 )}
                               </div>
                             </div>
@@ -229,7 +229,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                           {component.format === 'DOCUMENT' && (
                             <div className="bg-background rounded-lg p-3">
                               <div className="bg-muted-foreground/10 rounded-md p-4 flex items-center justify-center overflow-hidden">
-                                <p className="text-sm text-muted-foreground text-center">
+                                <p className="text-sm text-text-secondary text-center">
                                   📄 Document Attachment
                                   {component.example?.header_handle?.[0] && (
                                     <span className="block text-[10px] mt-1 truncate">
@@ -256,7 +256,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
 
                     if (component.type === 'FOOTER') {
                       return (
-                        <div key={idx} className="text-[10px] text-muted-foreground italic">
+                        <div key={idx} className="text-[10px] text-text-secondary ">
                           {component.text?.replace(/{{([^}]+)}}/g, (_, variable) =>
                             variables[variable] || `{{${variable}}}`
                           )}
@@ -270,7 +270,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                           {component.buttons.map((button, buttonIdx) => (
                             <div
                               key={buttonIdx}
-                              className="bg-primary/10 hover:bg-primary/20 transition-colors rounded-md p-2 text-[11px] font-medium text-center cursor-pointer shadow-sm"
+                              className="bg-brand-soft hover:bg-brand-hover transition-colors rounded-md p-2 text-[11px] font-medium text-center cursor-pointer shadow-sm"
                             >
                               {button.type === 'URL' && (
                                 <div className="flex items-center justify-center gap-1">
@@ -303,7 +303,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                   })}
                 </div>
               ) : (
-                <div className="bg-slate-50 dark:bg-slate-800/30 rounded-lg py-12 text-center text-slate-400 border border-dashed border-slate-200 dark:border-slate-800">
+                <div className="bg-muted rounded-lg py-12 text-center text-text-tertiary border border-dashed border-border ">
                   <p className="text-sm">Select a template to preview</p>
                 </div>
               )}
@@ -311,20 +311,20 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
           </div>
         </ScrollArea>
 
-        <div className="p-4 px-6 border-t bg-muted/20 shrink-0 mt-auto">
+        <div className="p-4 px-6 border-t bg-muted shrink-0 mt-auto">
           <div className="flex flex-col w-full gap-3">
             {broadcastResponse && (
               <div className={cn(
-                "p-3 rounded-lg w-full animate-in fade-in-50 duration-200",
+ "p-3 rounded-lg w-full animate-in fade-in-50 duration-200",
                 broadcastResponse.success
-                  ? "bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
-                  : "bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300"
+                  ? "bg-success-bg border border-success-border text-success "
+                  : "bg-destructive-bg border border-destructive-border text-destructive "
               )}>
                 <div className="flex items-center gap-2">
                   {broadcastResponse.success ? (
-                    <CheckCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle className="h-4 w-4 text-success shrink-0" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0" />
+                    <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
                   )}
                   <p className="text-xs font-medium">
                     {broadcastResponse.message || broadcastResponse.error}
@@ -348,7 +348,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                 size="sm"
                 onClick={onBroadcast}
                 disabled={!selectedTemplate || selectedCount === 0 || isSendingBroadcast}
-                className="bg-primary hover:bg-primary/90 shadow-sm"
+                className="bg-primary hover:bg-brand-hover shadow-sm"
               >
                 {isSendingBroadcast ? (
                   <>

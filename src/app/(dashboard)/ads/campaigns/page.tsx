@@ -172,7 +172,7 @@ export default function CampaignManagerPage() {
                     const acc = adAccounts.find((a) => a.id === e.target.value);
                     if (acc) setSelectedAccount(acc);
                   }}
-                  className="appearance-none rounded-lg border border-gray-200/80 bg-white hover:bg-gray-50 px-3 py-1.5 pr-8 text-[13px] font-bold text-slate-700 shadow-sm transition-all focus:outline-none focus:ring-1 focus:ring-violet-500"
+                  className="appearance-none rounded-lg border border-border bg-card hover:bg-muted px-3 py-1.5 pr-8 text-[13px] font-bold text-foreground shadow-sm transition-all focus:outline-none "
                 >
                   {adAccounts.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -180,21 +180,21 @@ export default function CampaignManagerPage() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
               </div>
             )}
             <Button
               onClick={() => router.push("/ads/campaigns/new")}
-              className="flex items-center gap-1.5 h-[34px] px-3 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-[13px] font-bold shadow-sm transition-all"
+              className="flex items-center gap-1.5 h-[34px] px-3 bg-purple hover:bg-purple text-white rounded-lg text-[13px] font-bold shadow-sm transition-all"
             >
               <Plus className="h-4 w-4" />
               Create Campaign
             </Button>
             <div 
               onClick={() => selectedAccount && loadCampaigns(selectedAccount.id)}
-              className={`flex items-center gap-2 px-3 py-1.5 h-[34px] w-fit rounded-lg border border-gray-200/80 bg-white hover:bg-gray-50 text-[13px] font-bold text-slate-700 shadow-sm transition-all select-none ${isLoading || !selectedAccount ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+              className={`flex items-center gap-2 px-3 py-1.5 h-[34px] w-fit rounded-lg border border-border bg-card hover:bg-muted text-[13px] font-bold text-foreground shadow-sm transition-all select-none ${isLoading || !selectedAccount ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
             >
-              <RefreshCcw className={`h-4 w-4 text-slate-500 shrink-0 ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCcw className={`h-4 w-4 text-text-secondary shrink-0 ${isLoading ? "animate-spin" : ""}`} />
               <span>Refresh</span>
             </div>
           </>
@@ -202,14 +202,14 @@ export default function CampaignManagerPage() {
       />
 
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+        <div className="flex items-center gap-2 rounded-lg border border-destructive-border bg-destructive-bg px-4 py-3 text-sm text-destructive">
           <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </div>
       )}
 
       {isLoadingAccounts && (
-        <div className="flex items-center justify-center py-16 text-muted-foreground">
+        <div className="flex items-center justify-center py-16 text-text-secondary">
           <Loader2 className="h-5 w-5 animate-spin mr-2" />
           Loading ad accounts...
         </div>
@@ -217,14 +217,14 @@ export default function CampaignManagerPage() {
 
       {!isLoadingAccounts && adAccounts.length === 0 && !error && (
         <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
-          <div className="rounded-full bg-violet-500/10 p-4">
-            <Megaphone className="h-8 w-8 text-violet-400" />
+          <div className="rounded-full bg-purple-bg p-4">
+            <Megaphone className="h-8 w-8 text-purple" />
           </div>
           <p className="font-semibold">No Ad Accounts Found</p>
-          <p className="text-sm text-muted-foreground">Connect your Meta account from Integrations to manage campaigns.</p>
+          <p className="text-sm text-text-secondary">Connect your Meta account from Integrations to manage campaigns.</p>
           <Button 
             onClick={() => router.push("/integrations")}
-            className="bg-violet-600 hover:bg-violet-700 text-white transition-colors"
+            className="bg-purple hover:bg-purple text-white transition-colors"
           >
             Go to Integrations
           </Button>
@@ -232,21 +232,21 @@ export default function CampaignManagerPage() {
       )}
 
       {!isLoadingAccounts && selectedAccount && (
-        <div className="rounded-[var(--r-lg)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-[var(--crm-border)] flex items-center justify-between">
-            <h2 className="text-[15px] font-bold text-[var(--crm-text-primary)]">
+        <div className="rounded-[var(--r-lg)] border border-border bg-card shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+            <h2 className="text-[15px] font-bold text-foreground">
               Campaigns — {selectedAccount.name || selectedAccount.id}
             </h2>
-            <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">{campaigns.length} campaigns</span>
+            <span className="text-xs font-semibold text-text-secondary bg-muted px-2 py-0.5 rounded-full">{campaigns.length} campaigns</span>
           </div>
 
           {isLoading ? (
-            <div className="flex items-center justify-center py-16 text-slate-500 font-medium">
+            <div className="flex items-center justify-center py-16 text-text-secondary font-medium">
               <Loader2 className="h-5 w-5 animate-spin mr-2" />
               Loading campaigns...
             </div>
           ) : campaigns.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 gap-3 text-slate-400 text-center">
+            <div className="flex flex-col items-center justify-center py-16 gap-3 text-text-tertiary text-center">
               <Megaphone className="h-10 w-10 opacity-40" />
               <p className="text-sm font-medium">No campaigns found in this ad account.</p>
             </div>
@@ -254,7 +254,7 @@ export default function CampaignManagerPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-xs text-slate-500 border-b border-[var(--crm-border)] bg-slate-50/50">
+                  <tr className="text-xs text-text-secondary border-b border-border bg-muted">
                     <th className="text-left px-5 py-3 font-semibold uppercase tracking-wider">Campaign Name</th>
                     <th className="text-left px-5 py-3 font-semibold uppercase tracking-wider">Objective</th>
                     <th className="text-right px-5 py-3 font-semibold uppercase tracking-wider">Daily Budget</th>
@@ -266,16 +266,16 @@ export default function CampaignManagerPage() {
                   {campaigns.map((campaign) => (
                     <tr
                       key={campaign.id}
-                      className="hover:bg-slate-50/50 transition-colors"
+                      className="hover:bg-muted transition-colors"
                     >
-                      <td className="px-5 py-4 font-semibold text-slate-700 max-w-[200px] truncate">{campaign.name}</td>
-                      <td className="px-5 py-4 text-slate-500 text-xs font-bold uppercase tracking-wide">
+                      <td className="px-5 py-4 font-semibold text-foreground max-w-[200px] truncate">{campaign.name}</td>
+                      <td className="px-5 py-4 text-text-secondary text-xs font-bold uppercase tracking-wide">
                         {campaign.objective ?? "—"}
                       </td>
                       <td className="px-5 py-4 text-right">
                         {editingBudget === campaign.id ? (
                           <div className="flex items-center justify-end gap-1">
-                            <span className="text-slate-500 font-medium">₹</span>
+                            <span className="text-text-secondary font-medium">₹</span>
                             <input
                               autoFocus
                               type="number"
@@ -286,23 +286,23 @@ export default function CampaignManagerPage() {
                                 if (e.key === "Enter") saveBudget(campaign);
                                 if (e.key === "Escape") setEditingBudget(null);
                               }}
-                              className="w-20 rounded border border-gray-300 bg-white px-1.5 py-0.5 text-sm text-right text-slate-700 font-semibold focus:outline-none focus:ring-1 focus:ring-violet-500 shadow-sm"
+                              className="w-20 rounded border border-border bg-card px-1.5 py-0.5 text-sm text-right text-foreground font-semibold focus:outline-none   shadow-sm"
                             />
                             {savingBudgetId === campaign.id ? (
-                              <Loader2 className="h-3.5 w-3.5 animate-spin text-slate-400" />
+                              <Loader2 className="h-3.5 w-3.5 animate-spin text-text-tertiary" />
                             ) : (
                               <>
                                 <Button 
                                   variant="ghost" size="icon"
                                   onClick={() => saveBudget(campaign)}
-                                  className="h-auto w-auto p-0.5 hover:bg-green-500/20 text-green-400 transition-colors"
+                                  className="h-auto w-auto p-0.5 hover:bg-success-bg text-success transition-colors"
                                 >
                                   <Check className="h-3.5 w-3.5" />
                                 </Button>
                                 <Button 
                                   variant="ghost" size="icon"
                                   onClick={() => setEditingBudget(null)}
-                                  className="h-auto w-auto p-0.5 hover:bg-red-500/20 text-red-400 transition-colors"
+                                  className="h-auto w-auto p-0.5 hover:bg-destructive-bg text-destructive transition-colors"
                                 >
                                   <X className="h-3.5 w-3.5" />
                                 </Button>
@@ -313,7 +313,7 @@ export default function CampaignManagerPage() {
                           <Button 
                             variant="ghost"
                             onClick={() => startEditingBudget(campaign)}
-                            className="group flex items-center justify-end gap-1.5 hover:text-violet-600 transition-colors h-auto w-auto p-0.5 font-semibold text-slate-700"
+                            className="group flex items-center justify-end gap-1.5 hover:text-purple transition-colors h-auto w-auto p-0.5 font-semibold text-foreground"
                           >
                             <span>{fmtBudget(campaign.daily_budget ?? campaign.lifetime_budget)}</span>
                             <Edit3 className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -324,10 +324,10 @@ export default function CampaignManagerPage() {
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
                             campaign.status === "ACTIVE"
-                              ? "bg-green-100 text-green-700"
+                              ? "bg-success-bg text-success"
                               : campaign.status === "PAUSED"
-                              ? "bg-amber-100 text-amber-700"
-                              : "bg-slate-100 text-slate-500"
+                              ? "bg-warning-bg text-warning"
+                              : "bg-muted text-text-secondary"
                           }`}
                         >
                           {campaign.status === "ACTIVE" ? (
@@ -350,8 +350,8 @@ export default function CampaignManagerPage() {
                             }
                             className={`inline-flex items-center gap-1.5 transition-all h-8 text-[12px] font-bold ${
                               campaign.status === "ACTIVE"
-                                ? "bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-200"
-                                : "bg-green-50 text-green-700 hover:bg-green-100 border-green-200"
+                                ? "bg-warning-bg text-warning hover:bg-warning-bg border-warning-border"
+                                : "bg-success-bg text-success hover:bg-success-bg border-success-border"
                             }`}
                           >
                             {togglingId === campaign.id ? (
@@ -367,7 +367,7 @@ export default function CampaignManagerPage() {
                             variant="outline"
                             onClick={() => handleDelete(campaign)}
                             disabled={togglingId === campaign.id}
-                            className="h-8 w-8 p-0 border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
+                            className="h-8 w-8 p-0 border-destructive-border bg-destructive-bg text-destructive hover:bg-destructive-bg transition-colors"
                             title="Delete Campaign"
                           >
                             <Trash2 className="h-4 w-4" />

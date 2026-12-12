@@ -55,19 +55,19 @@ export const StageChangeDialog: React.FC<StageChangeDialogProps> = ({
                 key={name}
                 variant="outline"
                 className={cn(
-                  "justify-start h-12 rounded-xl transition-all border-slate-200 dark:border-slate-800",
-                  selectedStage === name && "border-primary bg-primary/5 dark:bg-indigo-900/10 text-primary dark:text-indigo-400 ring-1 ring-primary"
+ "justify-start h-12 rounded-xl transition-all border-border ",
+                  selectedStage === name && "border-primary bg-brand-soft text-primary ring-primary"
                 )}
                 onClick={() => setSelectedStage(name)}
               >
                 <div className="flex items-center gap-3">
-                  <div className={cn("flex h-8 w-8 items-center justify-center rounded-lg bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700", config.color.split(' ')[0])}>
+                  <div className={cn("flex h-8 w-8 items-center justify-center rounded-lg bg-card shadow-sm border border-border ", config.color.split(' ')[0])}>
                     {React.createElement(config.icon, { className: "h-4 w-4" })}
                   </div>
                   <span className="text-sm font-semibold">{name}</span>
                 </div>
                 {selectedStage === name && (
-                  <CheckCircle2 className="ml-auto h-4 w-4 text-primary dark:text-indigo-400 animate-in zoom-in duration-200" />
+                  <CheckCircle2 className="ml-auto h-4 w-4 text-primary animate-in zoom-in duration-200" />
                 )}
               </Button>
             ))}
@@ -81,7 +81,7 @@ export const StageChangeDialog: React.FC<StageChangeDialogProps> = ({
             size="sm"
             disabled={!selectedStage}
             onClick={onConfirm}
-            className="bg-primary hover:bg-primary/90 font-bold max-sm:flex-1 max-sm:h-12 max-sm:rounded-xl"
+            className="bg-primary hover:bg-brand-hover font-bold max-sm:flex-1 max-sm:h-12 max-sm:rounded-xl"
           >
             Save Changes
           </Button>

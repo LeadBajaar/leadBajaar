@@ -269,10 +269,10 @@ export default function EvolutionIntegrationPage() {
 
           {step === 'input' && (
             <div className="flex flex-col items-center justify-center py-6 space-y-4">
-              <div className="p-4 bg-muted/30 rounded-full mb-2">
-                <Phone className="h-10 w-10 text-muted-foreground" />
+              <div className="p-4 bg-muted rounded-full mb-2">
+                <Phone className="h-10 w-10 text-text-secondary" />
               </div>
-              <p className="text-center text-muted-foreground max-w-sm">
+              <p className="text-center text-text-secondary max-w-sm">
                 Click the button below to generate a secure QR code. You'll scan this with your WhatsApp app to link your account.
               </p>
             </div>
@@ -289,12 +289,12 @@ export default function EvolutionIntegrationPage() {
             <div className="flex flex-col items-center justify-center py-6 space-y-6">
               {qrError ? (
                 <div className="flex flex-col items-center py-6 space-y-4 text-center max-w-sm">
-                  <div className="p-3 bg-destructive/10 text-destructive rounded-full">
+                  <div className="p-3 bg-destructive-bg text-destructive rounded-full">
                     <AlertCircle className="h-8 w-8" />
                   </div>
                   <div className="space-y-1">
                     <p className="font-semibold text-foreground">Connection Issue</p>
-                    <p className="text-sm text-muted-foreground">{qrError}</p>
+                    <p className="text-sm text-text-secondary">{qrError}</p>
                   </div>
                   <div className="flex gap-2 pt-2">
                     <Button variant="outline" size="sm" onClick={handleDelete}>
@@ -309,19 +309,19 @@ export default function EvolutionIntegrationPage() {
                 </div>
               ) : qrBase64 ? (
                 <div className="flex flex-col items-center space-y-4">
-                  <div className="p-4 bg-white rounded-xl shadow-sm border">
+                  <div className="p-4 bg-card rounded-xl shadow-sm border">
                     <img src={qrBase64} alt="WhatsApp QR Code" className="w-64 h-64" />
                   </div>
                   <div className="text-center space-y-1">
                     <p className="font-medium text-lg">Scan QR Code</p>
-                    <p className="text-sm text-muted-foreground">Open WhatsApp &gt; Linked Devices &gt; Link a Device</p>
+                    <p className="text-sm text-text-secondary">Open WhatsApp &gt; Linked Devices &gt; Link a Device</p>
                   </div>
                 </div>
               ) : (
                 <div className="flex flex-col items-center py-12 space-y-4">
-                  <QrCode className="h-12 w-12 animate-pulse text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">Generating QR code...</p>
-                  <p className="text-xs text-muted-foreground/60">Waiting for WhatsApp gateway session...</p>
+                  <QrCode className="h-12 w-12 animate-pulse text-text-secondary" />
+                  <p className="text-sm text-text-secondary">Generating QR code...</p>
+                  <p className="text-xs text-text-secondary/60">Waiting for WhatsApp gateway session...</p>
                 </div>
               )}
             </div>
@@ -334,10 +334,10 @@ export default function EvolutionIntegrationPage() {
                   <img src={profilePic} alt="Profile" className="h-24 w-24 rounded-full border-4 border-background shadow-md object-cover" />
                 ) : (
                   <div className="h-24 w-24 rounded-full border-4 border-background shadow-md bg-muted flex items-center justify-center">
-                    <Phone className="h-8 w-8 text-muted-foreground" />
+                    <Phone className="h-8 w-8 text-text-secondary" />
                   </div>
                 )}
-                <div className="absolute -bottom-2 -right-2 bg-green-500 rounded-full p-1.5 border-4 border-background shadow-sm">
+                <div className="absolute -bottom-2 -right-2 bg-success rounded-full p-1.5 border-4 border-background shadow-sm">
                   <CheckCircle2 className="h-4 w-4 text-white" />
                 </div>
               </div>
@@ -347,7 +347,7 @@ export default function EvolutionIntegrationPage() {
                   {profileName || 'WhatsApp Connected'}
                 </p>
                 {phoneNumber && (
-                  <p className="text-sm font-medium text-muted-foreground bg-muted/50 px-3 py-1 rounded-full inline-block mt-2">
+                  <p className="text-sm font-medium text-text-secondary bg-muted px-3 py-1 rounded-full inline-block mt-2">
                     +{phoneNumber}
                   </p>
                 )}
@@ -362,7 +362,7 @@ export default function EvolutionIntegrationPage() {
                   <img src={profilePic} alt="Profile" className="h-24 w-24 rounded-full border-4 border-background shadow-md object-cover" />
                 ) : (
                   <div className="h-24 w-24 rounded-full border-4 border-background shadow-md bg-muted flex items-center justify-center">
-                    <Phone className="h-8 w-8 text-muted-foreground" />
+                    <Phone className="h-8 w-8 text-text-secondary" />
                   </div>
                 )}
               </div>
@@ -372,7 +372,7 @@ export default function EvolutionIntegrationPage() {
                   {profileName || 'WhatsApp Disconnected'}
                 </p>
                 {phoneNumber && (
-                  <p className="text-sm font-medium text-muted-foreground bg-muted/50 px-3 py-1 rounded-full inline-block mt-2">
+                  <p className="text-sm font-medium text-text-secondary bg-muted px-3 py-1 rounded-full inline-block mt-2">
                     +{phoneNumber}
                   </p>
                 )}
@@ -382,7 +382,7 @@ export default function EvolutionIntegrationPage() {
           )}
         </CardContent>
 
-        <CardFooter className="flex justify-between border-t bg-muted/20 px-6 py-4">
+        <CardFooter className="flex justify-between border-t bg-muted px-6 py-4">
           <Button variant="outline" onClick={() => { stopPolling(); router.push('/integrations'); }}>
             Cancel
           </Button>
@@ -397,7 +397,7 @@ export default function EvolutionIntegrationPage() {
             <div className="flex gap-3 w-full justify-end">
               <Button 
                 variant="outline" 
-                className="border-destructive/50 text-destructive hover:bg-destructive hover:text-white" 
+                className="border-destructive-border text-destructive hover:bg-destructive hover:text-white" 
                 onClick={handleDelete}
               >
                 <Trash2 className="h-4 w-4 mr-2" />

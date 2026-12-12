@@ -78,6 +78,7 @@ export default {
 					DEFAULT: "var(--crm-green)",
 					bg: "var(--crm-green-soft)",
 					border: "var(--crm-green-border)",
+					"on-dark": "var(--crm-green-on-dark)",
 				},
 				warning: {
 					DEFAULT: "var(--crm-amber)",
@@ -90,6 +91,38 @@ export default {
 					border: "var(--crm-blue-border)",
 				},
 
+				// ── Shell (topbar / sidebar) ─────────────────────
+				shell: {
+					text: "var(--crm-shell-text)",
+					dim: "var(--crm-shell-text-dim)",
+					muted: "var(--crm-shell-text-muted)",
+					faint: "var(--crm-shell-text-faint)",
+					hover: "var(--crm-shell-hover)",
+					active: "var(--crm-shell-active)",
+					border: "var(--crm-shell-border)",
+					input: "var(--crm-shell-input)",
+					"input-focus": "var(--crm-shell-input-focus)",
+					pill: "var(--crm-shell-pill-bg)",
+					"pill-text": "var(--crm-shell-pill-text)",
+					bg: "var(--crm-shell-bg)",
+				},
+				brand: {
+					DEFAULT: "var(--crm-primary)",
+					hover: "var(--crm-primary-hover)",
+					soft: "var(--crm-accent-soft)",
+				},
+				link: "var(--crm-link)",
+				facebook: "var(--crm-facebook)",
+				purple: {
+					DEFAULT: "var(--crm-purple)",
+					bg: "var(--crm-purple-soft)",
+					border: "var(--crm-purple-border)",
+				},
+				cyan: {
+					DEFAULT: "var(--crm-cyan)",
+					bg: "var(--crm-cyan-soft)",
+					border: "var(--crm-cyan-border)",
+				},
 				// ── Chart tokens ─────────────────────────────────
 				chart: {
 					"1": "hsl(var(--chart-1))",
@@ -141,6 +174,9 @@ export default {
 				// utility class `text-stat-value`, the CSS class is for non-Tailwind
 				// call sites like the plain `.metric-value` pattern already in use).
 				'stat-value': ['28px', { fontWeight: '600', letterSpacing: '-0.01em' }],
+				'page-title': ['26px', { lineHeight: '1.2', fontWeight: '700', letterSpacing: '-0.02em' }],
+				'caption': ['11px', { lineHeight: '1.4' }],
+				'micro': ['10px', { lineHeight: '1.3' }],
 			},
 
 			// ── Border radius ─────────────────────────────────
@@ -160,6 +196,7 @@ export default {
 			// ── Typography ────────────────────────────────────
 			fontFamily: {
 				sans: ["Plus Jakarta Sans", "Inter", "Figtree", "system-ui", "-apple-system", "sans-serif"],
+				nav: ["var(--font-nav)"],
 				heading: ["Plus Jakarta Sans", "Inter", "sans-serif"],
 				display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
 				jakarta: ["Plus Jakarta Sans", "sans-serif"],

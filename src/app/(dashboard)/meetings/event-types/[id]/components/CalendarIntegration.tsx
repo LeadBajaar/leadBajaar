@@ -69,9 +69,9 @@ export const CalendarIntegration = ({ eventType, updateEventType }: Props) => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-medium">Google Calendar</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-text-secondary">
               {eventType.calendar?.google?.connected ? 
-                'Connected' : 'Not connected'}
+ 'Connected' : 'Not connected'}
             </p>
           </div>
           {eventType.calendar?.google?.connected ? (
@@ -94,9 +94,9 @@ export const CalendarIntegration = ({ eventType, updateEventType }: Props) => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-medium">Outlook Calendar</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-text-secondary">
               {eventType.calendar?.outlook?.connected ? 
-                'Connected' : 'Not connected'}
+ 'Connected' : 'Not connected'}
             </p>
           </div>
           {eventType.calendar?.outlook?.connected ? (
@@ -119,9 +119,9 @@ export const CalendarIntegration = ({ eventType, updateEventType }: Props) => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-medium">Apple Calendar</h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-text-secondary">
               {eventType.calendar?.apple?.connected ? 
-                'Connected' : 'Not connected'}
+ 'Connected' : 'Not connected'}
             </p>
           </div>
           {eventType.calendar?.apple?.connected ? (
@@ -145,7 +145,7 @@ export const CalendarIntegration = ({ eventType, updateEventType }: Props) => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium">Check for Conflicts</h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-text-secondary">
                 Automatically check connected calendars for conflicts
               </p>
             </div>

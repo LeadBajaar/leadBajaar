@@ -120,7 +120,7 @@ export default function PayperwaIntegrationPage() {
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-text-tertiary" />
       </div>
     );
   }
@@ -133,7 +133,7 @@ export default function PayperwaIntegrationPage() {
         </Button>
         <div>
           <h1 className="text-2xl font-bold">PayPerWA Integration</h1>
-          <p className="text-slate-500">Send WhatsApp messages using PayPerWA Cloud API.</p>
+          <p className="text-text-secondary">Send WhatsApp messages using PayPerWA Cloud API.</p>
         </div>
       </div>
 
@@ -145,13 +145,13 @@ export default function PayperwaIntegrationPage() {
         </TabsList>
 
         <TabsContent value="details" className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex justify-between items-center">
+          <div className="bg-card border border-border rounded-xl p-6 shadow-sm flex justify-between items-center">
             <div>
               <h2 className="text-lg font-semibold mb-1">Wallet Balance</h2>
               {isLoadingDetails ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : (
-                <p className="text-2xl font-bold text-emerald-600 flex items-center gap-2">
+                <p className="text-2xl font-bold text-success flex items-center gap-2">
                   <Wallet className="h-5 w-5" />
                   {balance ? `₹${balance.amount}` : 'N/A'}
                 </p>
@@ -164,8 +164,8 @@ export default function PayperwaIntegrationPage() {
         </TabsContent>
 
         <TabsContent value="templates">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+          <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-border flex justify-between items-center">
               <h2 className="text-lg font-semibold">Synced Templates</h2>
               <Button variant="outline" size="sm" onClick={() => integrationId && fetchPayperwaDetails(integrationId)}>
                 <RefreshCcw className="h-4 w-4 mr-2" /> Sync
@@ -186,7 +186,7 @@ export default function PayperwaIntegrationPage() {
                 <TableBody>
                   {templates.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center text-slate-500 py-8">No templates found in PayPerWA.</TableCell>
+                      <TableCell colSpan={4} className="text-center text-text-secondary py-8">No templates found in PayPerWA.</TableCell>
                     </TableRow>
                   ) : (
                     templates.map((t, i) => (
@@ -196,7 +196,7 @@ export default function PayperwaIntegrationPage() {
                         <TableCell>{t.language}</TableCell>
                         <TableCell>
                           <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                            t.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-700' : 'bg-yellow-100 text-yellow-700'
+                            t.status === 'APPROVED' ? 'bg-success-bg text-success' : 'bg-warning-bg text-warning'
                           }`}>
                             {t.status}
                           </span>
@@ -211,12 +211,12 @@ export default function PayperwaIntegrationPage() {
         </TabsContent>
 
         <TabsContent value="settings">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+          <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
             <div className="space-y-6 max-w-2xl">
               <div className="space-y-2">
                 <Label htmlFor="api_key">PayPerWA API Key</Label>
                 <div className="relative">
-                  <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                  <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
                   <Input
                     id="api_key"
                     type="password"
@@ -226,18 +226,18 @@ export default function PayperwaIntegrationPage() {
                     className="pl-9"
                   />
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-text-secondary">
                   Get this from your PayPerWA Dashboard → Settings → API tab.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-3 pt-4 border-t border-border ">
                 {isConfigured ? (
                   <>
                     <Button 
                       onClick={handleSave} 
                       disabled={isSaving}
-                      className="bg-emerald-600 hover:bg-emerald-700"
+                      className="bg-success hover:bg-success"
                     >
                       {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
                       Update Key
@@ -249,7 +249,7 @@ export default function PayperwaIntegrationPage() {
                     >
                       Disconnect
                     </Button>
-                    <div className="flex items-center gap-1.5 text-emerald-600 text-sm font-medium ml-auto">
+                    <div className="flex items-center gap-1.5 text-success text-sm font-medium ml-auto">
                       <CheckCircle2 className="h-4 w-4" />
                       Connected
                     </div>
@@ -258,7 +258,7 @@ export default function PayperwaIntegrationPage() {
                   <Button 
                     onClick={handleSave} 
                     disabled={isSaving || !apiKey}
-                    className="bg-blue-600 hover:bg-blue-700"
+                    className="bg-info hover:bg-info"
                   >
                     {isSaving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                     Connect PayPerWA

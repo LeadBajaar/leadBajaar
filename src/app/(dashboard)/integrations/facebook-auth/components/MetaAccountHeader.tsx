@@ -42,7 +42,7 @@ export function MetaAccountHeader({
   return (
     <div className="space-y-4">
       {/* Main Connection Banner Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs">
+      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           {/* Identity & Status */}
           <div className="flex items-start gap-4">
@@ -59,40 +59,40 @@ export function MetaAccountHeader({
 
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground ">
                   Meta Lead Ads Integration
                 </h1>
                 
                 {isLoading ? (
-                  <span className="inline-flex items-center rounded-full bg-slate-100 text-slate-700 text-xs font-medium px-2.5 py-0.5">
-                    <Loader2 className="h-3 w-3 animate-spin mr-1.5 text-slate-600" />
+                  <span className="inline-flex items-center rounded-full bg-muted text-foreground text-xs font-medium px-2.5 py-0.5">
+                    <Loader2 className="h-3 w-3 animate-spin mr-1.5 text-text-secondary" />
                     Checking status...
                   </span>
                 ) : isConnected ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold px-2.5 py-0.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg text-success text-[11px] font-semibold px-2.5 py-0.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                     Active · Connected
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[11px] font-semibold px-2.5 py-0.5">
+                  <span className="inline-flex items-center rounded-full bg-muted text-foreground text-[11px] font-semibold px-2.5 py-0.5">
                     Not Connected
                   </span>
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal leading-normal max-w-2xl">
+              <p className="text-xs sm:text-sm text-text-secondary font-normal leading-normal max-w-2xl">
                 Automatically capture and sync leads from Facebook Lead Ads directly into LeadBajaar CRM using verified webhooks and Graph API v25.0.
               </p>
 
               {isConnected && userName && (
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-normal text-slate-600 dark:text-slate-300">
-                    Connected Account: <strong className="text-slate-900 dark:text-slate-100 font-semibold">{userName}</strong>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-1 text-xs text-text-secondary ">
+                  <span className="font-normal text-text-tertiary ">
+                    Connected Account: <strong className="text-foreground font-semibold">{userName}</strong>
                   </span>
                   {metaUserId && (
                     <>
-                      <span className="text-slate-300">·</span>
-                      <span className="font-sans text-slate-500 dark:text-slate-400">ID: {metaUserId}</span>
+                      <span className="text-text-tertiary">·</span>
+                      <span className="font-sans text-text-secondary ">ID: {metaUserId}</span>
                     </>
                   )}
                 </div>
@@ -109,9 +109,9 @@ export function MetaAccountHeader({
                   value={selectedBusinessId || businesses[0]?.business_id}
                   onValueChange={onSelectBusiness}
                 >
-                  <SelectTrigger className="h-9 text-xs font-medium w-full sm:w-[210px] rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-2xs">
+                  <SelectTrigger className="h-9 text-xs font-medium w-full sm:w-[210px] rounded-lg border-border bg-card text-foreground shadow-2xs">
                     <div className="flex items-center gap-2 truncate">
-                      <Building2 className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                      <Building2 className="h-3.5 w-3.5 text-text-tertiary shrink-0" />
                       <SelectValue placeholder="Select Business Portfolio" />
                     </div>
                   </SelectTrigger>
@@ -120,7 +120,7 @@ export function MetaAccountHeader({
                       <SelectItem 
                         key={biz.business_id} 
                         value={biz.business_id} 
-                        className="text-xs font-medium cursor-pointer text-slate-900 dark:text-slate-100"
+                        className="text-xs font-medium cursor-pointer text-foreground "
                       >
                         {biz.name}
                       </SelectItem>
@@ -137,9 +137,9 @@ export function MetaAccountHeader({
                   size="sm"
                   onClick={onSync}
                   disabled={isSyncing || isLoading}
-                  className="h-9 text-xs px-3.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-semibold shadow-2xs"
+                  className="h-9 text-xs px-3.5 rounded-lg border-border bg-card hover:bg-muted text-foreground font-semibold shadow-2xs"
                 >
-                  <RefreshCw className={cn("h-3.5 w-3.5 mr-1.5 text-slate-500 dark:text-slate-400", isSyncing && "animate-spin text-blue-600")} />
+                  <RefreshCw className={cn("h-3.5 w-3.5 mr-1.5 text-text-secondary ", isSyncing && "animate-spin text-info")} />
                   {isSyncing ? "Syncing..." : "Sync Assets"}
                 </Button>
 
@@ -148,7 +148,7 @@ export function MetaAccountHeader({
                   size="sm"
                   onClick={onConnect}
                   disabled={isLoading}
-                  className="h-9 text-xs px-3.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-semibold shadow-2xs"
+                  className="h-9 text-xs px-3.5 rounded-lg border-border bg-card hover:bg-muted text-foreground font-semibold shadow-2xs"
                 >
                   Reconnect
                 </Button>
@@ -158,7 +158,7 @@ export function MetaAccountHeader({
                   size="sm"
                   onClick={onDisconnectClick}
                   disabled={isLoading}
-                  className="h-9 text-xs px-3 rounded-lg border-rose-200 dark:border-rose-900 bg-rose-50/50 hover:bg-rose-100/60 text-rose-700 dark:text-rose-400 font-semibold transition-colors shadow-2xs"
+                  className="h-9 text-xs px-3 rounded-lg border-destructive-border bg-destructive-bg hover:bg-destructive-bg text-destructive font-semibold transition-colors shadow-2xs"
                   title="Disconnect Meta Account"
                 >
                   <Unlink className="h-3.5 w-3.5 mr-1" />

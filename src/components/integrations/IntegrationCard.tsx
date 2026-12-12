@@ -74,28 +74,28 @@ export function IntegrationCard({
           <div>
             <h3 className="text-sm font-bold leading-none flex items-center gap-2">
               {integration.name}
-              {integration.isPremium && <Badge variant="secondary" className="h-4 text-[9px] px-1.5 bg-amber-100 text-amber-700 hover:bg-amber-100 border-none font-black tracking-widest">PRO</Badge>}
+              {integration.isPremium && <Badge variant="secondary" className="h-4 text-[9px] px-1.5 bg-warning-bg text-warning hover:bg-warning-bg border-none font-bold tracking-widest">PRO</Badge>}
             </h3>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] mt-1.5 line-clamp-2 leading-relaxed">{integration.description}</p>
+            <p className="text-[11px] text-text-secondary mt-1.5 line-clamp-2 leading-relaxed">{integration.description}</p>
           </div>
         </div>
         
         {isConnected && (
-          <div className="flex items-center gap-1.5 bg-green-500/10 text-green-600 px-2 py-0.5 rounded-full text-[10px] font-bold border border-green-500/20 shrink-0">
-            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+          <div className="flex items-center gap-1.5 bg-success-bg text-success px-2 py-0.5 rounded-full text-[10px] font-bold border border-success-border shrink-0">
+            <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
             {integration.allowMultiple && connectedCount > 1 ? `(${connectedCount})` : null}
           </div>
         )}
       </div>
 
-      <div className="flex items-center gap-2 mt-2 pt-3 border-t border-[var(--crm-border)]">
+      <div className="flex items-center gap-2 mt-2 pt-3 border-t border-border">
         {isConnected ? (
           <>
             {integration.id === "whatsapp" && (
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-primary hover:bg-primary/10 rounded-lg"
+                className="h-7 w-7 text-primary hover:bg-brand-hover rounded-lg"
                 onClick={() => router.push("/integrations/whatsapp")}
                 title="Manage WhatsApp"
               >
@@ -106,7 +106,7 @@ export function IntegrationCard({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-primary hover:bg-primary/10 rounded-lg"
+                className="h-7 w-7 text-primary hover:bg-brand-hover rounded-lg"
                 onClick={() => router.push("/integrations/meta-capi")}
                 title="Manage CAPI"
               >
@@ -116,7 +116,7 @@ export function IntegrationCard({
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 text-red-500 hover:bg-red-500/10 hover:text-red-600 rounded-lg"
+              className="h-7 w-7 text-destructive hover:bg-destructive-bg hover:text-destructive rounded-lg"
               onClick={() => onDeactivate(integration.id)}
               title="Deactivate"
             >
@@ -137,7 +137,7 @@ export function IntegrationCard({
         ) : (
           <>
             {integration.price && (
-              <span className="text-[11px] font-black text-foreground mr-auto bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md">
+              <span className="text-[11px] font-bold text-foreground mr-auto bg-muted px-2 py-1 rounded-md">
                 {integration.price}
               </span>
             )}
@@ -145,7 +145,7 @@ export function IntegrationCard({
             <Button
               variant={integration.isPremium ? "default" : "secondary"}
               size="sm"
-              className={cn("h-7 text-[11px] px-4 rounded-lg font-bold shadow-sm", integration.isPremium ? "bg-primary hover:bg-primary/90 text-white" : "")}
+              className={cn("h-7 text-[11px] px-4 rounded-lg font-bold shadow-sm", integration.isPremium ? "bg-primary hover:bg-brand-hover text-white" : "")}
               onClick={() => onAction(integration)}
               disabled={isConnecting}
             >

@@ -110,9 +110,9 @@ export default function NewLBFormPage() {
       const response = await fetch(`${API_BASE_URL}/lb-forms`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+ 'Authorization': `Bearer ${localStorage.getItem('token')}`,
+ 'Content-Type': 'application/json',
+ 'Accept': 'application/json'
         },
         body: JSON.stringify({
           title,
@@ -144,21 +144,21 @@ export default function NewLBFormPage() {
   return (
     <div className="absolute inset-0 flex flex-col bg-[var(--crm-bg)] overflow-hidden z-20">
       {/* ── Top Bar ────────────────────────────────────────────────────────────── */}
-      <div className="shrink-0 h-[52px] border-b border-[var(--crm-border)] bg-[var(--crm-surface-1)] flex items-center justify-between px-4 z-10">
+      <div className="shrink-0 h-[52px] border-b border-border bg-card flex items-center justify-between px-4 z-10">
         <div className="flex items-center gap-3">
           <Link href="/lb-forms">
-            <Button variant="ghost" size="icon" className="h-7 w-7 text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] rounded-[6px]">
+            <Button variant="ghost" size="icon" className="h-7 w-7 text-text-secondary hover:text-foreground rounded-[6px]">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           </Link>
-          <div className="font-semibold text-[13px] text-[var(--crm-text-primary)]">New Form Builder</div>
+          <div className="font-semibold text-[13px] text-foreground">New Form Builder</div>
         </div>
         <div className="flex items-center gap-3">
           <Button 
             variant="outline" 
             onClick={() => router.push('/lb-forms')}
             disabled={isSubmitting}
-            className="h-7 px-3 text-[12px] font-medium text-[var(--crm-text-secondary)]"
+            className="h-7 px-3 text-[12px] font-medium text-text-secondary"
           >
             Cancel
           </Button>
@@ -176,20 +176,20 @@ export default function NewLBFormPage() {
       <div className="flex-1 flex overflow-hidden">
         
         {/* Left Pane - Elements Panel */}
-        <div className="w-[260px] bg-[var(--crm-surface-1)] border-r border-[var(--crm-border)] flex flex-col overflow-hidden z-10 shadow-sm relative">
-          <div className="p-3 font-semibold text-[13px] text-[var(--crm-text-primary)] border-b border-[var(--crm-border)] flex items-center gap-2">
+        <div className="w-[260px] bg-card border-r border-border flex flex-col overflow-hidden z-10 shadow-sm relative">
+          <div className="p-3 font-semibold text-[13px] text-foreground border-b border-border flex items-center gap-2">
             <Plus className="h-3.5 w-3.5" /> Add Fields
           </div>
           <div className="p-3 overflow-y-auto space-y-2 flex-1">
-            <div className="text-[10px] font-semibold text-[var(--crm-text-tertiary)] uppercase tracking-wider mb-2 px-1">Basic Fields</div>
+            <div className="text-[10px] font-semibold text-text-tertiary uppercase tracking-wider mb-2 px-1">Basic Fields</div>
             <div className="grid grid-cols-2 gap-2">
               {FIELD_TYPES.map((ft) => (
                 <button
                   key={ft.type}
                   onClick={() => addField(ft.type)}
-                  className="flex flex-col items-center justify-center p-2.5 gap-1.5 bg-[var(--crm-surface-2)] border border-[var(--crm-border)] rounded-[8px] hover:border-[var(--crm-primary)]/50 hover:bg-[var(--crm-surface-3)] transition-colors text-[var(--crm-text-primary)] shadow-sm"
+                  className="flex flex-col items-center justify-center p-2.5 gap-1.5 bg-muted border border-border rounded-[8px] hover:border-[var(--crm-primary)]/50 hover:bg-secondary transition-colors text-foreground shadow-sm"
                 >
-                  <ft.icon className="h-4 w-4 text-[var(--crm-text-secondary)]" />
+                  <ft.icon className="h-4 w-4 text-text-secondary" />
                   <span className="text-[11px] font-medium text-center">{ft.label}</span>
                 </button>
               ))}
@@ -207,13 +207,13 @@ export default function NewLBFormPage() {
                 value={title} 
                 onChange={e => setTitle(e.target.value)} 
                 placeholder="Enter form title..."
-                className="text-2xl font-bold h-auto bg-transparent border-none px-0 shadow-none focus-visible:ring-0 text-[var(--crm-text-primary)] tracking-tight placeholder:text-[var(--crm-text-tertiary)]"
+                className="text-2xl font-bold h-auto bg-transparent border-none px-0 shadow-none  text-foreground tracking-tight placeholder:text-text-tertiary"
               />
               <Textarea 
                 value={description} 
                 onChange={e => setDescription(e.target.value)} 
                 placeholder="Describe what this form is for..."
-                className="resize-none bg-transparent border-none px-0 shadow-none focus-visible:ring-0 text-[14px] text-[var(--crm-text-secondary)] placeholder:text-[var(--crm-text-tertiary)] min-h-[40px] p-0 leading-relaxed"
+                className="resize-none bg-transparent border-none px-0 shadow-none  text-[14px] text-text-secondary placeholder:text-text-tertiary min-h-[40px] leading-relaxed"
                 rows={2}
               />
             </div>
@@ -230,47 +230,47 @@ export default function NewLBFormPage() {
                             ref={provided.innerRef}
                             {...provided.draggableProps}
                             onClick={() => setActiveFieldId(field.id)}
-                            className={`relative bg-[var(--crm-surface-1)] border rounded-[10px] overflow-hidden cursor-pointer transition-all ${
+                            className={`relative bg-card border rounded-[10px] overflow-hidden cursor-pointer transition-all ${
                               activeFieldId === field.id 
                                 ? 'border-[var(--crm-primary)] shadow-md ring-1 ring-[var(--crm-primary)]/20' 
-                                : 'border-[var(--crm-border)] shadow-sm hover:border-[var(--crm-primary)]/50 hover:bg-[var(--crm-surface-2)]'
-                            } ${snapshot.isDragging ? 'shadow-xl z-50 ring-1 ring-[var(--crm-border)]' : ''}`}
+                                : 'border-border shadow-sm hover:border-[var(--crm-primary)]/50 hover:bg-muted'
+                            } ${snapshot.isDragging ? 'shadow-xl z-50 ring-1 ring-border' : ''}`}
                           >
                             <div className="flex">
                               {/* Drag Handle */}
                               <div 
                                 {...provided.dragHandleProps} 
-                                className="w-8 bg-[var(--crm-surface-2)]/50 border-r border-[var(--crm-border)] flex items-center justify-center text-[var(--crm-text-tertiary)] hover:bg-[var(--crm-surface-3)] transition-colors"
+                                className="w-8 bg-muted border-r border-border flex items-center justify-center text-text-tertiary hover:bg-secondary transition-colors"
                               >
                                 <GripVertical className="h-4 w-4" />
                               </div>
                               <div className="flex-1 p-4">
                                 <div className="flex items-center justify-between mb-3">
-                                  <Label className="font-semibold text-[13px] text-[var(--crm-text-primary)] cursor-pointer">
+                                  <Label className="font-semibold text-[13px] text-foreground cursor-pointer">
                                     {field.label} {field.required && <span className="text-[var(--crm-red)] ml-0.5">*</span>}
                                   </Label>
                                   <button
                                     onClick={(e) => removeField(field.id, e)}
-                                    className="text-[var(--crm-text-tertiary)] hover:text-[var(--crm-red)] transition-colors p-1 rounded-md hover:bg-[var(--crm-surface-2)]"
+                                    className="text-text-tertiary hover:text-[var(--crm-red)] transition-colors p-1 rounded-md hover:bg-muted"
                                   >
                                     <X className="h-3.5 w-3.5" />
                                   </button>
                                 </div>
                                 {field.type === 'textarea' ? (
-                                  <Textarea disabled placeholder={field.placeholder || 'Long text answer'} rows={2} className="bg-[var(--crm-surface-2)] opacity-60 border-[var(--crm-border)] text-[13px] min-h-[60px]" />
+                                  <Textarea disabled placeholder={field.placeholder || 'Long text answer'} rows={2} className="bg-muted opacity-60 border-border text-[13px] min-h-[60px]" />
                                 ) : field.type === 'select' ? (
-                                  <Input disabled placeholder={field.placeholder || 'Select an option...'} className="bg-[var(--crm-surface-2)] opacity-60 border-[var(--crm-border)] h-9 text-[13px]" />
+                                  <Input disabled placeholder={field.placeholder || 'Select an option...'} className="bg-muted opacity-60 border-border h-9 text-[13px]" />
                                 ) : field.type === 'radio' || field.type === 'checkbox' ? (
                                   <div className="space-y-2.5">
                                     {field.options?.map((opt, i) => (
                                       <div key={i} className="flex items-center gap-2">
-                                        <div className={`h-3.5 w-3.5 border border-[var(--crm-border)] ${field.type === 'radio' ? 'rounded-full' : 'rounded-[4px]'} bg-[var(--crm-surface-2)] opacity-80`} />
-                                        <span className="text-[13px] text-[var(--crm-text-secondary)]">{opt}</span>
+                                        <div className={`h-3.5 w-3.5 border border-border ${field.type === 'radio' ? 'rounded-full' : 'rounded-[4px]'} bg-muted opacity-80`} />
+                                        <span className="text-[13px] text-text-secondary">{opt}</span>
                                       </div>
                                     ))}
                                   </div>
                                 ) : (
-                                  <Input disabled placeholder={field.placeholder || 'Short answer'} className="bg-[var(--crm-surface-2)] opacity-60 border-[var(--crm-border)] h-9 text-[13px]" />
+                                  <Input disabled placeholder={field.placeholder || 'Short answer'} className="bg-muted opacity-60 border-border h-9 text-[13px]" />
                                 )}
                               </div>
                             </div>
@@ -287,17 +287,17 @@ export default function NewLBFormPage() {
         </div>
 
         {/* Right Pane - Configuration */}
-        <div className="w-[280px] bg-[var(--crm-surface-1)] border-l border-[var(--crm-border)] flex flex-col overflow-y-auto shadow-sm relative z-10">
+        <div className="w-[280px] bg-card border-l border-border flex flex-col overflow-y-auto shadow-sm relative z-10">
           {activeField ? (
             <>
-              <div className="p-3 font-semibold text-[13px] text-[var(--crm-text-primary)] border-b border-[var(--crm-border)] flex items-center justify-between gap-2 bg-[var(--crm-surface-2)]">
+              <div className="p-3 font-semibold text-[13px] text-foreground border-b border-border flex items-center justify-between gap-2 bg-muted">
                 <div className="flex items-center gap-1.5">
-                  <Settings className="h-3.5 w-3.5 text-[var(--crm-text-secondary)]" /> Field Settings
+                  <Settings className="h-3.5 w-3.5 text-text-secondary" /> Field Settings
                 </div>
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="h-6 w-6 text-[var(--crm-text-tertiary)] hover:text-[var(--crm-text-primary)] rounded-md"
+                  className="h-6 w-6 text-text-tertiary hover:text-foreground rounded-md"
                   onClick={() => setActiveFieldId(null)}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -305,28 +305,28 @@ export default function NewLBFormPage() {
               </div>
               <div className="p-4 space-y-5">
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-semibold text-[var(--crm-text-secondary)] uppercase tracking-wider">Field Label</Label>
+                  <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Field Label</Label>
                   <Input 
                     value={activeField.label} 
                     onChange={(e) => updateField(activeField.id, { label: e.target.value })} 
-                    className="h-8 text-[12px] bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                    className="h-8 text-[12px] bg-muted border-border"
                   />
                 </div>
                 {!['radio', 'checkbox'].includes(activeField.type) && (
                   <div className="space-y-1.5">
-                    <Label className="text-[10px] font-semibold text-[var(--crm-text-secondary)] uppercase tracking-wider">Placeholder</Label>
+                    <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Placeholder</Label>
                     <Input 
                       value={activeField.placeholder || ''} 
                       onChange={(e) => updateField(activeField.id, { placeholder: e.target.value })} 
                       placeholder="Optional placeholder..."
-                      className="h-8 text-[12px] bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                      className="h-8 text-[12px] bg-muted border-border"
                     />
                   </div>
                 )}
-                <div className="flex items-center justify-between p-2.5 bg-[var(--crm-surface-2)] rounded-[8px] border border-[var(--crm-border)] shadow-sm">
+                <div className="flex items-center justify-between p-2.5 bg-muted rounded-[8px] border border-border shadow-sm">
                   <div className="space-y-0.5">
                     <Label className="text-[12px] font-medium">Required</Label>
-                    <p className="text-[10px] text-[var(--crm-text-tertiary)]">Make mandatory</p>
+                    <p className="text-[10px] text-text-tertiary">Make mandatory</p>
                   </div>
                   <Switch 
                     checked={activeField.required} 
@@ -334,8 +334,8 @@ export default function NewLBFormPage() {
                   />
                 </div>
                 {['select', 'radio', 'checkbox'].includes(activeField.type) && (
-                  <div className="space-y-3 pt-3 border-t border-[var(--crm-border)]">
-                    <Label className="text-[10px] font-semibold text-[var(--crm-text-secondary)] uppercase tracking-wider">Options</Label>
+                  <div className="space-y-3 pt-3 border-t border-border">
+                    <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Options</Label>
                     <div className="space-y-2">
                       {activeField.options?.map((opt, idx) => (
                         <div key={idx} className="flex gap-1.5 items-center">
@@ -346,7 +346,7 @@ export default function NewLBFormPage() {
                               newOpts[idx] = e.target.value;
                               updateField(activeField.id, { options: newOpts });
                             }} 
-                            className="h-7 text-[12px] bg-[var(--crm-surface-2)] border-[var(--crm-border)] px-2"
+                            className="h-7 text-[12px] bg-muted border-border px-2"
                           />
                           <Button variant="ghost" size="icon" className="h-7 w-7 text-[var(--crm-red)] hover:bg-[var(--crm-red-soft)] shrink-0 rounded-md" onClick={() => {
                               const newOpts = activeField.options?.filter((_, i) => i !== idx) || [];
@@ -356,7 +356,7 @@ export default function NewLBFormPage() {
                           </Button>
                         </div>
                       ))}
-                      <Button variant="outline" size="sm" className="w-full h-7 text-[11px] border-dashed text-[var(--crm-text-secondary)]" onClick={() => {
+                      <Button variant="outline" size="sm" className="w-full h-7 text-[11px] border-dashed text-text-secondary" onClick={() => {
                           const newOpts = [...(activeField.options || []), `Option ${(activeField.options?.length || 0) + 1}`];
                           updateField(activeField.id, { options: newOpts });
                         }}>
@@ -369,32 +369,32 @@ export default function NewLBFormPage() {
             </>
           ) : (
             <>
-              <div className="p-3 font-semibold text-[13px] text-[var(--crm-text-primary)] border-b border-[var(--crm-border)] flex items-center gap-1.5 bg-[var(--crm-surface-2)]">
-                <Settings className="h-3.5 w-3.5 text-[var(--crm-text-secondary)]" /> Form Settings
+              <div className="p-3 font-semibold text-[13px] text-foreground border-b border-border flex items-center gap-1.5 bg-muted">
+                <Settings className="h-3.5 w-3.5 text-text-secondary" /> Form Settings
               </div>
               <div className="p-4 space-y-5">
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5 pr-4">
                     <Label className="text-[12px] font-medium">Active Status</Label>
-                    <p className="text-[10px] text-[var(--crm-text-tertiary)]">Allow submissions</p>
+                    <p className="text-[10px] text-text-tertiary">Allow submissions</p>
                   </div>
                   <Switch checked={active} onCheckedChange={setActive} />
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-[var(--crm-border)]">
+                <div className="flex items-center justify-between pt-4 border-t border-border">
                   <div className="space-y-0.5 pr-4">
                     <Label className="text-[12px] font-medium">Auto Lead Creation</Label>
-                    <p className="text-[10px] text-[var(--crm-text-tertiary)]">Create a CRM lead</p>
+                    <p className="text-[10px] text-text-tertiary">Create a CRM lead</p>
                   </div>
                   <Switch checked={autoCreateLead} onCheckedChange={setAutoCreateLead} />
                 </div>
-                <div className="space-y-1.5 pt-4 border-t border-[var(--crm-border)]">
-                  <Label className="text-[12px] font-medium">Redirect URL <span className="text-[var(--crm-text-tertiary)] font-normal text-[10px]">(Optional)</span></Label>
-                  <p className="text-[10px] text-[var(--crm-text-tertiary)]">Send users here after submit</p>
+                <div className="space-y-1.5 pt-4 border-t border-border">
+                  <Label className="text-[12px] font-medium">Redirect URL <span className="text-text-tertiary font-normal text-[10px]">(Optional)</span></Label>
+                  <p className="text-[10px] text-text-tertiary">Send users here after submit</p>
                   <Input 
                     value={redirectUrl} 
                     onChange={e => setRedirectUrl(e.target.value)} 
                     placeholder="https://yourwebsite.com/thank-you"
-                    className="h-8 text-[12px] bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                    className="h-8 text-[12px] bg-muted border-border"
                   />
                 </div>
               </div>

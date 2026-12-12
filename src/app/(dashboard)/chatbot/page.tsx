@@ -109,12 +109,12 @@ export default function ChatbotPage() {
           <PageHeader
             title="Chatbot Flows"
             description="Automate conversations and build interactive funnels."
-            icon={<Workflow className="h-5 w-5 text-[#1e2d6b] dark:text-indigo-400" />}
+            icon={<Workflow className="h-5 w-5 text-brand " />}
             actions={
               <Button 
                 variant="default"
                 onClick={() => setIsTemplateModalOpen(true)}
-                className="w-full sm:w-auto bg-[#1e2d6b] hover:bg-[#162152] text-white text-[12.5px] font-extrabold rounded-full shadow-sm shadow-[#1e2d6b]/20 transition-all h-10 px-5 flex items-center justify-center gap-2 shrink-0 h-auto w-auto"
+                className="w-full sm:w-auto bg-brand hover:bg-brand-hover text-white text-[12.5px] font-extrabold rounded-full shadow-sm transition-all h-10 px-5 flex items-center justify-center gap-2 shrink-0 h-auto w-auto"
               >
                 <PlusCircle className="w-4 h-4" /> 
                 Create Flow
@@ -126,7 +126,7 @@ export default function ChatbotPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex flex-col bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+                <div key={i} className="flex flex-col bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-full skeleton shrink-0" />
                     <div className="space-y-1.5 flex-1">
@@ -135,7 +135,7 @@ export default function ChatbotPage() {
                     </div>
                   </div>
                   <div className="h-12 w-full skeleton rounded-lg" />
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between pt-2 border-t border-border ">
                     <div className="h-4 w-16 skeleton" />
                     <div className="h-6 w-12 skeleton rounded-full" />
                   </div>
@@ -145,18 +145,18 @@ export default function ChatbotPage() {
           ) : (
             <>
               {flows.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-24 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-                  <div className="h-20 w-20 mb-5 rounded-full bg-rose-500/5 flex items-center justify-center text-[#FE4548] border border-rose-500/15 border-dashed">
+                <div className="flex flex-col items-center justify-center py-24 bg-card border border-border rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+                  <div className="h-20 w-20 mb-5 rounded-full bg-destructive-bg flex items-center justify-center text-brand border border-destructive border-dashed">
                     <Zap className="h-8 w-8 animate-pulse" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">No flows created yet</h3>
-                  <p className="text-[14px] text-slate-500 dark:text-slate-450 mb-8 text-center max-w-md mt-2 leading-relaxed font-medium">
+                  <h3 className="text-xl font-bold text-foreground ">No flows created yet</h3>
+                  <p className="text-[14px] text-text-secondary mb-8 text-center max-w-md mt-2 leading-relaxed font-medium">
                     Automate your inbound conversations, qualify leads, and provide instant support by building your first chatbot flow.
                   </p>
                   <Button 
                     variant="default"
                     onClick={() => router.push('/chatbot/builder/new')}
-                    className="bg-gradient-to-r from-[#FE4548] to-[#FF6E54] hover:from-[#FF6E54] hover:to-[#FE4548] text-white text-[13px] font-extrabold rounded-full h-11 px-6 shadow-md shadow-rose-500/25 transition-all border border-[#FE4548]/10 flex items-center justify-center gap-2 h-auto w-auto"
+                    className="crm-gradient-brand text-white text-[13px] font-extrabold rounded-full h-11 px-6 shadow-md transition-all border border-transparent flex items-center justify-center gap-2 h-auto w-auto"
                   >
                     <PlusCircle className="w-4 h-4" /> Create First Flow
                   </Button>
@@ -167,42 +167,42 @@ export default function ChatbotPage() {
                     <div
                       key={flow.id}
                       className={cn(
-                        'flex flex-col bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 overflow-hidden group hover:shadow-md hover:border-slate-350 dark:hover:border-slate-700',
+ 'flex flex-col bg-card border border-border rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 overflow-hidden group hover:shadow-md hover:border-border ',
                         !flow.is_active && 'opacity-90'
                       )}
                     >
                       <div className="p-5 flex-1 flex flex-col relative">
                         <div className="flex gap-4 items-start mb-4">
-                          <div className="h-10 w-10 shrink-0 rounded-full bg-slate-50 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 flex items-center justify-center group-hover:bg-slate-100 dark:group-hover:bg-slate-750 transition-colors">
-                            <MessageSquare className="h-4 w-4 text-[#FE4548]" />
+                          <div className="h-10 w-10 shrink-0 rounded-full bg-muted border border-border flex items-center justify-center group-hover:bg-muted transition-colors">
+                            <MessageSquare className="h-4 w-4 text-brand" />
                           </div>
                           <div className="flex-1 min-w-0 pt-0.5">
-                            <h3 className="text-[15px] font-bold text-slate-800 dark:text-slate-100 truncate" title={flow.name}>{flow.name}</h3>
-                            <p className="text-[12px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-snug font-medium">
+                            <h3 className="text-[15px] font-bold text-foreground truncate" title={flow.name}>{flow.name}</h3>
+                            <p className="text-[12px] text-text-secondary line-clamp-2 mt-1 leading-snug font-medium">
                               {flow.description || 'No description provided.'}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex flex-wrap gap-2 mb-5">
-                           <Badge className="bg-slate-100 dark:bg-slate-800 border-none text-slate-700 dark:text-slate-350 font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
+                           <Badge className="bg-muted border-none text-foreground font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
                              {flow.trigger}
                            </Badge>
-                           <Badge className="bg-slate-100 dark:bg-slate-800 border-none text-slate-700 dark:text-slate-350 font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1">
+                           <Badge className="bg-muted border-none text-foreground font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1">
                              <GitFork className="h-3 w-3" /> {flow.nodes?.length || 0} Nodes
                            </Badge>
                         </div>
 
                         {/* Status Toggle */}
-                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-150/80 dark:border-slate-800">
+                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-border ">
                           <div className="flex items-center gap-2">
                             {flow.is_active
-                              ? <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-                              : <div className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-650" />
+                              ? <div className="h-2.5 w-2.5 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+                              : <div className="h-2.5 w-2.5 rounded-full bg-secondary " />
                             }
                             <span className={cn(
-                              'font-extrabold text-[11px] uppercase tracking-wider',
-                              flow.is_active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-450 dark:text-slate-500'
+ 'font-extrabold text-[11px] uppercase tracking-wider',
+                              flow.is_active ? 'text-success ' : 'text-text-tertiary '
                             )}>
                               {flow.is_active ? 'Active' : 'Inactive'}
                             </span>
@@ -217,24 +217,24 @@ export default function ChatbotPage() {
                       </div>
 
                       {/* Actions */}
-                      <div className="flex border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 divide-x divide-slate-200 dark:divide-slate-800">
+                      <div className="flex border-t border-border bg-muted divide-x divide-border ">
                         <Button
                           variant="ghost"
-                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-slate-750 dark:text-slate-300 hover:text-indigo-650 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20 transition-all rounded-none h-auto"
+                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-foreground hover:text-text-tertiary hover:bg-brand-soft transition-all rounded-none h-auto"
                           onClick={() => router.push(`/chatbot/builder/${flow.id}`)}
                         >
                           <Edit2 className="w-3.5 h-3.5" /> Edit
                         </Button>
                         <Button
                           variant="ghost"
-                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-slate-750 dark:text-slate-300 hover:text-emerald-650 dark:hover:text-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-all rounded-none h-auto"
+                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-foreground hover:text-text-tertiary hover:bg-success-bg transition-all rounded-none h-auto"
                           onClick={() => handleDuplicate(flow.id)}
                         >
                           <Copy className="w-3.5 h-3.5" /> Copy
                         </Button>
                         <Button
                           variant="ghost"
-                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-rose-600 dark:text-rose-400 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all rounded-none h-auto"
+                          className="flex-1 flex items-center justify-center gap-1.5 py-3 text-[12px] font-bold text-destructive hover:text-destructive hover:bg-destructive-bg transition-all rounded-none h-auto"
                           onClick={() => handleDelete(flow.id)}
                         >
                           <Trash className="w-3.5 h-3.5" /> Delete

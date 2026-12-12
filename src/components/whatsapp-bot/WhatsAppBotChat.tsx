@@ -166,7 +166,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
         <div className="space-y-2 max-w-[280px] sm:max-w-[320px]">
           {/* Render based on media type */}
           {msg.media_type === 'image' && (
-            <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900 border border-slate-200/30">
+            <div className="rounded-xl overflow-hidden bg-muted border border-border">
               <img 
                 src={msg.media_url} 
                 alt="Sent attachment" 
@@ -177,7 +177,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
           )}
 
           {msg.media_type === 'video' && (
-            <div className="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900 border border-slate-200/30">
+            <div className="rounded-xl overflow-hidden bg-muted border border-border">
               <video 
                 src={msg.media_url} 
                 controls 
@@ -187,7 +187,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
           )}
 
           {msg.media_type === 'audio' && (
-            <div className="rounded-xl p-2 bg-slate-50 dark:bg-slate-900/50 border border-slate-200/30 flex items-center gap-2">
+            <div className="rounded-xl p-2 bg-muted border border-border flex items-center gap-2">
               <Music className="h-5 w-5 text-primary shrink-0" />
               <audio src={msg.media_url} controls className="w-[180px] sm:w-[220px] h-8" />
             </div>
@@ -199,13 +199,13 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
               target="_blank" 
               rel="noreferrer"
               className={cn(
-                "flex items-center gap-3 p-3 rounded-xl border transition-all text-left",
+ "flex items-center gap-3 p-3 rounded-xl border transition-all text-left",
                 isOutgoing 
-                  ? "bg-indigo-700/50 hover:bg-primary/90 border-primary text-white" 
-                  : "bg-slate-50 hover:bg-slate-100 border-slate-200 dark:bg-slate-900 dark:border-slate-800 text-slate-800 dark:text-slate-200"
+                  ? "bg-brand-soft hover:bg-brand-hover border-primary text-white" 
+                  : "bg-muted hover:bg-muted border-border text-foreground "
               )}
             >
-              <div className="p-2 bg-rose-500/10 text-rose-500 rounded-lg shrink-0">
+              <div className="p-2 bg-destructive-bg text-destructive rounded-lg shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -230,7 +230,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     const cleanMsgText = msg.message || '';
     if (cleanMsgText === '[Image]') {
       return (
-        <div className="flex items-center gap-2.5 py-1 px-0.5 text-rose-500 dark:text-rose-400">
+        <div className="flex items-center gap-2.5 py-1 px-0.5 text-destructive ">
           <Image className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">📷 Image received</span>
         </div>
@@ -238,7 +238,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     }
     if (cleanMsgText === '[Video]') {
       return (
-        <div className="flex items-center gap-2.5 py-1 px-0.5 text-amber-500 dark:text-amber-400">
+        <div className="flex items-center gap-2.5 py-1 px-0.5 text-warning ">
           <Video className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">🎥 Video received</span>
         </div>
@@ -246,7 +246,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     }
     if (cleanMsgText === '[Document]') {
       return (
-        <div className="flex items-center gap-2.5 py-1 px-0.5 text-primary dark:text-blue-400">
+        <div className="flex items-center gap-2.5 py-1 px-0.5 text-primary ">
           <FileText className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">📁 Document received</span>
         </div>
@@ -254,7 +254,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     }
     if (cleanMsgText === '[Audio]') {
       return (
-        <div className="flex items-center gap-2.5 py-1 px-0.5 text-emerald-500 dark:text-emerald-400">
+        <div className="flex items-center gap-2.5 py-1 px-0.5 text-success ">
           <Music className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">🎵 Voice note received</span>
         </div>
@@ -262,7 +262,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     }
     if (cleanMsgText === '[Sticker]') {
       return (
-        <div className="flex items-center gap-2.5 py-1 px-0.5 text-primary dark:text-indigo-400">
+        <div className="flex items-center gap-2.5 py-1 px-0.5 text-primary ">
           <Smile className="h-4 w-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">✨ Sticker received</span>
         </div>
@@ -275,22 +275,22 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
 
   return (
     <div className={cn(
-      "flex h-[500px] bg-white dark:bg-slate-900 overflow-hidden",
-      "rounded-none sm:rounded-2xl" 
+ "flex h-[500px] bg-card overflow-hidden",
+ "rounded-none sm:rounded-2xl" 
     )}>
       {/* Sidebar: Contacts */}
       <div className={cn(
-        "w-full md:w-80 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-all",
+ "w-full md:w-80 border-r border-border flex flex-col transition-all",
         selectedContact ? "hidden md:flex" : "flex" // Hide list on mobile if chat open
       )}>
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20">
+        <div className="p-4 border-b border-border bg-muted ">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
             <Input 
               placeholder="Search chats..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl h-10 text-sm"
+              className="pl-9 bg-card border-border rounded-xl h-10 text-sm"
             />
           </div>
         </div>
@@ -298,40 +298,40 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
         <ScrollArea className="flex-1">
           {filteredConversations.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center px-4">
-              <User className="h-10 w-10 text-slate-200 mb-4" />
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest">No Conversations</p>
+              <User className="h-10 w-10 text-text-tertiary mb-4" />
+              <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest">No Conversations</p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/50">
+            <div className="divide-y divide-border ">
               {filteredConversations.map((chat) => (
                 <div
                   key={chat.phone}
                   onClick={() => setSelectedContact(chat.phone)}
                   className={cn(
-                    "flex items-center gap-3 p-4 cursor-pointer transition-all hover:bg-slate-50 dark:hover:bg-slate-800/40 group relative",
-                    selectedContact === chat.phone && "bg-primary/5 dark:bg-primary/10 border-r-2 border-primary"
+ "flex items-center gap-3 p-4 cursor-pointer transition-all hover:bg-muted group relative",
+                    selectedContact === chat.phone && "bg-brand-soft dark:bg-brand-soft border-r-2 border-primary"
                   )}
                 >
-                  <Avatar className="h-12 w-12 border-2 border-white dark:border-slate-800 shadow-sm">
-                    <AvatarFallback className="bg-primary/20 dark:bg-indigo-900/30 text-primary dark:text-indigo-400 font-black">
+                  <Avatar className="h-12 w-12 border-2 border-white shadow-sm">
+                    <AvatarFallback className="bg-brand-soft text-primary font-bold">
                       {chat.name ? chat.name.substring(0, 2).toUpperCase() : <Phone className="h-4 w-4" />}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <div>
-                        <p className="font-bold text-slate-900 dark:text-white truncate text-sm">
+                        <p className="font-bold text-foreground truncate text-sm">
                           {chat.name || 'Unknown Contact'}
                         </p>
-                        <p className="text-[10px] text-slate-400 font-bold tracking-tighter">
+                        <p className="text-[10px] text-text-tertiary font-bold tracking-tighter">
                           +{chat.phone}
                         </p>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-medium">
+                      <span className="text-[10px] text-text-tertiary font-medium">
                         {chat.last_message_at ? format(new Date(chat.last_message_at), 'HH:mm') : ''}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate font-medium">
+                    <p className="text-xs text-text-secondary truncate font-medium">
                       {chat.last_message}
                     </p>
                   </div>
@@ -340,7 +340,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white dark:bg-slate-900 text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm border border-slate-100 dark:border-slate-800 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-card text-destructive opacity-0 group-hover:opacity-100 transition-opacity shadow-sm border border-border hover:bg-destructive-bg "
                     onClick={(e) => handleDeleteChat(e, chat.phone)}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -354,39 +354,39 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
 
       {/* Main: Chat Window */}
       <div className={cn(
-        "flex-1 flex flex-col bg-slate-50/30 dark:bg-slate-950/20 transition-all",
+ "flex-1 flex flex-col bg-muted transition-all",
         !selectedContact ? "hidden md:flex" : "flex" // Hide chat on mobile if list open
       )}>
         {selectedContact ? (
           <>
             {/* Header */}
-            <div className="p-3 sm:p-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between">
+            <div className="p-3 sm:p-4 border-b border-border bg-card flex items-center justify-between">
               <div className="flex items-center gap-2 sm:gap-3">
                 {/* Back Button for Mobile */}
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="md:hidden h-9 w-9 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl"
+                  className="md:hidden h-9 w-9 text-text-secondary hover:bg-muted rounded-xl"
                   onClick={() => setSelectedContact(null)}
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
                 
-                <Avatar className="h-9 w-9 sm:h-10 sm:w-10 ring-2 ring-indigo-500/10">
-                  <AvatarFallback className="bg-primary text-white font-black text-xs sm:text-sm">
+                <Avatar className="h-9 w-9 sm:h-10 sm:w-10 ring-2 ">
+                  <AvatarFallback className="bg-primary text-white font-bold text-xs sm:text-sm">
                     {selectedContact.substring(0, 2)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-black text-slate-900 dark:text-white text-sm">
+                  <p className="font-bold text-foreground text-sm">
                     {conversations.find(c => c.phone === selectedContact)?.name || 'Unknown Contact'}
                   </p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold">
+                  <p className="text-[10px] text-text-secondary font-bold">
                     +{selectedContact}
                   </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Active Chat</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+                    <span className="text-[10px] font-bold text-success uppercase tracking-widest">Active Chat</span>
                   </div>
                 </div>
               </div>
@@ -395,7 +395,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="h-9 px-3 rounded-xl border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 font-bold text-xs"
+                  className="h-9 px-3 rounded-xl border-destructive text-destructive hover:bg-destructive-bg font-bold text-xs"
                   onClick={(e) => {
                     if (selectedContact) handleDeleteChat(e, selectedContact);
                   }}
@@ -405,7 +405,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="h-9 px-3 rounded-xl border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 font-bold text-xs"
+                  className="h-9 px-3 rounded-xl border-warning text-warning hover:bg-warning-bg font-bold text-xs"
                   onClick={async () => {
                     if (confirm('Force reset this conversation state to START?')) {
                       try {
@@ -440,38 +440,38 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                     <React.Fragment key={msg.id}>
                       {showDate && (
                         <div className="flex justify-center my-6">
-                          <Badge variant="outline" className="bg-slate-100 dark:bg-slate-800 border-none text-slate-500 text-[10px] font-black tracking-widest px-3">
+                          <Badge variant="outline" className="bg-muted border-none text-text-secondary text-[10px] font-bold tracking-widest px-3">
                             {format(new Date(msg.created_at), 'MMMM dd, yyyy')}
                           </Badge>
                         </div>
                       )}
                       <div className={cn(
-                        "flex flex-col max-w-[80%]",
+ "flex flex-col max-w-[80%]",
                         isOutgoing ? "ml-auto items-end" : "mr-auto items-start"
                       )}>
                         <div className={cn(
-                          "px-4 py-3 rounded-2xl text-sm font-medium shadow-sm",
+ "px-4 py-3 rounded-2xl text-sm font-medium shadow-sm",
                           isOutgoing 
                             ? "bg-primary text-white rounded-tr-none shadow-primary/10" 
-                            : "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-tl-none border border-slate-100 dark:border-slate-700"
+                            : "bg-card text-foreground rounded-tl-none border border-border "
                         )}>
                           {renderMessageBubbleContent(msg, isOutgoing)}
                         </div>
                         <div className="flex items-center gap-1.5 mt-1.5 px-1">
-                          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">
+                          <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-tighter">
                             {format(new Date(msg.created_at), 'HH:mm')}
                           </span>
                           {isOutgoing && (
                             msg.status === 'failed' ? (
-                              <AlertCircle className="h-3 w-3 text-rose-500" />
+                              <AlertCircle className="h-3 w-3 text-destructive" />
                             ) : msg.status === 'pending' ? (
-                              <Loader2 className="h-3 w-3 text-slate-400 animate-spin" />
+                              <Loader2 className="h-3 w-3 text-text-tertiary animate-spin" />
                             ) : msg.status === 'read' ? (
                               <CheckCheck className="h-3 w-3 text-primary" />
                             ) : msg.status === 'delivered' ? (
-                              <CheckCheck className="h-3 w-3 text-slate-400" />
+                              <CheckCheck className="h-3 w-3 text-text-tertiary" />
                             ) : (
-                              <Check className="h-3 w-3 text-slate-400" />
+                              <Check className="h-3 w-3 text-text-tertiary" />
                             )
                           )}
                         </div>
@@ -484,10 +484,10 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
             </ScrollArea>
 
             {/* Input */}
-            <div className="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+            <div className="p-4 bg-card border-t border-border flex flex-col gap-2">
               {/* Media Attachment Preview Bar */}
               {attachedMediaUrl && (
-                <div className="flex items-center justify-between p-2 rounded-xl bg-primary/5 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 text-xs text-primary dark:text-indigo-300 font-bold animate-in slide-in-from-bottom-2 duration-200">
+                <div className="flex items-center justify-between p-2 rounded-xl bg-brand-soft border border-brand-soft text-xs text-primary font-bold animate-in slide-in-from-bottom-2 duration-200">
                   <div className="flex items-center gap-2 overflow-hidden">
                     <Paperclip className="h-3.5 w-3.5 text-primary shrink-0" />
                     <span className="truncate">Media attached ({attachedMediaType}): {attachedMediaUrl.substring(attachedMediaUrl.lastIndexOf('/') + 1)}</span>
@@ -497,7 +497,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                     variant="ghost" 
                     size="sm" 
                     onClick={() => setAttachedMediaUrl('')} 
-                    className="h-6 w-6 p-0 text-rose-500 hover:bg-rose-50 rounded-lg"
+                    className="h-6 w-6 p-0 text-destructive hover:bg-destructive-bg rounded-lg"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
@@ -539,7 +539,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                   type="button"
                   variant="outline"
                   size="icon" 
-                  className="h-12 w-12 rounded-xl border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 shrink-0"
+                  className="h-12 w-12 rounded-xl border-border text-text-secondary hover:bg-muted shrink-0"
                   disabled={isUploadingMedia}
                   onClick={() => document.getElementById('chat-media-attachment-upload')?.click()}
                 >
@@ -554,14 +554,14 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   placeholder={isUploadingMedia ? "Uploading attachment..." : "Type a message..."}
-                  className="flex-1 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-xl h-12 font-medium"
+                  className="flex-1 bg-muted border-border rounded-xl h-12 font-medium"
                   disabled={isUploadingMedia}
                 />
                 
                 <Button 
                   type="submit" 
                   size="icon" 
-                  className="h-12 w-12 rounded-xl bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 shrink-0"
+                  className="h-12 w-12 rounded-xl bg-primary hover:bg-brand-hover text-white shadow-lg shadow-primary/20 shrink-0"
                   disabled={isUploadingMedia || (!newMessage.trim() && !attachedMediaUrl)}
                 >
                   <Send className="h-5 w-5" />
@@ -571,11 +571,11 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
           </>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
-            <div className="h-24 w-24 bg-primary/10 dark:bg-indigo-900/20 rounded-full flex items-center justify-center mb-6 border border-indigo-100 dark:border-indigo-800 shadow-inner">
+            <div className="h-24 w-24 bg-brand-soft rounded-full flex items-center justify-center mb-6 border border-brand-soft shadow-inner">
               <MessageSquare className="h-10 w-10 text-primary" />
             </div>
-            <h3 className="text-xl font-black text-slate-900 dark:text-white">Select a conversation</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mt-2 font-medium">
+            <h3 className="text-xl font-bold text-foreground ">Select a conversation</h3>
+            <p className="text-sm text-text-secondary max-w-xs mt-2 font-medium">
               Choose a contact from the list to start chatting in real-time with your connected WhatsApp node.
             </p>
           </div>

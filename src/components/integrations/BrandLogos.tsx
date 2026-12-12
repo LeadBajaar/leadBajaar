@@ -160,7 +160,7 @@ export function BrandLogo({ id, className = "h-7 w-7" }: { id: string; className
 
   // Fallback for missing
   return (
-    <div className={`rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 text-xs ${className}`}>
+    <div className={`rounded-xl bg-muted flex items-center justify-center font-bold text-text-tertiary text-xs ${className}`}>
       {id.slice(0, 2).toUpperCase()}
     </div>
   );

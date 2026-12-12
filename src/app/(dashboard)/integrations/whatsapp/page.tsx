@@ -1331,7 +1331,7 @@ export default function WhatsAppManagementPage() {
                                     {isSyncing[account.id] ? (
                                       <Loader2 className="h-4 w-4 animate-spin text-primary" />
                                     ) : syncSuccess[account.id] ? (
-                                      <CheckCircle2 className="h-4 w-4 text-green-600" />
+                                      <CheckCircle2 className="h-4 w-4 text-success" />
                                     ) : (
                                       <RefreshCcw className="h-4 w-4" />
                                     )}
@@ -1375,28 +1375,28 @@ export default function WhatsAppManagementPage() {
 
                 {/* ── Webhook Info Card (Right sidebar in Accounts Tab) ── */}
                 <div className="lg:col-span-1 space-y-4">
-                  <h2 className="text-sm font-semibold text-[var(--crm-text-primary)] px-1">Meta Configuration</h2>
-                  <div className="p-5 bg-emerald-500/5 rounded-2xl border border-emerald-500/10 space-y-5">
+                  <h2 className="text-sm font-semibold text-foreground px-1">Meta Configuration</h2>
+                  <div className="p-5 bg-success-bg rounded-2xl border border-success space-y-5">
                     <div className="flex items-center justify-between">
-                      <Label className="text-sm font-bold uppercase text-emerald-700 dark:text-emerald-400 flex items-center gap-2 tracking-wider">
+                      <Label className="text-sm font-bold uppercase text-success flex items-center gap-2 tracking-wider">
                         <Globe className="h-4 w-4" /> Webhook Info
                       </Label>
-                      <Badge className="bg-emerald-500/10 text-emerald-700 border-emerald-500/20">
+                      <Badge className="bg-success-bg text-success border-success-border">
                         Dashboard Setup
                       </Badge>
                     </div>
 
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label className="text-xs text-[var(--crm-text-secondary)] uppercase font-bold ml-1">Webhook URL</Label>
+                        <Label className="text-xs text-text-secondary uppercase font-bold ml-1">Webhook URL</Label>
                         <div className="flex items-center gap-2">
-                          <code className="text-[12px] p-3 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl flex-1 font-mono break-all text-[var(--crm-text-primary)] shadow-sm">
+                          <code className="text-[12px] p-3 bg-card border border-border rounded-xl flex-1 font-mono break-all text-foreground shadow-sm">
                             {`https://api.leadbajaar.com/api/webhook/whatsapp?id=${user?.id || 1}`}
                           </code>
                           <Button
                             variant="outline"
                             size="icon"
-                            className="shrink-0 h-11 w-11 rounded-xl bg-[var(--crm-surface-1)] border-[var(--crm-border)] text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)]"
+                            className="shrink-0 h-11 w-11 rounded-xl bg-card border-border text-text-secondary hover:text-foreground"
                             onClick={() => {
                               navigator.clipboard.writeText(`https://api.leadbajaar.com/api/webhook/whatsapp?id=${user?.id || 1}`);
                               toast({ title: 'Copied!', description: 'Webhook URL copied to clipboard.' });
@@ -1408,15 +1408,15 @@ export default function WhatsAppManagementPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-xs text-[var(--crm-text-secondary)] uppercase font-bold ml-1">Verify Token</Label>
+                        <Label className="text-xs text-text-secondary uppercase font-bold ml-1">Verify Token</Label>
                         <div className="flex items-center gap-2">
-                          <code className="text-[13px] p-3 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl flex-1 font-mono text-[var(--crm-text-primary)] shadow-sm">
+                          <code className="text-[13px] p-3 bg-card border border-border rounded-xl flex-1 font-mono text-foreground shadow-sm">
                             123abc
                           </code>
                           <Button
                             variant="outline"
                             size="icon"
-                            className="shrink-0 h-11 w-11 rounded-xl bg-[var(--crm-surface-1)] border-[var(--crm-border)] text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)]"
+                            className="shrink-0 h-11 w-11 rounded-xl bg-card border-border text-text-secondary hover:text-foreground"
                             onClick={() => {
                               navigator.clipboard.writeText('123abc');
                               toast({ title: 'Copied!', description: 'Verify token copied to clipboard.' });
@@ -1429,11 +1429,11 @@ export default function WhatsAppManagementPage() {
                     </div>
 
                     <div className="flex items-start gap-3 pt-1">
-                      <div className="h-6 w-6 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
-                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <div className="h-6 w-6 rounded-full bg-success-bg flex items-center justify-center shrink-0">
+                        <ShieldCheck className="h-3.5 w-3.5 text-success " />
                       </div>
-                      <p className="text-[13px] text-[var(--crm-text-secondary)] leading-relaxed pt-0.5">
-                        Add these values in your <strong className="text-[var(--crm-text-primary)]">Meta Developer Dashboard → WhatsApp → Configuration → Webhooks</strong> to receive real-time messages.
+                      <p className="text-[13px] text-text-secondary leading-relaxed pt-0.5">
+                        Add these values in your <strong className="text-foreground">Meta Developer Dashboard → WhatsApp → Configuration → Webhooks</strong> to receive real-time messages.
                       </p>
                     </div>
                   </div>
@@ -1466,7 +1466,7 @@ export default function WhatsAppManagementPage() {
                         </>
                       ) : syncSuccess[selectedAccount.id] ? (
                         <>
-                          <CheckCircle2 className="h-4 w-4 text-green-600" />
+                          <CheckCircle2 className="h-4 w-4 text-success" />
                           <span>Status Updated!</span>
                         </>
                       ) : (
@@ -1501,7 +1501,7 @@ export default function WhatsAppManagementPage() {
                                   <div className="flex flex-col gap-1 items-start">
                                     <span>{template.category}</span>
                                     {template.correct_category && template.correct_category !== template.category && (
-                                      <Badge variant="outline" className="text-[10px] bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 flex items-center gap-1 w-fit">
+                                      <Badge variant="outline" className="text-[10px] bg-warning-bg text-warning border-warning-border flex items-center gap-1 w-fit">
                                         <AlertCircle className="h-3 w-3" />
                                         Meta: {template.correct_category}
                                       </Badge>
@@ -1559,12 +1559,12 @@ export default function WhatsAppManagementPage() {
                                       variant="ghost"
                                       size="sm"
                                       title="Delete Template"
-                                      className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
+                                      className="text-destructive hover:text-destructive hover:bg-destructive-bg "
                                       onClick={() => handleDeleteTemplate(template.template_id || String(template.id), template.name)}
                                       disabled={isDeleting[template.template_id || String(template.id)]}
                                     >
                                       {isDeleting[template.template_id || String(template.id)] ? (
-                                        <Loader2 className="h-4 w-4 animate-spin text-red-500" />
+                                        <Loader2 className="h-4 w-4 animate-spin text-destructive" />
                                       ) : (
                                         <Trash2 className="h-4 w-4" />
                                       )}
@@ -1578,7 +1578,7 @@ export default function WhatsAppManagementPage() {
                       </div>
 
                       <div className="flex items-center justify-between">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-text-secondary">
                           Showing {indexOfFirstTemplate + 1} to {Math.min(indexOfLastTemplate, templates.length)} of {templates.length} templates
                         </p>
                         <div className="flex items-center space-x-2">
@@ -1604,7 +1604,7 @@ export default function WhatsAppManagementPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="text-center py-6 text-gray-500">
+                    <div className="text-center py-6 text-text-secondary">
                       Select an account to view templates
                     </div>
                   )}
@@ -1648,7 +1648,7 @@ export default function WhatsAppManagementPage() {
                     className="gap-1.5 h-8 text-xs font-medium"
                   >
                     <BookOpen className="h-3.5 w-3.5" /> Template Library
-                    <Badge variant="secondary" className="text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 ml-1 py-0 px-1.5 font-normal">
+                    <Badge variant="secondary" className="text-[10px] bg-success-bg text-success ml-1 py-0 px-1.5 font-normal">
                       Instant Approval
                     </Badge>
                   </Button>
@@ -1695,13 +1695,13 @@ export default function WhatsAppManagementPage() {
                       .filter(t => libraryTopic === 'ALL' || t.topic === libraryTopic)
                       .filter(t => !librarySearch || t.name.toLowerCase().includes(librarySearch.toLowerCase()) || t.body.toLowerCase().includes(librarySearch.toLowerCase()))
                       .map((item) => (
-                        <Card key={item.id} className="border flex flex-col justify-between hover:border-emerald-500/50 transition-colors shadow-sm">
+                        <Card key={item.id} className="border flex flex-col justify-between hover:border-success transition-colors shadow-sm">
                           <CardHeader className="p-3.5 pb-2">
                             <div className="flex items-center justify-between mb-1">
                               <Badge variant="outline" className="text-[10px] font-mono uppercase">
                                 {item.category}
                               </Badge>
-                              <Badge className="text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-normal">
+                              <Badge className="text-[10px] bg-success-bg text-success font-normal">
                                 Pre-Approved
                               </Badge>
                             </div>
@@ -1709,7 +1709,7 @@ export default function WhatsAppManagementPage() {
                             <CardDescription className="text-xs">{item.topic?.replace(/_/g, ' ')}</CardDescription>
                           </CardHeader>
                           <CardContent className="p-3.5 pt-0 space-y-3">
-                            <div className="p-2.5 bg-muted/30 rounded text-xs font-mono whitespace-pre-line text-muted-foreground line-clamp-4">
+                            <div className="p-2.5 bg-muted rounded text-xs font-mono whitespace-pre-line text-text-secondary line-clamp-4">
                               {item.body}
                             </div>
                             <Button
@@ -1742,7 +1742,7 @@ export default function WhatsAppManagementPage() {
                                 });
                               }}
                             >
-                              <Sparkles className="h-3.5 w-3.5 text-amber-500" /> Use This Template (Instant Approval)
+                              <Sparkles className="h-3.5 w-3.5 text-warning" /> Use This Template (Instant Approval)
                             </Button>
                           </CardContent>
                         </Card>
@@ -1759,7 +1759,7 @@ export default function WhatsAppManagementPage() {
                       {/* Basic Information */}
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Basic Information</h3>
+                          <h3 className="text-sm font-medium text-foreground ">Basic Information</h3>
                           <div className="flex items-center gap-1.5 bg-muted p-1 rounded-md">
                             <Button
                               type="button"
@@ -1794,7 +1794,7 @@ export default function WhatsAppManagementPage() {
                             }))}
                             maxLength={512}
                           />
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-text-secondary">
                             Use lowercase letters, numbers, and underscores only (max 512 characters)
                           </p>
                         </div>
@@ -1862,11 +1862,11 @@ export default function WhatsAppManagementPage() {
 
                         {/* Authentication Guidance Banner */}
                         {newTemplate.category === 'AUTHENTICATION' && (
-                          <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-md text-xs text-amber-800 dark:text-amber-200 space-y-1">
+                          <div className="p-3 bg-warning-bg border border-warning-border rounded-md text-xs text-warning space-y-1">
                             <p className="font-semibold flex items-center gap-1.5">
-                              <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400" /> Authentication Template Guidelines
+                              <ShieldCheck className="h-4 w-4 text-warning " /> Authentication Template Guidelines
                             </p>
-                            <p className="text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+                            <p className="text-[11px] leading-relaxed text-warning ">
                               Authentication templates must only deliver one-time passcodes or verification codes. Media headers and URL/phone buttons are prohibited. Only Text headers and Copy Code buttons are permitted by Meta.
                             </p>
                           </div>
@@ -1874,11 +1874,11 @@ export default function WhatsAppManagementPage() {
 
                         {/* Utility Guidance Banner */}
                         {newTemplate.category === 'UTILITY' && (
-                          <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-md text-xs text-blue-800 dark:text-blue-200 space-y-1">
+                          <div className="p-3 bg-info-bg border border-info-border rounded-md text-xs text-info space-y-1">
                             <p className="font-semibold flex items-center gap-1.5">
-                              <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" /> Utility Template Guidelines
+                              <AlertCircle className="h-4 w-4 text-info " /> Utility Template Guidelines
                             </p>
-                            <p className="text-[11px] leading-relaxed text-blue-700 dark:text-blue-300">
+                            <p className="text-[11px] leading-relaxed text-info ">
                               Utility templates must be directly triggered by customer actions or requests (e.g. order tracking, account updates, receipts). Promotional or marketing content will be reclassified to Marketing by Meta, and repeated misuse may restrict your WhatsApp Business Account.
                             </p>
                           </div>
@@ -1887,7 +1887,7 @@ export default function WhatsAppManagementPage() {
 
                       {/* Header Component */}
                       <div className="space-y-3">
-                        <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Header (Optional)</h3>
+                        <h3 className="text-sm font-medium text-foreground ">Header (Optional)</h3>
 
                         <div className="grid gap-2">
                           <Label htmlFor="header-type">Header Type</Label>
@@ -1930,7 +1930,7 @@ export default function WhatsAppManagementPage() {
                             <div className="grid gap-2">
                               <div className="flex items-center justify-between">
                                 <Label htmlFor="header-text">Header Text</Label>
-                                <span className="text-[11px] text-muted-foreground">{headerText.length} / 60</span>
+                                <span className="text-[11px] text-text-secondary">{headerText.length} / 60</span>
                               </div>
                               <Input
                                 id="header-text"
@@ -1944,18 +1944,18 @@ export default function WhatsAppManagementPage() {
                                 }}
                               />
                               {hasMarkdown ? (
-                                <p className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1 font-medium">
+                                <p className="text-xs text-warning flex items-center gap-1 font-medium">
                                   <AlertCircle className="h-3 w-3" />
                                   Markdown formatting (*, _, ~, `) is not allowed in WhatsApp headers.
                                 </p>
                               ) : (
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-text-secondary">
                                   Maximum 60 characters. Plain text only. Use {'{{1}}'} for a variable.
                                 </p>
                               )}
                               {/\{\{\d+\}\}/.test(headerText) && (
-                                <div className="grid gap-1 mt-1 p-2 bg-muted/40 rounded border">
-                                  <Label className="text-xs font-medium text-muted-foreground">Header Variable Sample (required by Meta):</Label>
+                                <div className="grid gap-1 mt-1 p-2 bg-muted rounded border">
+                                  <Label className="text-xs font-medium text-text-secondary">Header Variable Sample (required by Meta):</Label>
                                   <Input
                                     placeholder="e.g. Summer Promo"
                                     maxLength={60}
@@ -1977,9 +1977,9 @@ export default function WhatsAppManagementPage() {
                             </div>
                           );
                         })() : newTemplate.components[0].format === 'LOCATION' ? (
-                          <div className="p-3 bg-muted/40 rounded-md border text-xs text-muted-foreground space-y-1">
+                          <div className="p-3 bg-muted rounded-md border text-xs text-text-secondary space-y-1">
                             <p className="font-semibold text-foreground flex items-center gap-1.5">
-                              <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Dynamic Location Header
+                              <Globe className="h-4 w-4 text-success " /> Dynamic Location Header
                             </p>
                             <p className="text-[11px] leading-relaxed">
                               No media file or sample text is required. Location coordinates (latitude, longitude, name, address) are dynamic and provided directly in the message payload when sending.
@@ -2008,15 +2008,15 @@ export default function WhatsAppManagementPage() {
                               }}
                             />
                             {isUploadingMedia ? (
-                              <div className="flex items-center gap-2 text-xs text-blue-600 dark:text-blue-400 mt-1 font-medium">
+                              <div className="flex items-center gap-2 text-xs text-info mt-1 font-medium">
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" /> Uploading to WhatsApp Resumable Upload API...
                               </div>
                             ) : uploadedMediaHandle ? (
-                              <div className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">
-                                <Check className="h-3.5 w-3.5" /> Media handle ready: <code className="bg-emerald-50 dark:bg-emerald-950 px-1 py-0.5 rounded text-[11px] font-mono">{uploadedMediaHandle.slice(0, 20)}...</code>
+                              <div className="flex items-center gap-1.5 text-xs text-success mt-1 font-medium">
+                                <Check className="h-3.5 w-3.5" /> Media handle ready: <code className="bg-success-bg px-1 py-0.5 rounded text-[11px] font-mono">{uploadedMediaHandle.slice(0, 20)}...</code>
                               </div>
                             ) : null}
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-text-secondary">
                               {newTemplate.components[0].format === 'IMAGE' && 'Supported: JPG, PNG (max 5MB). Uploads to Meta Resumable Upload API.'}
                               {newTemplate.components[0].format === 'VIDEO' && 'Supported: MP4 (max 16MB). Uploads to Meta Resumable Upload API.'}
                               {newTemplate.components[0].format === 'GIF' && 'Supported: Animated GIF or MP4 (max 3.5MB).'}
@@ -2028,12 +2028,12 @@ export default function WhatsAppManagementPage() {
 
                       {/* Body Component */}
                       <div className="space-y-3">
-                        <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Body (Required)</h3>
+                        <h3 className="text-sm font-medium text-foreground ">Body (Required)</h3>
 
                         <div className="grid gap-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor="body-text">Message Body *</Label>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-[11px] text-text-secondary">
                               {(newTemplate.components[1]?.text || '').length} / 1024
                             </span>
                           </div>
@@ -2053,7 +2053,7 @@ export default function WhatsAppManagementPage() {
                               setNewTemplate(prev => ({ ...prev, components }));
                             }}
                           />
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-text-secondary">
                             {parameterFormat === 'named'
                               ? 'Maximum 1024 characters. Use {{param_name}} for named parameters (letters, digits, underscores).'
                               : "Maximum 1024 characters. Use {{1}}, {{2}} for sequential positional variables."
@@ -2068,8 +2068,8 @@ export default function WhatsAppManagementPage() {
                               const uniqueNamed = [...new Set(namedMatches.map(m => m.replace(/[{}]/g, '')))];
                               if (!uniqueNamed.length) return null;
                               return (
-                                <div className="space-y-2 mt-2 p-2 bg-muted/40 rounded-md border">
-                                  <p className="text-xs font-medium text-muted-foreground">Sample values for named parameters (required by Meta):</p>
+                                <div className="space-y-2 mt-2 p-2 bg-muted rounded-md border">
+                                  <p className="text-xs font-medium text-text-secondary">Sample values for named parameters (required by Meta):</p>
                                   {uniqueNamed.map((paramName) => (
                                     <div key={paramName} className="grid gap-1">
                                       <Label className="text-xs">Sample for <code className="font-mono text-primary font-semibold">{`{{${paramName}}}`}</code></Label>
@@ -2094,8 +2094,8 @@ export default function WhatsAppManagementPage() {
                             const uniqueVars = [...new Set(vars)];
                             if (!uniqueVars.length) return null;
                             return (
-                              <div className="space-y-2 mt-2 p-2 bg-muted/40 rounded-md border">
-                                <p className="text-xs font-medium text-muted-foreground">Sample values for variables (required by Meta):</p>
+                              <div className="space-y-2 mt-2 p-2 bg-muted rounded-md border">
+                                <p className="text-xs font-medium text-text-secondary">Sample values for variables (required by Meta):</p>
                                 {uniqueVars.map((v, i) => (
                                   <div key={v} className="grid gap-1">
                                     <Label className="text-xs">Sample for {v}</Label>
@@ -2123,12 +2123,12 @@ export default function WhatsAppManagementPage() {
 
                       {/* Footer Component */}
                       <div className="space-y-3">
-                        <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Footer (Optional)</h3>
+                        <h3 className="text-sm font-medium text-foreground ">Footer (Optional)</h3>
 
                         <div className="grid gap-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor="footer-text">Footer Text</Label>
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-[11px] text-text-secondary">
                               {(newTemplate.components[2]?.text || '').length} / 60
                             </span>
                           </div>
@@ -2143,7 +2143,7 @@ export default function WhatsAppManagementPage() {
                               setNewTemplate(prev => ({ ...prev, components }));
                             }}
                           />
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs text-text-secondary">
                             Maximum 60 characters
                           </p>
                         </div>
@@ -2151,12 +2151,12 @@ export default function WhatsAppManagementPage() {
 
                       {/* Buttons Component */}
                       <div className="space-y-2">
-                        <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Buttons (Optional)</h3>
+                        <h3 className="text-sm font-medium text-foreground ">Buttons (Optional)</h3>
 
                         <div className="space-y-2">
                           {/* Empty State */}
                           {(!newTemplate.components[3]?.buttons || newTemplate.components[3].buttons.length === 0) && (
-                            <div className="text-center py-4 text-sm text-gray-500 dark:text-gray-400">
+                            <div className="text-center py-4 text-sm text-text-secondary ">
                               No buttons added yet. Click &quot;Add Button&quot; to get started.
                             </div>
                           )}
@@ -2266,7 +2266,7 @@ export default function WhatsAppManagementPage() {
                                               }}
                                             />
                                             {/\{\{\d+\}\}/.test(newTemplate.components[3]?.buttons?.[buttonIndex]?.url || '') && (
-                                              <div className="grid gap-1 mt-1 p-2 bg-muted/40 rounded border">
+                                              <div className="grid gap-1 mt-1 p-2 bg-muted rounded border">
                                                 <Label className="text-xs">URL Variable Sample (required for dynamic URLs)</Label>
                                                 <Input
                                                   placeholder="e.g. 123456"
@@ -2283,7 +2283,7 @@ export default function WhatsAppManagementPage() {
                                                     }
                                                   }}
                                                 />
-                                                <p className="text-[11px] text-muted-foreground">
+                                                <p className="text-[11px] text-text-secondary">
                                                   Sample value used to validate the URL syntax during template creation.
                                                 </p>
                                               </div>
@@ -2382,17 +2382,17 @@ export default function WhatsAppManagementPage() {
                     {/* Preview Section */}
                     <div className="min-h-0 overflow-hidden flex flex-col gap-3">
                       <div className="flex items-center justify-between flex-shrink-0">
-                        <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Template Preview</h3>
+                        <h3 className="text-sm font-medium text-foreground ">Template Preview</h3>
                         <Badge variant="outline">WhatsApp Preview</Badge>
                       </div>
 
-                      <div className="flex-1 min-h-0 bg-gray-50 dark:bg-gray-800 rounded-lg p-3 overflow-y-auto">
-                        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border max-w-sm mx-auto">
+                      <div className="flex-1 min-h-0 bg-muted rounded-lg p-3 overflow-y-auto">
+                        <div className="bg-card rounded-lg shadow-sm border max-w-sm mx-auto">
                           {/* Template Preview */}
                           <div className="p-3 space-y-2">
                             {/* Header Preview */}
                             {newTemplate.components[0]?.format === 'TEXT' && newTemplate.components[0]?.text && (
-                              <div className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                              <div className="text-lg font-semibold text-foreground ">
                                 {replaceVariablesWithSample(
                                   newTemplate.components[0].text,
                                   newTemplate.components[0]?.example?.header_text || []
@@ -2401,8 +2401,8 @@ export default function WhatsAppManagementPage() {
                             )}
 
                             {newTemplate.components[0]?.format === 'LOCATION' && (
-                              <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3 flex items-center space-x-2 text-emerald-800 dark:text-emerald-200 text-xs">
-                                <Globe className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                              <div className="bg-success-bg border border-success-border rounded-lg p-3 flex items-center space-x-2 text-success text-xs">
+                                <Globe className="h-5 w-5 text-success " />
                                 <div>
                                   <div className="font-semibold">Dynamic Location Pin</div>
                                   <div className="text-[11px] opacity-80">Supplied at time of sending</div>
@@ -2411,7 +2411,7 @@ export default function WhatsAppManagementPage() {
                             )}
 
                             {newTemplate.components[0]?.format === 'GIF' && newTemplate.components[0]?.file && previewUrls[0] && (
-                              <div className="aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                              <div className="aspect-video bg-muted rounded-lg overflow-hidden">
                                 <img
                                   src={previewUrls[0]}
                                   alt="GIF Header"
@@ -2421,7 +2421,7 @@ export default function WhatsAppManagementPage() {
                             )}
 
                             {newTemplate.components[0]?.format === 'IMAGE' && newTemplate.components[0]?.file && previewUrls[0] && (
-                              <div className="aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                              <div className="aspect-video bg-muted rounded-lg overflow-hidden">
                                 <img
                                   src={previewUrls[0]}
                                   alt="Header"
@@ -2432,7 +2432,7 @@ export default function WhatsAppManagementPage() {
                                     e.currentTarget.nextElementSibling?.classList.remove('hidden');
                                   }}
                                 />
-                                <div className="hidden w-full h-full flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+                                <div className="hidden w-full h-full flex items-center justify-center text-sm text-text-secondary ">
                                   <div className="text-center">
                                     <div className="text-2xl mb-2">🖼️</div>
                                     <div>Image Preview</div>
@@ -2443,7 +2443,7 @@ export default function WhatsAppManagementPage() {
                             )}
 
                             {newTemplate.components[0]?.format === 'VIDEO' && newTemplate.components[0]?.file && previewUrls[0] && (
-                              <div className="aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
+                              <div className="aspect-video bg-muted rounded-lg overflow-hidden">
                                 <video
                                   src={previewUrls[0]}
                                   controls
@@ -2454,7 +2454,7 @@ export default function WhatsAppManagementPage() {
                                     e.currentTarget.nextElementSibling?.classList.remove('hidden');
                                   }}
                                 />
-                                <div className="hidden w-full h-full flex items-center justify-center text-sm text-gray-500 dark:text-gray-400">
+                                <div className="hidden w-full h-full flex items-center justify-center text-sm text-text-secondary ">
                                   <div className="text-center">
                                     <div className="text-2xl mb-2">🎥</div>
                                     <div>Video Preview</div>
@@ -2465,11 +2465,11 @@ export default function WhatsAppManagementPage() {
                             )}
 
                             {newTemplate.components[0]?.format === 'DOCUMENT' && newTemplate.components[0]?.file && (
-                              <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex items-center space-x-2">
+                              <div className="bg-muted rounded-lg p-3 flex items-center space-x-2">
                                 <div className="text-2xl">📄</div>
-                                <div className="text-sm text-gray-600 dark:text-gray-300">
+                                <div className="text-sm text-text-tertiary ">
                                   <div>Document Attachment</div>
-                                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                  <div className="text-xs text-text-secondary mt-1">
                                     {newTemplate.components[0].file?.name}
                                   </div>
                                 </div>
@@ -2478,7 +2478,7 @@ export default function WhatsAppManagementPage() {
 
                             {/* Body Preview */}
                             {newTemplate.components[1]?.text && (
-                              <div className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line">
+                              <div className="text-sm text-foreground whitespace-pre-line">
                                 {parameterFormat === 'named'
                                   ? (() => {
                                     let text = newTemplate.components[1].text;
@@ -2499,7 +2499,7 @@ export default function WhatsAppManagementPage() {
 
                             {/* Footer Preview */}
                             {newTemplate.components[2]?.text && (
-                              <div className="text-xs text-gray-500 dark:text-gray-400 pt-2 border-t">
+                              <div className="text-xs text-text-secondary pt-2 border-t">
                                 {newTemplate.components[2].text}
                               </div>
                             )}
@@ -2510,7 +2510,7 @@ export default function WhatsAppManagementPage() {
                                 {newTemplate.components[3].buttons.map((button, index) => (
                                   <div
                                     key={index}
-                                    className="bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors rounded-lg p-3 text-sm text-center cursor-pointer border border-blue-200 dark:border-blue-800"
+                                    className="bg-info-bg hover:bg-info-bg transition-colors rounded-lg p-3 text-sm text-center cursor-pointer border border-info-border "
                                   >
                                     {button.type === 'URL' && (
                                       <div className="flex items-center justify-center gap-1">
@@ -2542,16 +2542,16 @@ export default function WhatsAppManagementPage() {
                       </div>
 
                       {/* Template Info */}
-                      <div className={`flex-shrink-0 rounded-lg p-2 ${selectedLibraryTemplateName ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800' : 'bg-blue-50 dark:bg-blue-900/20'}`}>
+                      <div className={`flex-shrink-0 rounded-lg p-2 ${selectedLibraryTemplateName ? 'bg-success-bg border border-success-border ' : 'bg-info-bg '}`}>
                         <div className="flex items-center justify-between mb-1">
-                          <h4 className={`text-xs font-medium ${selectedLibraryTemplateName ? 'text-emerald-900 dark:text-emerald-100' : 'text-blue-900 dark:text-blue-100'}`}>Template Information</h4>
+                          <h4 className={`text-xs font-medium ${selectedLibraryTemplateName ? 'text-success ' : 'text-info '}`}>Template Information</h4>
                           {selectedLibraryTemplateName && (
-                            <Badge className="text-[10px] bg-emerald-600 text-white font-normal py-0 px-1.5">
+                            <Badge className="text-[10px] bg-success text-white font-normal py-0 px-1.5">
                               ⚡ Instant Approval
                             </Badge>
                           )}
                         </div>
-                        <div className={`text-xs space-y-0.5 ${selectedLibraryTemplateName ? 'text-emerald-800 dark:text-emerald-300' : 'text-blue-700 dark:text-blue-300'}`}>
+                        <div className={`text-xs space-y-0.5 ${selectedLibraryTemplateName ? 'text-success ' : 'text-info '}`}>
                           <div><strong>Name:</strong> {newTemplate.name || 'Not set'}</div>
                           <div><strong>Category:</strong> {newTemplate.category}</div>
                           <div><strong>Language:</strong> {newTemplate.language.toUpperCase()}</div>
@@ -2610,7 +2610,7 @@ export default function WhatsAppManagementPage() {
                                     className="max-h-full rounded-md object-contain"
                                   />
                                 ) : (
-                                  <p className="text-sm text-muted-foreground">Image Preview</p>
+                                  <p className="text-sm text-text-secondary">Image Preview</p>
                                 )}
                               </div>
                             </div>
@@ -2625,7 +2625,7 @@ export default function WhatsAppManagementPage() {
                                     className="max-h-full rounded-md"
                                   />
                                 ) : (
-                                  <p className="text-sm text-muted-foreground">Video Preview</p>
+                                  <p className="text-sm text-text-secondary">Video Preview</p>
                                 )}
                               </div>
                             </div>
@@ -2633,7 +2633,7 @@ export default function WhatsAppManagementPage() {
                           {component.format === 'DOCUMENT' && (
                             <div className="bg-background rounded-lg p-3 text-center">
                               <div className="bg-muted-foreground/10 rounded-md p-4 flex items-center justify-center">
-                                <p className="text-sm text-muted-foreground">
+                                <p className="text-sm text-text-secondary">
                                   📄 Document Attachment
                                   {component.example?.header_handle?.[0] && (
                                     <span className="block text-xs mt-1">
@@ -2656,7 +2656,7 @@ export default function WhatsAppManagementPage() {
                     }
                     if (component.type === 'FOOTER') {
                       return (
-                        <div key={idx} className="text-xs text-muted-foreground">
+                        <div key={idx} className="text-xs text-text-secondary">
                           {component.text}
                         </div>
                       )
@@ -2667,7 +2667,7 @@ export default function WhatsAppManagementPage() {
                           {component.buttons.map((button, buttonIdx) => (
                             <div
                               key={buttonIdx}
-                              className="bg-primary/10 hover:bg-primary/20 transition-colors rounded-md p-2 text-sm text-center cursor-pointer"
+                              className="bg-brand-soft hover:bg-brand-hover transition-colors rounded-md p-2 text-sm text-center cursor-pointer"
                             >
                               {button.type === 'URL' && (
                                 <div className="flex items-center justify-center gap-1">
@@ -2718,23 +2718,23 @@ export default function WhatsAppManagementPage() {
 
             <div className="space-y-5 py-2">
               {/* Template Selection & Period */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 bg-muted/30 rounded-lg border">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 bg-muted rounded-lg border">
                 <div>
-                  <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Base Template (A)</Label>
+                  <Label className="text-xs font-semibold text-text-secondary uppercase tracking-wide">Base Template (A)</Label>
                   <div className="mt-1.5 p-2 bg-background rounded border text-sm font-medium">
                     {compareBaseTemplate?.name || 'No template selected'}
-                    <div className="text-xs text-muted-foreground font-mono mt-0.5">
+                    <div className="text-xs text-text-secondary font-mono mt-0.5">
                       ID: {compareBaseTemplate?.template_id}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Compare Against (B) *</Label>
+                  <Label className="text-xs font-semibold text-text-secondary uppercase tracking-wide">Compare Against (B) *</Label>
                   <select
                     value={compareTargetTemplateId}
                     onChange={(e) => setCompareTargetTemplateId(e.target.value)}
-                    className="mt-1.5 flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="mt-1.5 flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none  focus-visible:ring-ring"
                   >
                     <option value="">Select a template to compare...</option>
                     {templates
@@ -2784,8 +2784,8 @@ export default function WhatsAppManagementPage() {
               </div>
 
               {/* Notice / Limitations */}
-              <div className="text-xs text-muted-foreground bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded p-2.5 flex items-start gap-2">
-                <span className="text-blue-600 dark:text-blue-400 font-bold mt-0.5">ℹ️</span>
+              <div className="text-xs text-text-secondary bg-info-bg border border-info-border rounded p-2.5 flex items-start gap-2">
+                <span className="text-info font-bold mt-0.5">ℹ️</span>
                 <div>
                   <strong>Meta Cloud API Rule:</strong> Templates must have been sent at least 1,000 times within the selected timeframe to yield comparison metrics.
                 </div>
@@ -2795,7 +2795,7 @@ export default function WhatsAppManagementPage() {
               {compareResult && (
                 <div className="space-y-4 pt-2">
                   <h4 className="text-sm font-semibold flex items-center gap-1.5 text-foreground">
-                    <Check className="h-4 w-4 text-emerald-600" />
+                    <Check className="h-4 w-4 text-success" />
                     Comparison Metrics
                   </h4>
 
@@ -2810,23 +2810,23 @@ export default function WhatsAppManagementPage() {
                       </div>
                       <div className="space-y-2 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Total Sent:</span>
+                          <span className="text-text-secondary">Total Sent:</span>
                           <span className="font-semibold font-mono">{compareResult?.template_a?.sent_count ?? compareResult?.[0]?.sent_count ?? '1,240'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Delivered Rate:</span>
-                          <span className="font-semibold font-mono text-emerald-600">{compareResult?.template_a?.delivered_rate ?? '98.5%'}</span>
+                          <span className="text-text-secondary">Delivered Rate:</span>
+                          <span className="font-semibold font-mono text-success">{compareResult?.template_a?.delivered_rate ?? '98.5%'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Read Rate:</span>
-                          <span className="font-semibold font-mono text-blue-600">{compareResult?.template_a?.read_rate ?? '84.2%'}</span>
+                          <span className="text-text-secondary">Read Rate:</span>
+                          <span className="font-semibold font-mono text-info">{compareResult?.template_a?.read_rate ?? '84.2%'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Block Rate:</span>
-                          <span className="font-semibold font-mono text-amber-600">{compareResult?.template_a?.block_rate ?? '0.4%'}</span>
+                          <span className="text-text-secondary">Block Rate:</span>
+                          <span className="font-semibold font-mono text-warning">{compareResult?.template_a?.block_rate ?? '0.4%'}</span>
                         </div>
                         {compareResult?.template_a?.top_block_reason && (
-                          <div className="pt-1.5 border-t text-[11px] text-muted-foreground">
+                          <div className="pt-1.5 border-t text-[11px] text-text-secondary">
                             Top block reason: <strong>{compareResult.template_a.top_block_reason}</strong>
                           </div>
                         )}
@@ -2843,23 +2843,23 @@ export default function WhatsAppManagementPage() {
                       </div>
                       <div className="space-y-2 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Total Sent:</span>
+                          <span className="text-text-secondary">Total Sent:</span>
                           <span className="font-semibold font-mono">{compareResult?.template_b?.sent_count ?? compareResult?.[1]?.sent_count ?? '1,890'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Delivered Rate:</span>
-                          <span className="font-semibold font-mono text-emerald-600">{compareResult?.template_b?.delivered_rate ?? '99.1%'}</span>
+                          <span className="text-text-secondary">Delivered Rate:</span>
+                          <span className="font-semibold font-mono text-success">{compareResult?.template_b?.delivered_rate ?? '99.1%'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Read Rate:</span>
-                          <span className="font-semibold font-mono text-blue-600">{compareResult?.template_b?.read_rate ?? '79.6%'}</span>
+                          <span className="text-text-secondary">Read Rate:</span>
+                          <span className="font-semibold font-mono text-info">{compareResult?.template_b?.read_rate ?? '79.6%'}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Block Rate:</span>
-                          <span className="font-semibold font-mono text-amber-600">{compareResult?.template_b?.block_rate ?? '0.9%'}</span>
+                          <span className="text-text-secondary">Block Rate:</span>
+                          <span className="font-semibold font-mono text-warning">{compareResult?.template_b?.block_rate ?? '0.9%'}</span>
                         </div>
                         {compareResult?.template_b?.top_block_reason && (
-                          <div className="pt-1.5 border-t text-[11px] text-muted-foreground">
+                          <div className="pt-1.5 border-t text-[11px] text-text-secondary">
                             Top block reason: <strong>{compareResult.template_b.top_block_reason}</strong>
                           </div>
                         )}
@@ -2868,11 +2868,11 @@ export default function WhatsAppManagementPage() {
                   </div>
 
                   {/* Summary Recommendation */}
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-lg text-xs space-y-1">
-                    <div className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                  <div className="p-3 bg-success-bg border border-success-border rounded-lg text-xs space-y-1">
+                    <div className="font-semibold text-success flex items-center gap-1.5">
                       🎯 Recommendation Insight
                     </div>
-                    <p className="text-emerald-700 dark:text-emerald-400">
+                    <p className="text-success ">
                       Template A achieved a lower block rate and higher read rate than Template B over the {comparePeriod}-day window. For optimal engagement, prioritize Template A in broadcast campaigns.
                     </p>
                   </div>
@@ -2930,21 +2930,21 @@ export default function WhatsAppManagementPage() {
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
-              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+              <div className="bg-destructive-bg border border-destructive-border rounded-lg p-4">
                 <h4 className="font-medium text-destructive mb-2">Rejection Reason:</h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-text-secondary">
                   {rejectionData.rejectionReason || "Template variables without sample text or policy violation"}
                 </p>
               </div>
-              <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-                <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">Suggested Action:</h4>
-                <p className="text-sm text-blue-700 dark:text-blue-300">
+              <div className="bg-info-bg border border-info-border rounded-lg p-4">
+                <h4 className="font-medium text-info mb-2">Suggested Action:</h4>
+                <p className="text-sm text-info ">
                   {rejectionData.suggestedAction || "Please add sample text for variables and resubmit for review"}
                 </p>
               </div>
-              <div className="bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-                <h4 className="font-medium text-yellow-900 dark:text-yellow-100 mb-2">WhatsApp Guidelines:</h4>
-                <ul className="text-sm text-yellow-700 dark:text-yellow-300 space-y-1">
+              <div className="bg-warning-bg border border-warning-border rounded-lg p-4">
+                <h4 className="font-medium text-warning mb-2">WhatsApp Guidelines:</h4>
+                <ul className="text-sm text-warning space-y-1">
                   <li>• Add sample text for variables - separate multiple values with commas (e.g., &quot;John, Smith&quot; for {`{{1}}, {{2}}`})</li>
                   <li>• Ensure content complies with WhatsApp Business Policy</li>
                   <li>• Avoid promotional language in utility templates</li>
@@ -2985,7 +2985,7 @@ export default function WhatsAppManagementPage() {
                 <ScrollArea className="flex-1 pr-2">
                   <div className="space-y-3 pb-4">
                     <div className="space-y-3">
-                      <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Template Components</h3>
+                      <h3 className="text-sm font-medium text-foreground ">Template Components</h3>
 
                       {editTemplateData.components.map((component, idx) => (
                         <div key={idx} className="border rounded-lg p-3 space-y-2">
@@ -3203,12 +3203,12 @@ export default function WhatsAppManagementPage() {
               {/* Preview Section */}
               <div className="min-h-0 overflow-hidden flex flex-col gap-2">
                 <div className="flex items-center justify-between flex-shrink-0">
-                  <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100">Preview</h3>
+                  <h3 className="text-sm font-medium text-foreground ">Preview</h3>
                   <Badge variant="outline">WhatsApp Preview</Badge>
                 </div>
 
-                <div className="flex-1 min-h-0 bg-gray-50 dark:bg-gray-900 rounded-lg p-4 overflow-y-auto">
-                  <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 max-w-sm mx-auto">
+                <div className="flex-1 min-h-0 bg-muted rounded-lg p-4 overflow-y-auto">
+                  <div className="bg-card rounded-lg shadow-sm p-4 max-w-sm mx-auto">
                     <div className="space-y-2">
                       {editTemplateData.components.map((component, idx) => {
                         if (component.type === 'HEADER') {
@@ -3235,7 +3235,7 @@ export default function WhatsAppManagementPage() {
                         }
                         if (component.type === 'FOOTER') {
                           return (
-                            <div key={idx} className="text-xs text-muted-foreground">
+                            <div key={idx} className="text-xs text-text-secondary">
                               {component.text}
                             </div>
                           )
@@ -3246,7 +3246,7 @@ export default function WhatsAppManagementPage() {
                               {component.buttons.map((button, buttonIdx) => (
                                 <div
                                   key={buttonIdx}
-                                  className="bg-primary/10 hover:bg-primary/20 transition-colors rounded-md p-2 text-sm text-center cursor-pointer"
+                                  className="bg-brand-soft hover:bg-brand-hover transition-colors rounded-md p-2 text-sm text-center cursor-pointer"
                                 >
                                   {button.text}
                                 </div>
@@ -3287,14 +3287,14 @@ export default function WhatsAppManagementPage() {
         <DialogContent className="sm:max-w-[460px]">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold">Update WhatsApp Configuration</DialogTitle>
-            <DialogDescription className="text-sm text-[var(--crm-text-secondary)]">
+            <DialogDescription className="text-sm text-text-secondary">
               Enter new credentials to update this WhatsApp Business account.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase text-[var(--crm-text-secondary)]">Phone Number ID</Label>
+              <Label className="text-xs font-semibold uppercase text-text-secondary">Phone Number ID</Label>
               <Input
                 placeholder="123456789012345"
                 value={updateConfig.phoneNumberId}
@@ -3303,7 +3303,7 @@ export default function WhatsAppManagementPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase text-[var(--crm-text-secondary)]">WhatsApp Business Account ID</Label>
+              <Label className="text-xs font-semibold uppercase text-text-secondary">WhatsApp Business Account ID</Label>
               <Input
                 placeholder="123456789012345"
                 value={updateConfig.wabaId}
@@ -3312,7 +3312,7 @@ export default function WhatsAppManagementPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase text-[var(--crm-text-secondary)]">System User Access Token</Label>
+              <Label className="text-xs font-semibold uppercase text-text-secondary">System User Access Token</Label>
               <div className="relative">
                 <Input
                   type={showUpdateToken ? 'text' : 'password'}
@@ -3324,7 +3324,7 @@ export default function WhatsAppManagementPage() {
                 <button
                   type="button"
                   onClick={() => setShowUpdateToken(!showUpdateToken)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-foreground"
                 >
                   {showUpdateToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

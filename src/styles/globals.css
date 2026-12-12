@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:ital,wght@0,300..900;1,300..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:ital,wght@0,300..900;1,300..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap');
 
 @tailwind base;
@@ -127,7 +127,7 @@
 
 /* ── CRM DESIGN SYSTEM TOKENS ─────────────────────────── */
 /* Unified brand pass (2026-07-05): one accent (LeadBajaar coral, matching
-   --lb-red/#e84545 already used on the public booking pages — this app had
+   --lb-red/#FE4548 already used on the public booking pages — this app had
    drifted onto an unrelated purple/blue palette with no defined source of
    truth). Surfaces, text, and semantic colors below are defined once and
    just re-expressed per theme, not independently re-invented per theme. */
@@ -135,37 +135,35 @@
   --crm-bg: #10182D;
   --crm-surface-1: #ffffff;
   --crm-surface-2: #f8fafc;
-  --crm-surface-3: #eceef5;
-  --crm-surface-4: #e1e4f0;
+  --crm-surface-3: #f1f2f4;
+  --crm-surface-4: #e5e7eb;
 
-  --crm-sidebar-bg: #10182D;
+  --crm-sidebar-bg: linear-gradient(180deg, var(--crm-shell-bg) 0%, #0f1115 100%);
   --crm-sidebar-hover: rgba(255, 255, 255, 0.05);
   --crm-sidebar-active: var(--crm-accent);
 
-  --crm-shell-text: #ffffff;
-  --crm-shell-text-muted: rgba(255, 255, 255, 0.75);
 
   --crm-border: #e2e8f0;
-  --crm-border-hover: rgba(30, 45, 107, 0.16);
+  --crm-border-hover: rgba(15, 23, 42, 0.18);
   --crm-border-press: rgba(30, 45, 107, 0.20);
 
   --crm-text-primary: #1e293b;
   --crm-text-secondary: #475569;
   --crm-text-tertiary: #94a3b8;
 
-  /* Brand accent: LeadBajaar Coral / Vibrant Red-Orange (#E84C3A / #FE4548) */
-  --crm-accent: #E84C3A;
-  --crm-accent-soft: #fde8e5;
-  --crm-accent-border: #f9b6ae;
-  --crm-primary: #E84C3A;
-  --crm-primary-hover: #d8402f;
+  /* Brand accent: LeadBajaar Coral / Vibrant Red-Orange (#FE4548 / #FE4548) */
+  --crm-accent: #FE4548;
+  --crm-accent-soft: #ffeaea;
+  --crm-accent-border: #ffb8b9;
+  --crm-primary: #FE4548;
+  --crm-primary-hover: #E63A3D;
 
   /* Brand Primary: LeadBajaar Deep Navy (#1A237E / #10182D / #1E2D6B) */
   --crm-navy: #1A237E;
 
-  --crm-btn-primary-bg: #1e2d6b;
+  --crm-btn-primary-bg: var(--crm-primary);
   --crm-btn-primary-text: #ffffff;
-  --crm-nav-active-icon: #1e2d6b;
+  --crm-nav-active-icon: var(--crm-primary);
 
   /* Semantic — success/warning/danger, distinct from the coral brand accent. */
   --crm-green: #15803D;
@@ -210,7 +208,7 @@
   --lb-navy:   #1A237E;
   --lb-navy-soft: #E8EAF6;
   --lb-navy-border: #C5CAE9;
-  --lb-red:    #E84C3A;
+  --lb-red:    #FE4548;
   --lb-bg:     var(--crm-bg);
   
   --lb-s1: var(--crm-surface-1);
@@ -227,6 +225,57 @@
   --lb-green:      var(--crm-green);
   --lb-green-soft: var(--crm-green-soft);
   --lb-green-border: var(--crm-green-border);
+
+  /* ── SHELL (topbar + sidebar) tokens ─────────────────────
+     Everything in the dark app frame reads from these. Change one value
+     here and the header, sidebar, search and pills all follow. */
+  /* Dark shell: deep ink-navy frame around the white page body.
+     Flip these values to re-theme the sidebar + topbar. */
+  --crm-shell-bg: #15181f;
+  /* One gradient painted on the whole app frame (behind the topbar AND the
+     sidebar): deep plum top-left fading to graphite. Swap stops to re-theme. */
+  --crm-shell-gradient: linear-gradient(135deg, #2b1743 0%, #1c1932 38%, #15181f 100%);
+  --r-shell: 24px;
+  /* The one focus ring used by every text field */
+  --crm-focus-ring: color-mix(in srgb, var(--crm-accent) 22%, transparent);
+  /* AI accent (Copilot): brand coral into warm amber */
+  --crm-ai-from: var(--crm-primary);
+  --crm-ai-to: #ff8a3d;
+  --font-nav: "DM Sans", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --crm-shell-text: #f8fafc;
+  --crm-shell-text-dim: rgba(248, 250, 252, 0.74);
+  --crm-shell-text-muted: rgba(248, 250, 252, 0.6);
+  --crm-shell-text-faint: rgba(248, 250, 252, 0.42);
+  --crm-shell-hover: rgba(255, 255, 255, 0.07);
+  --crm-shell-active: rgba(255, 255, 255, 0.14);
+  --crm-shell-border: rgba(255, 255, 255, 0.09);
+  --crm-shell-input: rgba(255, 255, 255, 0.06);
+  --crm-shell-input-focus: rgba(255, 255, 255, 0.1);
+  --crm-shell-pill-bg: #ffffff;
+  --crm-shell-pill-text: #15181f;
+  --crm-nav-indicator: var(--crm-primary);
+
+  /* Links inside content (e.g. "View all →") */
+  --crm-link: var(--crm-btn-primary-bg);
+  --crm-facebook: #1877F2; /* third-party brand colour (Facebook) */
+  --crm-green-on-dark: #4ade80; /* success text on dark shell surfaces */
+
+  /* Extra categorical hues (tags, timelines, charts) */
+  --crm-cyan: #0891b2;
+  --crm-cyan-soft: #ecfeff;
+  --crm-cyan-border: #a5f3fc;
+
+  /* Funnel / pipeline stage colours, top → bottom */
+  --crm-stage-1: #1e2d6b;
+  --crm-stage-2: #2563eb;
+  --crm-stage-3: #0891b2;
+  --crm-stage-4: #d97706;
+  --crm-stage-5: #dc2626;
+
+  /* Promo banner gradient */
+  --crm-promo-from: #ebf3ff;
+  --crm-promo-via: #eae9fc;
+  --crm-promo-to: #f1f3fe;
 }
 
 .dark {
@@ -236,13 +285,13 @@
   --crm-surface-3: #232327;
   --crm-surface-4: #2C2C31;
 
-  --crm-sidebar-bg: var(--crm-surface-1);
+  --crm-sidebar-bg: var(--crm-shell-bg);
   --crm-sidebar-hover: var(--crm-surface-2);
   --crm-sidebar-active: var(--crm-surface-2);
 
   /* Premium Redesign Tokens */
-  --crm-primary: #E84C3A;
-  --crm-primary-hover: #d8402f;
+  --crm-primary: #FE4548;
+  --crm-primary-hover: #E63A3D;
   --crm-navy: #10182D;
   --crm-canvas: #0A0A0B;
 
@@ -254,9 +303,9 @@
   --crm-text-secondary: #8A8A93;
   --crm-text-tertiary: #6E6E76;
 
-  /* Navy accent for dark mode */
-  --crm-accent: #3b82f6; /* Lighter blue for dark mode visibility */
-  --crm-accent-soft: rgba(59, 130, 246, 0.15);
+  /* Brand accent for dark mode (same as light) */
+  --crm-accent: #FE4548;
+  --crm-accent-soft: rgba(254, 69, 72, 0.15);
   --crm-accent-border: transparent;
 
   --crm-green: #16A34A;
@@ -289,10 +338,10 @@
   --crm-purple-soft: rgba(139, 92, 246, 0.15);
   --crm-purple-border: transparent;
 
-  --crm-btn-primary-bg: #3b82f6;
+  --crm-btn-primary-bg: var(--crm-primary);
   --crm-btn-primary-text: #ffffff;
 
-  --crm-nav-active-icon: #3b82f6;
+  --crm-nav-active-icon: var(--crm-primary);
 
   /* ── BOOKING FLOW DARK MODE FIXES (Deprecated aliases) ── */
   --lb-navy: var(--crm-accent);
@@ -307,52 +356,36 @@
   --lb-t3: var(--crm-text-tertiary);
   --lb-navy-soft: var(--crm-accent-soft);
   --lb-navy-border: var(--crm-accent-border);
+
+  --crm-shell-bg: var(--crm-bg);
+  --crm-shell-gradient: linear-gradient(135deg, #1d1030 0%, #12101f 40%, var(--crm-bg) 100%);
+  --crm-shell-text: #f5f5f5;
+  --crm-shell-text-dim: rgba(255, 255, 255, 0.72);
+  --crm-shell-text-muted: rgba(255, 255, 255, 0.6);
+  --crm-shell-text-faint: rgba(255, 255, 255, 0.45);
+  --crm-shell-hover: rgba(255, 255, 255, 0.07);
+  --crm-shell-active: var(--crm-surface-3);
+  --crm-shell-border: rgba(255, 255, 255, 0.1);
+  --crm-shell-input: rgba(255, 255, 255, 0.06);
+  --crm-shell-input-focus: rgba(255, 255, 255, 0.1);
+  --crm-shell-pill-bg: var(--crm-btn-primary-bg);
+  --crm-shell-pill-text: var(--crm-btn-primary-text);
+
+  --crm-cyan: #22d3ee;
+  --crm-cyan-soft: rgba(34, 211, 238, 0.15);
+  --crm-cyan-border: transparent;
+
+  --crm-stage-1: #3b82f6;
+  --crm-stage-2: #6366f1;
+  --crm-stage-3: #22d3ee;
+  --crm-stage-4: #f59e0b;
+  --crm-stage-5: #ef4444;
+
+  --crm-promo-from: var(--crm-surface-2);
+  --crm-promo-via: var(--crm-surface-3);
+  --crm-promo-to: var(--crm-surface-2);
 }
 
-/* ── CENTRALIZED DARK MODE FIXES ────────────────────────────
-   Overrides hardcoded light-mode tailwind classes in dark mode 
-   so we don't have to rewrite the entire codebase manually.
-────────────────────────────────────────────────────────────── */
-.dark .bg-white {
-  background-color: var(--crm-surface-1) !important;
-}
-.dark .bg-slate-50 {
-  background-color: var(--crm-surface-2) !important;
-}
-.dark .bg-slate-100 {
-  background-color: var(--crm-surface-3) !important;
-}
-.dark .text-slate-900,
-.dark .text-slate-800,
-.dark .text-slate-700 {
-  color: var(--crm-text-primary) !important;
-}
-.dark .text-slate-600,
-.dark .text-slate-500 {
-  color: var(--crm-text-secondary) !important;
-}
-.dark .text-slate-400 {
-  color: var(--crm-text-tertiary) !important;
-}
-.dark .border-slate-100,
-.dark .border-slate-200,
-.dark .border-slate-300 {
-  border-color: var(--crm-border) !important;
-}
-.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
-  border-color: var(--crm-border) !important;
-}
-.dark .bg-indigo-50 {
-  background-color: var(--crm-blue-soft) !important;
-}
-.dark .text-indigo-600,
-.dark .text-indigo-500 {
-  color: var(--crm-blue) !important;
-}
-.dark .bg-indigo-600 {
-  background-color: var(--crm-blue) !important;
-}
   
 
 
@@ -431,7 +464,7 @@ body {
   width: 100%;
   transition: border-color 0.12s;
 }
-.crm-input:focus  { border-color: rgba(107, 92, 231, 0.5); }
+.crm-input:focus  { border-color: var(--crm-accent); }
 .crm-input::placeholder { color: var(--crm-text-tertiary); }
 
 .crm-select {
@@ -462,7 +495,7 @@ body {
   transition: border-color 0.12s;
   min-height: 72px;
 }
-.crm-textarea:focus       { border-color: rgba(107, 92, 231, 0.5); }
+.crm-textarea:focus       { border-color: var(--crm-accent); }
 .crm-textarea::placeholder { color: var(--crm-text-tertiary); }
 .crm-textarea.no-resize   { resize: none; }
 
@@ -499,7 +532,7 @@ body {
 }
 .filter-pill.active {
   background: var(--crm-accent-soft);
-  border-color: rgba(107, 92, 231, 0.3);
+  border-color: var(--crm-accent-border);
   color: #a89cf7;
 }
 
@@ -529,14 +562,15 @@ body {
 .avatar-lg { width: 36px; height: 36px; font-size: 12px; }
 
 /* --- Sidebar --- */
-.sidebar { font-family: "Roboto", sans-serif; 
+.sidebar { font-family: var(--font-nav);
   width: 220px;
-  background: var(--crm-sidebar-bg);
+  background: var(--crm-shell-bg); /* solid for the mobile drawer; see-through on desktop below */
   height: 100vh;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
 }
+@media (min-width: 1024px) { .sidebar { background: transparent; } }
 .nav-item {
   display: flex;
   align-items: center;
@@ -938,4 +972,61 @@ body {
 
 h1, h2, h3, h4, h5, h6, .satoshi-heading {
   font-family: 'Satoshi', 'Roboto', sans-serif;
+}
+
+
+/* ── Reusable surface patterns (design-system classes) ─────── */
+@layer components {
+  .crm-promo-bg {
+    background-image: linear-gradient(135deg, var(--crm-promo-from), var(--crm-promo-via), var(--crm-promo-to));
+  }
+  /* Keyboard focus ring shared by every interactive shell element */
+  /* Brand gradient — ONE definition (coral → amber via --crm-ai-from/--crm-ai-to).
+     Used by: the Copilot button/badges and every "brand" Button. */
+  .crm-gradient-brand,
+  .crm-ai-button,
+  .crm-ai-badge {
+    background-image: linear-gradient(120deg, var(--crm-ai-from) 0%, var(--crm-ai-to) 100%);
+    color: #fff !important;
+  }
+  .crm-ai-button {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 4px 14px -2px color-mix(in srgb, var(--crm-ai-from) 55%, transparent);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .crm-ai-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .crm-ai-button:active { transform: translateY(0) scale(0.98); }
+  .crm-shell-topbar {
+    background-image: var(--crm-shell-gradient);
+    background-color: var(--crm-shell-bg);
+  }
+  .crm-focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0;
+  }
+}
+
+
+/* ── ONE focus state for every text field ───────────────────────
+   Border turns brand-accent and a soft ring appears — nothing else.
+   !important so stray page-level ring/border utilities (ring-blue-500,
+   focus:border-indigo-500 …) and browser outlines can't add a second state.
+   Opt out with data-bare (or border-0 / border-none) for borderless inputs
+   that live inside a wrapper; give the wrapper .crm-field instead. */
+.crm-field:focus-within,
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]):not([data-bare]):not(.border-0):not(.border-none):focus-visible,
+textarea:not([data-bare]):not(.border-0):not(.border-none):focus-visible,
+select:not([data-bare]):not(.border-0):not(.border-none):focus-visible,
+button[role=combobox]:not([data-bare]):focus-visible,
+button[role=combobox][data-state=open] {
+  outline: none !important;
+  border-color: var(--crm-accent) !important;
+  box-shadow: 0 0 0 3px var(--crm-focus-ring) !important;
+}
+/* Controls inside a .crm-field wrapper never draw their own state */
+.crm-field :is(input, textarea, select):focus,
+.crm-field :is(input, textarea, select):focus-visible,
+input[data-bare]:focus, textarea[data-bare]:focus,
+input[data-bare]:focus-visible, textarea[data-bare]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent;
 }

@@ -131,28 +131,28 @@ export default function TutorialsPage() {
       />
 
       {tutorials.length === 0 ? (
-        <div className="flex flex-col items-center justify-center h-64 border border-dashed rounded-xl border-slate-200 dark:border-slate-800">
-          <Video className="h-10 w-10 text-slate-400 mb-2" />
-          <p className="text-slate-500 font-medium">No tutorials available yet.</p>
+        <div className="flex flex-col items-center justify-center h-64 border border-dashed rounded-xl border-border ">
+          <Video className="h-10 w-10 text-text-tertiary mb-2" />
+          <p className="text-text-secondary font-medium">No tutorials available yet.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-10">
           {tutorials.map((tutorial) => (
-            <Card key={tutorial.id} className="overflow-hidden flex flex-col shadow-sm border-slate-200 dark:border-slate-800">
+            <Card key={tutorial.id} className="overflow-hidden flex flex-col shadow-sm border-border ">
               <div 
                 className="w-full aspect-video bg-black flex items-center justify-center [&>iframe]:w-full [&>iframe]:h-full"
                 dangerouslySetInnerHTML={{ __html: tutorial.embed_code }}
               />
               <CardContent className="p-4 flex flex-col flex-1">
                 <div className="flex items-start justify-between gap-4 flex-1">
-                  <h3 className="font-bold text-slate-900 dark:text-white line-clamp-2">{tutorial.title}</h3>
+                  <h3 className="font-bold text-foreground line-clamp-2">{tutorial.title}</h3>
                   {isAdmin && (
                     <div className="flex items-center gap-1 shrink-0">
                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleOpenDialog(tutorial)}>
-                        <Edit className="h-4 w-4 text-slate-500" />
+                        <Edit className="h-4 w-4 text-text-secondary" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-red-600 hover:bg-red-50" onClick={() => handleDeleteClick(tutorial)}>
-                        <Trash2 className="h-4 w-4 text-slate-500" />
+                      <Button variant="ghost" size="icon" className="h-8 w-8 hover:text-destructive hover:bg-destructive-bg" onClick={() => handleDeleteClick(tutorial)}>
+                        <Trash2 className="h-4 w-4 text-text-secondary" />
                       </Button>
                     </div>
                   )}
@@ -205,7 +205,7 @@ export default function TutorialsPage() {
             <DialogTitle>Delete Tutorial</DialogTitle>
           </DialogHeader>
           <div className="py-4">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-text-secondary">
               Are you sure you want to delete "{tutorialToDelete?.title}"? This action cannot be undone.
             </p>
           </div>

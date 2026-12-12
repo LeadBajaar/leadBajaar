@@ -202,7 +202,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
   n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
+ 'https://connect.facebook.net/en_US/fbevents.js');
 
   fbq('init', '${pixel.pixel_id}');
   fbq('track', 'PageView');
@@ -273,7 +273,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
             <div className="flex items-center justify-between">
                 <div>
                     <h3 className="text-base font-bold">Pixel Manager</h3>
-                    <p className="text-xs text-muted-foreground">{pixels.length} pixel{pixels.length !== 1 ? 's' : ''} connected</p>
+                    <p className="text-xs text-text-secondary">{pixels.length} pixel{pixels.length !== 1 ? 's' : ''} connected</p>
                 </div>
                 <div className="flex gap-2">
                     <Button
@@ -291,7 +291,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                     <Button
                         size="sm"
                         onClick={() => setShowCreateModal(true)}
-                        className="h-8 text-xs bg-primary hover:bg-primary/90 text-white"
+                        className="h-8 text-xs bg-primary hover:bg-brand-hover text-white"
                     >
                         <Plus className="h-3.5 w-3.5 mr-1.5" /> Create Pixel
                     </Button>
@@ -326,42 +326,42 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                         <div className="space-y-4 min-w-0">
                             <Card className="border-none shadow-md bg-card overflow-hidden min-w-0">
                                 <CardHeader className="pb-3">
-                                    <CardTitle className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                    <CardTitle className="text-sm font-bold uppercase tracking-wider text-text-secondary flex items-center gap-2">
                                         <Terminal className="h-4 w-4" /> Event Configuration
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     {/* Pixel Selector */}
                                     <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-slate-600">Target Pixel</Label>
+                                        <Label className="text-xs font-bold text-text-secondary">Target Pixel</Label>
                                         {pixels.length > 0 ? (
                                             <Select value={selectedPixelId} onValueChange={handlePixelSelect}>
-                                                <SelectTrigger className="bg-slate-50 border-slate-200 dark:bg-slate-800 dark:border-slate-700">
+                                                <SelectTrigger className="bg-muted border-border ">
                                                     <SelectValue placeholder="Select pixel..." />
                                                 </SelectTrigger>
                                                 <SelectContent>
                                                     {pixels.map(px => (
                                                         <SelectItem key={px.id} value={px.pixel_id}>
                                                             <div className="flex items-center gap-2">
-                                                                <div className={`h-2 w-2 rounded-full ${px.is_active ? 'bg-green-500' : 'bg-muted'}`} />
+                                                                <div className={`h-2 w-2 rounded-full ${px.is_active ? 'bg-success' : 'bg-muted'}`} />
                                                                 <span className="font-medium">{px.name}</span>
-                                                                <span className="text-[10px] text-muted-foreground font-mono">{px.pixel_id}</span>
+                                                                <span className="text-[10px] text-text-secondary font-mono">{px.pixel_id}</span>
                                                             </div>
                                                         </SelectItem>
                                                     ))}
                                                 </SelectContent>
                                             </Select>
                                         ) : (
-                                            <div className="flex items-center gap-2 p-3 bg-amber-50 rounded-lg border border-amber-100">
-                                                <AlertCircle className="h-4 w-4 text-amber-500 shrink-0" />
-                                                <p className="text-xs text-amber-700">No pixels synced yet. Use "Sync from Meta" above.</p>
+                                            <div className="flex items-center gap-2 p-3 bg-warning-bg rounded-lg border border-warning-border">
+                                                <AlertCircle className="h-4 w-4 text-warning shrink-0" />
+                                                <p className="text-xs text-warning">No pixels synced yet. Use "Sync from Meta" above.</p>
                                             </div>
                                         )}
                                     </div>
 
                                     {/* Action Source */}
                                     <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-slate-600">Action Source</Label>
+                                        <Label className="text-xs font-bold text-text-secondary">Action Source</Label>
                                         <div className="grid grid-cols-2 gap-2">
                                             {[
                                                 { label: 'Website', value: 'website', icon: Database },
@@ -372,7 +372,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                     onClick={() => setActionSource(src.value)}
                                                     className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all text-[10px] font-bold ${actionSource === src.value
                                                         ? 'bg-primary text-white border-primary shadow-sm'
-                                                        : 'bg-slate-50 text-slate-500 border-slate-200 hover:border-blue-300 dark:bg-slate-800 dark:border-slate-700'
+                                                        : 'bg-muted text-text-secondary border-border hover:border-info-border '
                                                         }`}
                                                 >
                                                     <src.icon className="h-3 w-3 shrink-0" />
@@ -384,7 +384,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
 
                                     {/* Event Type */}
                                     <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-slate-600">Event Type</Label>
+                                        <Label className="text-xs font-bold text-text-secondary">Event Type</Label>
                                         <div className="grid grid-cols-2 gap-2">
                                             {EVENT_TYPES.map(evt => (
                                                 <button
@@ -392,7 +392,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                     onClick={() => setSelectedEvent(evt.value)}
                                                     className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all text-xs font-semibold ${selectedEvent === evt.value
                                                         ? 'bg-primary text-white border-primary shadow-md'
-                                                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300 hover:bg-blue-50 dark:bg-slate-800 dark:border-slate-700'
+                                                        : 'bg-muted text-text-secondary border-border hover:border-info-border hover:bg-info-bg '
                                                         }`}
                                                 >
                                                     <evt.icon className="h-3.5 w-3.5 shrink-0" />
@@ -404,7 +404,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
 
                                     {/* User Data */}
                                     <div className="space-y-3 p-3 bg-accent/50 rounded-xl">
-                                        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">User Data (will be hashed)</p>
+                                        <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">User Data (will be hashed)</p>
                                         <div className="space-y-2">
                                             <Input
                                                 placeholder="Email"
@@ -430,7 +430,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                     {/* Custom Data */}
                                     <div className="grid grid-cols-2 gap-2">
                                         <div className="space-y-1">
-                                            <Label className="text-xs text-slate-500">Value</Label>
+                                            <Label className="text-xs text-text-secondary">Value</Label>
                                             <Input
                                                 type="number"
                                                 value={testValue}
@@ -439,7 +439,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <Label className="text-xs text-slate-500">Currency</Label>
+                                            <Label className="text-xs text-text-secondary">Currency</Label>
                                             <Select value={testCurrency} onValueChange={setTestCurrency}>
                                                 <SelectTrigger className="h-8 text-xs">
                                                     <SelectValue />
@@ -455,7 +455,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
 
                                     {/* Test Event Code */}
                                     <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-slate-600">Meta Test Event Code</Label>
+                                        <Label className="text-xs font-bold text-text-secondary">Meta Test Event Code</Label>
                                         <Input
                                             placeholder="e.g. TEST12345"
                                             value={testEventCode}
@@ -465,7 +465,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                     </div>
 
                                     <Button
-                                        className="w-full bg-primary hover:bg-primary/90 text-white font-bold shadow-md"
+                                        className="w-full bg-primary hover:bg-brand-hover text-white font-bold shadow-md"
                                         onClick={handleSendTestEvent}
                                         disabled={isTesting || !selectedPixelId}
                                     >
@@ -482,47 +482,47 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                         {/* Right: Live Log Panel */}
                         <div className="space-y-3 min-w-0">
                             <div className="flex items-center justify-between">
-                                <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500">Live Event Log</h4>
+                                <h4 className="text-xs font-bold uppercase tracking-widest text-text-secondary">Live Event Log</h4>
                                 <Button variant="ghost" size="sm" className="h-7 text-[10px]" onClick={clearLogs}>
                                     Clear
                                 </Button>
                             </div>
 
-                            <div className="bg-slate-950 rounded-2xl p-4 h-[480px] overflow-x-hidden overflow-y-auto font-mono text-xs space-y-2 border border-slate-800 theme-scrollbar break-all">
+                            <div className="bg-shell-bg rounded-2xl p-4 h-[480px] overflow-x-hidden overflow-y-auto font-mono text-xs space-y-2 border border-border theme-scrollbar break-all">
                                 {logs.length === 0 ? (
-                                    <div className="h-full flex flex-col items-center justify-center text-slate-500">
+                                    <div className="h-full flex flex-col items-center justify-center text-text-secondary">
                                         <Terminal className="h-8 w-8 mb-3 opacity-30" />
                                         <p className="text-center opacity-50">Configure and fire an event to see live results here.</p>
                                     </div>
                                 ) : (
                                     logs.map(log => (
-                                        <div key={log.id} className={`p-2.5 rounded-lg border ${log.status === 'pending' ? 'border-slate-800 bg-slate-900/50' :
-                                            log.status === 'success' ? 'border-green-900/50 bg-green-900/10' :
-                                                'border-red-900/50 bg-red-900/10'
+                                        <div key={log.id} className={`p-2.5 rounded-lg border ${log.status === 'pending' ? 'border-border bg-shell-bg' :
+                                            log.status === 'success' ? 'border-success bg-success-bg' :
+ 'border-destructive bg-destructive-bg'
                                             }`}>
                                             <div className="flex items-center justify-between mb-1">
                                                 <div className="flex items-center gap-2">
-                                                    {log.status === 'pending' && <Loader2 className="h-3 w-3 animate-spin text-blue-400" />}
-                                                    {log.status === 'success' && <CheckCircle2 className="h-3 w-3 text-green-400" />}
-                                                    {log.status === 'failed' && <AlertCircle className="h-3 w-3 text-red-400" />}
-                                                    <span className={`font-bold ${log.status === 'success' ? 'text-green-400' :
-                                                        log.status === 'failed' ? 'text-red-400' : 'text-blue-400'
+                                                    {log.status === 'pending' && <Loader2 className="h-3 w-3 animate-spin text-info" />}
+                                                    {log.status === 'success' && <CheckCircle2 className="h-3 w-3 text-success" />}
+                                                    {log.status === 'failed' && <AlertCircle className="h-3 w-3 text-destructive" />}
+                                                    <span className={`font-bold ${log.status === 'success' ? 'text-success' :
+                                                        log.status === 'failed' ? 'text-destructive' : 'text-info'
                                                         }`}>{log.event_name}</span>
-                                                    <span className="text-slate-500">[CAPI]</span>
+                                                    <span className="text-text-secondary">[CAPI]</span>
                                                 </div>
-                                                <span className="text-slate-600 text-[10px]">{log.timestamp}</span>
+                                                <span className="text-text-secondary text-[10px]">{log.timestamp}</span>
                                             </div>
-                                            <div className="text-slate-500 space-y-0.5 pl-5">
-                                                <div>pixel: <span className="text-slate-400">{log.pixel_id}</span></div>
-                                                <div>event_id: <span className="text-slate-400">{log.event_id}</span></div>
+                                            <div className="text-text-secondary space-y-0.5 pl-5">
+                                                <div>pixel: <span className="text-text-tertiary">{log.pixel_id}</span></div>
+                                                <div>event_id: <span className="text-text-tertiary">{log.event_id}</span></div>
                                                 {log.status === 'success' && log.meta_response && (
-                                                    <div className="text-green-500 mt-1">
+                                                    <div className="text-success mt-1">
                                                         ✓ Meta received: {log.meta_response.events_received ?? 1} event(s)
-                                                        {log.meta_response.fbtrace_id && <span className="text-slate-500"> · fbtrace: {log.meta_response.fbtrace_id}</span>}
+                                                        {log.meta_response.fbtrace_id && <span className="text-text-secondary"> · fbtrace: {log.meta_response.fbtrace_id}</span>}
                                                     </div>
                                                 )}
                                                 {log.status === 'failed' && log.error && (
-                                                    <div className="text-red-400 mt-1">✗ {log.error}</div>
+                                                    <div className="text-destructive mt-1">✗ {log.error}</div>
                                                 )}
                                             </div>
                                         </div>
@@ -532,10 +532,10 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                             </div>
 
                             {/* How it works */}
-                            <Alert className="bg-blue-50/50 border-blue-100 dark:bg-blue-900/10 dark:border-blue-900/30">
+                            <Alert className="bg-info-bg border-info-border ">
                                 <Info className="h-4 w-4 text-primary" />
-                                <AlertTitle className="text-blue-700 dark:text-blue-400 font-bold text-xs">How Test Events Work</AlertTitle>
-                                <AlertDescription className="text-[11px] text-primary/80 dark:text-blue-400/80 space-y-1 mt-1">
+                                <AlertTitle className="text-info font-bold text-xs">How Test Events Work</AlertTitle>
+                                <AlertDescription className="text-[11px] text-brand space-y-1 mt-1">
                                     <p>1. Test events use a <strong>Test Event Code</strong> so they appear in Meta Events Manager → Test Events tab without polluting real data.</p>
                                     <p>2. LeadBajaar sends the event server-side via CAPI and automatically hashes all PII.</p>
                                     <p>3. Check your Meta Events Manager to see the event appear within ~30 seconds.</p>
@@ -552,13 +552,13 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                         <div className="lg:col-span-1 min-w-0">
                             <Card className="border-none shadow-md bg-card overflow-hidden min-w-0">
                                 <CardHeader className="pb-2">
-                                    <CardTitle className="text-sm font-bold uppercase tracking-wider text-slate-500">
+                                    <CardTitle className="text-sm font-bold uppercase tracking-wider text-text-secondary">
                                         Select Pixel
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent className="p-0">
                                     {pixels.length === 0 ? (
-                                        <div className="p-4 text-center text-sm text-slate-400">
+                                        <div className="p-4 text-center text-sm text-text-tertiary">
                                             No pixels synced. Sync from Meta first.
                                         </div>
                                     ) : (
@@ -567,14 +567,14 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                 <button
                                                     key={px.id}
                                                     onClick={() => { setSelectedPixelForScript(px); setSelectedPixelId(px.pixel_id); }}
-                                                    className={`w-full p-3 text-left hover:bg-accent/50 transition-all ${selectedPixelForScript?.id === px.id ? 'bg-primary/10 border-r-2 border-primary' : ''
+                                                    className={`w-full p-3 text-left hover:bg-accent/50 transition-all ${selectedPixelForScript?.id === px.id ? 'bg-brand-soft border-r-2 border-primary' : ''
                                                         }`}
                                                 >
                                                     <div className="flex items-center gap-2 mb-0.5">
-                                                        <div className={`h-2 w-2 rounded-full shrink-0 ${px.is_active ? 'bg-green-500' : 'bg-muted'}`} />
+                                                        <div className={`h-2 w-2 rounded-full shrink-0 ${px.is_active ? 'bg-success' : 'bg-muted'}`} />
                                                         <p className="font-bold text-sm truncate">{px.name}</p>
                                                     </div>
-                                                    <p className="text-[10px] text-muted-foreground font-mono pl-4">{px.pixel_id}</p>
+                                                    <p className="text-[10px] text-text-secondary font-mono pl-4">{px.pixel_id}</p>
                                                 </button>
                                             ))}
                                         </div>
@@ -582,7 +582,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                 </CardContent>
                             </Card>
 
-                            <div className="mt-4 space-y-3 p-4 bg-accent rounded-2xl text-muted-foreground text-[11px] leading-relaxed">
+                            <div className="mt-4 space-y-3 p-4 bg-accent rounded-2xl text-text-secondary text-[11px] leading-relaxed">
                                 <p className="text-foreground font-bold uppercase tracking-wider text-[10px]">Installation Steps</p>
                                 <div className="space-y-2">
                                     {['Copy the script on the right', 'Paste it inside <head> on every page', 'Call lbTrack() on form submits', 'Check Meta Events Manager → Test Events'].map((step, i) => (
@@ -611,7 +611,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                         <Button
                                             onClick={copyScript}
                                             disabled={!selectedPixelForScript}
-                                            className={`transition-all ${scriptCopied ? 'bg-green-600 hover:bg-green-700' : 'bg-slate-900 hover:bg-slate-800 dark:bg-primary dark:hover:bg-primary/90'}`}
+                                            className={`transition-all ${scriptCopied ? 'bg-success hover:bg-success' : 'bg-shell-bg hover:bg-shell-bg dark:bg-primary dark:hover:bg-brand-hover'}`}
                                         >
                                             {scriptCopied ? (
                                                 <><CheckCircle2 className="h-4 w-4 mr-2" /> Copied!</>
@@ -622,26 +622,26 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                     </div>
                                 </CardHeader>
                                 <CardContent className="p-0 flex-1">
-                                    <div className="relative h-full min-h-[520px] bg-slate-950 rounded-b-xl overflow-hidden">
+                                    <div className="relative h-full min-h-[520px] bg-shell-bg rounded-b-xl overflow-hidden">
                                         {/* Syntax-highlighted header bar */}
-                                        <div className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 border-b border-slate-800">
-                                            <div className="h-3 w-3 rounded-full bg-red-500 opacity-70" />
-                                            <div className="h-3 w-3 rounded-full bg-amber-500 opacity-70" />
-                                            <div className="h-3 w-3 rounded-full bg-green-500 opacity-70" />
-                                            <span className="ml-2 text-slate-500 text-[10px] font-mono">tracking-script.html</span>
+                                        <div className="flex items-center gap-1.5 px-4 py-2.5 bg-shell-bg border-b border-border">
+                                            <div className="h-3 w-3 rounded-full bg-destructive opacity-70" />
+                                            <div className="h-3 w-3 rounded-full bg-warning opacity-70" />
+                                            <div className="h-3 w-3 rounded-full bg-success opacity-70" />
+                                            <span className="ml-2 text-text-secondary text-[10px] font-mono">tracking-script.html</span>
                                         </div>
-                                        <pre className="p-5 text-[11px] font-mono leading-relaxed overflow-auto h-[calc(100%-36px)] text-slate-300 theme-scrollbar">
+                                        <pre className="p-5 text-[11px] font-mono leading-relaxed overflow-auto h-[calc(100%-36px)] text-text-tertiary theme-scrollbar">
                                             {getTrackingScript(selectedPixelForScript)
                                                 .split('\n')
                                                 .map((line, i) => {
                                                     // Simple syntax highlighting
-                                                    let className = 'text-slate-300'
-                                                    if (line.trimStart().startsWith('//')) className = 'text-slate-500 italic'
-                                                    else if (line.includes('<!--') || line.includes('-->')) className = 'text-slate-500'
-                                                    else if (line.includes('<script') || line.includes('</script>') || line.includes('<noscript>') || line.includes('</noscript>')) className = 'text-blue-400'
-                                                    else if (line.includes('window.lbTrack') || line.includes('fbq(')) className = 'text-yellow-300'
-                                                    else if (line.includes("'")) className = 'text-green-300'
-                                                    else if (line.includes('fetch(') || line.includes('function') || line.includes('var ')) className = 'text-purple-300'
+                                                    let className = 'text-text-tertiary'
+                                                    if (line.trimStart().startsWith('//')) className = 'text-text-secondary '
+                                                    else if (line.includes('<!--') || line.includes('-->')) className = 'text-text-secondary'
+                                                    else if (line.includes('<script') || line.includes('</script>') || line.includes('<noscript>') || line.includes('</noscript>')) className = 'text-info'
+                                                    else if (line.includes('window.lbTrack') || line.includes('fbq(')) className = 'text-white/80'
+                                                    else if (line.includes("'")) className = 'text-white/80'
+                                                    else if (line.includes('fetch(') || line.includes('function') || line.includes('var ')) className = 'text-white/80'
 
                                                     return (
                                                         <div key={i} className={className}>

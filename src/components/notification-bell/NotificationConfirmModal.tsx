@@ -26,10 +26,10 @@ export function NotificationConfirmModal({
 }: NotificationConfirmModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent className="sm:max-w-[400px] bg-[var(--crm-surface-1)] border-[var(--crm-border)] rounded-xl">
+      <DialogContent className="sm:max-w-[400px] bg-card border-border rounded-xl">
         <DialogHeader>
-          <DialogTitle className="text-[var(--crm-text-primary)] font-black">{title}</DialogTitle>
-          <DialogDescription className="text-[var(--crm-text-secondary)] mt-2">
+          <DialogTitle className="text-foreground font-bold">{title}</DialogTitle>
+          <DialogDescription className="text-text-secondary mt-2">
             {description}
           </DialogDescription>
         </DialogHeader>
@@ -47,7 +47,7 @@ export function NotificationConfirmModal({
               onConfirm();
               onClose();
             }}
-            className="rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-500 hover:bg-red-600 text-white"
+            className="rounded-lg text-[10px] font-bold uppercase tracking-wider bg-destructive hover:bg-destructive text-white"
           >
             Confirm
           </Button>

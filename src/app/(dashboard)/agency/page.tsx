@@ -1,5 +1,7 @@
 'use client'
 
+import { toneFromColor } from '@/components/ui/panel'
+import { StatCard } from '@/components/ui/stat-card'
 import React, { useState, useEffect } from 'react'
 import { agencyApi } from '@/lib/api'
 import { 
@@ -234,43 +236,43 @@ export default function AgencyPortalPage() {
         <PageHeader
           title="Agency Management"
           description="Oversee your client portfolio and performance metrics"
-          icon={<Briefcase className="h-5 w-5 sm:h-6 sm:w-6 text-[var(--crm-accent)]" />}
+          icon={<Briefcase className="h-5 w-5 sm:h-6 sm:w-6 text-brand" />}
           actions={
             <Dialog open={isOnboardingOpen} onOpenChange={(open) => {
               setIsOnboardingOpen(open);
               if (!open) setOnboardingResult(null);
             }}>
               <DialogTrigger asChild>
-                <Button className="w-full sm:w-auto bg-[var(--crm-accent)] hover:opacity-90 text-white font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.02]">
+                <Button className="w-full sm:w-auto bg-brand hover:opacity-90 text-white font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.02]">
                   <UserPlus2 className="h-4 w-4 mr-2 shrink-0" /> Onboard New Client
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[450px] rounded-3xl p-6 border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-2xl">
+              <DialogContent className="sm:max-w-[450px] rounded-2xl p-6 border border-border bg-card shadow-2xl">
               <DialogHeader>
-                <DialogTitle className="text-xl font-black tracking-tight">Onboard Individual Client</DialogTitle>
-                <DialogDescription className="text-[var(--crm-text-secondary)] font-medium italic">
+                <DialogTitle className="text-xl font-bold tracking-tight">Onboard Individual Client</DialogTitle>
+                <DialogDescription className="text-text-secondary font-medium ">
                   Create a dedicated workspace for your new customer.
                 </DialogDescription>
               </DialogHeader>
 
               {onboardingResult ? (
                 <div className="space-y-4 py-4 animate-in fade-in slide-in-from-bottom-2">
-                  <div className="p-4 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-center space-y-2">
-                     <p className="text-emerald-600 font-bold text-sm">Success! Client Onboarded.</p>
-                     <p className="text-xs text-[var(--crm-text-secondary)] uppercase font-black">Share this setup link with {onboardingResult.email}</p>
+                  <div className="p-4 bg-success rounded-2xl border border-success text-center space-y-2">
+                     <p className="text-success font-bold text-sm">Success! Client Onboarded.</p>
+                     <p className="text-xs text-text-secondary uppercase font-bold">Share this setup link with {onboardingResult.email}</p>
                   </div>
                   <div className="space-y-2">
                     <Input 
                       readOnly 
                       value={onboardingResult.link || ''}
-                      className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)] font-mono text-[10px]"
+                      className="h-11 rounded-xl bg-muted border-border font-mono text-[10px]"
                     />
                     <Button 
                       onClick={() => {
                         navigator.clipboard.writeText(onboardingResult.link || '');
                         toast({ title: "Copied!", description: "Invitation link copied to clipboard." });
                       }}
-                      className="w-full bg-[var(--crm-accent)] hover:opacity-90 text-white rounded-xl h-11 font-bold"
+                      className="w-full bg-brand hover:opacity-90 text-white rounded-xl h-11 font-bold"
                     >
                       Copy Link & Close
                     </Button>
@@ -280,34 +282,34 @@ export default function AgencyPortalPage() {
                 <>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase text-[var(--crm-text-secondary)]">Business Name</Label>
+                      <Label className="text-xs font-bold uppercase text-text-secondary">Business Name</Label>
                       <Input 
                         placeholder="e.g. Realty Hub Chennai" 
                         value={newClient.company_name}
                         onChange={(e) => setNewClient({...newClient, company_name: e.target.value})}
-                        className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                        className="h-11 rounded-xl bg-muted border-border"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-xs font-bold uppercase text-[var(--crm-text-secondary)]">Owner Name</Label>
+                        <Label className="text-xs font-bold uppercase text-text-secondary">Owner Name</Label>
                         <Input 
                           placeholder="Full Name" 
                           value={newClient.owner_name}
                           onChange={(e) => setNewClient({...newClient, owner_name: e.target.value})}
-                          className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                          className="h-11 rounded-xl bg-muted border-border"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-xs font-bold uppercase text-[var(--crm-text-secondary)]">Tier</Label>
+                        <Label className="text-xs font-bold uppercase text-text-secondary">Tier</Label>
                         <Select 
                           value={newClient.plan} 
                           onValueChange={(value) => setNewClient({...newClient, plan: value})}
                         >
-                          <SelectTrigger className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)] text-sm">
+                          <SelectTrigger className="h-11 rounded-xl bg-muted border-border text-sm">
                             <SelectValue placeholder="Select Tier" />
                           </SelectTrigger>
-                          <SelectContent className="bg-[var(--crm-surface-1)] border-[var(--crm-border)]">
+                          <SelectContent className="bg-card border-border">
                             <SelectItem value="Starter">Starter</SelectItem>
                             <SelectItem value="Pro">Pro</SelectItem>
                             <SelectItem value="Enterprise">Enterprise</SelectItem>
@@ -316,18 +318,18 @@ export default function AgencyPortalPage() {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase text-[var(--crm-text-secondary)]">Email Address</Label>
+                      <Label className="text-xs font-bold uppercase text-text-secondary">Email Address</Label>
                       <Input 
                         placeholder="client@email.com" 
                         value={newClient.owner_email}
                         onChange={(e) => setNewClient({...newClient, owner_email: e.target.value})}
-                        className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)]"
+                        className="h-11 rounded-xl bg-muted border-border"
                       />
                     </div>
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <Label className="text-xs font-bold uppercase text-[var(--crm-text-secondary)]">Password (Optional)</Label>
-                        <span className="text-[10px] text-[var(--crm-text-secondary)] font-medium">Leave empty for setup link</span>
+                        <Label className="text-xs font-bold uppercase text-text-secondary">Password (Optional)</Label>
+                        <span className="text-[10px] text-text-secondary font-medium">Leave empty for setup link</span>
                       </div>
                       <div className="relative group/pass">
                         <Input 
@@ -335,12 +337,12 @@ export default function AgencyPortalPage() {
                           placeholder="Assign a password directly" 
                           value={newClient.password}
                           onChange={(e) => setNewClient({...newClient, password: e.target.value})}
-                          className="h-11 rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)] pr-10"
+                          className="h-11 rounded-xl bg-muted border-border pr-10"
                         />
                         <button 
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-secondary)] transition-colors"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-secondary transition-colors"
                         >
                           {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
@@ -348,8 +350,8 @@ export default function AgencyPortalPage() {
                     </div>
                   </div>
                   <DialogFooter className="mt-4 sm:mt-6 gap-3 sm:gap-2">
-                    <Button variant="ghost" className="rounded-xl h-11 sm:h-10 font-bold text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] w-full sm:w-auto" onClick={() => setIsOnboardingOpen(false)}>Cancel</Button>
-                    <Button onClick={handleOnboard} className="bg-[var(--crm-accent)] hover:opacity-90 text-white font-bold rounded-xl h-11 sm:h-10 px-6 shadow-md w-full sm:w-auto">Complete Onboarding</Button>
+                    <Button variant="ghost" className="rounded-xl h-11 sm:h-10 font-bold text-text-secondary hover:text-foreground hover:bg-muted w-full sm:w-auto" onClick={() => setIsOnboardingOpen(false)}>Cancel</Button>
+                    <Button onClick={handleOnboard} className="bg-brand hover:opacity-90 text-white font-bold rounded-xl h-11 sm:h-10 px-6 shadow-md w-full sm:w-auto">Complete Onboarding</Button>
                   </DialogFooter>
                 </>
               )}
@@ -364,36 +366,25 @@ export default function AgencyPortalPage() {
             { label: 'Managed Clients', value: stats?.total_clients || '0', icon: Building2, color: 'indigo' },
             { label: 'Total Leads', value: stats?.total_leads_managed || '0', icon: TrendingUp, color: 'emerald' },
             { label: 'Active Chats', value: stats?.active_chats || '0', icon: PieChart, color: 'blue' }
-          ].map((stat, i) => (
-            <Card key={i} className="border-none shadow-sm rounded-xl ring-1 ring-[var(--crm-border)] overflow-hidden group bg-[var(--crm-surface-1)]">
-              <CardContent className="p-3 relative flex items-center gap-3">
-                <div className={cn("absolute top-0 right-0 -mt-2 -mr-2 h-12 w-12 rounded-full blur-xl opacity-10", `bg-${stat.color}-500 group-hover:opacity-20 transition-opacity`)} />
-                <div className={cn("h-8 w-8 shrink-0 rounded-lg flex items-center justify-center", `bg-${stat.color}-50 dark:bg-${stat.color}-500/10 text-${stat.color}-600 dark:text-${stat.color}-400`)}>
-                  <stat.icon className="h-4 w-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-wider truncate mb-0.5">{stat.label}</p>
-                  <p className="text-lg font-black text-[var(--crm-text-primary)] leading-none">{stat.value}</p>
-                </div>
-              </CardContent>
-            </Card>
+          ].map((stat) => (
+            <StatCard key={stat.label} label={stat.label} value={stat.value} icon={stat.icon} tone={toneFromColor(stat.color)} />
           ))}
         </div>
 
         {/* Clients Table */}
-        <Card className="border-none shadow-sm rounded-2xl ring-1 ring-slate-200 overflow-hidden shrink-0">
-          <CardHeader className="bg-[var(--crm-surface-1)] border-b border-[var(--crm-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0 pb-4 sm:pb-6">
+        <Card className="border-none shadow-sm rounded-2xl ring-1 ring-border  overflow-hidden shrink-0">
+          <CardHeader className="bg-card border-b border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0 pb-4 sm:pb-6">
             <div>
               <CardTitle className="text-lg font-bold">Client Portfolio</CardTitle>
               <CardDescription>Direct management of Individual accounts</CardDescription>
             </div>
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--crm-text-secondary)]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input 
                 placeholder="Search clients..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-10 pl-10 w-full rounded-xl bg-[var(--crm-surface-2)] border-[var(--crm-border)] text-sm shadow-inner"
+                className="h-10 pl-10 w-full rounded-xl bg-muted border-border text-sm shadow-inner"
               />
             </div>
           </CardHeader>
@@ -401,20 +392,20 @@ export default function AgencyPortalPage() {
           <CardContent className="hidden md:block p-0">
             <div className="max-h-[calc(100vh-320px)] min-h-[400px] overflow-auto relative">
               <Table className="min-w-[800px] relative">
-                <TableHeader className="bg-[var(--crm-surface-2)] sticky top-0 z-20 shadow-sm border-b border-[var(--crm-border)]">
+                <TableHeader className="bg-muted sticky top-0 z-20 shadow-sm border-b border-border">
                 <TableRow>
-                  <TableHead className="font-bold py-5 pl-6 text-xs uppercase text-[var(--crm-text-secondary)]">Client / Owner</TableHead>
-                  <TableHead className="font-bold py-5 text-xs uppercase text-[var(--crm-text-secondary)]">Plan & Expiry</TableHead>
-                  <TableHead className="font-bold py-5 text-xs uppercase text-[var(--crm-text-secondary)] text-center">Managed Leads</TableHead>
-                  <TableHead className="font-bold py-5 text-xs uppercase text-[var(--crm-text-secondary)]">Status</TableHead>
-                  <TableHead className="text-right py-5 pr-6 font-bold text-xs uppercase text-[var(--crm-text-secondary)]">Quick Access</TableHead>
+                  <TableHead className="font-bold py-5 pl-6 text-xs uppercase text-text-secondary">Client / Owner</TableHead>
+                  <TableHead className="font-bold py-5 text-xs uppercase text-text-secondary">Plan & Expiry</TableHead>
+                  <TableHead className="font-bold py-5 text-xs uppercase text-text-secondary text-center">Managed Leads</TableHead>
+                  <TableHead className="font-bold py-5 text-xs uppercase text-text-secondary">Status</TableHead>
+                  <TableHead className="text-right py-5 pr-6 font-bold text-xs uppercase text-text-secondary">Quick Access</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {isLoading ? (
                   [1,2,3].map(i => (
                     <TableRow key={i}>
-                      <TableCell colSpan={5} className="h-16 animate-pulse bg-[var(--crm-surface-2)]" />
+                      <TableCell colSpan={5} className="h-16 animate-pulse bg-muted" />
                     </TableRow>
                   ))
                 ) : filteredClients.length === 0 ? (
@@ -427,36 +418,36 @@ export default function AgencyPortalPage() {
                     </TableCell>
                   </TableRow>
                 ) : filteredClients.map((client) => (
-                  <TableRow key={client.id} className="hover:bg-[var(--crm-accent-soft)]/30:bg-slate-800/30 transition-colors">
+                  <TableRow key={client.id} className="hover:bg-brand-soft:bg-shell-bg transition-colors">
                     <TableCell className="py-5 pl-6">
                       <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 rounded-full bg-[var(--crm-surface-3)] flex items-center justify-center font-black text-[var(--crm-text-secondary)] text-xs">
+                        <div className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center font-bold text-text-secondary text-xs">
                           {client.name.charAt(0)}
                         </div>
                         <div>
-                          <p className="font-bold text-sm text-[var(--crm-text-primary)]">{client.name}</p>
-                          <p className="text-[11px] text-[var(--crm-text-secondary)]">{client.owner?.name || 'Unassigned'}</p>
+                          <p className="font-bold text-sm text-foreground">{client.name}</p>
+                          <p className="text-[11px] text-text-secondary">{client.owner?.name || 'Unassigned'}</p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>
                       <div className="space-y-1">
-                        <Badge variant="outline" className="text-[10px] font-black uppercase text-[var(--crm-accent)] bg-[var(--crm-accent-soft)] border-indigo-100">
+                        <Badge variant="outline" className="text-[10px] font-bold uppercase text-brand bg-brand-soft border-brand-soft">
                           {client.plan}
                         </Badge>
-                        <p className="text-[10px] text-[var(--crm-text-secondary)] flex items-center gap-1 font-medium">
+                        <p className="text-[10px] text-text-secondary flex items-center gap-1 font-medium">
                           <Calendar className="h-3 w-3" />
                           {client.expires_at ? new Date(client.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Never'}
                         </p>
                       </div>
                     </TableCell>
                     <TableCell className="text-center">
-                      <span className="font-bold text-slate-800 tabular-nums">
+                      <span className="font-bold text-foreground tabular-nums">
                         {client.leads_count || 0}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <Badge className={cn("text-[10px] font-bold px-2 py-0.5", client.status === 'Active' ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700")}>
+                      <Badge className={cn("text-[10px] font-bold px-2 py-0.5", client.status === 'Active' ? "bg-success-bg text-success" : "bg-destructive-bg text-destructive")}>
                         {client.status}
                       </Badge>
                     </TableCell>
@@ -466,7 +457,7 @@ export default function AgencyPortalPage() {
                           onClick={() => handleOpenPanel(client.id)}
                           variant="ghost" 
                           size="sm" 
-                          className="h-9 rounded-xl text-xs font-black hover:bg-[var(--crm-surface-1)] hover:shadow-sm border border-transparent hover:border-[var(--crm-border)] text-[var(--crm-accent)]"
+                          className="h-9 rounded-xl text-xs font-bold hover:bg-card hover:shadow-sm border border-transparent hover:border-border text-brand"
                         >
                           <ExternalLink className="h-3.5 w-3.5 mr-2" /> Open
                         </Button>
@@ -477,7 +468,7 @@ export default function AgencyPortalPage() {
                                 onClick={() => handleViewHistory(client.id, client.name)}
                                 variant="ghost" 
                                 size="sm" 
-                                className="h-9 w-9 rounded-xl text-[var(--crm-text-secondary)] hover:text-primary hover:bg-[var(--crm-accent-soft)] transition-colors"
+                                className="h-9 w-9 rounded-xl text-text-secondary hover:text-primary hover:bg-brand-soft transition-colors"
                               >
                                 <History className="h-4 w-4" />
                               </Button>
@@ -493,7 +484,7 @@ export default function AgencyPortalPage() {
                                 onClick={() => setRenewModal({ isOpen: true, clientId: client.id, clientName: client.name })}
                                 variant="ghost" 
                                 size="sm" 
-                                className="h-9 w-9 rounded-xl text-[var(--crm-text-secondary)] hover:text-emerald-500 hover:bg-emerald-50 transition-colors"
+                                className="h-9 w-9 rounded-xl text-text-secondary hover:text-success hover:bg-success-bg transition-colors"
                               >
                                 <RefreshCw className="h-4 w-4" />
                               </Button>
@@ -505,7 +496,7 @@ export default function AgencyPortalPage() {
                           onClick={() => setDeleteModal({ isOpen: true, clientId: client.id, clientName: client.name })}
                           variant="ghost" 
                           size="sm" 
-                          className="h-9 w-9 rounded-xl text-[var(--crm-text-secondary)] hover:text-red-500 hover:bg-red-50 transition-colors"
+                          className="h-9 w-9 rounded-xl text-text-secondary hover:text-destructive hover:bg-destructive-bg transition-colors"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -519,10 +510,10 @@ export default function AgencyPortalPage() {
           </CardContent>
 
           {/* Mobile Card View */}
-          <CardContent className="md:hidden p-4 space-y-4 bg-[var(--crm-surface-2)]/30">
+          <CardContent className="md:hidden p-4 space-y-4 bg-muted">
             {isLoading ? (
               [1,2,3].map(i => (
-                <div key={i} className="h-32 rounded-2xl bg-[var(--crm-surface-2)] animate-pulse" />
+                <div key={i} className="h-32 rounded-2xl bg-muted animate-pulse" />
               ))
             ) : filteredClients.length === 0 ? (
               <div className="flex flex-col items-center justify-center space-y-3 opacity-40 py-10">
@@ -530,61 +521,61 @@ export default function AgencyPortalPage() {
                 <p className="font-bold text-sm">You haven't onboarded any clients yet.</p>
               </div>
             ) : filteredClients.map((client) => (
-              <div key={client.id} className="bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
+              <div key={client.id} className="bg-card border border-border rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
                 <div className="flex justify-between items-start gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 shrink-0 rounded-full bg-[var(--crm-surface-3)] flex items-center justify-center font-black text-[var(--crm-text-secondary)] text-sm">
+                    <div className="h-10 w-10 shrink-0 rounded-full bg-secondary flex items-center justify-center font-bold text-text-secondary text-sm">
                       {client.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-bold text-[14px] text-[var(--crm-text-primary)] leading-tight">{client.name}</p>
-                      <p className="text-[11px] text-[var(--crm-text-secondary)] mt-0.5">{client.owner?.name || 'Unassigned'}</p>
+                      <p className="font-bold text-[14px] text-foreground leading-tight">{client.name}</p>
+                      <p className="text-[11px] text-text-secondary mt-0.5">{client.owner?.name || 'Unassigned'}</p>
                     </div>
                   </div>
-                  <Badge className={cn("text-[9px] font-bold px-1.5 py-0.5 shrink-0", client.status === 'Active' ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700")}>
+                  <Badge className={cn("text-[9px] font-bold px-1.5 py-0.5 shrink-0", client.status === 'Active' ? "bg-success-bg text-success" : "bg-destructive-bg text-destructive")}>
                     {client.status}
                   </Badge>
                 </div>
                 
-                <div className="grid grid-cols-2 gap-2 mt-2 pt-3 border-t border-[var(--crm-border)]">
+                <div className="grid grid-cols-2 gap-2 mt-2 pt-3 border-t border-border">
                   <div>
-                    <p className="text-[9px] text-[var(--crm-text-secondary)] uppercase font-bold mb-1">Plan & Expiry</p>
+                    <p className="text-[9px] text-text-secondary uppercase font-bold mb-1">Plan & Expiry</p>
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="text-[9px] font-black uppercase text-[var(--crm-accent)] bg-[var(--crm-accent-soft)] border-indigo-100 px-1 py-0">
+                      <Badge variant="outline" className="text-[9px] font-bold uppercase text-brand bg-brand-soft border-brand-soft px-1 py-0">
                         {client.plan}
                       </Badge>
-                      <p className="text-[10px] text-[var(--crm-text-secondary)] font-medium">
+                      <p className="text-[10px] text-text-secondary font-medium">
                         {client.expires_at ? new Date(client.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'Never'}
                       </p>
                     </div>
                   </div>
                   <div>
-                    <p className="text-[9px] text-[var(--crm-text-secondary)] uppercase font-bold mb-1">Leads</p>
-                    <span className="font-bold text-[var(--crm-text-primary)] text-[13px]">{client.leads_count || 0}</span>
+                    <p className="text-[9px] text-text-secondary uppercase font-bold mb-1">Leads</p>
+                    <span className="font-bold text-foreground text-[13px]">{client.leads_count || 0}</span>
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between mt-1 pt-3 border-t border-[var(--crm-border)]">
+                <div className="flex items-center justify-between mt-1 pt-3 border-t border-border">
                   <Button 
                     onClick={() => handleOpenPanel(client.id)}
                     variant="ghost" 
                     size="sm" 
-                    className="h-8 rounded-lg text-xs font-black bg-[var(--crm-accent)]/10 hover:bg-[var(--crm-accent)]/20 text-[var(--crm-accent)] px-3"
+                    className="h-8 rounded-lg text-xs font-bold bg-brand-soft hover:bg-brand-soft text-brand px-3"
                   >
                     <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Open
                   </Button>
-                  <div className="flex gap-1 border border-[var(--crm-border)] rounded-lg p-0.5 bg-[var(--crm-surface-2)]">
-                    <Button onClick={() => handleViewHistory(client.id, client.name)} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-white dark:hover:bg-slate-800 p-0 text-[var(--crm-text-secondary)]"><History className="h-3.5 w-3.5" /></Button>
-                    <Button onClick={() => setRenewModal({ isOpen: true, clientId: client.id, clientName: client.name })} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-emerald-50 dark:hover:bg-emerald-500/20 p-0 text-emerald-600"><RefreshCw className="h-3.5 w-3.5" /></Button>
-                    <Button onClick={() => setDeleteModal({ isOpen: true, clientId: client.id, clientName: client.name })} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-red-50 dark:hover:bg-red-500/20 p-0 text-red-500"><Trash2 className="h-3.5 w-3.5" /></Button>
+                  <div className="flex gap-1 border border-border rounded-lg p-0.5 bg-muted">
+                    <Button onClick={() => handleViewHistory(client.id, client.name)} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-card p-0 text-text-secondary"><History className="h-3.5 w-3.5" /></Button>
+                    <Button onClick={() => setRenewModal({ isOpen: true, clientId: client.id, clientName: client.name })} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-success-bg p-0 text-success"><RefreshCw className="h-3.5 w-3.5" /></Button>
+                    <Button onClick={() => setDeleteModal({ isOpen: true, clientId: client.id, clientName: client.name })} variant="ghost" size="sm" className="h-7 w-7 rounded-md hover:bg-destructive-bg p-0 text-destructive"><Trash2 className="h-3.5 w-3.5" /></Button>
                   </div>
                 </div>
               </div>
             ))}
           </CardContent>
 
-          <CardFooter className="bg-[var(--crm-surface-2)] border-t border-[var(--crm-border)] py-4 px-6">
-            <p className="text-[10px] text-[var(--crm-text-secondary)] font-medium">Data is isolated to your agency and sub-companies. Only you can access client dashboards.</p>
+          <CardFooter className="bg-muted border-t border-border py-4 px-6">
+            <p className="text-[10px] text-text-secondary font-medium">Data is isolated to your agency and sub-companies. Only you can access client dashboards.</p>
           </CardFooter>
         </Card>
 
@@ -612,43 +603,43 @@ export default function AgencyPortalPage() {
 
         {/* History Modal */}
         <Dialog open={historyModal.isOpen} onOpenChange={(open) => setHistoryModal({ ...historyModal, isOpen: open })}>
-          <DialogContent className="sm:max-w-[600px] border-[var(--crm-border)] rounded-3xl overflow-hidden p-0">
-            <div className="p-6 bg-[var(--crm-surface-2)] border-b border-[var(--crm-border)]">
-              <DialogTitle className="text-xl font-black text-slate-800 flex items-center gap-2">
+          <DialogContent className="sm:max-w-[600px] border-border rounded-2xl overflow-hidden p-0">
+            <div className="p-6 bg-muted border-b border-border">
+              <DialogTitle className="text-xl font-bold text-foreground flex items-center gap-2">
                 <History className="h-5 w-5 text-primary" />
                 Subscription History
               </DialogTitle>
-              <p className="text-xs text-[var(--crm-text-secondary)] font-bold uppercase tracking-wider mt-1">{historyModal.clientName}</p>
+              <p className="text-xs text-text-secondary font-bold uppercase tracking-wider mt-1">{historyModal.clientName}</p>
             </div>
             
             <div className="max-h-[400px] overflow-y-auto">
               <Table>
-                <TableHeader className="bg-[var(--crm-surface-2)] sticky top-0 z-10">
+                <TableHeader className="bg-muted sticky top-0 z-10">
                   <TableRow>
-                    <TableHead className="text-[10px] uppercase font-black">Date</TableHead>
-                    <TableHead className="text-[10px] uppercase font-black">Event</TableHead>
-                    <TableHead className="text-[10px] uppercase font-black">Plan</TableHead>
-                    <TableHead className="text-[10px] uppercase font-black">New Expiry</TableHead>
+                    <TableHead className="text-[10px] uppercase font-bold">Date</TableHead>
+                    <TableHead className="text-[10px] uppercase font-bold">Event</TableHead>
+                    <TableHead className="text-[10px] uppercase font-bold">Plan</TableHead>
+                    <TableHead className="text-[10px] uppercase font-bold">New Expiry</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {historyModal.logs.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center py-12 text-[var(--crm-text-secondary)] font-bold text-sm">No transactions found.</TableCell>
+                      <TableCell colSpan={4} className="text-center py-12 text-text-secondary font-bold text-sm">No transactions found.</TableCell>
                     </TableRow>
                   ) : (
                     historyModal.logs.map((log) => (
-                      <TableRow key={log.id} className="hover:bg-[var(--crm-surface-2)]:bg-slate-800/30">
-                        <TableCell className="text-xs font-bold text-[var(--crm-text-secondary)]">
+                      <TableRow key={log.id} className="hover:bg-muted:bg-shell-bg">
+                        <TableCell className="text-xs font-bold text-text-secondary">
                           {new Date(log.created_at).toLocaleDateString()}
                         </TableCell>
                         <TableCell>
-                          <Badge variant="secondary" className="text-[9px] font-black uppercase">
+                          <Badge variant="secondary" className="text-[9px] font-bold uppercase">
                             {log.type}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-xs font-black text-slate-800">{log.plan_name}</TableCell>
-                        <TableCell className="text-xs font-bold text-[var(--crm-text-secondary)]">
+                        <TableCell className="text-xs font-bold text-foreground">{log.plan_name}</TableCell>
+                        <TableCell className="text-xs font-bold text-text-secondary">
                           {log.new_expiry ? new Date(log.new_expiry).toLocaleDateString() : 'N/A'}
                         </TableCell>
                       </TableRow>
@@ -657,8 +648,8 @@ export default function AgencyPortalPage() {
                 </TableBody>
               </Table>
             </div>
-            <div className="p-4 bg-[var(--crm-surface-2)] text-right">
-              <Button onClick={() => setHistoryModal({ ...historyModal, isOpen: false })} className="rounded-xl font-black uppercase text-[10px] tracking-widest px-6 h-10 shadow-primary/20">Close history</Button>
+            <div className="p-4 bg-muted text-right">
+              <Button onClick={() => setHistoryModal({ ...historyModal, isOpen: false })} className="rounded-xl font-bold uppercase text-[10px] tracking-widest px-6 h-10 shadow-primary/20">Close history</Button>
             </div>
           </DialogContent>
         </Dialog>

@@ -91,12 +91,12 @@ const SECTIONS: { id: SectionId; label: string; icon: any }[] = [
 
 // Note: uppercase removed intentionally — labels on this page use sentence case per design spec.
 // Other pages that use their own label styles are unaffected.
-const labelStyle = "text-[11px] font-semibold tracking-wide text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputStyle = "h-10 text-sm bg-[var(--crm-surface-2)] border-[var(--crm-border)] focus:bg-[var(--crm-surface-1)] transition-all rounded-lg"
+const labelStyle = "text-[11px] font-semibold tracking-wide text-text-secondary mb-1.5 block"
+const inputStyle = "h-10 text-sm bg-muted border-border focus:bg-card transition-all rounded-lg"
 
 const COLOR_OPTIONS = [
-  '#4f46e5', '#2563eb', '#0ea5e9', '#10b981', '#84cc16', '#eab308',
-  '#f97316', '#ef4444', '#d946ef', '#8b5cf6', '#64748b',
+ '#4f46e5', '#2563eb', '#0ea5e9', '#10b981', '#84cc16', '#eab308',
+ '#f97316', '#ef4444', '#d946ef', '#8b5cf6', '#64748b',
 ]
 
 const LOCATION_PILLS: { value: string; label: string; icon: any }[] = [
@@ -418,23 +418,23 @@ export default function EventTypeForm() {
 
 
   return (
-    <div className="flex flex-col h-full overflow-hidden bg-[var(--crm-surface-1)]">
+    <div className="flex flex-col h-full overflow-hidden bg-card">
       {/* Header */}
-      <div className="shrink-0 border-b border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-sm z-50">
+      <div className="shrink-0 border-b border-border bg-card shadow-sm z-50">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-            <Button variant="outline" size="icon" onClick={() => router.back()} className="h-8 w-8 rounded-full shrink-0 border-[var(--crm-border)] bg-[var(--crm-surface-2)] hover:bg-[var(--crm-surface-3)]">
-              <ArrowLeft className="h-3.5 w-3.5 text-[var(--crm-text-secondary)]" />
+            <Button variant="outline" size="icon" onClick={() => router.back()} className="h-8 w-8 rounded-full shrink-0 border-border bg-muted hover:bg-secondary">
+              <ArrowLeft className="h-3.5 w-3.5 text-text-secondary" />
             </Button>
             <div className="min-w-0">
-              <div className="hidden sm:flex items-center gap-1.5 text-[9px] font-semibold text-[var(--crm-text-secondary)] tracking-wide mb-0.5">
+              <div className="hidden sm:flex items-center gap-1.5 text-[9px] font-semibold text-text-secondary tracking-wide mb-0.5">
                 <span>Meetings</span> <span className="h-0.5 w-0.5 rounded-full bg-[var(--crm-border)]" /> <span>Booking Links</span>
               </div>
               <div className="flex items-center gap-2 min-w-0">
                 {!loading && !isNew && (
-                  <span className={cn('h-2 w-2 rounded-full shrink-0', eventType.active !== false ? 'bg-emerald-500' : 'bg-slate-400')} />
+                  <span className={cn('h-2 w-2 rounded-full shrink-0', eventType.active !== false ? 'bg-success' : 'bg-text-secondary')} />
                 )}
-                <h1 className="text-base sm:text-lg font-bold text-[var(--crm-text-primary)] leading-none truncate">
+                <h1 className="text-base sm:text-lg font-bold text-foreground leading-none truncate">
                   {loading ? <Skeleton className="h-4 w-32" /> : (isNew ? 'Create Booking Link' : eventType.title || 'Edit Booking Link')}
                 </h1>
               </div>
@@ -447,18 +447,18 @@ export default function EventTypeForm() {
                 type="button"
                 onClick={handleToggleActive}
                 disabled={isTogglingActive}
-                className="flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[var(--crm-border)] bg-[var(--crm-surface-2)] text-xs font-semibold text-[var(--crm-text-secondary)] disabled:opacity-60 p-0"
+                className="flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-border bg-muted text-xs font-semibold text-text-secondary disabled:opacity-60"
               >
                 {eventType.active !== false ? 'On' : 'Off'}
-                <span className={cn('relative inline-flex h-4 w-7 items-center rounded-full transition-colors', eventType.active !== false ? 'bg-[var(--crm-accent)]' : 'bg-[var(--crm-surface-4)]')}>
-                  <span className={cn('inline-block h-3 w-3 transform rounded-full bg-white transition-transform', eventType.active !== false ? 'translate-x-3.5' : 'translate-x-0.5')} />
+                <span className={cn('relative inline-flex h-4 w-7 items-center rounded-full transition-colors', eventType.active !== false ? 'bg-brand' : 'bg-[var(--crm-surface-4)]')}>
+                  <span className={cn('inline-block h-3 w-3 transform rounded-full bg-card transition-transform', eventType.active !== false ? 'translate-x-3.5' : 'translate-x-0.5')} />
                 </span>
               </Button>
             )}
-            <Button variant="outline" size="sm" onClick={handlePreviewClick} className="h-8 gap-1.5 border-[var(--crm-border)] bg-[var(--crm-surface-2)] text-xs shadow-sm transition-all hover:bg-[var(--crm-surface-3)] lg:hidden">
-              <Eye className="h-3.5 w-3.5 text-slate-500" /> <span className="hidden sm:inline font-semibold">Preview</span>
+            <Button variant="outline" size="sm" onClick={handlePreviewClick} className="h-8 gap-1.5 border-border bg-muted text-xs shadow-sm transition-all hover:bg-secondary lg:hidden">
+              <Eye className="h-3.5 w-3.5 text-text-secondary" /> <span className="hidden sm:inline font-semibold">Preview</span>
             </Button>
-            <Button onClick={() => handleSave(false)} disabled={isSaving} className="h-8 bg-[var(--crm-accent)] hover:opacity-90 text-white rounded-lg font-bold text-xs px-4 gap-2 transition-all active:scale-95 shadow-sm">
+            <Button variant="brand" onClick={() => handleSave(false)} disabled={isSaving} className="h-8 rounded-lg font-bold text-xs px-4 gap-2">
               {isSaving ? <div className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <Save className="h-3.5 w-3.5" />}
               <span className="hidden sm:inline">{isSaving ? 'Saving...' : 'Save changes'}</span>
             </Button>
@@ -468,7 +468,7 @@ export default function EventTypeForm() {
 
       {/* Nav + content — fills remaining viewport height, scroll inside content column */}
       <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
-        <div className="w-full md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-2 md:p-3 flex md:flex-col gap-1 md:gap-1 overflow-x-auto custom-scrollbar md:overflow-y-auto z-10 pb-3 md:pb-3">
+        <div className="w-full md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-border bg-card p-2 md:p-3 flex md:flex-col gap-1 md:gap-1 overflow-x-auto custom-scrollbar md:overflow-y-auto z-10 pb-3 md:pb-3">
           {SECTIONS.map(section => {
             const Icon = section.icon
             const isActive = activeSection === section.id
@@ -478,8 +478,8 @@ export default function EventTypeForm() {
                 type="button"
                 onClick={() => setActiveSection(section.id)}
                 className={cn(
-                  'whitespace-nowrap shrink-0 w-auto md:w-full flex items-center gap-2 px-3 md:px-3 py-1.5 md:py-2 rounded-lg text-[13px] md:text-sm font-semibold text-left transition-colors p-0 h-auto',
-                  isActive ? 'bg-[var(--crm-accent-soft)] text-[var(--crm-accent)]' : 'text-[var(--crm-text-secondary)] hover:bg-[var(--crm-surface-2)] hover:text-[var(--crm-text-primary)]'
+ 'whitespace-nowrap shrink-0 w-auto md:w-full flex items-center gap-2 px-3 md:px-3 py-1.5 md:py-2 rounded-lg text-[13px] md:text-sm font-semibold text-left transition-colors h-auto',
+                  isActive ? 'bg-brand-soft text-brand' : 'text-text-secondary hover:bg-muted hover:text-foreground'
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -490,7 +490,7 @@ export default function EventTypeForm() {
         </div>
 
         {/* Center: Form Fields */}
-        <div className="flex-1 lg:max-w-[700px] xl:max-w-[800px] overflow-y-auto no-scrollbar lg:border-r border-[var(--crm-border)]">
+        <div className="flex-1 lg:max-w-[700px] xl:max-w-[800px] overflow-y-auto no-scrollbar lg:border-r border-border">
           <div className="px-4 sm:px-6 py-6 max-w-3xl mx-auto">
             {loading ? (
               <div className="space-y-6">
@@ -510,39 +510,39 @@ export default function EventTypeForm() {
                 {activeSection === 'basic' && (
                   <SectionContent className="space-y-5">
                     <div>
-                      <Label htmlFor="title" className={cn(labelStyle, formErrors.title && "text-red-500")}>Event title <span className="text-red-500">*</span></Label>
+                      <Label htmlFor="title" className={cn(labelStyle, formErrors.title && "text-destructive")}>Event title <span className="text-destructive">*</span></Label>
                       <Input
                         id="title"
                         value={eventType.title}
                         onChange={(e) => updateField({ title: e.target.value })}
                         placeholder="e.g., Product Demo Call"
-                        className={cn(inputStyle, formErrors.title && "border-red-500")}
+                        className={cn(inputStyle, formErrors.title && "border-destructive")}
                       />
-                      {formErrors.title && <p className="text-[10px] font-semibold text-red-500 mt-1">{formErrors.title}</p>}
+                      {formErrors.title && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.title}</p>}
                     </div>
 
                     <div>
-                      <Label htmlFor="description" className={cn(labelStyle, formErrors.description && "text-red-500")}>Description <span className="text-red-500">*</span></Label>
+                      <Label htmlFor="description" className={cn(labelStyle, formErrors.description && "text-destructive")}>Description <span className="text-destructive">*</span></Label>
                       <Textarea
                         id="description"
                         value={eventType.description}
                         onChange={(e) => updateField({ description: e.target.value })}
                         placeholder="Add a description for your event"
-                        className={cn(inputStyle, "min-h-[90px] py-2 resize-none", formErrors.description && "border-red-500")}
+                        className={cn(inputStyle, "min-h-[90px] py-2 resize-none", formErrors.description && "border-destructive")}
                       />
-                      {formErrors.description && <p className="text-[10px] font-semibold text-red-500 mt-1">{Array.isArray(formErrors.description) ? formErrors.description[0] : formErrors.description}</p>}
+                      {formErrors.description && <p className="text-[10px] font-semibold text-destructive mt-1">{Array.isArray(formErrors.description) ? formErrors.description[0] : formErrors.description}</p>}
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <Label className={cn(labelStyle, formErrors.duration && "text-red-500")}>Duration <span className="text-red-500">*</span></Label>
+                        <Label className={cn(labelStyle, formErrors.duration && "text-destructive")}>Duration <span className="text-destructive">*</span></Label>
                         <Select value={eventType.duration?.toString()} onValueChange={(v) => updateField({ duration: parseInt(v) })}>
-                          <SelectTrigger className={cn(inputStyle, formErrors.duration && "border-red-500")}><SelectValue placeholder="Select duration" /></SelectTrigger>
+                          <SelectTrigger className={cn(inputStyle, formErrors.duration && "border-destructive")}><SelectValue placeholder="Select duration" /></SelectTrigger>
                           <SelectContent className="rounded-xl">
                             {[15, 30, 45, 60, 90, 120].map(d => <SelectItem key={d} value={d.toString()}>{d} minutes</SelectItem>)}
                           </SelectContent>
                         </Select>
-                        {formErrors.duration && <p className="text-[10px] font-semibold text-red-500 mt-1">{formErrors.duration}</p>}
+                        {formErrors.duration && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.duration}</p>}
                       </div>
                       <div>
                         <Label className={labelStyle}>Meeting type</Label>
@@ -561,17 +561,17 @@ export default function EventTypeForm() {
 
                     {eventType.type === 'group' && (
                       <div>
-                        <Label htmlFor="max_invitees" className={cn(labelStyle, formErrors.max_invitees && "text-red-500")}>Maximum invitees <span className="text-red-500">*</span></Label>
+                        <Label htmlFor="max_invitees" className={cn(labelStyle, formErrors.max_invitees && "text-destructive")}>Maximum invitees <span className="text-destructive">*</span></Label>
                         <Input
                           id="max_invitees"
                           type="number"
                           min="2"
                           value={eventType.max_invitees || 2}
                           onChange={(e) => updateField({ max_invitees: parseInt(e.target.value) || 2 })}
-                          className={cn(inputStyle, "w-32", formErrors.max_invitees && "border-red-500")}
+                          className={cn(inputStyle, "w-32", formErrors.max_invitees && "border-destructive")}
                         />
-                        <p className="text-xs text-[var(--crm-text-secondary)] mt-1.5">Maximum number of people that can book the exact same time slot.</p>
-                        {formErrors.max_invitees && <p className="text-[10px] font-semibold text-red-500 mt-1">{formErrors.max_invitees}</p>}
+                        <p className="text-xs text-text-secondary mt-1.5">Maximum number of people that can book the exact same time slot.</p>
+                        {formErrors.max_invitees && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.max_invitees}</p>}
                       </div>
                     )}
 
@@ -584,7 +584,7 @@ export default function EventTypeForm() {
                         placeholder="https://yourwebsite.com/thank-you"
                         className={inputStyle}
                       />
-                      <p className="text-xs text-[var(--crm-text-secondary)] mt-1.5">Redirect invitees to this URL after they successfully book a meeting.</p>
+                      <p className="text-xs text-text-secondary mt-1.5">Redirect invitees to this URL after they successfully book a meeting.</p>
                     </div>
 
                     <div>
@@ -600,21 +600,21 @@ export default function EventTypeForm() {
                               aria-label={`Select color ${color}`}
                               aria-pressed={isSelected}
                               className={cn(
-                                "w-8 h-8 rounded-full flex items-center justify-center transition-all focus:outline-none p-0",
+ "w-8 h-8 rounded-full flex items-center justify-center transition-all focus:outline-none p-0",
                                 isSelected
-                                  ? "ring-2 ring-offset-[3px] ring-[var(--crm-border)] shadow-[0_0_0_4px_color-mix(in_srgb,currentColor_40%,transparent)] scale-110"
+                                  ? "ring-2 ring-offset-[3px] ring-border shadow-[0_0_0_4px_color-mix(in_srgb,currentColor_40%,transparent)] scale-110"
                                   : "opacity-75 hover:opacity-100 hover:scale-105"
                               )}
                               style={{ backgroundColor: color, color }}
                             >
                               {isSelected && (
-                                <span className="w-2.5 h-2.5 rounded-full bg-white/90 shadow-sm block" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-card shadow-sm block" />
                               )}
                             </Button>
                           )
                         })}
                       </div>
-                      <p className="text-xs text-[var(--crm-text-secondary)] mt-1.5">Helps you visually identify this event type on your calendar.</p>
+                      <p className="text-xs text-text-secondary mt-1.5">Helps you visually identify this event type on your calendar.</p>
                     </div>
                   </SectionContent>
                 )}
@@ -627,7 +627,7 @@ export default function EventTypeForm() {
                   const noLocationSet = eventType.location === 'video' && !eventType.video_platform
                   return (
                     <SectionContent className="space-y-4">
-                      <p className="text-sm text-[var(--crm-text-secondary)]">Where will this meeting happen?</p>
+                      <p className="text-sm text-text-secondary">Where will this meeting happen?</p>
 
                       {noLocationSet && (
                         <SectionWarning>No video provider selected — pick one below so invitees know how to join.</SectionWarning>
@@ -645,8 +645,8 @@ export default function EventTypeForm() {
                                 key={pill.value}
                                 onClick={() => updateField(pill.value === 'zoom' ? { location: 'video', video_platform: 'zoom' } : { location: pill.value as EventType['location'] })}
                                 className={cn(
-                                  'flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-xs font-medium transition-all p-0 h-auto',
-                                  selected ? 'border-[var(--crm-accent)] ring-1 ring-[var(--crm-accent)] bg-[var(--crm-accent-soft)]' : 'border-[var(--crm-border)] hover:border-[var(--lb-navy)]/40'
+ 'flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-xs font-medium transition-all h-auto',
+                                  selected ? 'border-brand ring-1 ring-[var(--crm-accent)] bg-brand-soft' : 'border-border hover:border-[var(--lb-navy)]/40'
                                 )}
                               >
                                 <Icon className="h-4 w-4" />
@@ -659,21 +659,21 @@ export default function EventTypeForm() {
                               type="button"
                               onClick={() => setLocationDropdownOpen(v => !v)}
                               className={cn(
-                                'w-full h-full flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-xs font-medium transition-all p-0',
-                                isOtherProvider ? 'border-[var(--crm-accent)] ring-1 ring-[var(--crm-accent)] bg-[var(--crm-accent-soft)]' : 'border-[var(--crm-border)] hover:border-[var(--lb-navy)]/40'
+ 'w-full h-full flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-xs font-medium transition-all',
+                                isOtherProvider ? 'border-brand ring-1 ring-[var(--crm-accent)] bg-brand-soft' : 'border-border hover:border-[var(--lb-navy)]/40'
                               )}
                             >
                               <ChevronDown className="h-4 w-4" />
                               All options
                             </Button>
                             {locationDropdownOpen && (
-                              <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-lg border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-lg p-1">
+                              <div className="absolute right-0 top-full mt-1 z-20 w-44 rounded-lg border border-border bg-card shadow-lg p-1">
                                 {VIDEO_PROVIDERS.map(p => (
                                   <Button variant="ghost"
                                     type="button"
                                     key={p.value}
                                     onClick={() => { updateField({ location: 'video', video_platform: p.value }); setLocationDropdownOpen(false) }}
-                                    className="w-full text-left px-2.5 py-1.5 text-xs rounded-md hover:bg-[var(--crm-surface-2)] text-[var(--crm-text-primary)] p-0 h-auto"
+                                    className="w-full text-left px-2.5 py-1.5 text-xs rounded-md hover:bg-muted text-foreground h-auto"
                                   >
                                     {p.label}
                                   </Button>
@@ -685,8 +685,8 @@ export default function EventTypeForm() {
                       </div>
 
                       {eventType.location === 'video' && currentProvider && (
-                        <p className="text-xs text-[var(--crm-text-secondary)]">
-                          Provider: <span className="font-medium text-[var(--crm-text-primary)]">{currentProvider.label}</span>
+                        <p className="text-xs text-text-secondary">
+                          Provider: <span className="font-medium text-foreground">{currentProvider.label}</span>
                         </p>
                       )}
 
@@ -703,7 +703,7 @@ export default function EventTypeForm() {
                       )}
 
                       {eventType.location === 'phone' && (
-                        <p className="text-xs text-[var(--crm-text-secondary)]">
+                        <p className="text-xs text-text-secondary">
                           Invitees will provide their phone number at booking.
                         </p>
                       )}
@@ -722,19 +722,19 @@ export default function EventTypeForm() {
                         </SectionWarning>
                       )}
 
-                      <div className="grid sm:grid-cols-2 gap-4 bg-[var(--crm-surface-1)]">
+                      <div className="grid sm:grid-cols-2 gap-4 bg-card">
                         <div>
                           <Label className={labelStyle}>Minimum notice</Label>
                           <div className="flex items-center gap-2">
                             <Input type="number" min="0" value={eventType.scheduling.minimumNotice} onChange={(e) => updateScheduling('minimumNotice', parseInt(e.target.value) || 0)} className={cn(inputStyle, "w-20")} />
-                            <span className="text-xs text-[var(--crm-text-secondary)]">hours before start time</span>
+                            <span className="text-xs text-text-secondary">hours before start time</span>
                           </div>
                         </div>
                         <div>
                           <Label className={labelStyle}>Booking window</Label>
                           <div className="flex items-center gap-2">
                             <Input type="number" min="1" value={eventType.scheduling.dateRange} onChange={(e) => updateScheduling('dateRange', parseInt(e.target.value) || 1)} className={cn(inputStyle, "w-20")} />
-                            <span className="text-xs text-[var(--crm-text-secondary)]">days into the future</span>
+                            <span className="text-xs text-text-secondary">days into the future</span>
                           </div>
                         </div>
                         <div className="sm:col-span-2">
@@ -766,13 +766,13 @@ export default function EventTypeForm() {
                 {/* ── Limits ──────────────────────────────────────────────── */}
                 {activeSection === 'limits' && (
                   <SectionContent className="space-y-5">
-                    <p className="text-sm text-[var(--crm-text-secondary)]">Control how many meetings can be booked and when.</p>
+                    <p className="text-sm text-text-secondary">Control how many meetings can be booked and when.</p>
 
                     <div>
                       <Label className={labelStyle}>Padding around meetings</Label>
                       <div className="grid sm:grid-cols-2 gap-4 mt-1.5">
                         <div>
-                          <span className="text-xs text-[var(--crm-text-secondary)] mb-1 block">Before</span>
+                          <span className="text-xs text-text-secondary mb-1 block">Before</span>
                           <Select value={String(eventType.scheduling.bufferBefore ?? 0)} onValueChange={(v) => updateScheduling('bufferBefore', parseInt(v))}>
                             <SelectTrigger className={inputStyle}><SelectValue /></SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -781,7 +781,7 @@ export default function EventTypeForm() {
                           </Select>
                         </div>
                         <div>
-                          <span className="text-xs text-[var(--crm-text-secondary)] mb-1 block">After</span>
+                          <span className="text-xs text-text-secondary mb-1 block">After</span>
                           <Select value={String(eventType.scheduling.bufferAfter ?? 0)} onValueChange={(v) => updateScheduling('bufferAfter', parseInt(v))}>
                             <SelectTrigger className={inputStyle}><SelectValue /></SelectTrigger>
                             <SelectContent className="rounded-xl">
@@ -796,20 +796,20 @@ export default function EventTypeForm() {
                       <div>
                         <Label className={labelStyle}>Daily limit</Label>
                         <Input type="number" min="0" placeholder="No limit" value={eventType.scheduling.dailyLimit || ''} onChange={(e) => updateScheduling('dailyLimit', parseInt(e.target.value) || 0)} className={inputStyle} />
-                        <p className="text-xs text-[var(--crm-text-secondary)] mt-1.5">Max bookings accepted in a single day.</p>
+                        <p className="text-xs text-text-secondary mt-1.5">Max bookings accepted in a single day.</p>
                       </div>
                       <div>
                         <Label className={labelStyle}>Weekly limit</Label>
                         <Input type="number" min="0" placeholder="No limit" value={eventType.scheduling.weeklyLimit || ''} onChange={(e) => updateScheduling('weeklyLimit', parseInt(e.target.value) || 0)} className={inputStyle} />
-                        <p className="text-xs text-[var(--crm-text-secondary)] mt-1.5">Max bookings accepted in a single week.</p>
+                        <p className="text-xs text-text-secondary mt-1.5">Max bookings accepted in a single week.</p>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-[var(--crm-border)]">
+                    <div className="pt-2 border-t border-border">
                       <Label className={labelStyle}>Per-invitee limit</Label>
                       <div className="grid sm:grid-cols-2 gap-4 mt-1.5">
                         <div>
-                          <span className="text-xs text-[var(--crm-text-secondary)] mb-1 block">Max bookings</span>
+                          <span className="text-xs text-text-secondary mb-1 block">Max bookings</span>
                           <Input
                             type="number" min="1" placeholder="No limit"
                             value={eventType.max_bookings_per_invitee || ''}
@@ -818,7 +818,7 @@ export default function EventTypeForm() {
                           />
                         </div>
                         <div>
-                          <span className="text-xs text-[var(--crm-text-secondary)] mb-1 block">Timeframe</span>
+                          <span className="text-xs text-text-secondary mb-1 block">Timeframe</span>
                           <Select
                             value={eventType.invitee_booking_limit_timeframe || 'ACTIVE'}
                             onValueChange={(v) => updateField({ invitee_booking_limit_timeframe: v as EventType['invitee_booking_limit_timeframe'] })}
@@ -833,7 +833,7 @@ export default function EventTypeForm() {
                           </Select>
                         </div>
                       </div>
-                      <p className="text-xs text-[var(--crm-text-secondary)] mt-2">Limits how many times the same invitee can book this event type within the chosen timeframe.</p>
+                      <p className="text-xs text-text-secondary mt-2">Limits how many times the same invitee can book this event type within the chosen timeframe.</p>
                     </div>
                   </SectionContent>
                 )}
@@ -845,7 +845,7 @@ export default function EventTypeForm() {
                   // No SectionWarning here — zero custom questions is a valid state;
                   // the three locked fields (Name, Email, Phone) are always present.
                   <div>
-                    <p className="text-sm text-[var(--crm-text-secondary)] mb-4 max-w-[640px]">
+                    <p className="text-sm text-text-secondary mb-4 max-w-[640px]">
                       Collect information from invitees when they book. Name, email, and phone are always required.
                     </p>
                     <Tabs defaultValue="questions">
@@ -868,7 +868,7 @@ export default function EventTypeForm() {
                   // defaults to the event-type creator as the implicit assignee,
                   // so zero explicit team members is a valid state.
                   <div>
-                    <p className="text-sm text-[var(--crm-text-secondary)] mb-4 max-w-[640px]">
+                    <p className="text-sm text-text-secondary mb-4 max-w-[640px]">
                       Assign team members who can host this event type. If no one is assigned, bookings go to you.
                     </p>
                     <Tabs defaultValue="team">
@@ -883,27 +883,27 @@ export default function EventTypeForm() {
         </div>
 
         {/* Right: Live Preview (Large screens only) */}
-        <div className="hidden lg:flex flex-col flex-1 bg-slate-50 dark:bg-slate-900/30 overflow-hidden relative">
-          <div className="absolute top-0 left-0 right-0 h-12 border-b border-[var(--crm-border)] bg-[var(--crm-surface-1)] flex items-center px-6 z-10">
+        <div className="hidden lg:flex flex-col flex-1 bg-muted overflow-hidden relative">
+          <div className="absolute top-0 left-0 right-0 h-12 border-b border-border bg-card flex items-center px-6 z-10">
             <div className="flex items-center gap-2">
-              <Eye className="h-4 w-4 text-slate-400" />
-              <span className="text-[11px] font-bold text-[var(--crm-text-secondary)] tracking-wider uppercase">Live Preview</span>
+              <Eye className="h-4 w-4 text-text-tertiary" />
+              <span className="text-[11px] font-bold text-text-secondary tracking-wider uppercase">Live Preview</span>
             </div>
           </div>
           <div className="flex-1 mt-12 p-6 flex flex-col items-center justify-center relative">
             {eventType.id === 'new' || eventType.id === '' ? (
               <div className="flex flex-col items-center justify-center text-center max-w-sm">
-                <div className="h-16 w-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
-                  <Eye className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-4">
+                  <Eye className="h-8 w-8 text-text-tertiary " />
                 </div>
-                <h3 className="text-base font-bold text-[var(--crm-text-primary)]">Preview not available yet</h3>
-                <p className="text-sm text-[var(--crm-text-secondary)] mt-1 mb-6">Save your event type configuration first to generate a live preview of your booking page.</p>
-                <Button onClick={() => handleSave(true)} disabled={isSaving} className="bg-[var(--crm-accent)] hover:opacity-90 text-white rounded-lg font-bold text-xs px-6">
+                <h3 className="text-base font-bold text-foreground">Preview not available yet</h3>
+                <p className="text-sm text-text-secondary mt-1 mb-6">Save your event type configuration first to generate a live preview of your booking page.</p>
+                <Button onClick={() => handleSave(true)} disabled={isSaving} className="bg-brand hover:opacity-90 text-white rounded-lg font-bold text-xs px-6">
                   {isSaving ? 'Saving...' : 'Save & Preview'}
                 </Button>
               </div>
             ) : (
-              <div className="w-full h-full max-w-[820px] rounded-2xl overflow-hidden border border-[var(--crm-border)] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] bg-white dark:bg-slate-900 relative">
+              <div className="w-full h-full max-w-[820px] rounded-2xl overflow-hidden border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)] bg-card relative">
                 <iframe 
                   src={`${getBookingUrl(eventType)}?embed=true`}
                   className="w-full h-full border-0 absolute inset-0"
@@ -918,25 +918,25 @@ export default function EventTypeForm() {
 
       {/* Error Modal */}
       <Dialog open={showErrorDialog} onOpenChange={setShowErrorDialog}>
-        <DialogContent className="sm:max-w-md rounded-2xl overflow-hidden p-0 gap-0 border-none bg-white dark:bg-slate-900 shadow-2xl">
+        <DialogContent className="sm:max-w-md rounded-2xl overflow-hidden p-0 gap-0 border-none bg-card shadow-2xl">
           <div className="bg-[var(--crm-red-soft)] p-6 flex flex-col items-center justify-center text-center space-y-3">
-            <div className="h-12 w-12 bg-red-100 dark:bg-red-900/40 rounded-full flex items-center justify-center">
+            <div className="h-12 w-12 bg-destructive-bg rounded-full flex items-center justify-center">
               <XCircle className="h-7 w-7 text-[var(--crm-red)]" />
             </div>
             <div>
-              <DialogTitle className="text-lg font-black text-[var(--crm-red)] uppercase tracking-tighter">Configuration Failure</DialogTitle>
+              <DialogTitle className="text-lg font-bold text-[var(--crm-red)] uppercase tracking-tighter">Configuration Failure</DialogTitle>
               <DialogDescription className="text-[var(--crm-red)]/80 font-medium text-xs">Some fields require your immediate attention.</DialogDescription>
             </div>
           </div>
           <div className="p-6 space-y-4">
-            <div className="bg-[var(--crm-surface-2)] rounded-xl p-4 border border-[var(--crm-border)]">
+            <div className="bg-muted rounded-xl p-4 border border-border">
               <div className="flex items-start gap-3">
                 <AlertCircle className="h-4 w-4 text-[var(--crm-red)] mt-0.5" />
-                <p className="text-xs font-bold text-[var(--crm-text-primary)] leading-relaxed uppercase tracking-wide">{errorMessage}</p>
+                <p className="text-xs font-bold text-foreground leading-relaxed uppercase tracking-wide">{errorMessage}</p>
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={() => setShowErrorDialog(false)} className="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-[10px] uppercase tracking-widest h-11 rounded-xl shadow-lg hover:opacity-90 transition-all">
+              <Button onClick={() => setShowErrorDialog(false)} className="w-full bg-shell-bg text-white font-bold text-[10px] uppercase tracking-widest h-11 rounded-xl shadow-lg hover:opacity-90 transition-all">
                 Review Fields
               </Button>
             </DialogFooter>
@@ -945,14 +945,14 @@ export default function EventTypeForm() {
       </Dialog>
 
       <Dialog open={showPreviewModal} onOpenChange={setShowPreviewModal}>
-        <DialogContent className="w-full sm:max-w-4xl bg-[var(--crm-surface-1)] border-[var(--crm-border)] p-6 rounded-xl shadow-lg transition-all duration-300">
+        <DialogContent className="w-full sm:max-w-4xl bg-card border-border p-6 rounded-xl shadow-lg transition-all duration-300">
           <DialogHeader className="text-left space-y-1 mb-2">
-            <DialogTitle className="text-lg font-bold text-[var(--crm-text-primary)]">Preview Booking Page</DialogTitle>
-            <DialogDescription className="text-sm text-[var(--crm-text-secondary)]">
+            <DialogTitle className="text-lg font-bold text-foreground">Preview Booking Page</DialogTitle>
+            <DialogDescription className="text-sm text-text-secondary">
               This is exactly what your invitees will see.
             </DialogDescription>
           </DialogHeader>
-          <div className="mt-4 h-[65vh] min-h-[500px] bg-slate-50 dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-inner">
+          <div className="mt-4 h-[65vh] min-h-[500px] bg-muted rounded-xl overflow-hidden border border-border shadow-inner">
             {eventType.id !== 'new' && eventType.id !== '' && (
               <iframe 
                 src={`${getBookingUrl(eventType)}?embed=true`}
@@ -966,4 +966,4 @@ export default function EventTypeForm() {
     </div>
   )
 }
-
+

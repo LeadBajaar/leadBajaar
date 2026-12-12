@@ -35,8 +35,8 @@ interface Props {
   onSlotsChange: (slots: TimeSlot[]) => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputStyle = "h-10 text-sm bg-[var(--crm-surface-2)]  border-[var(--crm-border)]  focus:bg-[var(--crm-surface-1)] transition-all rounded-lg no-scrollbar text-[var(--crm-text-primary)] "
+const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar text-foreground "
 
 const formatTo12Hour = (time: string) => {
   if (!time) return '';
@@ -82,13 +82,13 @@ const BreakEditorDialog = ({ slot, breakItem, onSave, onRemove }: { slot: TimeSl
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <div className="group/break flex items-center justify-between p-3 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-lg cursor-pointer hover:border-indigo-400 :border-[var(--crm-accent)] transition-all shadow-sm">
+        <div className="group/break flex items-center justify-between p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-brand-soft :border-brand transition-all shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="h-7 w-7 bg-[var(--crm-surface-2)] rounded-md flex items-center justify-center border border-[var(--crm-border)]">
-              <Clock className="h-3 w-3 text-[var(--crm-text-secondary)]" />
+            <div className="h-7 w-7 bg-muted rounded-md flex items-center justify-center border border-border">
+              <Clock className="h-3 w-3 text-text-secondary" />
             </div>
             <div>
-              <p className="text-[11px] font-bold text-[var(--crm-text-primary)] uppercase tracking-tight leading-none">{breakItem.label}</p>
+              <p className="text-[11px] font-bold text-foreground uppercase tracking-tight leading-none">{breakItem.label}</p>
               <p className="text-[9px] font-bold text-primary uppercase tracking-widest mt-1">
                 {formatTo12Hour(breakItem.startTime)} — {formatTo12Hour(breakItem.endTime)}
               </p>
@@ -97,7 +97,7 @@ const BreakEditorDialog = ({ slot, breakItem, onSave, onRemove }: { slot: TimeSl
           <Button 
             variant="ghost" 
             size="icon"
-            className="h-7 w-7 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-md transition-all sm:opacity-0 sm:group-hover/break:opacity-100"
+            className="h-7 w-7 text-text-tertiary hover:text-text-tertiary hover:bg-destructive-bg rounded-md transition-all sm:opacity-0 sm:group-hover/break:opacity-100"
             onClick={(e) => {
               e.stopPropagation()
               onRemove()
@@ -108,8 +108,8 @@ const BreakEditorDialog = ({ slot, breakItem, onSave, onRemove }: { slot: TimeSl
         </div>
       </DialogTrigger>
       <DialogContent className="rounded-xl border-none shadow-2xl p-0 overflow-hidden max-w-sm">
-        <DialogHeader className="p-5 bg-[var(--crm-surface-2)] border-b border-[var(--crm-border)]">
-          <DialogTitle className="text-[11px] font-black uppercase tracking-widest text-[var(--crm-text-primary)]">Edit {localBreak.label} ({formatTo12Hour(localBreak.startTime)} — {formatTo12Hour(localBreak.endTime)})</DialogTitle>
+        <DialogHeader className="p-5 bg-muted border-b border-border">
+          <DialogTitle className="text-[11px] font-bold uppercase tracking-widest text-foreground">Edit {localBreak.label} ({formatTo12Hour(localBreak.startTime)} — {formatTo12Hour(localBreak.endTime)})</DialogTitle>
         </DialogHeader>
         <div className="p-6 space-y-6">
           <div className="space-y-1.5">
@@ -142,19 +142,19 @@ const BreakEditorDialog = ({ slot, breakItem, onSave, onRemove }: { slot: TimeSl
             </div>
           </div>
           {error && (
-            <div className="p-3 bg-red-50 border border-red-100 rounded-lg animate-in fade-in slide-in-from-top-1">
-              <p className="text-xs text-red-600 font-semibold">{error}</p>
+            <div className="p-3 bg-destructive-bg border border-destructive-border rounded-lg animate-in fade-in slide-in-from-top-1">
+              <p className="text-xs text-destructive font-semibold">{error}</p>
             </div>
           )}
         </div>
-        <DialogFooter className="p-5 bg-[var(--crm-surface-2)] border-t border-[var(--crm-border)]">
+        <DialogFooter className="p-5 bg-muted border-t border-border">
           <Button 
             onClick={handleSave}
             className={cn(
-              "w-full font-bold h-10 rounded-lg text-xs uppercase tracking-widest transition-all duration-300",
+ "w-full font-bold h-10 rounded-lg text-xs uppercase tracking-widest transition-all duration-300",
               isSuccess 
-                ? "bg-green-500 hover:bg-green-600 text-white" 
-                : "bg-[var(--crm-accent)] hover:opacity-90 text-white"
+                ? "bg-success hover:bg-success text-white" 
+                : "bg-brand hover:opacity-90 text-white"
             )}
           >
             {isSuccess ? 'Saved' : 'Save Sequence'}
@@ -259,16 +259,16 @@ export const TimeSlotManager = ({ slots, onSlotsChange }: Props) => {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
-          <Label className="text-[11px] font-black uppercase tracking-widest text-[var(--crm-text-primary)] mb-0 leading-none">Weekly Hours</Label>
-          <p className="text-xs text-[var(--crm-text-secondary)] mt-1">Repeating availability — applies every week on the selected days.</p>
+          <Label className="text-[11px] font-bold uppercase tracking-widest text-foreground mb-0 leading-none">Weekly Hours</Label>
+          <p className="text-xs text-text-secondary mt-1">Repeating availability — applies every week on the selected days.</p>
         </div>
         <Button 
           onClick={addSlot} 
           variant="outline"
           disabled={isAdding}
           className={cn(
-            "w-full sm:w-auto h-9 sm:h-8 px-4 sm:px-3.5 gap-2 transition-all shadow-sm shrink-0",
-            isAdding && "bg-emerald-50 text-emerald-600 border-emerald-200"
+ "w-full sm:w-auto h-9 sm:h-8 px-4 sm:px-3.5 gap-2 transition-all shadow-sm shrink-0",
+            isAdding && "bg-success-bg text-success border-success-border"
           )}
         >
           {isAdding ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -279,13 +279,13 @@ export const TimeSlotManager = ({ slots, onSlotsChange }: Props) => {
       <div className="space-y-4">
         {slots.map((slot) => (
           <div key={slot.id} className="relative group/slot">
-            <Card className="border-[var(--crm-border)] shadow-sm rounded-xl overflow-hidden bg-[var(--crm-surface-1)] transition-all hover:border-primary/10 relative">
+            <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card transition-all hover:border-brand-soft relative">
               <div className="absolute top-4 right-4 z-10">
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => removeSlot(slot.id)}
-                  className="text-red-500 hover:text-red-600 hover:bg-red-50 h-8 w-8 rounded-lg transition-all"
+                  className="text-destructive hover:text-destructive hover:bg-destructive-bg h-8 w-8 rounded-lg transition-all"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -302,10 +302,10 @@ export const TimeSlotManager = ({ slots, onSlotsChange }: Props) => {
                           type="button"
                           onClick={() => toggleDay(slot.id, index)}
                           className={cn(
-                            "h-10 sm:h-8 w-full rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-tight transition-all duration-200 border",
+ "h-10 sm:h-8 w-full rounded-lg text-[9px] sm:text-[10px] font-bold uppercase tracking-tight transition-all duration-200 border",
                             isActive 
-                              ? "bg-[var(--crm-accent)] border-[var(--crm-accent)] text-white shadow-sm" 
-                              : "bg-[var(--crm-surface-1)] border-[var(--crm-border)] text-[var(--crm-text-secondary)] hover:border-indigo-300 hover:text-[var(--crm-accent)]"
+                              ? "bg-brand border-brand text-white shadow-sm" 
+                              : "bg-card border-border text-text-secondary hover:border-brand-soft hover:text-brand"
                           )}
                         >
                           {day.charAt(0)}
@@ -337,13 +337,13 @@ export const TimeSlotManager = ({ slots, onSlotsChange }: Props) => {
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-5 border-t border-[var(--crm-border)]">
+                <div className="space-y-3 pt-5 border-t border-border">
                   <div className="flex justify-between items-center">
-                    <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-[var(--crm-text-secondary)] mb-0">Break Sequences</Label>
+                    <Label className="text-[10px] font-bold uppercase tracking-[0.1em] text-text-secondary mb-0">Break Sequences</Label>
                     <button 
                       type="button"
                       onClick={() => addBreak(slot.id)} 
-                      className="text-[9px] font-black uppercase tracking-widest text-[var(--crm-accent)] hover:underline flex items-center gap-1"
+                      className="text-[9px] font-bold uppercase tracking-widest text-brand hover:underline flex items-center gap-1"
                     >
                       <Plus className="h-2.5 w-2.5" />
                       Add Break
@@ -369,14 +369,14 @@ export const TimeSlotManager = ({ slots, onSlotsChange }: Props) => {
         <div ref={slotsEndRef} className="h-1 w-full shrink-0" />
 
         {slots.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-8 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl">
-            <p className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-widest mb-1">No Availability Windows</p>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium mb-4">Define your first working window.</p>
+          <div className="flex flex-col items-center justify-center py-8 bg-card border border-border rounded-xl">
+            <p className="text-sm font-bold text-foreground uppercase tracking-widest mb-1">No Availability Windows</p>
+            <p className="text-[11px] text-text-secondary font-medium mb-4">Define your first working window.</p>
             <Button 
               onClick={addSlot} 
               variant="outline"
               disabled={isAdding}
-              className={cn("gap-2 h-9 text-xs", isAdding && "bg-emerald-50 text-emerald-600 border-emerald-200")}
+              className={cn("gap-2 h-9 text-xs", isAdding && "bg-success-bg text-success border-success-border")}
             >
               {isAdding ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
               {isAdding ? "Added" : "Initialize Window"}

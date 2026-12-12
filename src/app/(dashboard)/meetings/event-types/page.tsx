@@ -42,9 +42,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useUser } from '@/contexts/UserContext'
 
 const locationIcons = {
-  video: { icon: Video, label: 'Video Call', color: 'text-primary', bg: 'bg-primary/10 dark:bg-indigo-900/20' },
-  phone: { icon: Phone, label: 'Phone Call', color: 'text-emerald-600', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-  'in-person': { icon: MapPin, label: 'In Person', color: 'text-violet-600', bg: 'bg-violet-50 dark:bg-violet-900/20' }
+  video: { icon: Video, label: 'Video Call', color: 'text-primary', bg: 'bg-brand-soft ' },
+  phone: { icon: Phone, label: 'Phone Call', color: 'text-success', bg: 'bg-success-bg ' },
+ 'in-person': { icon: MapPin, label: 'In Person', color: 'text-purple', bg: 'bg-purple-bg ' }
 }
 
 export default function EventTypesPage() {
@@ -130,13 +130,13 @@ export default function EventTypesPage() {
       <PageHeader
         title="Event Types"
         description="Configure your availability and booking page settings"
-        icon={<Zap className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--crm-accent)] fill-[var(--crm-accent)]" />}
+        icon={<Zap className="h-4 w-4 sm:h-5 sm:w-5 text-brand fill-[var(--crm-accent)]" />}
         breadcrumbs={
           <Button 
             variant="outline" 
             size="icon" 
             onClick={() => router.push('/meetings')} 
-            className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 border-[var(--crm-border)] bg-[var(--crm-surface-2)] rounded-full hover:bg-[var(--crm-surface-3)] transition-all active:scale-95 text-[var(--crm-text-secondary)]"
+            className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 border-border bg-muted rounded-full hover:bg-secondary transition-all active:scale-95 text-text-secondary"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
@@ -147,9 +147,9 @@ export default function EventTypesPage() {
               variant="outline"
               size="sm"
               onClick={() => window.location.href = '/api/auth/google'}
-              className="flex-1 sm:flex-none h-9 border-[var(--crm-border)] bg-[var(--crm-surface-2)] text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-3)] gap-1.5 px-2 sm:px-4"
+              className="flex-1 sm:flex-none h-9 border-border bg-muted text-foreground hover:bg-secondary gap-1.5 px-2 sm:px-4"
             >
-              <Calendar className="h-4 w-4 text-[var(--crm-text-secondary)]" />
+              <Calendar className="h-4 w-4 text-text-secondary" />
               <span className="hidden sm:inline">Connect Google Calendar</span>
               <span className="sm:hidden">Calendar</span>
             </Button>
@@ -158,7 +158,7 @@ export default function EventTypesPage() {
                 if (!user?.name) { toast.error("User profile name is required to create an event type."); return; }
                 setIsTemplateModalOpen(true)
               }}
-              className="flex-1 sm:flex-none h-9 bg-gradient-to-r from-[#FE4548] to-[#FF6E54] hover:from-[#FF6E54] hover:to-[#FE4548] text-white gap-1.5 shadow-sm px-3.5 sm:px-4 rounded-full font-extrabold shadow-rose-500/15 border border-[#FE4548]/10 hover:scale-[1.05] active:scale-[0.95] transition-all cursor-pointer flex items-center justify-center w-auto"
+              className="flex-1 sm:flex-none h-9 crm-gradient-brand hover:brightness-105 gap-1.5 shadow-sm px-3.5 sm:px-4 rounded-full font-extrabold border border-transparent hover:scale-[1.05] active:scale-[0.95] transition-all cursor-pointer flex items-center justify-center w-auto"
             >
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline ml-1.5">New Event Type</span>
@@ -173,45 +173,45 @@ export default function EventTypesPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map(i => (
-              <Card key={i} className="border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-sm overflow-hidden animate-pulse">
+              <Card key={i} className="border-border bg-card shadow-sm overflow-hidden animate-pulse">
                 <CardHeader className="pb-3">
-                  <Skeleton className="h-6 w-3/4 mb-2 bg-[var(--crm-surface-3)]" />
-                  <Skeleton className="h-4 w-1/2 bg-[var(--crm-surface-3)]" />
+                  <Skeleton className="h-6 w-3/4 mb-2 bg-secondary" />
+                  <Skeleton className="h-4 w-1/2 bg-secondary" />
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Skeleton className="h-4 w-full bg-[var(--crm-surface-3)]" />
-                  <Skeleton className="h-4 w-2/3 bg-[var(--crm-surface-3)]" />
+                  <Skeleton className="h-4 w-full bg-secondary" />
+                  <Skeleton className="h-4 w-2/3 bg-secondary" />
                   <div className="flex gap-2 pt-2">
-                    <Skeleton className="h-6 w-20 rounded-full bg-[var(--crm-surface-3)]" />
-                    <Skeleton className="h-6 w-20 rounded-full bg-[var(--crm-surface-3)]" />
+                    <Skeleton className="h-6 w-20 rounded-full bg-secondary" />
+                    <Skeleton className="h-6 w-20 rounded-full bg-secondary" />
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
         ) : eventTypes.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 text-center bg-[var(--crm-surface-2)] rounded-3xl border-2 border-dashed border-[var(--crm-border)]">
-            <div className="h-16 w-16 rounded-2xl bg-[var(--crm-surface-1)] flex items-center justify-center mb-6 shadow-sm border border-[var(--crm-border)] rotate-6">
-              <CalendarCheck className="h-8 w-8 text-[var(--crm-accent)]" />
+          <div className="flex flex-col items-center justify-center py-24 text-center bg-muted rounded-2xl border-2 border-dashed border-border">
+            <div className="h-16 w-16 rounded-2xl bg-card flex items-center justify-center mb-6 shadow-sm border border-border rotate-6">
+              <CalendarCheck className="h-8 w-8 text-brand" />
             </div>
-            <h3 className="text-xl font-bold text-[var(--crm-text-primary)]">No event types yet</h3>
-            <p className="text-sm text-[var(--crm-text-secondary)] mt-2 max-w-xs mx-auto mb-8">
+            <h3 className="text-xl font-bold text-foreground">No event types yet</h3>
+            <p className="text-sm text-text-secondary mt-2 max-w-xs mx-auto mb-8">
               Create your first event type to start scheduling meetings and automating your booking process.
             </p>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-10 bg-gradient-to-r from-[#FE4548] to-[#FF6E54] hover:from-[#FF6E54] hover:to-[#FE4548] text-white gap-2 px-6 shadow-md shadow-rose-500/20 rounded-full font-extrabold hover:scale-[1.05] active:scale-[0.95] transition-all cursor-pointer flex items-center justify-center w-auto">
+                <Button variant="ghost" className="h-10 crm-gradient-brand hover:brightness-105 gap-2 px-6 shadow-md rounded-full font-extrabold hover:scale-[1.05] active:scale-[0.95] transition-all cursor-pointer flex items-center justify-center w-auto">
                   <Plus className="h-4 w-4" />
                   Create your first event
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-64 bg-[var(--crm-surface-1)]">
+              <DropdownMenuContent align="center" className="w-64 bg-card">
                 <DropdownMenuItem onClick={() => {
                   if (!user?.name) { toast.error("User profile name is required to create an event type."); return; }
                   router.push('/meetings/event-types/wizard')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
-                  <div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-[var(--crm-accent)]" /><span className="font-medium">Guided Setup</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)]">Answer a few questions and we'll set it up</span>
+                  <div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-brand" /><span className="font-medium">Guided Setup</span></div>
+                  <span className="text-xs text-text-secondary">Answer a few questions and we'll set it up</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => {
@@ -219,7 +219,7 @@ export default function EventTypesPage() {
                   router.push('/meetings/event-types/new?type=one_on_one')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
                   <div className="flex items-center gap-2"><Users className="h-4 w-4" /><span className="font-medium">One-on-One Event</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)]">Good for coffee chats, 1:1 interviews, etc.</span>
+                  <span className="text-xs text-text-secondary">Good for coffee chats, 1:1 interviews, etc.</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => {
@@ -227,7 +227,7 @@ export default function EventTypesPage() {
                   router.push('/meetings/event-types/new?type=group')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
                   <div className="flex items-center gap-2"><Video className="h-4 w-4" /><span className="font-medium">Group Event</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)]">Good for webinars, online classes, etc.</span>
+                  <span className="text-xs text-text-secondary">Good for webinars, online classes, etc.</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -237,11 +237,11 @@ export default function EventTypesPage() {
             {eventTypes.map((eventType) => {
               const loc = locationIcons[eventType.location as keyof typeof locationIcons] || locationIcons.video
               return (
-                <Card key={eventType.id} className="group relative border border-slate-200 dark:border-slate-800 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-slate-350 dark:hover:border-slate-700 transition-all duration-300 bg-white dark:bg-[#111827] flex flex-col rounded-xl overflow-visible">
+                <Card key={eventType.id} className="group relative border border-border shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md hover:border-border transition-all duration-300 bg-card flex flex-col rounded-xl overflow-visible">
                   {/* Status Indicator (Top Bar) */}
                   <div 
                     className="h-1.5 w-full transition-all duration-300 rounded-t-xl opacity-80 group-hover:opacity-100" 
-                    style={{ backgroundColor: eventType.color || '#FE4548' }} 
+                    style={{ backgroundColor: eventType.color || 'var(--crm-accent)' }} 
                   />
 
                   <CardContent className="p-4 flex-1 flex flex-col">
@@ -251,24 +251,24 @@ export default function EventTypesPage() {
                       </div>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="sm" className="h-7 w-7 p-0 hover:bg-[var(--crm-surface-3)] rounded-md">
-                            <MoreHorizontal className="h-4 w-4 text-[var(--crm-text-tertiary)]" />
+                          <Button variant="ghost" size="sm" className="h-7 w-7 p-0 hover:bg-secondary rounded-md">
+                            <MoreHorizontal className="h-4 w-4 text-text-tertiary" />
                           </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-48 bg-[var(--crm-surface-1)] shadow-xl border-[var(--crm-border)] p-1.5 rounded-xl z-[9999] relative">
-                          <DropdownMenuItem asChild className="rounded-lg focus:bg-[var(--crm-surface-3)] focus:text-[var(--crm-primary)] cursor-pointer">
-                            <Link href={`/meetings/event-types/${eventType.id}`} className="flex items-center gap-2 w-full text-[var(--crm-text-secondary)]">
+                        <DropdownMenuContent align="end" className="w-48 bg-card shadow-xl border-border p-1.5 rounded-xl z-[9999] relative">
+                          <DropdownMenuItem asChild className="rounded-lg focus:bg-secondary focus:text-[var(--crm-primary)] cursor-pointer">
+                            <Link href={`/meetings/event-types/${eventType.id}`} className="flex items-center gap-2 w-full text-text-secondary">
                               <Edit2 className="h-4 w-4" /> Edit Details
                             </Link>
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => { setSelectedEventType(eventType); setShowShareDialog(true); }} className="rounded-lg focus:bg-[var(--crm-surface-3)] focus:text-[var(--crm-primary)] cursor-pointer flex items-center gap-2 text-[var(--crm-text-secondary)]">
+                          <DropdownMenuItem onClick={() => { setSelectedEventType(eventType); setShowShareDialog(true); }} className="rounded-lg focus:bg-secondary focus:text-[var(--crm-primary)] cursor-pointer flex items-center gap-2 text-text-secondary">
                             <LinkIcon className="h-4 w-4" /> Share Link
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => openPreview(eventType)} className="rounded-lg focus:bg-[var(--crm-surface-3)] focus:text-[var(--crm-primary)] cursor-pointer flex items-center gap-2 text-[var(--crm-text-secondary)]">
+                          <DropdownMenuItem onClick={() => openPreview(eventType)} className="rounded-lg focus:bg-secondary focus:text-[var(--crm-primary)] cursor-pointer flex items-center gap-2 text-text-secondary">
                             <ExternalLink className="h-4 w-4" /> Preview Live
                           </DropdownMenuItem>
                           <DropdownMenuSeparator className="bg-[var(--crm-border)] mx-1" />
-                          <DropdownMenuItem onClick={() => { setTypeToDelete(eventType.id); setShowDeleteDialog(true); }} className="rounded-lg focus:bg-red-50 focus:text-red-600 cursor-pointer flex items-center gap-2 text-red-600 dark:text-red-400">
+                          <DropdownMenuItem onClick={() => { setTypeToDelete(eventType.id); setShowDeleteDialog(true); }} className="rounded-lg focus:bg-destructive-bg focus:text-destructive cursor-pointer flex items-center gap-2 text-destructive ">
                              <Trash2 className="h-4 w-4" /> Delete Event
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -276,29 +276,29 @@ export default function EventTypesPage() {
                     </div>
 
                     <div className="flex-1 mt-1 relative z-10">
-                      <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 line-clamp-1 group-hover:text-[#FE4548] transition-colors">
+                      <h3 className="font-bold text-base text-foreground line-clamp-1 group-hover:text-text-tertiary transition-colors">
                         {eventType.title}
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1 italic font-medium">
+                      <p className="text-xs text-text-secondary mt-1 line-clamp-1 font-medium">
                         {eventType.description || "No description provided."}
                       </p>
 
                       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <div className="flex items-center text-[11px] font-bold text-slate-600 dark:text-slate-300 gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 shadow-sm">
-                          <Clock className="h-3 w-3 text-slate-400" />
+                        <div className="flex items-center text-[11px] font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
+                          <Clock className="h-3 w-3 text-text-tertiary" />
                           {eventType.duration} Min
                         </div>
-                        <div className="flex items-center text-[11px] font-bold text-slate-600 dark:text-slate-300 gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 shadow-sm">
-                          <Users className="h-3 w-3 text-slate-400" />
+                        <div className="flex items-center text-[11px] font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
+                          <Users className="h-3 w-3 text-text-tertiary" />
                           {eventType.type === 'group' ? 'Group Event' : '1-on-1'}
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between relative z-10">
+                    <div className="mt-4 pt-3 border-t border-border flex items-center justify-between relative z-10">
                       <Button variant="ghost"
                         onClick={() => { setSelectedEventType(eventType); setShowShareDialog(true); }}
-                        className="text-xs font-extrabold text-[#FE4548] flex items-center gap-1.5 hover:underline cursor-pointer p-0 h-auto w-auto"
+                        className="text-xs font-extrabold text-brand flex items-center gap-1.5 hover:underline cursor-pointer p-0 h-auto w-auto"
                       >
                         <Share2 className="h-3.5 w-3.5" />
                         Share / Embed
@@ -308,7 +308,7 @@ export default function EventTypesPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 group/btn text-slate-600 hover:text-[#FE4548] hover:bg-slate-50 dark:text-slate-350 dark:hover:text-[#FE4548] dark:hover:bg-slate-800 -mr-2 font-extrabold"
+                          className="h-8 group/btn text-text-secondary hover:text-brand hover:bg-muted -mr-2 font-extrabold"
                         >
                           Modify <ArrowRight className="h-3.5 w-3.5 ml-1.5 group-hover/btn:translate-x-1 transition-transform" />
                         </Button>
@@ -322,23 +322,23 @@ export default function EventTypesPage() {
             {/* Add New Card Slot */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <div className="group h-full border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 hover:border-[#FE4548]/40 hover:bg-slate-50 dark:hover:bg-[#1f2937]/30 transition-all duration-300 cursor-pointer min-h-[160px] bg-white dark:bg-[#111827] shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md">
-                  <div className="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FE4548] group-hover:text-white transition-all duration-300">
-                    <Plus className="h-5 w-5 text-slate-500 group-hover:text-white" />
+                <div className="group h-full border-2 border-dashed border-border rounded-2xl p-4 flex flex-col items-center justify-center gap-3 hover:border-transparent hover:bg-muted transition-all duration-300 cursor-pointer min-h-[160px] bg-card shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md">
+                  <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center group-hover:scale-110 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                    <Plus className="h-5 w-5 text-text-secondary group-hover:text-white" />
                   </div>
                   <div className="text-center">
-                    <p className="font-extrabold text-slate-800 dark:text-slate-100">Add Event Type</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">Create a new scheduling card</p>
+                    <p className="font-extrabold text-foreground ">Add Event Type</p>
+                    <p className="text-xs text-text-secondary mt-1 font-medium">Create a new scheduling card</p>
                   </div>
                 </div>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-64 bg-[var(--crm-surface-1)]">
+              <DropdownMenuContent align="center" className="w-64 bg-card">
                 <DropdownMenuItem onClick={() => {
                   if (!user?.name) { toast.error("User profile name is required to create an event type."); return; }
                   router.push('/meetings/event-types/wizard')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
-                  <div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-[var(--crm-accent)]" /><span className="font-medium">Guided Setup</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)]">Answer a few questions and we'll set it up</span>
+                  <div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-brand" /><span className="font-medium">Guided Setup</span></div>
+                  <span className="text-xs text-text-secondary">Answer a few questions and we'll set it up</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => {
@@ -346,7 +346,7 @@ export default function EventTypesPage() {
                   router.push('/meetings/event-types/new?type=one_on_one')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
                   <div className="flex items-center gap-2"><Users className="h-4 w-4" /><span className="font-medium">One-on-One Event</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)]">Good for coffee chats, 1:1 interviews, etc.</span>
+                  <span className="text-xs text-text-secondary">Good for coffee chats, 1:1 interviews, etc.</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => {
@@ -354,7 +354,7 @@ export default function EventTypesPage() {
                   router.push('/meetings/event-types/new?type=group')
                 }} className="cursor-pointer flex flex-col items-start py-2.5 gap-0.5">
                   <div className="flex items-center gap-2"><Video className="h-4 w-4" /><span className="font-medium">Group Event</span></div>
-                  <span className="text-xs text-[var(--crm-text-secondary)] font-medium">Good for webinars, online classes, etc.</span>
+                  <span className="text-xs text-text-secondary font-medium">Good for webinars, online classes, etc.</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -363,14 +363,14 @@ export default function EventTypesPage() {
       </div>
 
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
-        <DialogContent className="sm:max-w-xl w-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-[24px] shadow-2xl">
+        <DialogContent className="sm:max-w-xl w-full bg-card border border-border p-6 sm:p-8 rounded-[24px] shadow-2xl">
           <DialogHeader className="text-left space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-rose-500/10 flex items-center justify-center border border-rose-500/15 shadow-sm">
-              <Share2 className="h-5 w-5 text-[#FE4548]" />
+            <div className="h-12 w-12 rounded-2xl bg-destructive-bg flex items-center justify-center border border-destructive shadow-sm">
+              <Share2 className="h-5 w-5 text-brand" />
             </div>
             <div>
-              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100">Share Booking Link</DialogTitle>
-              <DialogDescription className="text-sm text-slate-500 dark:text-slate-400 mt-1.5 font-medium">
+              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-foreground ">Share Booking Link</DialogTitle>
+              <DialogDescription className="text-sm text-text-secondary mt-1.5 font-medium">
                 Send this link to clients or colleagues to let them see your availability and book a slot instantly.
               </DialogDescription>
             </div>
@@ -386,9 +386,9 @@ export default function EventTypesPage() {
               <TabsContent value="link" className="space-y-6">
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                    <LinkIcon className="h-4 w-4 text-slate-400 group-focus-within:text-[#FE4548] transition-colors" />
+                    <LinkIcon className="h-4 w-4 text-text-tertiary group-focus-within:text-brand transition-colors" />
                   </div>
-                  <div className="w-full text-sm font-semibold bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 pl-11 pr-24 text-slate-800 dark:text-slate-200 break-all selection:bg-[#FE4548]/20">
+                  <div className="w-full text-sm font-semibold bg-muted border border-border rounded-2xl p-4 pl-11 pr-24 text-foreground break-all selection:bg-brand">
                     {getBookingUrl(selectedEventType)}
                   </div>
                   <Button
@@ -399,7 +399,7 @@ export default function EventTypesPage() {
                       navigator.clipboard.writeText(bookingLink)
                       toast.success("Link copied to clipboard.")
                     }}
-                    className="absolute right-2 top-2 h-10 px-4 bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold"
+                    className="absolute right-2 top-2 h-10 px-4 bg-card shadow-sm border border-border rounded-xl hover:bg-muted text-foreground font-extrabold"
                   >
                     <Copy className="h-4 w-4 mr-2" />
                     Copy
@@ -408,7 +408,7 @@ export default function EventTypesPage() {
 
                 <div className="flex gap-3">
                   <Button variant="ghost"
-                    className="flex-1 bg-gradient-to-r from-[#FE4548] to-[#FF6E54] hover:from-[#FF6E54] hover:to-[#FE4548] text-white rounded-2xl h-12 font-extrabold shadow-md shadow-rose-500/15 border border-[#FE4548]/10 hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer flex items-center justify-center gap-2 w-auto"
+                    className="flex-1 crm-gradient-brand hover:brightness-105 rounded-2xl h-12 font-extrabold shadow-md border border-transparent hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer flex items-center justify-center gap-2 w-auto"
                     onClick={() => openPreview(selectedEventType)}
                   >
                     <ExternalLink className="h-4 w-4" />
@@ -416,17 +416,17 @@ export default function EventTypesPage() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="h-12 w-12 rounded-2xl p-0 border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-750 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold"
+                    className="h-12 w-12 rounded-2xl p-0 border-border bg-card hover:bg-muted text-foreground font-extrabold"
                     onClick={() => setShowShareDialog(false)}
                   >
-                    <X className="h-5 w-5 text-slate-500" />
+                    <X className="h-5 w-5 text-text-secondary" />
                   </Button>
                 </div>
               </TabsContent>
 
               <TabsContent value="embed" className="space-y-6 mt-0">
-                <div className="relative group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
-                  <div className="w-full bg-slate-50 dark:bg-slate-900 p-5 text-slate-800 dark:text-slate-250 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
+                <div className="relative group rounded-2xl overflow-hidden border border-border ">
+                  <div className="w-full bg-muted p-5 text-foreground font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
                     {`<div style="width: 100%; display: flex; justify-content: center;">
   <iframe 
     src="${getBookingUrl(selectedEventType)}?embed=true"
@@ -450,14 +450,14 @@ export default function EventTypesPage() {
                         navigator.clipboard.writeText(embedCode)
                         toast.success("Embed code copied to clipboard.")
                       }}
-                      className="h-8 px-3 bg-white shadow-sm border border-slate-350 dark:border-slate-650 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-extrabold"
+                      className="h-8 px-3 bg-card shadow-sm border border-border rounded-lg hover:bg-muted text-foreground font-extrabold"
                     >
                       <Copy className="h-3.5 w-3.5 mr-1.5" />
                       Copy Code
                     </Button>
                   </div>
                 </div>
-                <div className="text-sm text-slate-500 dark:text-slate-400 text-center pb-2 font-medium">
+                <div className="text-sm text-text-secondary text-center pb-2 font-medium">
                   Copy and paste this HTML snippet into your website to embed the calendar directly onto your page.
                 </div>
               </TabsContent>

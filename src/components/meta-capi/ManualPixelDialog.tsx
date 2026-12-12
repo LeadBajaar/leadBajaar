@@ -128,7 +128,7 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
                         <Button type="button" variant="outline" onClick={onClose} disabled={isLoading}>
                             Cancel
                         </Button>
-                        <Button type="submit" disabled={isLoading} className="bg-primary hover:bg-primary/90 text-white">
+                        <Button type="submit" disabled={isLoading} className="bg-primary hover:bg-brand-hover text-white">
                             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Save Pixel
                         </Button>

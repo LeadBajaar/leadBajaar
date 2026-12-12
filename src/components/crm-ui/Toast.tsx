@@ -5,9 +5,9 @@ interface ToastData { id: string; type: ToastType; title: string; body?: string;
 
 const TOAST_ICONS = {
   success: 'ti-circle-check',
-  error:   'ti-alert-circle',
+  error: 'ti-alert-circle',
   warning: 'ti-alert-triangle',
-  info:    'ti-info-circle',
+  info: 'ti-info-circle',
 };
 
 const TOAST_DURATION = { success: 4000, info: 4000, warning: 6000, error: 0 };

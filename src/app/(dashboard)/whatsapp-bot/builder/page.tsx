@@ -79,10 +79,10 @@ interface FlowNodeData {
 const MessageNode = ({ data }: { data: FlowNodeData }) => {
   const getMediaIcon = (type: string | undefined) => {
     switch (type) {
-      case 'image': return <Activity className="w-3 h-3 text-emerald-400" />;
-      case 'video': return <Activity className="w-3 h-3 text-rose-400" />;
-      case 'audio': return <Activity className="w-3 h-3 text-amber-400" />;
-      case 'document': return <Database className="w-3 h-3 text-blue-400" />;
+      case 'image': return <Activity className="w-3 h-3 text-success" />;
+      case 'video': return <Activity className="w-3 h-3 text-destructive" />;
+      case 'audio': return <Activity className="w-3 h-3 text-warning" />;
+      case 'document': return <Database className="w-3 h-3 text-info" />;
       default: return null;
     }
   };
@@ -92,48 +92,48 @@ const MessageNode = ({ data }: { data: FlowNodeData }) => {
   return (
     <div className="relative group">
       {/* Handles for State Connectivity */}
-      <Handle type="target" position={Position.Top} className={`w-2 h-2 border-2 border-slate-900 ${isRoot ? 'hidden' : 'bg-primary/100'}`} />
+      <Handle type="target" position={Position.Top} className={`w-2 h-2 border-2 border-border ${isRoot ? 'hidden' : 'bg-brand-soft'}`} />
       
       {/* Node Glow Effect */}
-      <div className={`absolute -inset-0.5 bg-gradient-to-r rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200 ${isRoot ? 'from-emerald-500 to-teal-500' : 'from-indigo-500 to-purple-600'}`}></div>
+      <div className={`absolute -inset-0.5 bg-gradient-to-r rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200 ${isRoot ? ' ' : ' '}`}></div>
       
-      <div className={`relative px-4 py-3 bg-slate-900 border rounded-xl min-w-[220px] shadow-2xl ${isRoot ? 'border-emerald-500/50' : 'border-slate-800'}`}>
+      <div className={`relative px-4 py-3 bg-shell-bg border rounded-xl min-w-[220px] shadow-2xl ${isRoot ? 'border-success' : 'border-border'}`}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center space-x-2">
-            <div className={`p-1.5 rounded-lg ${isRoot ? 'bg-emerald-500/10' : 'bg-primary/10'}`}>
-              {isRoot ? <Zap className="w-4 h-4 text-emerald-400" /> : <MessageCircle className="w-4 h-4 text-indigo-400" />}
+            <div className={`p-1.5 rounded-lg ${isRoot ? 'bg-success-bg' : 'bg-brand-soft'}`}>
+              {isRoot ? <Zap className="w-4 h-4 text-success" /> : <MessageCircle className="w-4 h-4 text-brand" />}
             </div>
-            <span className={`text-[10px] uppercase font-black tracking-widest ${isRoot ? 'text-emerald-500' : 'text-slate-500'}`}>
+            <span className={`text-[10px] uppercase font-bold tracking-widest ${isRoot ? 'text-success' : 'text-text-secondary'}`}>
               {isRoot ? 'Entry Trigger' : 'Sequence Step'}
             </span>
           </div>
           <div className="flex items-center space-x-1">
             {getMediaIcon(data.media_type)}
-            <Badge variant="outline" className={`text-[9px] bg-slate-950 border-slate-800 ${isRoot ? 'text-emerald-300' : 'text-indigo-300'}`}>
+            <Badge variant="outline" className={`text-[9px] bg-shell-bg border-border ${isRoot ? 'text-white/80' : 'text-white/80'}`}>
               {data.name || 'No Name'}
             </Badge>
           </div>
         </div>
         
         <div className="space-y-2">
-          <div className="text-xs font-bold text-slate-100 flex items-center">
-            <div className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2 animate-pulse" />
+          <div className="text-xs font-bold text-text-tertiary flex items-center">
+            <div className="w-1.5 h-1.5 rounded-full bg-warning mr-2 animate-pulse" />
             {data.trigger_keyword === '*' ? 'Any Message' : data.trigger_keyword}
           </div>
           
-          <div className="bg-slate-950/50 p-2 rounded-lg border border-slate-800/50">
-            <p className="text-[10px] leading-relaxed text-slate-400 line-clamp-3">
-              "{data.reply_message}"
+          <div className="bg-shell-bg p-2 rounded-lg border border-border">
+            <p className="text-[10px] leading-relaxed text-text-tertiary line-clamp-3">
+ "{data.reply_message}"
             </p>
           </div>
           
           <div className="flex items-center space-x-1 pt-1 justify-between">
              <div className="flex items-center space-x-1">
-               <div className={`text-[8px] px-1.5 py-0.5 rounded border ${isRoot ? 'bg-emerald-900/30 text-emerald-300 border-emerald-500/20' : 'bg-indigo-900/30 text-indigo-300 border-primary/20'}`}>
+               <div className={`text-[8px] px-1.5 py-0.5 rounded border ${isRoot ? 'bg-success-bg text-white/80 border-success' : 'bg-brand-soft text-white/80 border-brand-soft'}`}>
                  {data.required_state}
                </div>
-               <ChevronRight className="w-2 h-2 text-slate-600" />
-               <div className="text-[8px] px-1.5 py-0.5 bg-purple-900/30 text-purple-300 rounded border border-purple-500/20">
+               <ChevronRight className="w-2 h-2 text-text-secondary" />
+               <div className="text-[8px] px-1.5 py-0.5 bg-purple-bg text-white/80 rounded border border-purple">
                  {data.next_state || 'END'}
                </div>
              </div>
@@ -141,7 +141,7 @@ const MessageNode = ({ data }: { data: FlowNodeData }) => {
         </div>
       </div>
 
-      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-purple-500 border-2 border-slate-900" />
+      <Handle type="source" position={Position.Bottom} className="w-2 h-2 bg-purple border-2 border-border" />
     </div>
   );
 };
@@ -379,27 +379,27 @@ export default function FlowBuilderPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] bg-[#0B0F1A]">
+    <div className="flex flex-col h-[calc(100vh-4rem)] bg-shell-bg">
       {/* Builder Toolbar */}
-      <div className="h-16 border-b border-white/5 bg-slate-900/50 backdrop-blur-xl px-6 flex items-center justify-between z-10">
+      <div className="h-16 border-b border-white/5 bg-shell-bg backdrop-blur-xl px-6 flex items-center justify-between z-10">
         <div className="flex items-center space-x-4">
-          <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white">
+          <Button variant="ghost" size="icon" onClick={() => router.back()} className="rounded-xl hover:bg-shell-bg text-text-tertiary hover:text-white">
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-lg font-black text-white flex items-center tracking-tight">
-              Visual Flow Builder <Badge className="ml-2 bg-primary/20 text-indigo-400 border-none px-2 py-0">PRO</Badge>
+            <h1 className="text-lg font-bold text-white flex items-center tracking-tight">
+              Visual Flow Builder <Badge className="ml-2 bg-brand-soft text-brand border-none px-2 py-0">PRO</Badge>
             </h1>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest opacity-80">WhatsApp Instance: {userId}</p>
+            <p className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest opacity-80">WhatsApp Instance: {userId}</p>
           </div>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex items-center bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-            <Activity className="w-3.5 h-3.5 text-emerald-500 mr-2" />
-            <span className="text-xs font-semibold text-slate-300">Live Sync Active</span>
+          <div className="flex items-center bg-shell-bg px-3 py-1.5 rounded-xl border border-border">
+            <Activity className="w-3.5 h-3.5 text-success mr-2" />
+            <span className="text-xs font-semibold text-text-tertiary">Live Sync Active</span>
           </div>
-          <Button onClick={saveLayout} className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 shadow-primary/20 shadow-lg rounded-xl h-9">
+          <Button onClick={saveLayout} className="bg-brand hover:opacity-90 shadow-primary/20 shadow-lg rounded-xl h-9">
             <Save className="w-4 h-4 mr-2" /> Save Changes
           </Button>
         </div>
@@ -423,23 +423,23 @@ export default function FlowBuilderPage() {
           }}
         >
           <Background color="#334155" variant={BackgroundVariant.Dots} gap={20} size={1.5} />
-          <Controls className="bg-slate-800 border-slate-700 fill-white" />
+          <Controls className="bg-shell-bg border-border fill-white" />
           <MiniMap 
-            className="bg-slate-800 border-slate-600 rounded-xl overflow-hidden shadow-2xl" 
+            className="bg-shell-bg border-border rounded-xl overflow-hidden shadow-2xl" 
             nodeColor="#4f46e5"
             maskColor="rgba(0, 0, 0, 0.6)"
             style={{ height: 120, width: 200 }}
           />
           
           <Panel position="top-right" className="space-y-3">
-            <Card className="p-4 bg-slate-900/90 border-slate-700 backdrop-blur-xl w-64 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] border-t-indigo-500/30">
-              <h3 className="text-xs font-black text-indigo-400 mb-4 flex items-center uppercase tracking-widest">
+            <Card className="p-4 bg-shell-bg border-border backdrop-blur-xl w-64 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] border-t-indigo-500/30">
+              <h3 className="text-xs font-bold text-brand mb-4 flex items-center uppercase tracking-widest">
                 <Shuffle className="w-3.5 h-3.5 mr-2" /> Flow Components
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 <Button 
                   variant="outline" 
-                  className="h-20 flex-col bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 font-black hover:text-emerald-300"
+                  className="h-20 flex-col bg-success-bg border-success hover:bg-success-bg text-white/80 font-bold hover:text-white/80"
                   onClick={() => onAddNode('root')}
                 >
                   <Zap className="w-6 h-6 mb-2" />
@@ -447,7 +447,7 @@ export default function FlowBuilderPage() {
                 </Button>
                 <Button 
                   variant="outline" 
-                  className="h-20 flex-col bg-primary/10 border-primary/30 hover:bg-primary/20 text-indigo-400 font-black hover:text-indigo-300"
+                  className="h-20 flex-col bg-brand-soft border-brand-soft hover:bg-brand-hover text-white/80 font-bold hover:text-white/80"
                   onClick={() => onAddNode('step')}
                 >
                   <MessageCircle className="w-6 h-6 mb-2" />
@@ -456,17 +456,17 @@ export default function FlowBuilderPage() {
               </div>
             </Card>
             
-            <Card className="p-4 bg-slate-900/90 border-slate-700 backdrop-blur-xl w-64 shadow-2xl">
-              <h3 className="text-xs font-black text-indigo-400 mb-3 uppercase tracking-widest">Guide</h3>
-              <ul className="text-[11px] space-y-2 text-slate-300 font-medium">
+            <Card className="p-4 bg-shell-bg border-border backdrop-blur-xl w-64 shadow-2xl">
+              <h3 className="text-xs font-bold text-brand mb-3 uppercase tracking-widest">Guide</h3>
+              <ul className="text-[11px] space-y-2 text-text-tertiary font-medium">
                 <li className="flex items-center">
-                  <div className="w-1.5 h-1.5 bg-primary/100 rounded-full mr-2 shadow-[0_0_8px_rgba(99,102,241,0.5)]" /> Drag to position
+                  <div className="w-1.5 h-1.5 bg-brand-soft rounded-full mr-2 shadow-[0_0_8px_rgba(99,102,241,0.5)]" /> Drag to position
                 </li>
                 <li className="flex items-center">
-                  <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-2 shadow-[0_0_8px_rgba(16,185,129,0.5)]" /> Connect sources to targets
+                  <div className="w-1.5 h-1.5 bg-success rounded-full mr-2 shadow-[0_0_8px_rgba(16,185,129,0.5)]" /> Connect sources to targets
                 </li>
                 <li className="flex items-center">
-                  <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mr-2 shadow-[0_0_8px_rgba(245,158,11,0.5)]" /> Click to configure
+                  <div className="w-1.5 h-1.5 bg-warning rounded-full mr-2 shadow-[0_0_8px_rgba(245,158,11,0.5)]" /> Click to configure
                 </li>
               </ul>
             </Card>
@@ -476,21 +476,21 @@ export default function FlowBuilderPage() {
 
       {/* Flow Editor Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-[425px] bg-slate-900 border-slate-800 text-white">
+        <DialogContent className="sm:max-w-[425px] bg-shell-bg border-border text-white">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center">
               {formData.required_state === 'START' ? (
-                <div className="p-1.5 bg-emerald-500/10 rounded-lg mr-2">
-                  <Zap className="w-5 h-5 text-emerald-500" />
+                <div className="p-1.5 bg-success-bg rounded-lg mr-2">
+                  <Zap className="w-5 h-5 text-success" />
                 </div>
               ) : (
-                <div className="p-1.5 bg-primary/10 rounded-lg mr-2">
+                <div className="p-1.5 bg-brand-soft rounded-lg mr-2">
                   <MessageCircle className="w-5 h-5 text-primary" />
                 </div>
               )}
               {formData.required_state === 'START' ? 'New Entry Trigger' : 'Sequence Step Settings'}
             </DialogTitle>
-            <DialogDescription className="text-slate-400">
+            <DialogDescription className="text-text-tertiary">
               {formData.required_state === 'START' 
                 ? 'Configure how this conversation flow starts (e.g. via a keyword).' 
                 : 'Configure the reply for this specific step in the sequence.'}
@@ -505,7 +505,7 @@ export default function FlowBuilderPage() {
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="bg-slate-950 border-slate-800 text-slate-100 placeholder:text-slate-600 focus:ring-indigo-500/20"
+                  className="bg-shell-bg border-border text-text-tertiary placeholder:text-text-tertiary "
                   placeholder="e.g. Handle Pricing Query"
                 />
               </div>
@@ -520,11 +520,11 @@ export default function FlowBuilderPage() {
                   id="trigger"
                   value={formData.trigger_keyword}
                   onChange={(e) => setFormData({ ...formData, trigger_keyword: e.target.value })}
-                  className="bg-slate-950 border-slate-800 text-slate-100 placeholder:text-slate-600 focus:ring-indigo-500/20"
+                  className="bg-shell-bg border-border text-text-tertiary placeholder:text-text-tertiary "
                   placeholder={formData.required_state === 'START' ? 'e.g. hello' : 'e.g. 1 or * (Any)'}
                 />
                 {formData.required_state !== 'START' && (
-                  <p className="text-[10px] text-slate-500">Leave empty or use * to trigger on any message in this state.</p>
+                  <p className="text-[10px] text-text-secondary">Leave empty or use * to trigger on any message in this state.</p>
                 )}
               </div>
               <div className="grid gap-2">
@@ -533,10 +533,10 @@ export default function FlowBuilderPage() {
                   value={formData.match_type} 
                   onValueChange={(v) => setFormData({ ...formData, match_type: v })}
                 >
-                  <SelectTrigger className="bg-slate-950 border-slate-800 text-slate-100">
+                  <SelectTrigger className="bg-shell-bg border-border text-text-tertiary">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-slate-900 border-slate-800 text-slate-100">
+                  <SelectContent className="bg-shell-bg border-border text-text-tertiary">
                     <SelectItem value="contains" className="focus:bg-primary focus:text-white">Contains</SelectItem>
                     <SelectItem value="exact" className="focus:bg-primary focus:text-white">Exact</SelectItem>
                     <SelectItem value="starts_with" className="focus:bg-primary focus:text-white">Starts With</SelectItem>
@@ -553,10 +553,10 @@ export default function FlowBuilderPage() {
                   value={formData.media_type} 
                   onValueChange={(v) => setFormData({ ...formData, media_type: v })}
                 >
-                  <SelectTrigger className="bg-slate-950 border-slate-800 text-slate-100">
+                  <SelectTrigger className="bg-shell-bg border-border text-text-tertiary">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-slate-900 border-slate-800 text-slate-100">
+                  <SelectContent className="bg-shell-bg border-border text-text-tertiary">
                     <SelectItem value="none" className="focus:bg-primary focus:text-white">None (Text Only)</SelectItem>
                     <SelectItem value="image" className="focus:bg-primary focus:text-white">Image</SelectItem>
                     <SelectItem value="video" className="focus:bg-primary focus:text-white">Video</SelectItem>
@@ -572,7 +572,7 @@ export default function FlowBuilderPage() {
                     id="mediaUrl"
                     value={formData.media_url}
                     onChange={(e) => setFormData({ ...formData, media_url: e.target.value })}
-                    className="bg-slate-950 border-slate-800 text-slate-100 placeholder:text-slate-600 flex-1"
+                    className="bg-shell-bg border-border text-text-tertiary placeholder:text-text-tertiary flex-1"
                     placeholder="https://..."
                     disabled={formData.media_type === 'none'}
                   />
@@ -586,7 +586,7 @@ export default function FlowBuilderPage() {
                   <Button 
                     variant="outline" 
                     size="icon"
-                    className="bg-slate-950 border-slate-800 hover:bg-slate-800 shrink-0"
+                    className="bg-shell-bg border-border hover:bg-shell-bg shrink-0"
                     disabled={formData.media_type === 'none' || isUploading}
                     onClick={() => fileInputRef.current?.click()}
                   >
@@ -602,7 +602,7 @@ export default function FlowBuilderPage() {
                 id="reply"
                 value={formData.reply_message}
                 onChange={(e) => setFormData({ ...formData, reply_message: e.target.value })}
-                className="bg-slate-950 border-slate-800 text-slate-100 placeholder:text-slate-600 min-h-[80px] focus:ring-indigo-500/20"
+                className="bg-shell-bg border-border text-text-tertiary placeholder:text-text-tertiary min-h-[80px] "
                 placeholder="Hi! Our pricing starts from $10..."
               />
             </div>
@@ -614,16 +614,16 @@ export default function FlowBuilderPage() {
                 variant="destructive" 
                 size="icon" 
                 onClick={() => setIsDeleteConfirmOpen(true)}
-                className="bg-rose-500/10 text-rose-500 border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-all"
+                className="bg-destructive-bg text-destructive border border-destructive hover:bg-destructive hover:text-white transition-all"
               >
                 <Trash2 className="w-4 h-4" />
               </Button>
             )}
             <div className="flex space-x-2">
-              <Button variant="ghost" onClick={() => setIsDialogOpen(false)} className="hover:bg-slate-800">
+              <Button variant="ghost" onClick={() => setIsDialogOpen(false)} className="hover:bg-shell-bg">
                 Cancel
               </Button>
-              <Button onClick={handleSaveFlow} className="bg-primary hover:bg-primary/90">
+              <Button onClick={handleSaveFlow} className="bg-primary hover:bg-brand-hover">
                 {editingFlow ? 'Update Node' : 'Save Node'}
               </Button>
             </div>
@@ -633,13 +633,13 @@ export default function FlowBuilderPage() {
 
       {/* Delete Confirmation Modal */}
       <Dialog open={isDeleteConfirmOpen} onOpenChange={setIsDeleteConfirmOpen}>
-        <DialogContent className="sm:max-w-[400px] bg-slate-900 border-slate-800 text-white">
+        <DialogContent className="sm:max-w-[400px] bg-shell-bg border-border text-white">
           <DialogHeader>
-            <div className="mx-auto w-12 h-12 bg-rose-500/10 rounded-full flex items-center justify-center mb-4 border border-rose-500/20">
-              <Trash2 className="w-6 h-6 text-rose-500" />
+            <div className="mx-auto w-12 h-12 bg-destructive-bg rounded-full flex items-center justify-center mb-4 border border-destructive">
+              <Trash2 className="w-6 h-6 text-destructive" />
             </div>
             <DialogTitle className="text-center text-xl font-bold">Delete Flow Node?</DialogTitle>
-            <DialogDescription className="text-center text-slate-400">
+            <DialogDescription className="text-center text-text-tertiary">
               This action cannot be undone. Any visual connections leading to or from this node will be permanently removed.
             </DialogDescription>
           </DialogHeader>
@@ -647,13 +647,13 @@ export default function FlowBuilderPage() {
             <Button 
               variant="ghost" 
               onClick={() => setIsDeleteConfirmOpen(false)} 
-              className="flex-1 hover:bg-slate-800"
+              className="flex-1 hover:bg-shell-bg"
             >
               No, Keep it
             </Button>
             <Button 
               onClick={handleDeleteFlow}
-              className="flex-1 bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-500/20"
+              className="flex-1 bg-destructive hover:bg-destructive shadow-lg "
             >
               Yes, Delete Node
             </Button>

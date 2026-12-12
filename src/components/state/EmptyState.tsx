@@ -25,7 +25,7 @@ const emptyStateVariants = cva("flex flex-col items-center text-center mx-auto",
 })
 
 const iconWrapVariants = cva(
-  "flex items-center justify-center rounded-full mb-1 text-[var(--crm-text-tertiary)] bg-[var(--crm-surface-3)]",
+ "flex items-center justify-center rounded-full mb-1 text-text-tertiary bg-secondary",
   {
     variants: {
       size: {
@@ -38,7 +38,7 @@ const iconWrapVariants = cva(
   }
 )
 
-const titleVariants = cva("font-medium text-[var(--crm-text-primary)]", {
+const titleVariants = cva("font-medium text-foreground", {
   variants: {
     size: {
       sm: "text-[13px]",
@@ -81,7 +81,7 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
         ) : null}
         <p className={titleVariants({ size })}>{title}</p>
         {description ? (
-          <p className="text-[12px] leading-relaxed text-[var(--crm-text-secondary)]">
+          <p className="text-[12px] leading-relaxed text-text-secondary">
             {description}
           </p>
         ) : null}

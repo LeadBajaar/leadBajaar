@@ -138,7 +138,7 @@ export default function CreateCampaignPage() {
         title="Create Lead Campaign"
         description="Launch a new lead generation campaign on Meta"
         breadcrumbs={
-          <Button variant="ghost" onClick={() => router.back()} className="flex items-center gap-1 text-sm text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] transition-colors p-0 h-auto w-auto hover:bg-transparent">
+          <Button variant="ghost" onClick={() => router.back()} className="flex items-center gap-1 text-sm text-text-secondary hover:text-foreground transition-colors p-0 h-auto w-auto hover:bg-transparent">
             <ArrowLeft className="h-4 w-4" /> Back to Campaigns
           </Button>
         }
@@ -148,8 +148,8 @@ export default function CreateCampaignPage() {
         {/* Sidebar Steps */}
         <div className="col-span-1 space-y-2">
           {[1, 2, 3].map((s) => (
-            <div key={s} className={`flex items-center gap-3 p-3 rounded-lg border ${step === s ? "border-violet-200 bg-violet-50 text-violet-700" : step > s ? "border-green-200 bg-green-50 text-green-700" : "border-slate-100 bg-slate-50 text-slate-400"}`}>
-              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${step === s ? "bg-violet-600 text-white" : step > s ? "bg-green-600 text-white" : "bg-slate-200 text-slate-500"}`}>
+            <div key={s} className={`flex items-center gap-3 p-3 rounded-lg border ${step === s ? "border-purple bg-purple-bg text-purple" : step > s ? "border-success-border bg-success-bg text-success" : "border-border bg-muted text-text-tertiary"}`}>
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${step === s ? "bg-purple text-white" : step > s ? "bg-success text-white" : "bg-secondary text-text-secondary"}`}>
                 {step > s ? <Check className="w-3 h-3" /> : s}
               </div>
               <span className="font-semibold text-sm">
@@ -160,59 +160,59 @@ export default function CreateCampaignPage() {
         </div>
 
         {/* Content */}
-        <div className="col-span-3 rounded-[var(--r-lg)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-sm p-6">
+        <div className="col-span-3 rounded-[var(--r-lg)] border border-border bg-card shadow-sm p-6">
           {step === 1 && (
             <div className="space-y-4 animate-in fade-in">
-              <h2 className="text-lg font-bold text-[var(--crm-text-primary)]">Campaign Details</h2>
+              <h2 className="text-lg font-bold text-foreground">Campaign Details</h2>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Ad Account</label>
-                <select value={adAccountId} onChange={e => setAdAccountId(e.target.value)} className="w-full rounded-md border border-[var(--crm-border)] p-2 text-sm focus:border-violet-500 focus:ring-violet-500 bg-white">
+                <label className="text-sm font-semibold text-foreground">Ad Account</label>
+                <select value={adAccountId} onChange={e => setAdAccountId(e.target.value)} className="w-full rounded-md border border-border p-2 text-sm focus:border-purple  bg-card">
                   {adAccounts.map(a => <option key={a.id} value={a.id}>{a.name || a.id}</option>)}
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Campaign Name</label>
-                <Input value={campaignName} onChange={e => setCampaignName(e.target.value)} placeholder="e.g. Summer Lead Gen" className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                <label className="text-sm font-semibold text-foreground">Campaign Name</label>
+                <Input value={campaignName} onChange={e => setCampaignName(e.target.value)} placeholder="e.g. Summer Lead Gen" className="border-border  bg-card" />
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Special Ad Category</label>
-                <select value={category} onChange={e => setCategory(e.target.value)} className="w-full rounded-md border border-[var(--crm-border)] p-2 text-sm focus:border-violet-500 focus:ring-violet-500 bg-white">
+                <label className="text-sm font-semibold text-foreground">Special Ad Category</label>
+                <select value={category} onChange={e => setCategory(e.target.value)} className="w-full rounded-md border border-border p-2 text-sm focus:border-purple  bg-card">
                   <option value="NONE">None</option>
                   <option value="CREDIT">Credit</option>
                   <option value="EMPLOYMENT">Employment</option>
                   <option value="HOUSING">Housing</option>
                 </select>
-                <p className="text-xs text-slate-500">Required if advertising credit, employment, housing, or social issues.</p>
+                <p className="text-xs text-text-secondary">Required if advertising credit, employment, housing, or social issues.</p>
               </div>
             </div>
           )}
 
           {step === 2 && (
             <div className="space-y-4 animate-in fade-in">
-              <h2 className="text-lg font-bold text-[var(--crm-text-primary)]">Ad Set Details</h2>
+              <h2 className="text-lg font-bold text-foreground">Ad Set Details</h2>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Ad Set Name</label>
-                <Input value={adSetName} onChange={e => setAdSetName(e.target.value)} placeholder="e.g. US 18-65+" className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                <label className="text-sm font-semibold text-foreground">Ad Set Name</label>
+                <Input value={adSetName} onChange={e => setAdSetName(e.target.value)} placeholder="e.g. US 18-65+" className="border-border  bg-card" />
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Daily Budget (amount in local currency, e.g. INR)</label>
-                <Input type="number" value={dailyBudget} onChange={e => setDailyBudget(Number(e.target.value))} min={100} className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                <label className="text-sm font-semibold text-foreground">Daily Budget (amount in local currency, e.g. INR)</label>
+                <Input type="number" value={dailyBudget} onChange={e => setDailyBudget(Number(e.target.value))} min={100} className="border-border  bg-card" />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-slate-700">Min Age</label>
-                  <Input type="number" value={ageMin} onChange={e => setAgeMin(Number(e.target.value))} min={18} max={65} className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                  <label className="text-sm font-semibold text-foreground">Min Age</label>
+                  <Input type="number" value={ageMin} onChange={e => setAgeMin(Number(e.target.value))} min={18} max={65} className="border-border  bg-card" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-slate-700">Max Age</label>
-                  <Input type="number" value={ageMax} onChange={e => setAgeMax(Number(e.target.value))} min={18} max={65} className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                  <label className="text-sm font-semibold text-foreground">Max Age</label>
+                  <Input type="number" value={ageMax} onChange={e => setAgeMax(Number(e.target.value))} min={18} max={65} className="border-border  bg-card" />
                 </div>
               </div>
 
-              <div className="space-y-1 pt-4 border-t border-[var(--crm-border)]">
-                <label className="text-sm font-semibold text-slate-700">Facebook Page</label>
-                <select value={pageId} onChange={e => setPageId(e.target.value)} className="w-full rounded-md border border-[var(--crm-border)] p-2 text-sm focus:border-violet-500 focus:ring-violet-500 bg-white">
+              <div className="space-y-1 pt-4 border-t border-border">
+                <label className="text-sm font-semibold text-foreground">Facebook Page</label>
+                <select value={pageId} onChange={e => setPageId(e.target.value)} className="w-full rounded-md border border-border p-2 text-sm focus:border-purple  bg-card">
                   <option value="">Select a Page...</option>
                   {pages.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
@@ -220,12 +220,12 @@ export default function CreateCampaignPage() {
 
               {pageId && (
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-slate-700">Lead Form</label>
-                  <select value={formId} onChange={e => setFormId(e.target.value)} className="w-full rounded-md border border-[var(--crm-border)] p-2 text-sm focus:border-violet-500 focus:ring-violet-500 bg-white">
+                  <label className="text-sm font-semibold text-foreground">Lead Form</label>
+                  <select value={formId} onChange={e => setFormId(e.target.value)} className="w-full rounded-md border border-border p-2 text-sm focus:border-purple  bg-card">
                     <option value="">Select a Form...</option>
                     {forms.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
                   </select>
-                  {forms.length === 0 && <p className="text-xs text-amber-600">No forms found for this page. Create one in Meta Business Suite.</p>}
+                  {forms.length === 0 && <p className="text-xs text-warning">No forms found for this page. Create one in Meta Business Suite.</p>}
                 </div>
               )}
             </div>
@@ -233,41 +233,41 @@ export default function CreateCampaignPage() {
 
           {step === 3 && (
             <div className="space-y-4 animate-in fade-in">
-              <h2 className="text-lg font-bold text-[var(--crm-text-primary)]">Ad & Creative</h2>
+              <h2 className="text-lg font-bold text-foreground">Ad & Creative</h2>
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Ad Name</label>
-                <Input value={adName} onChange={e => setAdName(e.target.value)} placeholder="e.g. Lead Gen Ad 1" className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                <label className="text-sm font-semibold text-foreground">Ad Name</label>
+                <Input value={adName} onChange={e => setAdName(e.target.value)} placeholder="e.g. Lead Gen Ad 1" className="border-border  bg-card" />
               </div>
               
               <div className="space-y-1 pt-2">
-                <label className="text-sm font-semibold text-slate-700">Primary Text</label>
+                <label className="text-sm font-semibold text-foreground">Primary Text</label>
                 <textarea 
                   value={primaryText} onChange={e => setPrimaryText(e.target.value)} 
                   placeholder="Tell people what you're offering..." 
-                  className="w-full rounded-md border border-[var(--crm-border)] p-2 text-sm focus:border-violet-500 focus:ring-violet-500 min-h-[80px] bg-white"
+                  className="w-full rounded-md border border-border p-2 text-sm focus:border-purple  min-h-[80px] bg-card"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-sm font-semibold text-slate-700">Headline</label>
-                <Input value={headline} onChange={e => setHeadline(e.target.value)} placeholder="e.g. Get a Free Quote" className="border-[var(--crm-border)] focus-visible:ring-violet-500 bg-white" />
+                <label className="text-sm font-semibold text-foreground">Headline</label>
+                <Input value={headline} onChange={e => setHeadline(e.target.value)} placeholder="e.g. Get a Free Quote" className="border-border  bg-card" />
               </div>
 
               <div className="space-y-1 pt-2">
-                <label className="text-sm font-semibold text-slate-700">Image Upload</label>
+                <label className="text-sm font-semibold text-foreground">Image Upload</label>
                 <div className="flex items-center justify-center w-full">
-                  <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[var(--crm-border)] rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100">
+                  <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-border rounded-lg cursor-pointer bg-muted hover:bg-muted">
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                       {imageFile ? (
                         <>
-                          <CheckCircle2 className="w-8 h-8 text-green-500 mb-2" />
-                          <p className="text-sm text-slate-500">{imageFile.name}</p>
+                          <CheckCircle2 className="w-8 h-8 text-success mb-2" />
+                          <p className="text-sm text-text-secondary">{imageFile.name}</p>
                         </>
                       ) : (
                         <>
-                          <ImageIcon className="w-8 h-8 text-slate-400 mb-2" />
-                          <p className="text-sm text-slate-500"><span className="font-semibold">Click to upload</span></p>
-                          <p className="text-xs text-slate-400">PNG, JPG or JPEG</p>
+                          <ImageIcon className="w-8 h-8 text-text-tertiary mb-2" />
+                          <p className="text-sm text-text-secondary"><span className="font-semibold">Click to upload</span></p>
+                          <p className="text-xs text-text-tertiary">PNG, JPG or JPEG</p>
                         </>
                       )}
                     </div>
@@ -281,16 +281,16 @@ export default function CreateCampaignPage() {
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-between mt-8 pt-4 border-t border-[var(--crm-border)]">
+          <div className="flex items-center justify-between mt-8 pt-4 border-t border-border">
             <Button variant="outline" onClick={() => setStep(s => Math.max(1, s - 1))} disabled={step === 1 || isLoading}>
               Previous
             </Button>
             {step < 3 ? (
-              <Button className="bg-violet-600 hover:bg-violet-700 text-white" onClick={() => setStep(s => Math.min(3, s + 1))}>
+              <Button className="bg-purple hover:bg-purple text-white" onClick={() => setStep(s => Math.min(3, s + 1))}>
                 Next Step <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             ) : (
-              <Button className="bg-green-600 hover:bg-green-700 text-white min-w-[120px]" onClick={handleSubmit} disabled={isLoading}>
+              <Button className="bg-success hover:bg-success text-white min-w-[120px]" onClick={handleSubmit} disabled={isLoading}>
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Launch Campaign"}
               </Button>
             )}

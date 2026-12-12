@@ -35,7 +35,7 @@ export default function Loading() {
               0% { transform: translateX(-100%); }
               100% { transform: translateX(200%); }
             }
-          `,
+ `,
         }}
       />
 
@@ -49,7 +49,7 @@ export default function Loading() {
           <div className="relative flex items-center justify-center mb-4">
             {/* Smooth minimal spinner ring */}
             <div
-              className="absolute -inset-2.5 rounded-full border-2 border-slate-100 dark:border-slate-800 border-t-[#1e2d6b] dark:border-t-indigo-400"
+              className="absolute -inset-2.5 rounded-full border-2 border-border border-t-brand dark:border-t-indigo-400"
               style={{ animation: 'lb-spin 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite' }}
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,21 +63,21 @@ export default function Loading() {
           </div>
 
           {/* Wordmark */}
-          <div className="flex items-center text-[19px] font-bold tracking-tight text-slate-900 dark:text-white font-['Satoshi']">
+          <div className="flex items-center text-[19px] font-bold tracking-tight text-foreground font-['Satoshi']">
             <span>Lead</span>
-            <span className="text-[#1e2d6b] dark:text-indigo-400">Bajaar</span>
+            <span className="text-brand ">Bajaar</span>
           </div>
 
           {/* Minimalist Progress Line */}
-          <div className="mt-3.5 w-28 h-[2.5px] bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden relative">
+          <div className="mt-3.5 w-28 h-[2.5px] bg-muted rounded-full overflow-hidden relative">
             <div
-              className="absolute top-0 bottom-0 w-14 rounded-full bg-[#1e2d6b] dark:bg-indigo-500"
+              className="absolute top-0 bottom-0 w-14 rounded-full bg-brand "
               style={{ animation: 'lb-shimmer 1.2s ease-in-out infinite' }}
             />
           </div>
 
           {/* Clean subtitle */}
-          <p className="mt-2.5 text-[11px] font-medium text-slate-400 dark:text-slate-500 tracking-wide">
+          <p className="mt-2.5 text-[11px] font-medium text-text-tertiary tracking-wide">
             Loading...
           </p>
 

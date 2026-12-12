@@ -60,9 +60,9 @@ export const DismissibleCard = React.forwardRef<HTMLDivElement, DismissibleCardP
       <div
         ref={ref}
         className={cn(
-          "relative flex items-center gap-3 rounded-[var(--r-sm)] border border-[var(--crm-border-hover)] shadow-sm",
-          "bg-[var(--crm-surface-2)]/70 backdrop-blur-xl px-4 py-3 transition-[opacity,transform,height] duration-200 ease-out",
-          "motion-reduce:transition-none",
+ "relative flex items-center gap-3 rounded-[var(--r-sm)] border border-[var(--crm-border-hover)] shadow-sm",
+ "bg-muted backdrop-blur-xl px-4 py-3 transition-[opacity,transform,height] duration-200 ease-out",
+ "motion-reduce:transition-none",
           isCollapsing && "opacity-0 -translate-y-1",
           className
         )}
@@ -74,9 +74,9 @@ export const DismissibleCard = React.forwardRef<HTMLDivElement, DismissibleCardP
           onClick={handleDismiss}
           aria-label={dismissLabel}
           className={cn(
-            "flex items-center justify-center h-6 w-6 shrink-0 rounded-[var(--r-sm)] text-[var(--crm-text-tertiary)]",
-            "hover:bg-[var(--crm-surface-3)] hover:text-[var(--crm-text-secondary)] transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--crm-accent)]"
+ "flex items-center justify-center h-6 w-6 shrink-0 rounded-[var(--r-sm)] text-text-tertiary",
+ "hover:bg-secondary hover:text-text-secondary transition-colors",
+ "focus-visible:outline-none  focus-visible:ring-[var(--crm-accent)]"
           )}
         >
           <X className="h-3.5 w-3.5" />

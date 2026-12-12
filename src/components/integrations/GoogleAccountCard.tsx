@@ -73,7 +73,7 @@ export function GoogleAccountCard() {
   if (loading) return <div>Loading Google status...</div>;
 
   return (
-    <Card className="mb-8 border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
+    <Card className="mb-8 border-border bg-card">
       <CardHeader>
         <CardTitle className="text-xl flex items-center gap-2">
           <svg className="h-5 w-5" viewBox="0 0 24 24">
@@ -92,39 +92,39 @@ export function GoogleAccountCard() {
       <CardContent>
         {!status?.connected ? (
           <div className="flex flex-col items-start gap-4">
-            <p className="text-sm text-[var(--crm-text-secondary)]">
+            <p className="text-sm text-text-secondary">
               You are currently not connected to any Google account. Connect now to enable features.
             </p>
-            <Button onClick={() => handleConnect()} className="bg-primary hover:bg-primary/90 text-white">
+            <Button onClick={() => handleConnect()} className="bg-primary hover:bg-brand-hover text-white">
               Continue with Google
             </Button>
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="flex items-center justify-between p-4 border border-[var(--crm-border)] rounded-lg bg-[var(--crm-surface-2)]">
+            <div className="flex items-center justify-between p-4 border border-border rounded-lg bg-muted">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <CheckCircle2 className="h-6 w-6 text-green-500" />
+                <div className="h-10 w-10 rounded-full bg-success-bg flex items-center justify-center">
+                  <CheckCircle2 className="h-6 w-6 text-success" />
                 </div>
                 <div>
                   <p className="font-semibold text-sm">Connected as</p>
-                  <p className="text-[var(--crm-text-secondary)] text-sm">{status.email}</p>
+                  <p className="text-text-secondary text-sm">{status.email}</p>
                 </div>
               </div>
-              <Button variant="ghost" size="sm" onClick={handleDisconnect} className="text-red-500 hover:text-red-600 hover:bg-red-500/10">
+              <Button variant="ghost" size="sm" onClick={handleDisconnect} className="text-destructive hover:text-destructive hover:bg-destructive-bg">
                 <LogOut className="h-4 w-4 mr-2" /> Disconnect
               </Button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Contacts */}
-              <div className="flex items-center justify-between p-3 border border-[var(--crm-border)] rounded-lg">
+              <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <Users className="h-5 w-5 text-[var(--crm-text-secondary)]" />
+                  <Users className="h-5 w-5 text-text-secondary" />
                   <span className="font-medium text-sm">Google Contacts</span>
                 </div>
                 {status.contacts ? (
-                  <Badge className="bg-green-500/10 text-green-500 border-green-500/20">Connected</Badge>
+                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/contacts')}>
                     Connect
@@ -133,13 +133,13 @@ export function GoogleAccountCard() {
               </div>
 
               {/* Calendar */}
-              <div className="flex items-center justify-between p-3 border border-[var(--crm-border)] rounded-lg">
+              <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <Calendar className="h-5 w-5 text-[var(--crm-text-secondary)]" />
+                  <Calendar className="h-5 w-5 text-text-secondary" />
                   <span className="font-medium text-sm">Google Calendar</span>
                 </div>
                 {status.calendar ? (
-                  <Badge className="bg-green-500/10 text-green-500 border-green-500/20">Connected</Badge>
+                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/calendar')}>
                     Connect
@@ -148,13 +148,13 @@ export function GoogleAccountCard() {
               </div>
 
               {/* Gmail */}
-              <div className="flex items-center justify-between p-3 border border-[var(--crm-border)] rounded-lg">
+              <div className="flex items-center justify-between p-3 border border-border rounded-lg">
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-[var(--crm-text-secondary)]" />
+                  <Mail className="h-5 w-5 text-text-secondary" />
                   <span className="font-medium text-sm">Gmail</span>
                 </div>
                 {status.gmail ? (
-                  <Badge className="bg-green-500/10 text-green-500 border-green-500/20">Connected</Badge>
+                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/gmail.send')}>
                     Connect
@@ -163,13 +163,13 @@ export function GoogleAccountCard() {
               </div>
 
               {/* Drive */}
-              <div className="flex items-center justify-between p-3 border border-[var(--crm-border)] rounded-lg opacity-75">
+              <div className="flex items-center justify-between p-3 border border-border rounded-lg opacity-75">
                 <div className="flex items-center gap-3">
-                  <HardDrive className="h-5 w-5 text-[var(--crm-text-secondary)]" />
+                  <HardDrive className="h-5 w-5 text-text-secondary" />
                   <span className="font-medium text-sm">Google Drive</span>
                 </div>
                 {status.drive ? (
-                  <Badge className="bg-green-500/10 text-green-500 border-green-500/20">Connected</Badge>
+                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/drive.file')}>
                     Connect

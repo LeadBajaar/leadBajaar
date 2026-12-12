@@ -1,84 +1,113 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Calendar, Video, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/state";
+import { Panel, PanelHeader, PanelFooter, PanelLink, toneStyles, type Tone } from "@/components/ui/panel";
+import { getBookings } from "@/lib/api/bookings.api";
 import { cn } from "@/lib/utils";
 
 interface Meeting {
   id: string;
   title: string;
-  company: string;
+  who: string;
   time: string;
+  link?: string;
 }
 
-const mockMeetings: Meeting[] = [
-  { id: "1", title: "Discovery Call", company: "Acme Corp", time: "Today, 11:00 AM" },
-  { id: "2", title: "Product Demo", company: "Globex Solutions", time: "Today, 02:30 PM" },
-  { id: "3", title: "Follow-up Call", company: "Stark Industries", time: "Tomorrow, 10:00 AM" },
-];
+const ROW_TONES: Tone[] = ["info", "purple", "cyan"];
+
+/** The bookings API payload varies by endpoint version; map defensively. */
+function toMeeting(b: any, i: number): Meeting {
+  const raw = b?.start_time ?? b?.scheduled_at ?? b?.start_at ?? b?.date;
+  const d = raw ? new Date(raw) : null;
+  return {
+    id: String(b?.id ?? i),
+    title: b?.event_type?.name ?? b?.event_type_name ?? b?.title ?? "Meeting",
+    who: b?.invitee_name ?? b?.name ?? b?.lead?.name ?? b?.customer_name ?? "",
+    time: d && !isNaN(d.getTime())
+      ? d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+      : "",
+    link: b?.meeting_link ?? b?.meet_link ?? b?.location_url ?? undefined,
+  };
+}
 
 export function MeetingsCard() {
+  const [meetings, setMeetings] = useState<Meeting[] | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    getBookings({ type: "upcoming", page: 1, per_page: 3 } as any)
+      .then((res) => {
+        const body = res?.data;
+        const rows = Array.isArray(body) ? body : Array.isArray(body?.data) ? body.data : [];
+        if (alive) setMeetings(rows.slice(0, 3).map(toMeeting));
+      })
+      .catch(() => alive && setMeetings([]));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-gray-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.03)] p-6">
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex flex-col">
-          <h3 className="text-[14px] font-bold text-slate-900">Meetings This Week</h3>
-          <p className="text-[11px] font-medium text-slate-500">Your upcoming meetings</p>
+    <Panel className="h-full">
+      <PanelHeader
+        title="Upcoming Meetings"
+        subtitle="Your next scheduled calls"
+        action={{ label: "View Calendar", href: "/meetings" }}
+      />
+
+      {meetings === null ? (
+        <div className="flex-1 flex flex-col gap-5" aria-busy="true">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-10 rounded-lg bg-muted animate-pulse motion-reduce:animate-none" />
+          ))}
         </div>
-        <a href="/meetings" className="text-[11px] font-bold text-[#554DF0] hover:underline flex items-center gap-1 transition-all">
-          View Calendar &rarr;
-        </a>
-      </div>
-
-      <div className="flex-1 flex flex-col gap-6">
-        {mockMeetings.map((meeting, idx) => {
-          let colorBg = "bg-blue-50 text-blue-600";
-          let IconComponent = (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <rect x="7" y="7" width="3" height="3"/>
-              <rect x="14" y="7" width="3" height="3"/>
-              <rect x="7" y="14" width="3" height="3"/>
-              <rect x="14" y="14" width="3" height="3"/>
-            </svg>
-          );
-
-          if (idx === 1) {
-            colorBg = "bg-purple-50 text-purple-600";
-          } else if (idx === 2) {
-            colorBg = "bg-sky-50 text-sky-600";
-            IconComponent = <CalendarDays className="h-5 w-5" />;
-          }
-
-          return (
-            <div key={meeting.id} className="flex items-center justify-between group">
-              <div className="flex items-center gap-3.5">
-                <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", colorBg)}>
-                  {IconComponent}
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] font-bold text-slate-900">{meeting.title}</span>
-                  <span className="text-[11px] font-medium text-slate-500 mb-0.5">{meeting.company}</span>
-                  <div className="flex items-center gap-1 text-[10px] font-medium text-slate-400">
-                    <Calendar className="h-3 w-3" />
-                    {meeting.time}
+      ) : meetings.length === 0 ? (
+        <EmptyState
+          size="sm"
+          title="No upcoming meetings"
+          description="Booked meetings will appear here."
+          primaryAction={{ label: "View meetings", href: "/meetings" }}
+        />
+      ) : (
+        <ul className="flex-1 flex flex-col gap-5">
+          {meetings.map((m, idx) => {
+            const tone = toneStyles[ROW_TONES[idx % ROW_TONES.length]];
+            return (
+              <li key={m.id} className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", tone.soft)}>
+                    <CalendarDays className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate text-body-lg font-bold text-foreground">{m.title}</span>
+                    {m.who && <span className="truncate text-caption font-medium text-text-secondary">{m.who}</span>}
+                    {m.time && (
+                      <span className="mt-0.5 flex items-center gap-1 text-micro font-medium text-text-tertiary">
+                        <Calendar className="h-3 w-3" aria-hidden="true" />
+                        {m.time}
+                      </span>
+                    )}
                   </div>
                 </div>
-              </div>
-              <Button variant="outline" size="sm" className="h-7 px-3 text-[10px] font-bold border-blue-200 text-blue-600 hover:bg-blue-50 gap-1.5 shadow-sm rounded-md">
-                Join <Video className="h-3.5 w-3.5" fill="currentColor" />
-              </Button>
-            </div>
-          );
-        })}
-      </div>
+                {m.link && (
+                  <Button asChild variant="outline" size="xs" className="shrink-0 gap-1.5 font-bold">
+                    <a href={m.link} target="_blank" rel="noopener noreferrer">
+                      Join <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-      {/* Footer Link */}
-      <div className="flex justify-center sm:justify-end mt-auto pt-6 border-t border-slate-100/50 mt-4">
-        <a href="/meetings" className="text-[11px] font-bold text-[#554DF0] hover:underline flex items-center gap-1 transition-all">
-          View All Meetings &rarr;
-        </a>
-      </div>
-    </div>
+      <PanelFooter className="mt-4">
+        <PanelLink href="/meetings">View All Meetings</PanelLink>
+      </PanelFooter>
+    </Panel>
   );
 }

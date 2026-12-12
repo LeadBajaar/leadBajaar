@@ -43,23 +43,23 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
 
   if (!lead) return null;
 
-  const stageConfig = stages[lead.stage] || { color: 'bg-slate-100 text-slate-500' };
+  const stageConfig = stages[lead.stage] || { color: 'bg-muted text-text-secondary' };
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="fixed !top-auto !bottom-0 !left-0 !right-0 !translate-x-0 !translate-y-0 w-full sm:w-full rounded-t-3xl rounded-b-none border-t border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-0 m-0 max-w-none slide-in-from-bottom-[100%] duration-300 [&>button.absolute]:hidden"
+        className="fixed !top-auto !bottom-0 !left-0 !right-0 !translate-x-0 !translate-y-0 w-full sm:w-full rounded-t-3xl rounded-b-none border-t border-border bg-card p-0 m-0 max-w-none slide-in-from-bottom-[100%] duration-300 [&>button.absolute]:hidden"
       >
         <DialogTitle className="sr-only">Actions for {lead.name}</DialogTitle>
         <DialogDescription className="sr-only">Choose an action for this lead</DialogDescription>
 
         <div className="flex flex-col pt-3 pb-6 px-4">
-          <div className="w-12 h-1.5 bg-[var(--crm-surface-3)] rounded-full mx-auto mb-4" />
+          <div className="w-12 h-1.5 bg-secondary rounded-full mx-auto mb-4" />
 
           {/* Lead context header */}
           <div className="flex items-start justify-between mb-5 px-2">
             <div className="min-w-0 pr-4">
-              <h3 className="text-lg font-semibold text-[var(--crm-text-primary)] truncate">
+              <h3 className="text-lg font-semibold text-foreground truncate">
                 {lead.name}
               </h3>
               <div className="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -67,7 +67,7 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
                   {lead.stage}
                 </Badge>
                 {lead.phone && (
-                  <span className="inline-flex items-center gap-1 text-[12px] text-[var(--crm-text-secondary)]">
+                  <span className="inline-flex items-center gap-1 text-[12px] text-text-secondary">
                     <Phone className="h-3 w-3" />
                     {lead.phone}
                   </span>
@@ -75,7 +75,7 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
               </div>
             </div>
             <Button variant="ghost" size="icon" onClick={() => handleOpenChange(false)} className="h-8 w-8 rounded-full shrink-0">
-              <X className="h-5 w-5 text-[var(--crm-text-tertiary)]" />
+              <X className="h-5 w-5 text-text-tertiary" />
             </Button>
           </div>
 
@@ -83,34 +83,34 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
             <div className="space-y-1">
               <Button
                 variant="ghost"
-                className="w-full justify-start h-14 px-4 font-medium text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] rounded-xl"
+                className="w-full justify-start h-14 px-4 font-medium text-foreground hover:bg-muted rounded-xl"
                 onClick={() => { handleOpenChange(false); onEdit(lead); }}
               >
-                <Edit2 className="h-5 w-5 mr-4 text-[var(--crm-text-tertiary)]" />
+                <Edit2 className="h-5 w-5 mr-4 text-text-tertiary" />
                 Edit Lead
               </Button>
               <Button
                 variant="ghost"
-                className="w-full justify-start h-14 px-4 font-medium text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] rounded-xl"
+                className="w-full justify-start h-14 px-4 font-medium text-foreground hover:bg-muted rounded-xl"
                 onClick={() => setView('stage')}
               >
-                <Tag className="h-5 w-5 mr-4 text-[var(--crm-text-tertiary)]" />
+                <Tag className="h-5 w-5 mr-4 text-text-tertiary" />
                 Change Stage
               </Button>
               <Button
                 variant="ghost"
-                className="w-full justify-start h-14 px-4 font-medium text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] rounded-xl"
+                className="w-full justify-start h-14 px-4 font-medium text-foreground hover:bg-muted rounded-xl"
                 onClick={() => { handleOpenChange(false); onDealValue(lead); }}
               >
-                <IndianRupee className="h-5 w-5 mr-4 text-[var(--crm-text-tertiary)]" />
+                <IndianRupee className="h-5 w-5 mr-4 text-text-tertiary" />
                 Deal Value
               </Button>
               <Button
                 variant="ghost"
-                className="w-full justify-start h-14 px-4 font-medium text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] rounded-xl"
+                className="w-full justify-start h-14 px-4 font-medium text-foreground hover:bg-muted rounded-xl"
                 onClick={() => { handleOpenChange(false); onAssign(lead); }}
               >
-                <User className="h-5 w-5 mr-4 text-[var(--crm-text-tertiary)]" />
+                <User className="h-5 w-5 mr-4 text-text-tertiary" />
                 Assign Rep
               </Button>
 
@@ -129,7 +129,7 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
             <div>
               <button
                 onClick={() => setView('menu')}
-                className="flex items-center gap-1 mb-3 px-2 text-[13px] font-medium text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] transition-colors"
+                className="flex items-center gap-1 mb-3 px-2 text-[13px] font-medium text-text-secondary hover:text-foreground transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Back
@@ -143,10 +143,10 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
                       variant="ghost"
                       disabled={isCurrent}
                       className={cn(
-                        "w-full justify-between h-12 px-4 font-medium rounded-xl",
+ "w-full justify-between h-12 px-4 font-medium rounded-xl",
                         isCurrent
-                          ? "bg-[var(--crm-accent-soft)] text-[var(--crm-accent)] opacity-100"
-                          : "text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)]"
+                          ? "bg-brand-soft text-brand opacity-100"
+                          : "text-foreground hover:bg-muted"
                       )}
                       onClick={() => { handleOpenChange(false); onStageSelect(lead, stageName); }}
                     >

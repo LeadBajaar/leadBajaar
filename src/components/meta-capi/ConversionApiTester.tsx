@@ -167,8 +167,8 @@ export function ConversionApiTester() {
       toast({
         title: "Batch Test Sent",
         description: result.success ? 
-          `Successfully sent ${result.events_received} events!` : 
-          "Batch test failed",
+ `Successfully sent ${result.events_received} events!` : 
+ "Batch test failed",
         variant: result.success ? "default" : "destructive"
       })
 
@@ -237,7 +237,7 @@ export function ConversionApiTester() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <TestTube className="h-6 w-6 text-purple-600" />
+              <TestTube className="h-6 w-6 text-purple" />
               <CardTitle>Conversion API Tester</CardTitle>
             </div>
             <Button
@@ -459,7 +459,7 @@ export function ConversionApiTester() {
               <div key={index} className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Badge 
-                    className={result.success ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}
+                    className={result.success ? "bg-success-bg text-success" : "bg-destructive-bg text-destructive"}
                   >
                     {result.success ? (
                       <>
@@ -482,7 +482,7 @@ export function ConversionApiTester() {
                   </Button>
                 </div>
                 
-                <Alert className={result.success ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}>
+                <Alert className={result.success ? "border-success-border bg-success-bg" : "border-destructive-border bg-destructive-bg"}>
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
                     <pre className="text-xs overflow-auto whitespace-pre-wrap">

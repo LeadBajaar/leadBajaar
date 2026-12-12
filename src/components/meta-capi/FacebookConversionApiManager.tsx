@@ -178,16 +178,16 @@ export function FacebookConversionApiManager() {
 
   const getEventTypeColor = (eventName: string) => {
     const colors: { [key: string]: string } = {
-      'Lead': 'bg-blue-100 text-blue-800',
-      'PageView': 'bg-green-100 text-green-800',
-      'Purchase': 'bg-purple-100 text-purple-800',
-      'AddToCart': 'bg-orange-100 text-orange-800',
-      'InitiateCheckout': 'bg-yellow-100 text-yellow-800',
-      'CompleteRegistration': 'bg-primary/20 text-indigo-800',
-      'ViewContent': 'bg-pink-100 text-pink-800',
-      'Search': 'bg-gray-100 text-gray-800'
+ 'Lead': 'bg-info-bg text-info',
+ 'PageView': 'bg-success-bg text-success',
+ 'Purchase': 'bg-purple-bg text-purple',
+ 'AddToCart': 'bg-warning-bg text-warning',
+ 'InitiateCheckout': 'bg-warning-bg text-warning',
+ 'CompleteRegistration': 'bg-brand-soft text-brand',
+ 'ViewContent': 'bg-brand-soft text-brand',
+ 'Search': 'bg-muted text-foreground'
     }
-    return colors[eventName] || 'bg-gray-100 text-gray-800'
+    return colors[eventName] || 'bg-muted text-foreground'
   }
 
   if (isLoading) {
@@ -244,7 +244,7 @@ export function FacebookConversionApiManager() {
                         {config.is_configured ? "Configured" : "Not Configured"}
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-500 mb-3">
+                    <p className="text-sm text-text-secondary mb-3">
                       Pixel ID: {config.pixel_id}
                     </p>
                     <div className="flex gap-2">
@@ -284,7 +284,7 @@ export function FacebookConversionApiManager() {
       <Card>
         <CardHeader>
           <div className="flex items-center space-x-2">
-            <BarChart3 className="h-6 w-6 text-green-600" />
+            <BarChart3 className="h-6 w-6 text-success" />
             <CardTitle>Available Event Types</CardTitle>
           </div>
           <CardDescription>
@@ -302,7 +302,7 @@ export function FacebookConversionApiManager() {
                     {eventName}
                   </Badge>
                 </div>
-                <p className="text-sm text-gray-500">{description}</p>
+                <p className="text-sm text-text-secondary">{description}</p>
               </div>
             ))}
           </div>
@@ -371,7 +371,7 @@ export function FacebookConversionApiManager() {
             </div>
             
             {testResults && (
-              <Alert className={testResults.success ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}>
+              <Alert className={testResults.success ? "border-success-border bg-success-bg" : "border-destructive-border bg-destructive-bg"}>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
                   <pre className="text-xs overflow-auto">

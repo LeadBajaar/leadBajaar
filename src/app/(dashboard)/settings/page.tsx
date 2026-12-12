@@ -384,7 +384,7 @@ export default function SettingsPage() {
           contact: user?.phone || ''
         },
         theme: {
-          color: '#4F46E5'
+          color: 'var(--crm-accent)'
         }
       }
 
@@ -410,11 +410,11 @@ export default function SettingsPage() {
           description="Manage your account, preferences and workspace settings." 
           actions={
             <div className="flex items-center gap-3">
-              <Button variant="outline" className="h-10 rounded-xl px-6 font-semibold bg-white border-slate-200" onClick={() => window.location.reload()}>Cancel</Button>
+              <Button variant="outline" className="h-10 rounded-xl px-6 font-semibold bg-card border-border" onClick={() => window.location.reload()}>Cancel</Button>
               <Button 
                 onClick={handleSaveProfile} 
                 disabled={isSaving}
-                className="h-10 rounded-xl bg-[#ff5a36] hover:opacity-90 px-6 font-semibold shadow-sm text-white gap-2 border-0"
+                className="h-10 rounded-xl bg-brand hover:opacity-90 px-6 font-semibold shadow-sm text-white gap-2 border-0"
               >
                 {isSaving && <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />}
                 {isSaving ? 'Saving...' : 'Save Changes'}
@@ -433,32 +433,32 @@ export default function SettingsPage() {
                   key={section.id}
                   onClick={() => setActiveTab(section.id)}
                   className={cn(
-                    "group flex items-center lg:items-start gap-4 p-4 rounded-2xl transition-all duration-200 text-left relative shrink-0 lg:shrink",
+ "group flex items-center lg:items-start gap-4 p-4 rounded-2xl transition-all duration-200 text-left relative shrink-0 lg:shrink",
                     activeTab === section.id
-                      ? "bg-red-50 text-slate-900 font-semibold"
-                      : "bg-white text-slate-700 hover:bg-slate-50 border border-transparent shadow-sm"
+                      ? "bg-destructive-bg text-foreground font-semibold"
+                      : "bg-card text-foreground hover:bg-muted border border-transparent shadow-sm"
                   )}
                 >
                   <div className={cn(
-                    "h-10 w-10 shrink-0 rounded-[14px] flex items-center justify-center transition-colors",
+ "h-10 w-10 shrink-0 rounded-[14px] flex items-center justify-center transition-colors",
                     activeTab === section.id
-                      ? "bg-[#ff5a36] text-white shadow-sm"
-                      : "bg-slate-50 text-slate-500 group-hover:bg-slate-100"
+                      ? "bg-brand text-white shadow-sm"
+                      : "bg-muted text-text-secondary group-hover:bg-muted"
                   )}>
                     <section.icon className="h-5 w-5" />
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-center h-10">
                     <p className={cn(
-                      "text-[15px]",
+ "text-[15px]",
                       activeTab === section.id ? "font-bold" : "font-semibold"
                     )}>
                       {section.title}
                     </p>
-                    <p className="hidden lg:block text-[12px] text-slate-500 leading-tight mt-0.5">{section.description}</p>
+                    <p className="hidden lg:block text-[12px] text-text-secondary leading-tight mt-0.5">{section.description}</p>
                   </div>
                   {activeTab === section.id && (
                     <div className="hidden lg:block absolute right-4 top-1/2 -translate-y-1/2">
-                      <ChevronRight className="h-4 w-4 text-red-500" />
+                      <ChevronRight className="h-4 w-4 text-destructive" />
                     </div>
                   )}
                 </button>
@@ -473,22 +473,22 @@ export default function SettingsPage() {
           {activeTab === 'profile' && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
               {/* Profile Information Card */}
-              <div className="bg-white rounded-[14px] p-6 shadow-sm border border-slate-100">
+              <div className="bg-card rounded-[14px] p-6 shadow-sm border border-border">
                 <div className="mb-6">
-                  <h3 className="text-[17px] font-bold text-slate-900">Profile Information</h3>
-                  <p className="text-[13px] text-slate-500 mt-1">Update your photo and personal information. This information will be visible to your team members.</p>
+                  <h3 className="text-[17px] font-bold text-foreground">Profile Information</h3>
+                  <p className="text-[13px] text-text-secondary mt-1">Update your photo and personal information. This information will be visible to your team members.</p>
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-6 lg:gap-8 text-center sm:text-left">
                   <div className="relative group shrink-0">
-                    <Avatar className="h-[104px] w-[104px] ring-4 ring-red-50 bg-red-50">
+                    <Avatar className="h-[104px] w-[104px] ring-4  bg-destructive-bg">
                       <AvatarImage src={imagePreview || undefined} />
-                      <AvatarFallback className="text-[32px] font-bold text-slate-900 bg-red-50">
+                      <AvatarFallback className="text-[32px] font-bold text-foreground bg-destructive-bg">
                         {profileSettings.name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).join('') || 'MD'}
                       </AvatarFallback>
                     </Avatar>
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="absolute bottom-0 right-0 bg-white rounded-xl p-2 shadow-sm border border-slate-200 cursor-pointer text-slate-700 hover:text-slate-900"
+                      className="absolute bottom-0 right-0 bg-card rounded-xl p-2 shadow-sm border border-border cursor-pointer text-foreground hover:text-foreground"
                     >
                       <Camera className="h-[18px] w-[18px]" />
                     </button>
@@ -496,17 +496,17 @@ export default function SettingsPage() {
                   </div>
                   <div className="space-y-2 flex-1">
                     <div>
-                      <h3 className="font-bold text-slate-900 text-[14px]">Change Avatar</h3>
-                      <p className="text-[12px] text-slate-500 mt-0.5">
+                      <h3 className="font-bold text-foreground text-[14px]">Change Avatar</h3>
+                      <p className="text-[12px] text-text-secondary mt-0.5">
                         Recommended: 400x400px, JPG, PNG or WebP. Max size: 2MB.
                       </p>
                     </div>
                     <div className="flex items-center justify-center sm:justify-start gap-3 mt-3">
-                      <Button variant="outline" className="h-9 rounded-lg font-semibold border-slate-200 text-slate-700 bg-white" onClick={() => fileInputRef.current?.click()}>
+                      <Button variant="outline" className="h-9 rounded-lg font-semibold border-border text-foreground bg-card" onClick={() => fileInputRef.current?.click()}>
                         <Upload className="h-3.5 w-3.5 mr-2" />
                         Upload New
                       </Button>
-                      <Button variant="outline" className="h-9 rounded-lg font-semibold bg-red-50 border-red-200 text-red-600 hover:bg-red-100 hover:border-red-300 hover:text-red-700 shadow-none transition-all" onClick={() => setImagePreview(null)}>
+                      <Button variant="outline" className="h-9 rounded-lg font-semibold bg-destructive-bg border-destructive-border text-destructive hover:bg-destructive-bg hover:border-destructive-border hover:text-destructive shadow-none transition-all" onClick={() => setImagePreview(null)}>
                         <Trash2 className="h-3.5 w-3.5 mr-2" />
                         Remove
                       </Button>
@@ -516,78 +516,78 @@ export default function SettingsPage() {
               </div>
 
               {/* Form Fields Card */}
-              <div className="bg-white rounded-[14px] p-6 shadow-sm border border-slate-100">
+              <div className="bg-card rounded-[14px] p-6 shadow-sm border border-border">
                 <div className="mb-6">
-                  <h3 className="text-[17px] font-bold text-slate-900">Personal Details</h3>
-                  <p className="text-[13px] text-slate-500 mt-1">Keep your information up to date.</p>
+                  <h3 className="text-[17px] font-bold text-foreground">Personal Details</h3>
+                  <p className="text-[13px] text-text-secondary mt-1">Keep your information up to date.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                   <div className="space-y-2">
-                    <Label className="text-[13px] font-bold text-slate-900">Full Name <span className="text-red-500">*</span></Label>
+                    <Label className="text-[13px] font-bold text-foreground">Full Name <span className="text-destructive">*</span></Label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-slate-400" />
-                      <Input value={profileSettings.name} onChange={e => setProfileSettings(p => ({ ...p, name: e.target.value }))} className="pl-[38px] h-10 bg-white border-slate-200 rounded-[10px] font-medium" />
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-text-tertiary" />
+                      <Input value={profileSettings.name} onChange={e => setProfileSettings(p => ({ ...p, name: e.target.value }))} className="pl-[38px] h-10 bg-card border-border rounded-[10px] font-medium" />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[13px] font-bold text-slate-900">Email Address <span className="text-red-500">*</span></Label>
+                    <Label className="text-[13px] font-bold text-foreground">Email Address <span className="text-destructive">*</span></Label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-slate-400" />
-                      <Input value={profileSettings.email} disabled className="pl-[38px] h-10 bg-slate-50 border-slate-200 rounded-[10px] text-slate-500 cursor-not-allowed" />
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-text-tertiary" />
+                      <Input value={profileSettings.email} disabled className="pl-[38px] h-10 bg-muted border-border rounded-[10px] text-text-secondary cursor-not-allowed" />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[13px] font-bold text-slate-900">Company</Label>
+                    <Label className="text-[13px] font-bold text-foreground">Company</Label>
                     <div className="relative">
-                      <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-slate-400" />
-                      <Input value={profileSettings.company} onChange={e => setProfileSettings(p => ({ ...p, company: e.target.value }))} className="pl-[38px] h-10 bg-white border-slate-200 rounded-[10px] font-medium" />
+                      <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-text-tertiary" />
+                      <Input value={profileSettings.company} onChange={e => setProfileSettings(p => ({ ...p, company: e.target.value }))} className="pl-[38px] h-10 bg-card border-border rounded-[10px] font-medium" />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[13px] font-bold text-slate-900">Phone Number</Label>
+                    <Label className="text-[13px] font-bold text-foreground">Phone Number</Label>
                     <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-slate-400" />
-                      <Input value={profileSettings.phone} onChange={e => setProfileSettings(p => ({ ...p, phone: e.target.value }))} className="pl-[38px] h-10 bg-white border-slate-200 rounded-[10px] font-medium" />
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-text-tertiary" />
+                      <Input value={profileSettings.phone} onChange={e => setProfileSettings(p => ({ ...p, phone: e.target.value }))} className="pl-[38px] h-10 bg-card border-border rounded-[10px] font-medium" />
                     </div>
                   </div>
                   <div className="md:col-span-2 space-y-2">
-                    <Label className="text-[13px] font-bold text-slate-900">Bio / Signature</Label>
+                    <Label className="text-[13px] font-bold text-foreground">Bio / Signature</Label>
                     <div className="relative">
-                      <Edit2 className="absolute left-3 top-[14px] h-[18px] w-[18px] text-slate-400" />
-                      <Textarea value={profileSettings.bio} onChange={e => setProfileSettings(p => ({ ...p, bio: e.target.value }))} className="pl-[38px] h-24 bg-white border-slate-200 rounded-[10px] py-3.5 font-medium resize-none" placeholder="Write a few lines about yourself...&#10;For example: your role, expertise, interests, etc." />
+                      <Edit2 className="absolute left-3 top-[14px] h-[18px] w-[18px] text-text-tertiary" />
+                      <Textarea value={profileSettings.bio} onChange={e => setProfileSettings(p => ({ ...p, bio: e.target.value }))} className="pl-[38px] h-24 bg-card border-border rounded-[10px] py-3.5 font-medium resize-none" placeholder="Write a few lines about yourself...&#10;For example: your role, expertise, interests, etc." />
                     </div>
                     <div className="flex justify-end mt-1">
-                      <span className="text-[11px] text-slate-400">{profileSettings.bio.length}/500 characters</span>
+                      <span className="text-[11px] text-text-tertiary">{profileSettings.bio.length}/500 characters</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Profile Preview Card */}
-              <div className="bg-white rounded-[14px] p-6 shadow-sm border border-slate-100">
+              <div className="bg-card rounded-[14px] p-6 shadow-sm border border-border">
                 <div className="mb-6">
-                  <h3 className="text-[17px] font-bold text-slate-900">Profile Preview</h3>
-                  <p className="text-[13px] text-slate-500 mt-1">This is how your profile will appear to your team members.</p>
+                  <h3 className="text-[17px] font-bold text-foreground">Profile Preview</h3>
+                  <p className="text-[13px] text-text-secondary mt-1">This is how your profile will appear to your team members.</p>
                 </div>
-                <div className="bg-[#fff1ed] border border-[#ffe0d6] rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="bg-brand-soft border border-brand-soft rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-5">
-                    <Avatar className="h-16 w-16 bg-[#ffddce] text-[#ff5a36] font-bold text-xl ring-2 ring-[#ffe0d6]">
+                    <Avatar className="h-16 w-16 bg-brand-soft text-brand font-bold text-xl ring-2 ">
                       <AvatarImage src={imagePreview || undefined} />
-                      <AvatarFallback className="bg-[#ffddce] text-[#ff5a36]">{profileSettings.name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).join('') || 'MD'}</AvatarFallback>
+                      <AvatarFallback className="bg-brand-soft text-brand">{profileSettings.name.split(' ').filter(Boolean).map(n => n[0].toUpperCase()).join('') || 'MD'}</AvatarFallback>
                     </Avatar>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-slate-900 text-[16px]">{profileSettings.name || 'Your Name'}</h4>
-                        <Badge variant="secondary" className="bg-[#ffddce] text-[#ff5a36] text-[10px] uppercase font-bold tracking-wider hover:bg-[#ffddce] px-2 py-0.5 rounded-full border-0">Admin</Badge>
+                        <h4 className="font-bold text-foreground text-[16px]">{profileSettings.name || 'Your Name'}</h4>
+                        <Badge variant="secondary" className="bg-brand-soft text-brand text-[10px] uppercase font-bold tracking-wider hover:bg-brand-soft px-2 py-0.5 rounded-full border-0">Admin</Badge>
                       </div>
-                      <p className="text-[13px] text-slate-600 mt-0.5">{profileSettings.company || 'Your Workspace'}</p>
-                      <div className="flex items-center gap-5 mt-2.5 text-[12px] text-slate-500 font-medium">
-                        <div className="flex items-center gap-1.5"><Mail className="h-3.5 w-3.5 text-slate-400" /> {profileSettings.email || 'Email not set'}</div>
-                        <div className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-slate-400" /> {profileSettings.phone || 'Not provided'}</div>
+                      <p className="text-[13px] text-text-secondary mt-0.5">{profileSettings.company || 'Your Workspace'}</p>
+                      <div className="flex items-center gap-5 mt-2.5 text-[12px] text-text-secondary font-medium">
+                        <div className="flex items-center gap-1.5"><Mail className="h-3.5 w-3.5 text-text-tertiary" /> {profileSettings.email || 'Email not set'}</div>
+                        <div className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-text-tertiary" /> {profileSettings.phone || 'Not provided'}</div>
                       </div>
                     </div>
                   </div>
-                  <Button variant="outline" className="shrink-0 h-9 rounded-[8px] font-bold border-[#ffd1c3] text-[#ff5a36] bg-transparent hover:bg-white hover:text-[#ff5a36] w-full sm:w-auto">
+                  <Button variant="outline" className="shrink-0 h-9 rounded-[8px] font-bold border-brand-soft text-brand bg-transparent hover:bg-card hover:text-brand w-full sm:w-auto">
                     <Edit2 className="h-3.5 w-3.5 mr-2" />
                     Edit Profile
                   </Button>
@@ -600,13 +600,13 @@ export default function SettingsPage() {
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl font-bold text-[var(--crm-text-primary)]">Push & Email Notifications</h2>
-                  <p className="text-sm text-[var(--crm-text-secondary)] mt-1">Control how you stay updated with platform events.</p>
+                  <h2 className="text-xl font-bold text-foreground">Push & Email Notifications</h2>
+                  <p className="text-sm text-text-secondary mt-1">Control how you stay updated with platform events.</p>
                 </div>
                 <Button
                   variant="outline"
                   onClick={() => window.location.href = '/integrations/email-marketing'}
-                  className="rounded-xl border-[var(--crm-border)] text-xs font-bold gap-2 h-9 w-fit"
+                  className="rounded-xl border-border text-xs font-bold gap-2 h-9 w-fit"
                 >
                   <Mail className="h-3.5 w-3.5 text-primary" />
                   Email Delivery Settings
@@ -614,16 +614,16 @@ export default function SettingsPage() {
               </div>
 
               {/* Email Delivery Pipeline Status Notice */}
-              <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 flex items-start justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-brand-soft border border-brand-soft flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="h-8 w-8 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
+                    <p className="text-xs font-bold text-brand ">
                       Email Pipeline Configured
                     </p>
-                    <p className="text-[11px] text-indigo-700/80 dark:text-indigo-300/70 mt-0.5 leading-relaxed">
+                    <p className="text-[11px] text-brand mt-0.5 leading-relaxed">
                       Emails are dispatched using LeadBajaar's reliable platform mailer or your custom connected SES/SMTP. You can switch between platform email or your own server anytime.
                     </p>
                   </div>
@@ -633,15 +633,15 @@ export default function SettingsPage() {
               <div className="overflow-hidden">
                 <div className="divide-y divide-[var(--crm-border)]">
                   {/* Lead Notifications */}
-                  <div className="p-5 lg:p-6 space-y-4 hover:bg-[var(--crm-surface-2)] transition-colors">
+                  <div className="p-5 lg:p-6 space-y-4 hover:bg-muted transition-colors">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="space-y-1 pr-4">
-                        <p className="font-bold text-[var(--crm-text-primary)]">Lead Notifications</p>
-                        <p className="text-xs text-[var(--crm-text-secondary)] leading-relaxed">Receive alerts when a new lead arrives in your pipeline.</p>
+                        <p className="font-bold text-foreground">Lead Notifications</p>
+                        <p className="text-xs text-text-secondary leading-relaxed">Receive alerts when a new lead arrives in your pipeline.</p>
                       </div>
                       <div className="flex items-center gap-6 shrink-0">
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-[var(--crm-text-tertiary)] uppercase tracking-tighter">Email</span>
+                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
                            <Switch 
                             checked={localNotificationSettings?.email_notifications?.new_lead === true}
                             onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'new_lead', checked)}
@@ -649,7 +649,7 @@ export default function SettingsPage() {
                           />
                         </div>
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-[var(--crm-text-tertiary)] uppercase tracking-tighter">Push</span>
+                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
                            <Switch 
                             checked={localNotificationSettings?.push_notifications?.new_lead !== false}
                             onCheckedChange={(checked) => handleToggleSetting('push_notifications', 'new_lead', checked)}
@@ -661,15 +661,15 @@ export default function SettingsPage() {
                   </div>
 
                   {/* Meeting Notifications */}
-                  <div className="p-5 lg:p-6 space-y-4 hover:bg-[var(--crm-surface-2)] transition-colors">
+                  <div className="p-5 lg:p-6 space-y-4 hover:bg-muted transition-colors">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="space-y-1 pr-4">
-                        <p className="font-bold text-[var(--crm-text-primary)]">Meeting Notifications</p>
-                        <p className="text-xs text-[var(--crm-text-secondary)] leading-relaxed">Alerts for new bookings and confirmed appointments.</p>
+                        <p className="font-bold text-foreground">Meeting Notifications</p>
+                        <p className="text-xs text-text-secondary leading-relaxed">Alerts for new bookings and confirmed appointments.</p>
                       </div>
                       <div className="flex items-center gap-6 shrink-0">
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-[var(--crm-text-tertiary)] uppercase tracking-tighter">Email</span>
+                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
                            <Switch 
                             checked={localNotificationSettings?.email_notifications?.meeting_booked === true}
                             onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'meeting_booked', checked)}
@@ -677,7 +677,7 @@ export default function SettingsPage() {
                           />
                         </div>
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-[var(--crm-text-tertiary)] uppercase tracking-tighter">Push</span>
+                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
                            <Switch 
                             checked={localNotificationSettings?.push_notifications?.meeting_booked !== false}
                             onCheckedChange={(checked) => handleToggleSetting('push_notifications', 'meeting_booked', checked)}
@@ -689,13 +689,13 @@ export default function SettingsPage() {
                   </div>
 
                   {/* Daily Digest */}
-                  <div className="p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[var(--crm-surface-2)] transition-colors">
+                  <div className="p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-muted transition-colors">
                     <div className="space-y-1 pr-4">
-                      <p className="font-bold text-[var(--crm-text-primary)]">Daily Performance Digest</p>
-                      <p className="text-xs text-[var(--crm-text-secondary)] leading-relaxed">A summary of your daily conversion rates and top lead rankings at 9:00 AM.</p>
+                      <p className="font-bold text-foreground">Daily Performance Digest</p>
+                      <p className="text-xs text-text-secondary leading-relaxed">A summary of your daily conversion rates and top lead rankings at 9:00 AM.</p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                       <span className="text-[10px] font-bold text-[var(--crm-text-tertiary)] uppercase tracking-tighter mr-2">Email Only</span>
+                       <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter mr-2">Email Only</span>
                        <Switch 
                         checked={localNotificationSettings?.email_notifications?.daily_digest === true}
                         onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'daily_digest', checked)}
@@ -711,26 +711,26 @@ export default function SettingsPage() {
           {activeTab === 'security' && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
               <div>
-                <h2 className="text-xl font-bold text-[var(--crm-text-primary)]">Security & Privacy</h2>
-                <p className="text-sm text-[var(--crm-text-secondary)]">Manage your password and platform access control.</p>
+                <h2 className="text-xl font-bold text-foreground">Security & Privacy</h2>
+                <p className="text-sm text-text-secondary">Manage your password and platform access control.</p>
               </div>
 
               <div className="py-4">
                 <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4 border-b border-[var(--crm-border)]">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4 border-b border-border">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 shrink-0 flex items-center justify-center bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl">
+                      <div className="h-10 w-10 shrink-0 flex items-center justify-center bg-card border border-border rounded-xl">
                         <Lock className="h-5 w-5 text-[var(--crm-blue)]" />
                       </div>
                       <div>
-                        <p className="font-bold text-[var(--crm-text-primary)] text-sm">Password Authentication</p>
-                        <p className="text-[11px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider pt-0.5">Last updated 3 months ago</p>
+                        <p className="font-bold text-foreground text-sm">Password Authentication</p>
+                        <p className="text-[11px] text-text-secondary uppercase font-bold tracking-wider pt-0.5">Last updated 3 months ago</p>
                       </div>
                     </div>
                     <Button 
                       variant="outline" 
                       onClick={() => setIsChangePasswordOpen(true)}
-                      className="h-9 w-full sm:w-auto px-6 rounded-xl font-bold border-[var(--crm-border)] hover:bg-[var(--crm-surface-2)]"
+                      className="h-9 w-full sm:w-auto px-6 rounded-xl font-bold border-border hover:bg-muted"
                     >
                       Change
                     </Button>
@@ -743,12 +743,12 @@ export default function SettingsPage() {
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-4">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 shrink-0 flex items-center justify-center bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl">
-                        <Shield className="h-5 w-5 text-emerald-500" />
+                      <div className="h-10 w-10 shrink-0 flex items-center justify-center bg-card border border-border rounded-xl">
+                        <Shield className="h-5 w-5 text-success" />
                       </div>
                       <div>
-                        <p className="font-bold text-[var(--crm-text-primary)] text-sm">Two-Factor Authentication</p>
-                        <p className="text-xs text-[var(--crm-text-secondary)]">Currently disabled. We recommend enabling for extra security.</p>
+                        <p className="font-bold text-foreground text-sm">Two-Factor Authentication</p>
+                        <p className="text-xs text-text-secondary">Currently disabled. We recommend enabling for extra security.</p>
                       </div>
                     </div>
                     <Button className="h-9 w-full sm:w-auto px-6 rounded-xl font-bold bg-[var(--crm-blue)] hover:opacity-90">Enable Now</Button>
@@ -761,25 +761,25 @@ export default function SettingsPage() {
           {activeTab === 'billing' && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
               <div>
-                <h2 className="text-xl font-bold text-[var(--crm-text-primary)]">Billing & Usage</h2>
-                <p className="text-sm text-[var(--crm-text-secondary)]">View your current plan, limits, and platform usage.</p>
+                <h2 className="text-xl font-bold text-foreground">Billing & Usage</h2>
+                <p className="text-sm text-text-secondary">View your current plan, limits, and platform usage.</p>
               </div>
 
               <div className="py-6">
                 <div className="space-y-8">
                   {/* Current Plan & Custom Payment */}
-                  <div className="flex flex-col gap-6 pb-6 border-b border-[var(--crm-border)]">
+                  <div className="flex flex-col gap-6 pb-6 border-b border-border">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                       <div>
-                        <p className="text-xs font-bold text-[var(--crm-text-secondary)] uppercase tracking-wider mb-1">Current Plan</p>
-                        <h3 className="text-2xl font-bold text-[var(--crm-text-primary)] capitalize flex items-center gap-2">
+                        <p className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">Current Plan</p>
+                        <h3 className="text-2xl font-bold text-foreground capitalize flex items-center gap-2">
                           {user?.company?.plan || 'Free'} Plan
-                          <Badge variant="outline" className="text-xs bg-emerald-50 text-emerald-600 border-emerald-200">
+                          <Badge variant="outline" className="text-xs bg-success-bg text-success border-success-border">
                             {user?.company?.status || 'Active'}
                           </Badge>
                         </h3>
                         {user?.company?.expires_at && (
-                          <p className="text-sm font-medium text-[var(--crm-text-secondary)] mt-1">
+                          <p className="text-sm font-medium text-text-secondary mt-1">
                             Expires on: {new Date(user.company.expires_at).toLocaleDateString()}
                           </p>
                         )}
@@ -787,23 +787,23 @@ export default function SettingsPage() {
                     </div>
                     
                     {/* Custom Payment Section */}
-                    <div className="bg-[var(--crm-surface-2)] p-5 rounded-2xl border border-[var(--crm-border)] flex flex-col gap-5">
+                    <div className="bg-muted p-5 rounded-2xl border border-border flex flex-col gap-5">
                       <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4">
                         <div className="flex-1">
-                          <p className="font-bold text-[var(--crm-text-primary)] text-sm">Custom Payment</p>
-                          <p className="text-xs text-[var(--crm-text-secondary)] leading-relaxed mt-1">
+                          <p className="font-bold text-foreground text-sm">Custom Payment</p>
+                          <p className="text-xs text-text-secondary leading-relaxed mt-1">
                             Enter the amount to pay (Min: ₹{minPaymentAmount}). Your account will automatically activate with a Pro plan pending admin review.
                           </p>
                         </div>
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full xl:w-auto">
                           <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-[var(--crm-text-tertiary)]">₹</span>
+                            <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-text-tertiary">₹</span>
                             <Input 
                               type="number" 
                               min={minPaymentAmount}
                               value={paymentAmount} 
                               onChange={(e) => setPaymentAmount(e.target.value)}
-                              className="pl-7 w-full sm:w-32 h-10 bg-[var(--crm-surface-1)] border-[var(--crm-border)] rounded-xl font-bold"
+                              className="pl-7 w-full sm:w-32 h-10 bg-card border-border rounded-xl font-bold"
                             />
                           </div>
                           <div className="relative flex gap-2 w-full sm:w-auto">
@@ -812,7 +812,7 @@ export default function SettingsPage() {
                               placeholder="Coupon code"
                               value={couponCode} 
                               onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                              className="w-full sm:w-32 h-10 bg-[var(--crm-surface-1)] border-[var(--crm-border)] rounded-xl uppercase flex-1"
+                              className="w-full sm:w-32 h-10 bg-card border-border rounded-xl uppercase flex-1"
                             />
                             <Button 
                               variant="outline"
@@ -827,13 +827,13 @@ export default function SettingsPage() {
                       </div>
 
                       {appliedCoupon && (
-                        <div className="flex justify-end pt-3 border-t border-[var(--crm-border)]">
+                        <div className="flex justify-end pt-3 border-t border-border">
                           <div className="text-right text-sm">
-                            <p className="text-[var(--crm-text-secondary)] line-through">Subtotal: ₹{appliedCoupon.original_amount}</p>
-                            <p className="text-emerald-600 font-semibold text-xs mb-1">
+                            <p className="text-text-secondary line-through">Subtotal: ₹{appliedCoupon.original_amount}</p>
+                            <p className="text-success font-semibold text-xs mb-1">
                               Coupon {appliedCoupon.code} applied (-₹{appliedCoupon.discount_amount})
                             </p>
-                            <p className="font-bold text-lg text-[var(--crm-text-primary)]">Total: ₹{appliedCoupon.final_amount}</p>
+                            <p className="font-bold text-lg text-foreground">Total: ₹{appliedCoupon.final_amount}</p>
                           </div>
                         </div>
                       )}
@@ -853,10 +853,10 @@ export default function SettingsPage() {
                   {/* Email Usage limit */}
                   <div className="pt-2">
                     <div className="flex justify-between items-center mb-2">
-                      <p className="font-bold text-[var(--crm-text-primary)] flex items-center gap-2">
+                      <p className="font-bold text-foreground flex items-center gap-2">
                         <Mail className="h-4 w-4 text-[var(--crm-blue)]" /> Monthly Email Usage
                       </p>
-                      <p className="text-sm font-medium text-[var(--crm-text-secondary)]">
+                      <p className="text-sm font-medium text-text-secondary">
                         {user?.company?.monthly_email_count || 0} sent
                         {user?.company?.plan === 'pro' && ' / 5,000'}
                         {user?.company?.plan === 'enterprise' && ' / 50,000'}
@@ -865,9 +865,9 @@ export default function SettingsPage() {
                       </p>
                     </div>
                     {/* Fake progress bar calculation */}
-                    <div className="h-3 w-full bg-[var(--crm-surface-2)] rounded-full overflow-hidden">
+                    <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-gradient-to-r from-[var(--crm-blue)] to-[var(--crm-blue-border)] rounded-full"
+                        className="h-full  rounded-full"
                         style={{ 
                           width: (user?.company?.plan === 'agency' || user?.company?.type === 'agency') 
                             ? '5%' 
@@ -878,20 +878,20 @@ export default function SettingsPage() {
                         }}
                       />
                     </div>
-                    <p className="text-[11px] text-[var(--crm-text-secondary)] mt-2">Emails are sent via AWS SES and include full tracking. Count resets on the 1st of every month.</p>
+                    <p className="text-[11px] text-text-secondary mt-2">Emails are sent via AWS SES and include full tracking. Count resets on the 1st of every month.</p>
                   </div>
                 </div>
               </div>
 
-              <div className="py-6 border-t border-[var(--crm-border)]">
+              <div className="py-6 border-t border-border">
                 <div className="space-y-6">
-                  <h3 className="text-lg font-bold text-[var(--crm-text-primary)]">Billing History & Invoices</h3>
+                  <h3 className="text-lg font-bold text-foreground">Billing History & Invoices</h3>
                   {invoices.length === 0 ? (
-                    <p className="text-sm text-[var(--crm-text-secondary)]">No previous invoices found.</p>
+                    <p className="text-sm text-text-secondary">No previous invoices found.</p>
                   ) : (
-                    <div className="overflow-x-auto rounded-xl border border-[var(--crm-border)]">
+                    <div className="overflow-x-auto rounded-xl border border-border">
                       <table className="w-full text-sm text-left">
-                        <thead className="text-xs text-[var(--crm-text-secondary)] uppercase bg-[var(--crm-surface-2)] border-b border-[var(--crm-border)]">
+                        <thead className="text-xs text-text-secondary uppercase bg-muted border-b border-border">
                           <tr>
                             <th className="px-4 py-3">Date</th>
                             <th className="px-4 py-3">Amount</th>
@@ -903,21 +903,21 @@ export default function SettingsPage() {
                         </thead>
                         <tbody>
                           {invoices.map((inv) => (
-                            <tr key={inv.id} className="border-b border-[var(--crm-border)] last:border-0 hover:bg-[var(--crm-surface-2)]/50 transition-colors">
-                              <td className="px-4 py-4 font-medium text-[var(--crm-text-primary)] whitespace-nowrap">{inv.date}</td>
-                              <td className="px-4 py-4 font-bold text-[var(--crm-text-primary)] whitespace-nowrap">₹{inv.amount}</td>
+                            <tr key={inv.id} className="border-b border-border last:border-0 hover:bg-muted transition-colors">
+                              <td className="px-4 py-4 font-medium text-foreground whitespace-nowrap">{inv.date}</td>
+                              <td className="px-4 py-4 font-bold text-foreground whitespace-nowrap">₹{inv.amount}</td>
                               <td className="px-4 py-4 capitalize whitespace-nowrap">{inv.plan_name || '-'}</td>
                               <td className="px-4 py-4 whitespace-nowrap">
                                 <Badge variant="outline" className={cn(
-                                  "text-[10px] uppercase font-bold",
+ "text-[10px] uppercase font-bold",
                                   (!inv.status || inv.status.toLowerCase() === 'success' || inv.status.toLowerCase() === 'approved') 
-                                    ? 'bg-emerald-50 text-emerald-600 border-emerald-200' 
-                                    : 'bg-amber-50 text-amber-600 border-amber-200'
+                                    ? 'bg-success-bg text-success border-success-border' 
+                                    : 'bg-warning-bg text-warning border-warning-border'
                                 )}>
                                   {inv.status || 'Success'}
                                 </Badge>
                               </td>
-                              <td className="px-4 py-4 text-xs text-[var(--crm-text-secondary)] min-w-[200px]">{inv.notes || '-'}</td>
+                              <td className="px-4 py-4 text-xs text-text-secondary min-w-[200px]">{inv.notes || '-'}</td>
                               <td className="px-4 py-4 text-right">
                                 <Button 
                                   variant="ghost" 

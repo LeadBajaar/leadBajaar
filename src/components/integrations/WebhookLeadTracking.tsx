@@ -263,43 +263,43 @@ export function WebhookLeadTracking({
     }
 
     const headers = [
-      "Lead ID",
-      "Name",
-      "Phone",
-      "Email",
-      "Company",
-      "City",
-      "Stage",
-      "Deal Value",
-      "Webhook Source",
-      "Webhook Inbound URL",
-      "Captured At",
+ "Lead ID",
+ "Name",
+ "Phone",
+ "Email",
+ "Company",
+ "City",
+ "Stage",
+ "Deal Value",
+ "Webhook Source",
+ "Webhook Inbound URL",
+ "Captured At",
     ];
 
     const rows = leads.map((lead) => [
-      `LDB-${lead.id}`,
-      `"${(lead.name || "").replace(/"/g, '""')}"`,
-      `"${lead.phone || ""}"`,
-      `"${lead.email || ""}"`,
-      `"${(lead.company || "").replace(/"/g, '""')}"`,
-      `"${(lead.city || "").replace(/"/g, '""')}"`,
-      `"${lead.stage || "Lead"}"`,
+ `LDB-${lead.id}`,
+ `"${(lead.name || "").replace(/"/g, '""')}"`,
+ `"${lead.phone || ""}"`,
+ `"${lead.email || ""}"`,
+ `"${(lead.company || "").replace(/"/g, '""')}"`,
+ `"${(lead.city || "").replace(/"/g, '""')}"`,
+ `"${lead.stage || "Lead"}"`,
       lead.deal_value || 0,
-      `"${(lead.webhook?.name || lead.source || "").replace(/"/g, '""')}"`,
-      `"${lead.webhook?.inbound_url || ""}"`,
-      `"${lead.created_at ? format(new Date(lead.created_at), "yyyy-MM-dd HH:mm:ss") : ""}"`,
+ `"${(lead.webhook?.name || lead.source || "").replace(/"/g, '""')}"`,
+ `"${lead.webhook?.inbound_url || ""}"`,
+ `"${lead.created_at ? format(new Date(lead.created_at), "yyyy-MM-dd HH:mm:ss") : ""}"`,
     ]);
 
     const csvContent =
-      "data:text/csv;charset=utf-8," +
+ "data:text/csv;charset=utf-8," +
       [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
 
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
     link.setAttribute(
-      "download",
-      `webhook_leads_export_${format(new Date(), "yyyyMMdd_HHmm")}.csv`
+ "download",
+ `webhook_leads_export_${format(new Date(), "yyyyMMdd_HHmm")}.csv`
     );
     document.body.appendChild(link);
     link.click();
@@ -312,39 +312,39 @@ export function WebhookLeadTracking({
     const s = stage?.toLowerCase() || "lead";
     if (s.includes("closed") || s.includes("won")) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 shadow-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-success-bg text-success border border-success-border shadow-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
           {stage}
         </span>
       );
     }
     if (s.includes("appointment") || s.includes("meeting") || s.includes("booked")) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 shadow-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-soft text-brand border border-brand-soft shadow-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
           {stage}
         </span>
       );
     }
     if (s.includes("qualified") || s.includes("warm") || s.includes("interested")) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60 shadow-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-warning-bg text-warning border border-warning-border shadow-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-warning" />
           {stage}
         </span>
       );
     }
     if (s.includes("lost") || s.includes("junk") || s.includes("not")) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 shadow-xs">
-          <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-destructive-bg text-destructive border border-destructive-border shadow-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
           {stage}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-        <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-muted text-foreground border border-border ">
+        <span className="h-1.5 w-1.5 rounded-full bg-text-secondary" />
         {stage || "Lead"}
       </span>
     );
@@ -374,128 +374,128 @@ export function WebhookLeadTracking({
       {/* ── Top Executive KPI Overview Bar ────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Webhook Leads */}
-        <Card className="relative overflow-hidden border border-indigo-100 dark:border-indigo-950/60 bg-gradient-to-br from-white via-indigo-50/20 to-indigo-100/30 dark:from-[#0F172A] dark:via-[#111C38] dark:to-[#172554]/30 shadow-xs hover:shadow-md transition-all rounded-2xl">
+        <Card className="relative overflow-hidden border border-brand-soft  shadow-xs hover:shadow-md transition-all rounded-2xl">
           <div className="p-5 flex items-center justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-indigo-900/70 dark:text-indigo-400">
+                <span className="text-[11px] font-bold tracking-wider uppercase text-brand ">
                   Total Webhook Leads
                 </span>
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                <Sparkles className="h-3.5 w-3.5 text-warning" />
               </div>
-              <div className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              <div className="text-2xl font-bold tracking-tight text-foreground ">
                 {stats.total_leads.toLocaleString()}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-text-secondary ">
                 Tracked across all inbound URLs
               </p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-indigo-600/10 dark:bg-indigo-500/20 border border-indigo-200/50 dark:border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-brand-soft border border-brand-soft flex items-center justify-center text-brand shrink-0">
               <Users className="h-6 w-6" />
             </div>
           </div>
-          <div className="h-1 w-full bg-gradient-to-r from-indigo-500 to-violet-500" />
+          <div className="h-1 w-full bg-brand" />
         </Card>
 
         {/* KPI 2: Ingested Today */}
-        <Card className="relative overflow-hidden border border-emerald-100 dark:border-emerald-950/60 bg-gradient-to-br from-white via-emerald-50/20 to-emerald-100/30 dark:from-[#0F172A] dark:via-[#0F291E] dark:to-[#064E3B]/20 shadow-xs hover:shadow-md transition-all rounded-2xl">
+        <Card className="relative overflow-hidden border border-success-border  shadow-xs hover:shadow-md transition-all rounded-2xl">
           <div className="p-5 flex items-center justify-between">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-900/70 dark:text-emerald-400">
+                <span className="text-[11px] font-bold tracking-wider uppercase text-success ">
                   Captured Today
                 </span>
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="h-2 w-2 rounded-full bg-success animate-ping" />
               </div>
-              <div className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              <div className="text-2xl font-bold tracking-tight text-foreground ">
                 {stats.leads_today.toLocaleString()}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-text-secondary ">
                 Real-time incoming leads
               </p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-emerald-600/10 dark:bg-emerald-500/20 border border-emerald-200/50 dark:border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-success-bg border border-success-border flex items-center justify-center text-success shrink-0">
               <Clock className="h-6 w-6" />
             </div>
           </div>
-          <div className="h-1 w-full bg-gradient-to-r from-emerald-500 to-teal-500" />
+          <div className="h-1 w-full bg-success" />
         </Card>
 
         {/* KPI 3: Pipeline Value */}
-        <Card className="relative overflow-hidden border border-blue-100 dark:border-blue-950/60 bg-gradient-to-br from-white via-blue-50/20 to-blue-100/30 dark:from-[#0F172A] dark:via-[#132240] dark:to-[#1E3A8A]/20 shadow-xs hover:shadow-md transition-all rounded-2xl">
+        <Card className="relative overflow-hidden border border-info-border  shadow-xs hover:shadow-md transition-all rounded-2xl">
           <div className="p-5 flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-blue-900/70 dark:text-blue-400">
+              <span className="text-[11px] font-bold tracking-wider uppercase text-info ">
                 Pipeline Value
               </span>
-              <div className="text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center">
+              <div className="text-2xl font-bold tracking-tight text-foreground flex items-center">
                 <span>₹</span>
                 <span>{stats.total_deal_value.toLocaleString("en-IN")}</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-text-secondary ">
                 Attributed revenue generated
               </p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-blue-600/10 dark:bg-blue-500/20 border border-blue-200/50 dark:border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-info-bg border border-info-border flex items-center justify-center text-info shrink-0">
               <IndianRupee className="h-6 w-6" />
             </div>
           </div>
-          <div className="h-1 w-full bg-gradient-to-r from-blue-500 to-cyan-500" />
+          <div className="h-1 w-full bg-info" />
         </Card>
 
         {/* KPI 4: Conversion Rate */}
-        <Card className="relative overflow-hidden border border-violet-100 dark:border-violet-950/60 bg-gradient-to-br from-white via-violet-50/20 to-violet-100/30 dark:from-[#0F172A] dark:via-[#201438] dark:to-[#4C1D95]/20 shadow-xs hover:shadow-md transition-all rounded-2xl">
+        <Card className="relative overflow-hidden border border-purple  shadow-xs hover:shadow-md transition-all rounded-2xl">
           <div className="p-5 flex items-center justify-between">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-violet-900/70 dark:text-violet-400">
+              <span className="text-[11px] font-bold tracking-wider uppercase text-purple ">
                 Conversion Rate
               </span>
-              <div className="text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
+              <div className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-1">
                 <span>{stats.conversion_rate}%</span>
-                <span className="text-xs font-normal text-slate-500 dark:text-slate-400 ml-1">
+                <span className="text-xs font-normal text-text-secondary ml-1">
                   ({stats.closed_deals} won)
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-text-secondary ">
                 {stats.active_endpoints} endpoints operational
               </p>
             </div>
-            <div className="h-12 w-12 rounded-2xl bg-violet-600/10 dark:bg-violet-500/20 border border-violet-200/50 dark:border-violet-500/30 flex items-center justify-center text-violet-600 dark:text-violet-400 shrink-0">
+            <div className="h-12 w-12 rounded-2xl bg-purple-bg border border-purple-bg flex items-center justify-center text-purple shrink-0">
               <TrendingUp className="h-6 w-6" />
             </div>
           </div>
-          <div className="h-1 w-full bg-gradient-to-r from-violet-500 to-purple-500" />
+          <div className="h-1 w-full bg-purple" />
         </Card>
       </div>
 
       {/* ── Active Webhook Banner (When a specific webhook is selected) ─────────────── */}
       {activeSelectedWebhook && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-50/90 via-blue-50/50 to-slate-50 dark:from-indigo-950/30 dark:via-blue-950/20 dark:to-slate-900/40 border border-indigo-200/80 dark:border-indigo-900/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+        <div className="p-4 rounded-2xl bg-brand-soft border border-brand-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-start gap-3.5">
-            <div className="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="h-10 w-10 rounded-xl bg-brand text-white flex items-center justify-center shrink-0 shadow-sm">
               <Webhook className="h-5 w-5" />
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-foreground ">
                   {activeSelectedWebhook.name}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-success-bg text-success border border-success-border ">
                   {activeSelectedWebhook.is_active ? "Active" : "Paused"}
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-text-secondary ">
                   • {activeSelectedWebhook.leads_count} leads attributed
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
-                <span className="text-[11px] font-semibold text-slate-400">Inbound URL:</span>
-                <span className="bg-white/80 dark:bg-slate-900/80 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-800 break-all select-all">
+              <div className="flex items-center gap-2 text-xs font-mono text-text-tertiary ">
+                <span className="text-[11px] font-semibold text-text-tertiary">Inbound URL:</span>
+                <span className="bg-card px-2.5 py-0.5 rounded-md border border-border break-all select-all">
                   {activeSelectedWebhook.inbound_url}
                 </span>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-6 w-6 text-slate-500 hover:text-indigo-600 cursor-pointer"
+                  className="h-6 w-6 text-text-secondary hover:text-brand cursor-pointer"
                   onClick={() =>
                     handleCopyUrl(
                       activeSelectedWebhook.inbound_url,
@@ -504,7 +504,7 @@ export function WebhookLeadTracking({
                   }
                 >
                   {copiedUrlMap[activeSelectedWebhook.id] ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="h-3.5 w-3.5 text-success" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -527,7 +527,7 @@ export function WebhookLeadTracking({
                 variant="default"
                 size="sm"
                 onClick={onSwitchToConfig}
-                className="text-xs h-8 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-xs cursor-pointer"
+                className="text-xs h-8 bg-brand hover:bg-brand text-white rounded-lg shadow-xs cursor-pointer"
               >
                 Configure Mapping
               </Button>
@@ -537,23 +537,23 @@ export function WebhookLeadTracking({
       )}
 
       {/* ── Filter Controls Bar ────────────────────────────────────────────────────── */}
-      <Card className="border border-[var(--crm-border)] bg-[var(--crm-surface-1)] rounded-2xl shadow-xs overflow-hidden">
+      <Card className="border border-border bg-card rounded-2xl shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 flex flex-col gap-4">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[240px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
               <Input
                 type="text"
                 placeholder="Search leads by name, email, phone, company, city..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-sm focus-visible:ring-indigo-500"
+                className="pl-10 h-10 rounded-xl bg-muted border-border text-sm "
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-tertiary hover:text-text-tertiary "
                 >
                   Clear
                 </button>
@@ -567,12 +567,12 @@ export function WebhookLeadTracking({
                 size="sm"
                 onClick={() => fetchWebhookLeads(meta.current_page, true)}
                 disabled={isLoading || isRefreshing}
-                className="h-10 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="h-10 px-3.5 rounded-xl border-border hover:bg-muted text-foreground cursor-pointer"
               >
                 <RefreshCw
                   className={cn(
-                    "h-4 w-4 mr-2",
-                    isRefreshing && "animate-spin text-indigo-600"
+ "h-4 w-4 mr-2",
+                    isRefreshing && "animate-spin text-brand"
                   )}
                 />
                 Refresh
@@ -583,9 +583,9 @@ export function WebhookLeadTracking({
                 size="sm"
                 onClick={handleExportCsv}
                 disabled={leads.length === 0}
-                className="h-10 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="h-10 px-3.5 rounded-xl border-border hover:bg-muted text-foreground cursor-pointer"
               >
-                <FileSpreadsheet className="h-4 w-4 mr-2 text-emerald-600" />
+                <FileSpreadsheet className="h-4 w-4 mr-2 text-success" />
                 Export CSV
               </Button>
 
@@ -593,7 +593,7 @@ export function WebhookLeadTracking({
                 <Button
                   size="sm"
                   onClick={onOpenCreateDialog}
-                  className="h-10 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs cursor-pointer"
+                  className="h-10 px-4 bg-brand hover:bg-brand text-white rounded-xl shadow-xs cursor-pointer"
                 >
                   <Webhook className="h-4 w-4 mr-2" />
                   New Webhook
@@ -603,18 +603,18 @@ export function WebhookLeadTracking({
           </div>
 
           {/* Filtering Dropdowns */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-border ">
             {/* Filter 1: Webhook URL selector */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                <Webhook className="h-3 w-3 text-indigo-500" />
+              <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1">
+                <Webhook className="h-3 w-3 text-brand" />
                 Webhook Source / URL
               </label>
               <Select
                 value={selectedWebhookId}
                 onValueChange={(val) => setSelectedWebhookId(val)}
               >
-                <SelectTrigger className="h-9 rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                   <SelectValue placeholder="All Webhook Endpoints" />
                 </SelectTrigger>
                 <SelectContent className="max-h-[300px]">
@@ -624,10 +624,10 @@ export function WebhookLeadTracking({
                   {webhooks.map((wh) => (
                     <SelectItem key={wh.id} value={wh.id} className="text-xs">
                       <div className="flex items-center justify-between gap-3 w-full">
-                        <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[180px]">
+                        <span className="font-semibold text-foreground truncate max-w-[180px]">
                           {wh.name}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-900/60 font-mono">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-soft text-brand border border-brand-soft font-mono">
                           {wh.leads_count} leads
                         </span>
                       </div>
@@ -639,15 +639,15 @@ export function WebhookLeadTracking({
 
             {/* Filter 2: Stage selector */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                <Layers className="h-3 w-3 text-violet-500" />
+              <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1">
+                <Layers className="h-3 w-3 text-purple" />
                 Lead Stage
               </label>
               <Select
                 value={selectedStage}
                 onValueChange={(val) => setSelectedStage(val)}
               >
-                <SelectTrigger className="h-9 rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                   <SelectValue placeholder="All Stages" />
                 </SelectTrigger>
                 <SelectContent>
@@ -665,14 +665,14 @@ export function WebhookLeadTracking({
             {/* Filter 3: Date Range */}
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                  <Calendar className="h-3 w-3 text-emerald-500" />
+                <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1">
+                  <Calendar className="h-3 w-3 text-success" />
                   Time Window
                 </label>
                 {hasActiveFilters && (
                   <button
                     onClick={resetFilters}
-                    className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    className="text-[11px] font-semibold text-brand hover:underline cursor-pointer"
                   >
                     Reset all
                   </button>
@@ -682,7 +682,7 @@ export function WebhookLeadTracking({
                 value={selectedDateRange}
                 onValueChange={(val) => setSelectedDateRange(val)}
               >
-                <SelectTrigger className="h-9 rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                   <SelectValue placeholder="All Time" />
                 </SelectTrigger>
                 <SelectContent>
@@ -700,21 +700,21 @@ export function WebhookLeadTracking({
       </Card>
 
       {/* ── Leads Tracking Table ───────────────────────────────────────────────────── */}
-      <Card className="border border-[var(--crm-border)] bg-[var(--crm-surface-1)] rounded-2xl shadow-xs overflow-hidden">
-        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-[var(--crm-border)]">
+      <Card className="border border-border bg-card rounded-2xl shadow-xs overflow-hidden">
+        <div className="p-4 sm:p-5 flex items-center justify-between border-b border-border">
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-bold text-foreground ">
               Captured Webhook Leads
             </h2>
             <Badge
               variant="secondary"
-              className="rounded-full px-2 py-0 text-xs font-mono font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50"
+              className="rounded-full px-2 py-0 text-xs font-mono font-bold bg-brand-soft text-brand border border-brand-soft"
             >
               {meta.total}
             </Badge>
           </div>
 
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+          <div className="text-xs text-text-secondary ">
             Showing {leads.length > 0 ? (meta.current_page - 1) * meta.per_page + 1 : 0} -{" "}
             {Math.min(meta.current_page * meta.per_page, meta.total)} of {meta.total} leads
           </div>
@@ -723,21 +723,21 @@ export function WebhookLeadTracking({
         {/* Table Content */}
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <RefreshCw className="h-8 w-8 animate-spin text-indigo-600" />
-            <p className="text-xs text-slate-500 font-medium">
+            <RefreshCw className="h-8 w-8 animate-spin text-brand" />
+            <p className="text-xs text-text-secondary font-medium">
               Loading webhook leads and payload attributions...
             </p>
           </div>
         ) : leads.length === 0 ? (
           <div className="py-16 px-6 text-center flex flex-col items-center justify-center max-w-md mx-auto space-y-4">
-            <div className="h-16 w-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
+            <div className="h-16 w-16 rounded-2xl bg-brand-soft border border-brand-soft flex items-center justify-center text-brand shadow-inner">
               <Webhook className="h-8 w-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-foreground ">
                 No Leads Captured Yet
               </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-text-secondary leading-relaxed">
                 {hasActiveFilters
                   ? "No leads matched your filter criteria. Try selecting 'All Webhooks' or clearing your search term."
                   : "Send your first incoming POST request to your webhook inbound URL to capture and track leads here in real-time."}
@@ -753,12 +753,12 @@ export function WebhookLeadTracking({
                 Clear Filters
               </Button>
             ) : webhooks.length > 0 ? (
-              <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-left w-full space-y-2">
-                <div className="text-[11px] font-bold uppercase text-slate-500 flex items-center justify-between">
+              <div className="p-3 bg-muted rounded-xl border border-border text-left w-full space-y-2">
+                <div className="text-[11px] font-bold uppercase text-text-secondary flex items-center justify-between">
                   <span>Quick Test Endpoint:</span>
-                  <span className="text-emerald-600 font-semibold">Active</span>
+                  <span className="text-success font-semibold">Active</span>
                 </div>
-                <code className="text-xs block bg-white dark:bg-slate-950 p-2 rounded-lg border border-slate-200 dark:border-slate-800 font-mono text-slate-700 dark:text-slate-300 break-all select-all">
+                <code className="text-xs block bg-card p-2 rounded-lg border border-border font-mono text-foreground break-all select-all">
                   {webhooks[0]?.inbound_url}
                 </code>
                 <Button
@@ -776,7 +776,7 @@ export function WebhookLeadTracking({
                 <Button
                   size="sm"
                   onClick={onOpenCreateDialog}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs"
+                  className="bg-brand hover:bg-brand text-white rounded-xl text-xs"
                 >
                   Create Webhook Endpoint
                 </Button>
@@ -786,8 +786,8 @@ export function WebhookLeadTracking({
         ) : (
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-slate-50/70 dark:bg-slate-900/50">
-                <TableRow className="border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+              <TableHeader className="bg-muted ">
+                <TableRow className="border-b border-border text-text-secondary ">
                   <TableHead className="text-xs font-bold w-[220px]">Contact Details</TableHead>
                   <TableHead className="text-xs font-bold min-w-[200px]">Webhook URL Source</TableHead>
                   <TableHead className="text-xs font-bold w-[140px]">Stage</TableHead>
@@ -796,7 +796,7 @@ export function WebhookLeadTracking({
                   <TableHead className="text-xs font-bold text-right w-[140px]">Actions</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <TableBody className="divide-y divide-border ">
                 {leads.map((lead) => {
                   const leadInitials = (lead.name || "U")
                     .split(" ")
@@ -810,23 +810,23 @@ export function WebhookLeadTracking({
                   return (
                     <TableRow
                       key={lead.id}
-                      className="hover:bg-slate-50/80 dark:hover:bg-slate-900/50 transition-colors group"
+                      className="hover:bg-muted transition-colors group"
                     >
                       {/* Contact */}
                       <TableCell className="py-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+                          <div className="h-9 w-9 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
                             {leadInitials}
                           </div>
                           <div className="flex flex-col min-w-0">
-                            <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            <span className="text-xs font-bold text-foreground truncate">
                               {lead.name}
                             </span>
-                            <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            <div className="flex items-center gap-2 text-[11px] text-text-secondary truncate">
                               {lead.phone && (
                                 <a
                                   href={`tel:${cleanPhone}`}
-                                  className="hover:text-indigo-600 flex items-center gap-0.5"
+                                  className="hover:text-brand flex items-center gap-0.5"
                                 >
                                   <Phone className="h-2.5 w-2.5" />
                                   <span>{lead.phone}</span>
@@ -835,7 +835,7 @@ export function WebhookLeadTracking({
                               {lead.email && (
                                 <a
                                   href={`mailto:${lead.email}`}
-                                  className="hover:text-indigo-600 flex items-center gap-0.5 truncate max-w-[120px]"
+                                  className="hover:text-brand flex items-center gap-0.5 truncate max-w-[120px]"
                                 >
                                   <Mail className="h-2.5 w-2.5" />
                                   <span className="truncate">{lead.email}</span>
@@ -843,7 +843,7 @@ export function WebhookLeadTracking({
                               )}
                             </div>
                             {(lead.company || lead.city) && (
-                              <span className="text-[10px] text-slate-400 dark:text-slate-500 truncate">
+                              <span className="text-[10px] text-text-tertiary truncate">
                                 {[lead.company, lead.city].filter(Boolean).join(" • ")}
                               </span>
                             )}
@@ -855,8 +855,8 @@ export function WebhookLeadTracking({
                       <TableCell className="py-3.5">
                         <div className="flex flex-col gap-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 truncate max-w-[180px]">
-                              <Webhook className="h-2.5 w-2.5 text-indigo-500" />
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-brand-soft text-brand border border-brand-soft truncate max-w-[180px]">
+                              <Webhook className="h-2.5 w-2.5 text-brand" />
                               <span className="truncate">
                                 {lead.webhook?.name || lead.source || "External Webhook"}
                               </span>
@@ -864,23 +864,23 @@ export function WebhookLeadTracking({
                           </div>
 
                           {lead.webhook?.inbound_url && (
-                            <div className="flex items-center gap-1 text-[10px] font-mono text-slate-400 dark:text-slate-500">
+                            <div className="flex items-center gap-1 text-[10px] font-mono text-text-tertiary ">
                               <span className="truncate max-w-[180px]">
                                 {lead.webhook.inbound_url.replace(/^https?:\/\/[^\/]+/, "")}
                               </span>
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-4 w-4 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-0"
+                                className="h-4 w-4 text-text-tertiary hover:text-foreground p-0"
                                 onClick={() =>
                                   handleCopyUrl(
                                     lead.webhook.inbound_url!,
-                                    `row-${lead.id}`
+ `row-${lead.id}`
                                   )
                                 }
                               >
                                 {copiedUrlMap[`row-${lead.id}`] ? (
-                                  <Check className="h-2.5 w-2.5 text-emerald-600" />
+                                  <Check className="h-2.5 w-2.5 text-success" />
                                 ) : (
                                   <Copy className="h-2.5 w-2.5" />
                                 )}
@@ -898,11 +898,11 @@ export function WebhookLeadTracking({
                       {/* Deal Value */}
                       <TableCell className="py-3.5">
                         <div className="flex flex-col">
-                          <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                          <span className="text-xs font-semibold text-foreground ">
                             {lead.deal_value ? `₹${lead.deal_value.toLocaleString("en-IN")}` : "—"}
                           </span>
                           {lead.paid_amount ? (
-                            <span className="text-[10px] text-emerald-600 font-medium">
+                            <span className="text-[10px] text-success font-medium">
                               Paid: ₹{lead.paid_amount.toLocaleString("en-IN")}
                             </span>
                           ) : null}
@@ -911,13 +911,13 @@ export function WebhookLeadTracking({
 
                       {/* Captured At */}
                       <TableCell className="py-3.5">
-                        <div className="flex flex-col text-xs text-slate-600 dark:text-slate-400">
-                          <span className="font-medium text-slate-800 dark:text-slate-200">
+                        <div className="flex flex-col text-xs text-text-secondary ">
+                          <span className="font-medium text-foreground ">
                             {lead.created_at
                               ? formatDistanceToNow(new Date(lead.created_at), { addSuffix: true })
                               : "Recently"}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] text-text-tertiary">
                             {lead.created_at
                               ? format(new Date(lead.created_at), "MMM d, yyyy h:mm a")
                               : ""}
@@ -935,7 +935,7 @@ export function WebhookLeadTracking({
                                   <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="h-8 w-8 rounded-lg text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                    className="h-8 w-8 rounded-lg text-success hover:text-success hover:bg-success-bg "
                                     onClick={() =>
                                       window.open(`https://wa.me/${cleanPhone}`, "_blank")
                                     }
@@ -954,7 +954,7 @@ export function WebhookLeadTracking({
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="h-8 px-2.5 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer shadow-2xs"
+                                  className="h-8 px-2.5 rounded-lg text-xs font-semibold text-brand border-brand-soft hover:bg-brand-soft cursor-pointer shadow-2xs"
                                   onClick={() => handleInspectPayload(lead)}
                                 >
                                   <Code2 className="h-3.5 w-3.5 mr-1" />
@@ -971,7 +971,7 @@ export function WebhookLeadTracking({
                                 <Button
                                   variant="ghost"
                                   size="icon"
-                                  className="h-8 w-8 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                                  className="h-8 w-8 rounded-lg text-text-tertiary hover:text-foreground cursor-pointer"
                                   onClick={() =>
                                     window.open(`/leads?leadId=${lead.id}`, "_blank")
                                   }
@@ -994,7 +994,7 @@ export function WebhookLeadTracking({
 
         {/* Pagination Footer */}
         {meta.last_page > 1 && (
-          <div className="p-4 border-t border-[var(--crm-border)] flex items-center justify-between text-xs text-slate-500">
+          <div className="p-4 border-t border-border flex items-center justify-between text-xs text-text-secondary">
             <div>
               Page {meta.current_page} of {meta.last_page}
             </div>
@@ -1026,18 +1026,18 @@ export function WebhookLeadTracking({
 
       {/* ── Raw Payload Snapshot Modal ────────────────────────────────────────────── */}
       <Dialog open={isPayloadModalOpen} onOpenChange={setIsPayloadModalOpen}>
-        <DialogContent className="sm:max-w-[700px] max-h-[85vh] flex flex-col p-0 overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] rounded-2xl shadow-2xl">
+        <DialogContent className="sm:max-w-[700px] max-h-[85vh] flex flex-col p-0 overflow-hidden border border-border bg-card rounded-2xl shadow-2xl">
           {/* Header */}
-          <div className="bg-slate-50/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex-none">
+          <div className="bg-muted border-b border-border px-6 py-4 flex-none">
             <DialogHeader>
               <div className="flex items-center justify-between">
-                <DialogTitle className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <DialogTitle className="text-base font-bold text-foreground flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-xl bg-brand-soft border border-brand-soft flex items-center justify-center text-brand ">
                     <Terminal className="h-4 w-4" />
                   </div>
                   <div>
                     <span>Webhook Payload Snapshot</span>
-                    <span className="text-xs font-normal text-slate-400 ml-2">
+                    <span className="text-xs font-normal text-text-tertiary ml-2">
                       (Lead: {selectedLeadForPayload?.name})
                     </span>
                   </div>
@@ -1052,7 +1052,7 @@ export function WebhookLeadTracking({
                   >
                     {copiedPayload ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <Check className="h-3.5 w-3.5 text-success" />
                         <span>Copied JSON</span>
                       </>
                     ) : (
@@ -1064,23 +1064,23 @@ export function WebhookLeadTracking({
                   </Button>
                 )}
               </div>
-              <DialogDescription className="text-xs text-slate-500 mt-1">
+              <DialogDescription className="text-xs text-text-secondary mt-1">
                 Raw JSON payload ingested from the external webhook endpoint for this lead.
               </DialogDescription>
             </DialogHeader>
 
             {/* Sub-meta strip */}
             {selectedLeadForPayload && (
-              <div className="flex flex-wrap items-center gap-3 pt-3 text-[11px] text-slate-600 dark:text-slate-400">
-                <span className="flex items-center gap-1 font-mono bg-slate-200/60 dark:bg-slate-800 px-2 py-0.5 rounded">
+              <div className="flex flex-wrap items-center gap-3 pt-3 text-[11px] text-text-secondary ">
+                <span className="flex items-center gap-1 font-mono bg-secondary px-2 py-0.5 rounded">
                   Ref: LDB-{selectedLeadForPayload.id}
                 </span>
                 {payloadDetails?.ip && (
-                  <span className="flex items-center gap-1 font-mono bg-slate-200/60 dark:bg-slate-800 px-2 py-0.5 rounded">
+                  <span className="flex items-center gap-1 font-mono bg-secondary px-2 py-0.5 rounded">
                     Client IP: {payloadDetails.ip}
                   </span>
                 )}
-                <span className="flex items-center gap-1 text-slate-500">
+                <span className="flex items-center gap-1 text-text-secondary">
                   Source: {selectedLeadForPayload.webhook?.name || selectedLeadForPayload.source}
                 </span>
               </div>
@@ -1091,21 +1091,21 @@ export function WebhookLeadTracking({
           <div className="p-6 flex-1 overflow-y-auto space-y-4">
             {isLoadingPayload ? (
               <div className="py-16 flex flex-col items-center justify-center gap-3">
-                <RefreshCw className="h-7 w-7 animate-spin text-indigo-600" />
-                <p className="text-xs text-slate-400">Fetching raw webhook payload snapshot...</p>
+                <RefreshCw className="h-7 w-7 animate-spin text-brand" />
+                <p className="text-xs text-text-tertiary">Fetching raw webhook payload snapshot...</p>
               </div>
             ) : payloadDetails?.payload ? (
               <div className="space-y-4">
                 {/* Tabs */}
-                <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                <div className="flex items-center justify-between border-b border-border pb-2">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setPayloadActiveTab("raw")}
                       className={cn(
-                        "text-xs font-semibold px-3 py-1 rounded-lg transition-colors cursor-pointer",
+ "text-xs font-semibold px-3 py-1 rounded-lg transition-colors cursor-pointer",
                         payloadActiveTab === "raw"
-                          ? "bg-indigo-600 text-white"
-                          : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          ? "bg-brand text-white"
+                          : "text-text-secondary hover:bg-muted "
                       )}
                     >
                       Raw JSON
@@ -1113,16 +1113,16 @@ export function WebhookLeadTracking({
                     <button
                       onClick={() => setPayloadActiveTab("mapped")}
                       className={cn(
-                        "text-xs font-semibold px-3 py-1 rounded-lg transition-colors cursor-pointer",
+ "text-xs font-semibold px-3 py-1 rounded-lg transition-colors cursor-pointer",
                         payloadActiveTab === "mapped"
-                          ? "bg-indigo-600 text-white"
-                          : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          ? "bg-brand text-white"
+                          : "text-text-secondary hover:bg-muted "
                       )}
                     >
                       CRM Mapped Fields
                     </button>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-text-tertiary font-mono">
                     {Array.isArray(payloadDetails.payload)
                       ? `${payloadDetails.payload.length} items`
                       : `${Object.keys(payloadDetails.payload).length} properties`}
@@ -1130,50 +1130,50 @@ export function WebhookLeadTracking({
                 </div>
 
                 {payloadActiveTab === "raw" ? (
-                  <div className="relative rounded-xl bg-slate-950 p-4 font-mono text-xs text-emerald-400 overflow-x-auto shadow-inner border border-slate-800">
+                  <div className="relative rounded-xl bg-shell-bg p-4 font-mono text-xs text-success overflow-x-auto shadow-inner border border-border">
                     <pre className="whitespace-pre leading-relaxed">
                       {JSON.stringify(payloadDetails.payload, null, 2)}
                     </pre>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
-                    <div className="grid grid-cols-2 p-2.5 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold text-slate-500 uppercase">
+                  <div className="rounded-xl border border-border divide-y divide-border overflow-hidden">
+                    <div className="grid grid-cols-2 p-2.5 bg-muted text-[11px] font-bold text-text-secondary uppercase">
                       <span>CRM Field</span>
                       <span>Extracted Webhook Value</span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">Full Name</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">Full Name</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.name || "—"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">Phone Number</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">Phone Number</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.phone || "—"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">Email Address</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">Email Address</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.email || "—"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">Company</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">Company</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.company || "—"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">City / Location</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">City / Location</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.city || "—"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 p-2.5 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-400">Notes / Details</span>
-                      <span className="font-mono text-slate-900 dark:text-white">
+                      <span className="font-semibold text-text-secondary ">Notes / Details</span>
+                      <span className="font-mono text-foreground ">
                         {selectedLeadForPayload?.notes || "—"}
                       </span>
                     </div>
@@ -1181,7 +1181,7 @@ export function WebhookLeadTracking({
                 )}
               </div>
             ) : (
-              <div className="py-12 text-center text-xs text-slate-400">
+              <div className="py-12 text-center text-xs text-text-tertiary">
                 No payload record found for this lead.
               </div>
             )}

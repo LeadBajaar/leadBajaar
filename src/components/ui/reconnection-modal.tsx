@@ -63,7 +63,7 @@ export function TokenUpdateModal({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-orange-500" />
+            <AlertTriangle className="h-5 w-5 text-warning" />
             Update WhatsApp Access Token
           </DialogTitle>
           <DialogDescription>
@@ -80,11 +80,11 @@ export function TokenUpdateModal({
           </Alert>
 
           {businessName && (
-            <div className="p-3 bg-gray-50 rounded-lg">
+            <div className="p-3 bg-muted rounded-lg">
               <p className="text-sm font-medium">Business Account</p>
-              <p className="text-sm text-gray-600">{businessName}</p>
+              <p className="text-sm text-text-secondary">{businessName}</p>
               {phoneNumber && (
-                <p className="text-sm text-gray-600">{phoneNumber}</p>
+                <p className="text-sm text-text-secondary">{phoneNumber}</p>
               )}
             </div>
           )}
@@ -115,7 +115,7 @@ export function TokenUpdateModal({
               </Button>
             </div>
             {localError && (
-              <p className="text-sm text-red-600">{localError}</p>
+              <p className="text-sm text-destructive">{localError}</p>
             )}
           </div>
 
@@ -142,7 +142,7 @@ export function TokenUpdateModal({
             </Button>
           </div>
 
-          <div className="text-xs text-gray-500 space-y-1">
+          <div className="text-xs text-text-secondary space-y-1">
             <p>• You can find your access token in your Facebook Developer Console</p>
             <p>• Make sure the token has the necessary permissions for WhatsApp Business API</p>
             <p>• The token will be securely stored and encrypted</p>

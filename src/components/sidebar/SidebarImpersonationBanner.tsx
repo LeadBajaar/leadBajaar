@@ -1,3 +1,4 @@
+import { CornerUpLeft } from 'lucide-react'
 import { setSession } from '@/lib/auth'
 
 interface SidebarImpersonationBannerProps {
@@ -18,9 +19,10 @@ export function SidebarImpersonationBanner({ isCollapsed }: SidebarImpersonation
     <div className="px-2 mb-3">
       <button
         onClick={handleReturnToAdmin}
-        className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[12.5px] font-medium text-amber-400 hover:bg-amber-500/10 transition-colors border border-amber-400/20"
+        title="Return to Admin"
+        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-[12.5px] font-medium text-warning border border-warning-border hover:bg-warning-bg transition-colors crm-focus-ring"
       >
-        <i className="ti ti-corner-up-left text-[14px]" />
+        <CornerUpLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
         {!isCollapsed && "Return to Admin"}
       </button>
     </div>

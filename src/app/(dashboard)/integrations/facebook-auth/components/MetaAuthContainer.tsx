@@ -161,8 +161,8 @@ export function MetaAuthContainer() {
 
       const popup = window.open(
         res.auth_url,
-        'facebook-oauth',
-        'width=650,height=750,scrollbars=yes,resizable=yes'
+ 'facebook-oauth',
+ 'width=650,height=750,scrollbars=yes,resizable=yes'
       );
 
       if (!popup) {
@@ -316,16 +316,16 @@ export function MetaAuthContainer() {
 
       {/* ── 2. Modular Tab Navigation ────────────────────────────────────────── */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full space-y-4">
-        <div className="border-b border-slate-200/90 dark:border-slate-800">
+        <div className="border-b border-border ">
           <TabsList className="bg-transparent h-auto p-0 gap-6 sm:gap-8">
             <TabsTrigger
               value="pages"
-              className="px-1 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white border-b-2 border-transparent rounded-none data-[state=active]:border-[#E84C3A] data-[state=active]:text-slate-900 dark:data-[state=active]:text-white data-[state=active]:bg-transparent shadow-none transition-all flex items-center gap-2 tracking-tight"
+              className="px-1 py-3 text-xs sm:text-sm font-semibold text-text-secondary hover:text-foreground border-b-2 border-transparent rounded-none data-[state=active]:border-brand data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:bg-transparent shadow-none transition-all flex items-center gap-2 tracking-tight"
             >
               <Globe className="h-4 w-4" />
               <span>Pages &amp; Lead Forms</span>
               {pages.length > 0 && (
-                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-muted text-foreground ">
                   {pages.length}
                 </span>
               )}
@@ -335,7 +335,7 @@ export function MetaAuthContainer() {
 
             <TabsTrigger
               value="compliance"
-              className="px-1 py-3 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white border-b-2 border-transparent rounded-none data-[state=active]:border-[#E84C3A] data-[state=active]:text-slate-900 dark:data-[state=active]:text-white data-[state=active]:bg-transparent shadow-none transition-all flex items-center gap-2 tracking-tight"
+              className="px-1 py-3 text-xs sm:text-sm font-semibold text-text-secondary hover:text-foreground border-b-2 border-transparent rounded-none data-[state=active]:border-brand data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:bg-transparent shadow-none transition-all flex items-center gap-2 tracking-tight"
             >
               <ShieldCheck className="h-4 w-4" />
               <span>Privacy &amp; Compliance</span>

@@ -142,21 +142,21 @@ export default function TeamManagementPage() {
     switch (role) {
       case 'Admin':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-purple-600 shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-purple shadow-xs flex w-fit items-center gap-1">
             <ShieldCheck className="h-3 w-3" />
             Admin
           </Badge>
         )
       case 'Manager':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-amber-500 shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-warning shadow-xs flex w-fit items-center gap-1">
             <Star className="h-3 w-3" />
             Manager
           </Badge>
         )
       case 'Agent':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-blue-600 shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-info shadow-xs flex w-fit items-center gap-1">
             <User className="h-3 w-3" />
             Agent
           </Badge>
@@ -172,7 +172,7 @@ export default function TeamManagementPage() {
         <PageHeader
           title="Team Management"
           description="Manage organization members, assign roles, and configure access permissions"
-          icon={<Users className="h-6 w-6 text-[var(--crm-accent)]" />}
+          icon={<Users className="h-6 w-6 text-brand" />}
           actions={
             <Dialog open={isInviteModalOpen} onOpenChange={(v) => {
               setIsInviteModalOpen(v)
@@ -180,69 +180,69 @@ export default function TeamManagementPage() {
             }}>
               <DialogTrigger asChild>
                 {/* TODO: Migrate raw button to shared <Button> component later (complex styling) */}
-                <button className="w-full sm:w-auto px-4 py-2 bg-[#E84C3A] hover:bg-[#d8402f] text-white font-semibold text-xs rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
+                <button className="w-full sm:w-auto px-4 py-2 bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
                   <UserPlus className="h-4 w-4 shrink-0" />
                   <span>Invite Member</span>
                 </button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px] rounded-2xl border-slate-200 dark:border-slate-800">
+              <DialogContent className="sm:max-w-[425px] rounded-2xl border-border ">
                 <DialogHeader>
                   <DialogTitle className="text-lg font-bold font-heading">Invite Team Member</DialogTitle>
-                  <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+                  <DialogDescription className="text-xs text-text-secondary ">
                     Send an email invitation to add a colleague to your workspace.
                   </DialogDescription>
                 </DialogHeader>
 
                 {error && (
-                  <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-850 p-3 rounded-xl flex items-center gap-2">
-                    <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
-                    <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>
+                  <div className="bg-destructive-bg border border-destructive-border p-3 rounded-xl flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
+                    <p className="text-xs font-medium text-destructive ">{error}</p>
                   </div>
                 )}
 
                 <div className="grid gap-4 py-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="email" className="text-xs font-semibold text-slate-700 dark:text-slate-300">Email Address</Label>
+                    <Label htmlFor="email" className="text-xs font-semibold text-foreground ">Email Address</Label>
                     <Input 
                       id="email" 
                       placeholder="colleague@company.com" 
                       type="email"
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
-                      className="h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-xs font-medium"
+                      className="h-10 rounded-xl bg-muted border-border text-xs font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="role" className="text-xs font-semibold text-slate-700 dark:text-slate-300">Assign Role</Label>
+                    <Label htmlFor="role" className="text-xs font-semibold text-foreground ">Assign Role</Label>
                     <Select value={inviteRole} onValueChange={(v: Role) => setInviteRole(v)}>
-                      <SelectTrigger className="h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-xs font-medium">
+                      <SelectTrigger className="h-10 rounded-xl bg-muted border-border text-xs font-medium">
                         <SelectValue placeholder="Select a role" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-xl border-slate-200 dark:border-slate-700">
+                      <SelectContent className="rounded-xl border-border ">
                         <SelectItem value="Admin" className="rounded-lg">
                           <div className="flex items-center gap-2 py-0.5">
-                            <ShieldCheck className="h-4 w-4 text-purple-600" />
+                            <ShieldCheck className="h-4 w-4 text-purple" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Admin</p>
-                              <p className="text-[10px] text-slate-400">Full workspace and billing control</p>
+                              <p className="text-[10px] text-text-tertiary">Full workspace and billing control</p>
                             </div>
                           </div>
                         </SelectItem>
                         <SelectItem value="Manager" className="rounded-lg">
                           <div className="flex items-center gap-2 py-0.5">
-                            <Star className="h-4 w-4 text-amber-500" />
+                            <Star className="h-4 w-4 text-warning" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Manager</p>
-                              <p className="text-[10px] text-slate-400">Manage leads, representatives & reports</p>
+                              <p className="text-[10px] text-text-tertiary">Manage leads, representatives & reports</p>
                             </div>
                           </div>
                         </SelectItem>
                         <SelectItem value="Agent" className="rounded-lg">
                           <div className="flex items-center gap-2 py-0.5">
-                            <User className="h-4 w-4 text-blue-600" />
+                            <User className="h-4 w-4 text-info" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Agent</p>
-                              <p className="text-[10px] text-slate-400">Access assigned leads and communications only</p>
+                              <p className="text-[10px] text-text-tertiary">Access assigned leads and communications only</p>
                             </div>
                           </div>
                         </SelectItem>
@@ -253,7 +253,7 @@ export default function TeamManagementPage() {
 
                 <DialogFooter className="mt-4 gap-2">
                   <Button variant="ghost" onClick={() => setIsInviteModalOpen(false)} className="rounded-xl h-9 text-xs font-medium" disabled={isInviting}>Cancel</Button>
-                  <Button onClick={handleInvite} className="rounded-xl h-9 text-xs font-semibold bg-[#E84C3A] hover:bg-[#d8402f] text-white px-5 shadow-xs" disabled={!inviteEmail || isInviting}>
+                  <Button onClick={handleInvite} className="rounded-xl h-9 text-xs font-semibold bg-brand hover:bg-brand-hover text-white px-5 shadow-xs" disabled={!inviteEmail || isInviting}>
                     {isInviting ? 'Sending...' : 'Send Invitation'}
                   </Button>
                 </DialogFooter>
@@ -263,56 +263,56 @@ export default function TeamManagementPage() {
         />
 
         {/* Quick KPI Strip (Unified Summary Bar) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-card rounded-2xl border border-border p-4 shadow-sm">
           <div className="flex items-center gap-3 p-2">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-blue-600 text-white shadow-xs shrink-0">
+            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-info text-white shadow-xs shrink-0">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Total Members</span>
-              <span className="text-xl font-bold font-heading text-slate-900 dark:text-white tabular-nums">{members.length}</span>
+              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Total Members</span>
+              <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.length}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-2">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-purple-600 text-white shadow-xs shrink-0">
+            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-purple text-white shadow-xs shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Admins</span>
-              <span className="text-xl font-bold font-heading text-slate-900 dark:text-white tabular-nums">{members.filter(m => m.role === 'Admin').length}</span>
+              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Admins</span>
+              <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.role === 'Admin').length}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-2">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-indigo-600 text-white shadow-xs shrink-0">
+            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-brand text-white shadow-xs shrink-0">
               <User className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Agents</span>
-              <span className="text-xl font-bold font-heading text-slate-900 dark:text-white tabular-nums">{members.filter(m => m.role === 'Agent').length}</span>
+              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Agents</span>
+              <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.role === 'Agent').length}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-2">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-amber-500 text-white shadow-xs shrink-0">
+            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-warning text-white shadow-xs shrink-0">
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Pending</span>
-              <span className="text-xl font-bold font-heading text-slate-900 dark:text-white tabular-nums">{members.filter(m => m.status === 'Invited').length}</span>
+              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Pending</span>
+              <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.status === 'Invited').length}</span>
             </div>
           </div>
         </div>
 
         {/* Tabs: Directory & Roles */}
         <Tabs defaultValue="directory" className="space-y-4 w-full">
-          <TabsList className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl h-auto flex flex-row border border-slate-200 dark:border-slate-700 w-full sm:w-fit shrink-0">
-            <TabsTrigger value="directory" className="flex-1 sm:flex-none rounded-lg px-5 py-1.5 text-xs font-semibold font-heading data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-xs transition-all">
+          <TabsList className="bg-muted p-1 rounded-xl h-auto flex flex-row border border-border w-full sm:w-fit shrink-0">
+            <TabsTrigger value="directory" className="flex-1 sm:flex-none rounded-lg px-5 py-1.5 text-xs font-semibold font-heading data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-xs transition-all">
               <Users className="h-3.5 w-3.5 mr-1.5 shrink-0" />
               <span>Directory</span>
             </TabsTrigger>
-            <TabsTrigger value="roles" className="flex-1 sm:flex-none rounded-lg px-5 py-1.5 text-xs font-semibold font-heading data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-xs transition-all">
+            <TabsTrigger value="roles" className="flex-1 sm:flex-none rounded-lg px-5 py-1.5 text-xs font-semibold font-heading data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-xs transition-all">
               <Shield className="h-3.5 w-3.5 mr-1.5 shrink-0" />
               <span>Roles & Permissions</span>
             </TabsTrigger>
@@ -320,16 +320,16 @@ export default function TeamManagementPage() {
 
           <TabsContent value="directory" className="space-y-4">
             {/* Members Directory Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-              <div className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-850/60 py-3.5 px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <h2 className="text-sm font-bold font-heading text-slate-900 dark:text-white">Active Members</h2>
+            <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+              <div className="border-b border-border bg-muted py-3.5 px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <h2 className="text-sm font-bold font-heading text-foreground ">Active Members</h2>
                 <div className="relative w-full sm:w-72">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
                   <Input 
                     placeholder="Search by name or email..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-8.5 bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium pl-8.5 shadow-xs"
+                    className="h-8.5 bg-card border-border rounded-lg text-xs font-medium pl-8.5 shadow-xs"
                   />
                 </div>
               </div>
@@ -337,21 +337,21 @@ export default function TeamManagementPage() {
               {/* Desktop Table View */}
               <div className="hidden md:block overflow-x-auto">
                 <Table className="w-full">
-                  <TableHeader className="bg-slate-50/80 dark:bg-slate-850/80 border-b border-slate-200/80 dark:border-slate-800">
+                  <TableHeader className="bg-muted border-b border-border ">
                     <TableRow>
-                      <TableHead className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] py-3.5 pl-6">Member</TableHead>
-                      <TableHead className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] py-3.5">Role</TableHead>
-                      <TableHead className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] py-3.5">Status</TableHead>
-                      <TableHead className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] py-3.5">Last Active</TableHead>
-                      <TableHead className="text-right font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] py-3.5 pr-6">Actions</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5 pl-6">Member</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Role</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Status</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Last Active</TableHead>
+                      <TableHead className="text-right font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5 pr-6">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
-                  <TableBody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <TableBody className="divide-y divide-border ">
                     {filteredMembers.length > 0 ? (
                       filteredMembers.map((member) => {
                         const colors = getAgentColor(member.id);
                         return (
-                          <TableRow key={member.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                          <TableRow key={member.id} className="hover:bg-muted transition-colors">
                             <TableCell className="py-3.5 pl-6">
                               <div className="flex items-center gap-3">
                                 <div 
@@ -361,8 +361,8 @@ export default function TeamManagementPage() {
                                   {member.name ? member.name.charAt(0).toUpperCase() : member.email.charAt(0).toUpperCase()}
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="font-semibold font-heading text-slate-900 dark:text-slate-100 text-sm truncate">{member.name || 'Invited User'}</p>
-                                  <p className="text-xs text-slate-500 dark:text-slate-400 font-normal truncate">{member.email}</p>
+                                  <p className="font-semibold font-heading text-foreground text-sm truncate">{member.name || 'Invited User'}</p>
+                                  <p className="text-xs text-text-secondary font-normal truncate">{member.email}</p>
                                 </div>
                               </div>
                             </TableCell>
@@ -372,45 +372,45 @@ export default function TeamManagementPage() {
                             <TableCell>
                               <div className="flex items-center gap-2">
                                 <div className={cn("h-2 w-2 rounded-full", 
-                                  member.status === 'Active' ? 'bg-emerald-500' : 
-                                  member.status === 'Invited' ? 'bg-amber-400' : 'bg-red-500'
+                                  member.status === 'Active' ? 'bg-success' : 
+                                  member.status === 'Invited' ? 'bg-warning-bg' : 'bg-destructive'
                                 )} />
-                                <span className="text-xs font-medium text-slate-800 dark:text-slate-200">{member.status}</span>
+                                <span className="text-xs font-medium text-foreground ">{member.status}</span>
                               </div>
                             </TableCell>
-                            <TableCell className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+                            <TableCell className="text-xs text-text-secondary font-normal">
                               {member.lastActive}
                             </TableCell>
                             <TableCell className="text-right pr-6">
                               <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                  <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+                                  <Button variant="ghost" className="h-8 w-8 p-0 hover:bg-muted rounded-lg text-text-tertiary hover:text-foreground ">
                                     <span className="sr-only">Open menu</span>
                                     <MoreVertical className="h-4 w-4" />
                                   </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end" className="w-44 rounded-xl border-slate-200 dark:border-slate-800 shadow-lg bg-white dark:bg-slate-900 p-1">
-                                  <DropdownMenuLabel className="font-semibold text-[10.5px] uppercase tracking-wider text-slate-400 px-2 py-1">Manage Member</DropdownMenuLabel>
-                                  <DropdownMenuSeparator className="bg-slate-100 dark:bg-slate-800" />
+                                <DropdownMenuContent align="end" className="w-44 rounded-xl border-border shadow-lg bg-card p-1">
+                                  <DropdownMenuLabel className="font-semibold text-[10.5px] uppercase tracking-wider text-text-tertiary px-2 py-1">Manage Member</DropdownMenuLabel>
+                                  <DropdownMenuSeparator className="bg-muted " />
                                   <DropdownMenuItem 
-                                    className="cursor-pointer text-xs font-medium py-1.5 px-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                    className="cursor-pointer text-xs font-medium py-1.5 px-2.5 rounded-lg text-foreground hover:bg-muted "
                                     onClick={() => {
                                       setEditingMember({...member})
                                       setIsEditModalOpen(true)
                                     }}
                                   >
-                                    <Edit className="mr-2 h-3.5 w-3.5 text-slate-400" /> Edit Role
+                                    <Edit className="mr-2 h-3.5 w-3.5 text-text-tertiary" /> Edit Role
                                   </DropdownMenuItem>
                                   {member.status === 'Invited' && (
                                     <DropdownMenuItem 
-                                      className="cursor-pointer text-xs font-medium py-1.5 px-2.5 rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30"
+                                      className="cursor-pointer text-xs font-medium py-1.5 px-2.5 rounded-lg text-info hover:bg-info-bg "
                                       onClick={() => handleResendInvite(member.id)}
                                     >
                                       <Mail className="mr-2 h-3.5 w-3.5" /> Resend Invite
                                     </DropdownMenuItem>
                                   )}
                                   <DropdownMenuItem 
-                                    className="cursor-pointer text-xs font-medium py-1.5 px-2.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg"
+                                    className="cursor-pointer text-xs font-medium py-1.5 px-2.5 text-destructive hover:bg-destructive-bg rounded-lg"
                                     onClick={() => handleDelete(member.id)}
                                   >
                                     <Trash2 className="mr-2 h-3.5 w-3.5" /> Remove User
@@ -426,22 +426,22 @@ export default function TeamManagementPage() {
                         <TableRow key={i}>
                           <TableCell className="py-3.5 pl-6">
                             <div className="flex items-center gap-3">
-                              <div className="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse shrink-0" />
+                              <div className="h-10 w-10 rounded-full bg-secondary animate-pulse shrink-0" />
                               <div className="space-y-1.5 flex-1">
-                                <div className="h-3.5 w-28 bg-slate-200 dark:bg-slate-800 rounded animate-pulse" />
-                                <div className="h-2.5 w-40 bg-slate-200 dark:bg-slate-800 rounded animate-pulse" />
+                                <div className="h-3.5 w-28 bg-secondary rounded animate-pulse" />
+                                <div className="h-2.5 w-40 bg-secondary rounded animate-pulse" />
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell><div className="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-full animate-pulse" /></TableCell>
-                          <TableCell><div className="h-4 w-16 bg-slate-200 dark:bg-slate-800 rounded animate-pulse" /></TableCell>
-                          <TableCell><div className="h-4 w-20 bg-slate-200 dark:bg-slate-800 rounded animate-pulse" /></TableCell>
-                          <TableCell className="text-right pr-6"><div className="h-7 w-7 bg-slate-200 dark:bg-slate-800 rounded-lg ml-auto animate-pulse" /></TableCell>
+                          <TableCell><div className="h-5 w-16 bg-secondary rounded-full animate-pulse" /></TableCell>
+                          <TableCell><div className="h-4 w-16 bg-secondary rounded animate-pulse" /></TableCell>
+                          <TableCell><div className="h-4 w-20 bg-secondary rounded animate-pulse" /></TableCell>
+                          <TableCell className="text-right pr-6"><div className="h-7 w-7 bg-secondary rounded-lg ml-auto animate-pulse" /></TableCell>
                         </TableRow>
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={5} className="h-28 text-center text-slate-500 dark:text-slate-400 text-xs font-normal">
+                        <TableCell colSpan={5} className="h-28 text-center text-text-secondary text-xs font-normal">
                           No team members found matching your search.
                         </TableCell>
                       </TableRow>
@@ -454,12 +454,12 @@ export default function TeamManagementPage() {
               <div className="md:hidden p-4 space-y-3">
                 {isLoading ? (
                   Array.from({ length: 3 }).map((_, i) => (
-                    <div key={i} className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                    <div key={i} className="bg-muted border border-border rounded-xl p-4 space-y-3">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 animate-pulse shrink-0" />
+                        <div className="h-10 w-10 rounded-full bg-secondary animate-pulse shrink-0" />
                         <div className="space-y-1.5 flex-1">
-                          <div className="h-3.5 w-28 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
-                          <div className="h-2.5 w-36 bg-slate-200 dark:bg-slate-700 rounded animate-pulse" />
+                          <div className="h-3.5 w-28 bg-secondary rounded animate-pulse" />
+                          <div className="h-2.5 w-36 bg-secondary rounded animate-pulse" />
                         </div>
                       </div>
                     </div>
@@ -468,7 +468,7 @@ export default function TeamManagementPage() {
                   filteredMembers.map((member) => {
                     const colors = getAgentColor(member.id);
                     return (
-                      <div key={member.id} className="bg-white dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 space-y-3 shadow-xs">
+                      <div key={member.id} className="bg-card border border-border rounded-xl p-4 space-y-3 shadow-xs">
                         <div className="flex justify-between items-start gap-3">
                           <div className="flex items-center gap-3">
                             <div 
@@ -478,28 +478,28 @@ export default function TeamManagementPage() {
                               {member.name ? member.name.charAt(0).toUpperCase() : member.email.charAt(0).toUpperCase()}
                             </div>
                             <div>
-                              <p className="font-semibold font-heading text-sm text-slate-900 dark:text-white leading-tight">{member.name || 'Invited User'}</p>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[160px]">{member.email}</p>
+                              <p className="font-semibold font-heading text-sm text-foreground leading-tight">{member.name || 'Invited User'}</p>
+                              <p className="text-xs text-text-secondary mt-0.5 truncate max-w-[160px]">{member.email}</p>
                             </div>
                           </div>
                           {getRoleBadge(member.role)}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+                        <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-border text-xs">
                           <div>
-                            <span className="text-[10px] text-slate-400 uppercase font-semibold block mb-0.5">Status</span>
+                            <span className="text-[10px] text-text-tertiary uppercase font-semibold block mb-0.5">Status</span>
                             <div className="flex items-center gap-1.5">
-                              <div className={cn("h-2 w-2 rounded-full", member.status === 'Active' ? 'bg-emerald-500' : member.status === 'Invited' ? 'bg-amber-400' : 'bg-red-500')} />
-                              <span className="font-medium text-slate-800 dark:text-slate-200">{member.status}</span>
+                              <div className={cn("h-2 w-2 rounded-full", member.status === 'Active' ? 'bg-success' : member.status === 'Invited' ? 'bg-warning-bg' : 'bg-destructive')} />
+                              <span className="font-medium text-foreground ">{member.status}</span>
                             </div>
                           </div>
                           <div>
-                            <span className="text-[10px] text-slate-400 uppercase font-semibold block mb-0.5">Last Active</span>
-                            <span className="font-normal text-slate-600 dark:text-slate-400">{member.lastActive}</span>
+                            <span className="text-[10px] text-text-tertiary uppercase font-semibold block mb-0.5">Last Active</span>
+                            <span className="font-normal text-text-secondary ">{member.lastActive}</span>
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800 gap-2">
+                        <div className="flex items-center justify-end pt-2 border-t border-border gap-2">
                           <Button 
                             onClick={() => {
                               setEditingMember({...member})
@@ -516,7 +516,7 @@ export default function TeamManagementPage() {
                               onClick={() => handleResendInvite(member.id)}
                               variant="outline" 
                               size="sm" 
-                              className="h-7 text-xs font-semibold text-blue-600 rounded-lg"
+                              className="h-7 text-xs font-semibold text-info rounded-lg"
                             >
                               <Mail className="h-3 w-3 mr-1" /> Resend
                             </Button>
@@ -525,7 +525,7 @@ export default function TeamManagementPage() {
                             onClick={() => handleDelete(member.id)}
                             variant="ghost" 
                             size="sm" 
-                            className="h-7 w-7 p-0 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg"
+                            className="h-7 w-7 p-0 text-destructive hover:bg-destructive-bg rounded-lg"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
@@ -534,7 +534,7 @@ export default function TeamManagementPage() {
                     )
                   })
                 ) : (
-                  <div className="flex flex-col items-center justify-center space-y-2 py-8 text-slate-400">
+                  <div className="flex flex-col items-center justify-center space-y-2 py-8 text-text-tertiary">
                     <Users className="h-8 w-8 opacity-40" />
                     <p className="text-xs font-medium">No team members found</p>
                   </div>
@@ -545,46 +545,46 @@ export default function TeamManagementPage() {
 
           <TabsContent value="roles" className="space-y-6">
             {/* Permissions Matrix */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-              <div className="border-b border-slate-200/80 dark:border-slate-800 py-3.5 px-6 bg-slate-50/60 dark:bg-slate-850/60">
-                <h2 className="text-sm font-bold font-heading text-slate-900 dark:text-white">Permissions Matrix</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">Granular access breakdown for each user tier.</p>
+            <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+              <div className="border-b border-border py-3.5 px-6 bg-muted ">
+                <h2 className="text-sm font-bold font-heading text-foreground ">Permissions Matrix</h2>
+                <p className="text-xs text-text-secondary font-normal">Granular access breakdown for each user tier.</p>
               </div>
 
               <div className="overflow-x-auto">
                 <Table className="w-full">
-                  <TableHeader className="bg-slate-50/80 dark:bg-slate-850/80 border-b border-slate-200/80 dark:border-slate-800">
+                  <TableHeader className="bg-muted border-b border-border ">
                     <TableRow>
-                      <TableHead className="font-semibold text-slate-600 dark:text-slate-300 py-3.5 pl-6 text-xs uppercase tracking-wider">Feature / Module</TableHead>
-                      <TableHead className="text-center font-bold font-heading text-purple-600 text-xs py-3.5">Admin</TableHead>
-                      <TableHead className="text-center font-bold font-heading text-amber-500 text-xs py-3.5">Manager</TableHead>
-                      <TableHead className="text-center font-bold font-heading text-blue-600 text-xs py-3.5">Agent</TableHead>
+                      <TableHead className="font-semibold text-text-tertiary py-3.5 pl-6 text-xs uppercase tracking-wider">Feature / Module</TableHead>
+                      <TableHead className="text-center font-bold font-heading text-purple text-xs py-3.5">Admin</TableHead>
+                      <TableHead className="text-center font-bold font-heading text-warning text-xs py-3.5">Manager</TableHead>
+                      <TableHead className="text-center font-bold font-heading text-info text-xs py-3.5">Agent</TableHead>
                     </TableRow>
                   </TableHeader>
-                  <TableBody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <TableBody className="divide-y divide-border ">
                     {permissions.map((perm, idx) => (
-                      <TableRow key={idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                      <TableRow key={idx} className="hover:bg-muted transition-colors">
                         <TableCell className="py-3.5 pl-6">
-                          <p className="font-semibold font-heading text-xs text-slate-900 dark:text-slate-100">{perm.name}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 font-normal leading-tight mt-0.5">{perm.description}</p>
+                          <p className="font-semibold font-heading text-xs text-foreground ">{perm.name}</p>
+                          <p className="text-xs text-text-secondary font-normal leading-tight mt-0.5">{perm.description}</p>
                         </TableCell>
                         <TableCell className="text-center">
-                          {perm.admin ? <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" /> : <XCircle className="h-4 w-4 text-slate-300 dark:text-slate-600 mx-auto" />}
+                          {perm.admin ? <CheckCircle2 className="h-4 w-4 text-text-tertiary mx-auto" /> : <XCircle className="h-4 w-4 text-text-tertiary mx-auto" />}
                         </TableCell>
                         <TableCell className="text-center">
-                          {perm.manager ? <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" /> : <XCircle className="h-4 w-4 text-slate-300 dark:text-slate-600 mx-auto" />}
+                          {perm.manager ? <CheckCircle2 className="h-4 w-4 text-text-tertiary mx-auto" /> : <XCircle className="h-4 w-4 text-text-tertiary mx-auto" />}
                         </TableCell>
                         <TableCell className="text-center">
-                          {perm.agent ? <CheckCircle2 className="h-4 w-4 text-emerald-600 mx-auto" /> : <XCircle className="h-4 w-4 text-slate-300 dark:text-slate-600 mx-auto" />}
+                          {perm.agent ? <CheckCircle2 className="h-4 w-4 text-text-tertiary mx-auto" /> : <XCircle className="h-4 w-4 text-text-tertiary mx-auto" />}
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
               </div>
-              <div className="bg-slate-50/60 dark:bg-slate-850/60 border-t border-slate-200/80 dark:border-slate-800 p-4 px-6 flex items-start gap-3">
-                <Info className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+              <div className="bg-muted border-t border-border p-4 px-6 flex items-start gap-3">
+                <Info className="h-4 w-4 text-info shrink-0 mt-0.5" />
+                <p className="text-xs text-text-secondary leading-relaxed font-normal">
                   Role permissions are workspace-wide. Custom roles with bespoke ACL rules are available on Enterprise plans.
                 </p>
               </div>
@@ -593,16 +593,16 @@ export default function TeamManagementPage() {
             {/* Role Overview Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { role: 'Admin', color: 'bg-purple-600', desc: 'Full workspace authority, billing, team invitations, and integration settings.', icon: ShieldCheck },
-                { role: 'Manager', color: 'bg-amber-500', desc: 'Manage lead workflows, oversee representative performance, and generate reports.', icon: Star },
-                { role: 'Agent', color: 'bg-blue-600', desc: 'Dedicated to processing assigned leads, appointments, and live chat conversations.', icon: User }
+                { role: 'Admin', color: 'bg-purple', desc: 'Full workspace authority, billing, team invitations, and integration settings.', icon: ShieldCheck },
+                { role: 'Manager', color: 'bg-warning', desc: 'Manage lead workflows, oversee representative performance, and generate reports.', icon: Star },
+                { role: 'Agent', color: 'bg-info', desc: 'Dedicated to processing assigned leads, appointments, and live chat conversations.', icon: User }
               ].map((role) => (
-                <div key={role.role} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col items-center text-center shadow-sm">
+                <div key={role.role} className="bg-card rounded-2xl border border-border p-5 flex flex-col items-center text-center shadow-sm">
                   <div className={cn("h-10 w-10 rounded-full flex items-center justify-center mb-3 text-white shadow-xs", role.color)}>
                     <role.icon className="h-5 w-5" />
                   </div>
-                  <h4 className="font-bold font-heading text-slate-900 dark:text-white mb-1 text-sm">{role.role}</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-normal mb-3 flex-1">{role.desc}</p>
+                  <h4 className="font-bold font-heading text-foreground mb-1 text-sm">{role.role}</h4>
+                  <p className="text-xs text-text-secondary font-normal mb-3 flex-1">{role.desc}</p>
                 </div>
               ))}
             </div>
@@ -614,56 +614,56 @@ export default function TeamManagementPage() {
           setIsEditModalOpen(v)
           if (!v) setError(null)
         }}>
-          <DialogContent className="sm:max-w-[425px] rounded-2xl border-slate-200 dark:border-slate-800">
+          <DialogContent className="sm:max-w-[425px] rounded-2xl border-border ">
             <DialogHeader>
               <DialogTitle className="text-lg font-bold font-heading tracking-tight">Edit Member Role</DialogTitle>
-              <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+              <DialogDescription className="text-xs text-text-secondary ">
                 Change the workspace role and permissions for {editingMember?.name || 'this member'}.
               </DialogDescription>
             </DialogHeader>
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-850 p-3 rounded-xl flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
-                <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>
+              <div className="bg-destructive-bg border border-destructive-border p-3 rounded-xl flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
+                <p className="text-xs font-medium text-destructive ">{error}</p>
               </div>
             )}
 
             <div className="grid gap-4 py-2">
               <div className="space-y-1.5">
-                <Label htmlFor="edit-role" className="text-xs font-semibold text-slate-700 dark:text-slate-300">Select Role</Label>
+                <Label htmlFor="edit-role" className="text-xs font-semibold text-foreground ">Select Role</Label>
                 <Select 
                   value={editingMember?.role} 
                   onValueChange={(v: Role) => setEditingMember(prev => prev ? {...prev, role: v} : null)}
                 >
-                  <SelectTrigger className="h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-xs font-medium">
+                  <SelectTrigger className="h-10 rounded-xl bg-muted border-border text-xs font-medium">
                     <SelectValue placeholder="Select a role" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-xl border-slate-200 dark:border-slate-700">
+                  <SelectContent className="rounded-xl border-border ">
                     <SelectItem value="Admin" className="rounded-lg">
                       <div className="flex items-center gap-2 py-0.5">
-                        <ShieldCheck className="h-4 w-4 text-purple-600" />
+                        <ShieldCheck className="h-4 w-4 text-purple" />
                         <div>
                           <p className="font-semibold text-xs">Admin</p>
-                          <p className="text-[10px] text-slate-400">Full workspace access and billing</p>
+                          <p className="text-[10px] text-text-tertiary">Full workspace access and billing</p>
                         </div>
                       </div>
                     </SelectItem>
                     <SelectItem value="Manager" className="rounded-lg">
                       <div className="flex items-center gap-2 py-0.5">
-                        <Star className="h-4 w-4 text-amber-500" />
+                        <Star className="h-4 w-4 text-warning" />
                         <div>
                           <p className="font-semibold text-xs">Manager</p>
-                          <p className="text-[10px] text-slate-400">Manage leads, representatives, and reports</p>
+                          <p className="text-[10px] text-text-tertiary">Manage leads, representatives, and reports</p>
                         </div>
                       </div>
                     </SelectItem>
                     <SelectItem value="Agent" className="rounded-lg">
                       <div className="flex items-center gap-2 py-0.5">
-                        <User className="h-4 w-4 text-blue-600" />
+                        <User className="h-4 w-4 text-info" />
                         <div>
                           <p className="font-semibold text-xs">Agent</p>
-                          <p className="text-[10px] text-slate-400">Process assigned leads and conversations</p>
+                          <p className="text-[10px] text-text-tertiary">Process assigned leads and conversations</p>
                         </div>
                       </div>
                     </SelectItem>
@@ -673,7 +673,7 @@ export default function TeamManagementPage() {
             </div>
             <DialogFooter className="mt-4 gap-2">
               <Button variant="ghost" onClick={() => setIsEditModalOpen(false)} className="rounded-xl h-9 text-xs font-medium" disabled={isUpdating}>Cancel</Button>
-              <Button onClick={handleUpdateRole} className="rounded-xl h-9 text-xs font-semibold bg-[#E84C3A] hover:bg-[#d8402f] text-white px-5 shadow-xs" disabled={isUpdating}>
+              <Button onClick={handleUpdateRole} className="rounded-xl h-9 text-xs font-semibold bg-brand hover:bg-brand-hover text-white px-5 shadow-xs" disabled={isUpdating}>
                 {isUpdating ? 'Saving...' : 'Save Changes'}
               </Button>
             </DialogFooter>

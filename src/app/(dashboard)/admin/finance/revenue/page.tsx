@@ -148,7 +148,7 @@ export default function RevenuePage() {
         icon={<TrendingUp className="h-6 w-6 text-primary" />}
         actions={
           <div className="flex items-center gap-2">
-            <Button onClick={() => setShowAdj(true)} className="h-9 gap-1.5 bg-primary hover:bg-primary/90 text-white">
+            <Button onClick={() => setShowAdj(true)} className="h-9 gap-1.5 bg-primary hover:bg-brand-hover text-white">
               <Plus className="h-4 w-4" /> Add Adjustment
             </Button>
             <Button onClick={fetchData} variant="outline" size="sm" className="h-9 gap-1">
@@ -160,20 +160,20 @@ export default function RevenuePage() {
 
       {/* MRR Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-gradient-to-br from-emerald-50/50 to-background dark:from-emerald-950/20">
+        <Card className="bg-success-bg ">
           <CardContent className="pt-5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Net MRR</span>
-              <div className="h-7 w-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
-                <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="text-xs text-text-secondary uppercase tracking-wider font-medium">Net MRR</span>
+              <div className="h-7 w-7 rounded-lg bg-success-bg flex items-center justify-center">
+                <TrendingUp className="h-3.5 w-3.5 text-success" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-emerald-600">{fmt(mrrData?.total_mrr)}</p>
+            <p className="text-2xl font-bold text-success">{fmt(mrrData?.total_mrr)}</p>
             <div className="flex items-center gap-1 mt-1 text-[10px]">
-              <span className={mrrData?.mrr_growth >= 0 ? 'text-emerald-600' : 'text-red-500'}>
+              <span className={mrrData?.mrr_growth >= 0 ? 'text-success' : 'text-destructive'}>
                 {mrrData?.mrr_growth >= 0 ? '+' : ''}{mrrData?.mrr_growth}%
               </span>
-              <span className="text-muted-foreground text-xs font-mono ml-2">from {fmt(mrrData?.prev_mrr)}</span>
+              <span className="text-text-secondary text-xs font-mono ml-2">from {fmt(mrrData?.prev_mrr)}</span>
             </div>
           </CardContent>
         </Card>
@@ -181,39 +181,39 @@ export default function RevenuePage() {
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Annual (ARR)</span>
-              <div className="h-7 w-7 rounded-lg bg-primary/20 dark:bg-indigo-900/30 flex items-center justify-center">
+              <span className="text-xs text-text-secondary uppercase tracking-wider font-medium">Annual (ARR)</span>
+              <div className="h-7 w-7 rounded-lg bg-brand-soft flex items-center justify-center">
                 <DollarSign className="h-3.5 w-3.5 text-primary" />
               </div>
             </div>
             <p className="text-2xl font-bold">{fmt(mrrData?.arr)}</p>
-            <p className="text-xs text-muted-foreground mt-1">Projected yearly revenue</p>
+            <p className="text-xs text-text-secondary mt-1">Projected yearly revenue</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Active Subs</span>
-              <div className="h-7 w-7 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+              <span className="text-xs text-text-secondary uppercase tracking-wider font-medium">Active Subs</span>
+              <div className="h-7 w-7 rounded-lg bg-info-bg flex items-center justify-center">
                 <Building2 className="h-3.5 w-3.5 text-primary" />
               </div>
             </div>
             <p className="text-2xl font-bold">{mrrData?.active_count}</p>
-            <p className="text-xs text-muted-foreground mt-1">Paid workspaces</p>
+            <p className="text-xs text-text-secondary mt-1">Paid workspaces</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Adjustments</span>
-              <div className="h-7 w-7 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
-                <Plus className="h-3.5 w-3.5 text-amber-600" />
+              <span className="text-xs text-text-secondary uppercase tracking-wider font-medium">Adjustments</span>
+              <div className="h-7 w-7 rounded-lg bg-warning-bg flex items-center justify-center">
+                <Plus className="h-3.5 w-3.5 text-warning" />
               </div>
             </div>
-            <p className="text-2xl font-bold text-amber-600">{fmt(mrrData?.adjustments)}</p>
-            <p className="text-xs text-muted-foreground mt-1">One-time fees & credits</p>
+            <p className="text-2xl font-bold text-warning">{fmt(mrrData?.adjustments)}</p>
+            <p className="text-xs text-text-secondary mt-1">One-time fees & credits</p>
           </CardContent>
         </Card>
       </div>
@@ -245,19 +245,19 @@ export default function RevenuePage() {
           <CardContent>
             <div className="space-y-4">
               {mrrData?.plan_breakdown?.map((p: any) => (
-                <div key={p.plan} className="p-3 rounded-xl border bg-muted/20">
+                <div key={p.plan} className="p-3 rounded-xl border bg-muted">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-[10px] font-bold uppercase text-muted-foreground">{p.plan}</span>
+                    <span className="text-[10px] font-bold uppercase text-text-secondary">{p.plan}</span>
                     <Badge variant="outline" className="text-[10px] px-1 py-0">{p.count} users</Badge>
                   </div>
                   <div className="flex items-baseline gap-2">
                     <p className="text-lg font-bold">{fmt(p.mrr)}</p>
-                    <p className="text-[10px] text-muted-foreground italic">at {fmt(p.price)}/mo</p>
+                    <p className="text-[10px] text-text-secondary ">at {fmt(p.price)}/mo</p>
                   </div>
                 </div>
               ))}
               {(!mrrData?.plan_breakdown || mrrData.plan_breakdown.length === 0) && (
-                <div className="py-10 text-center text-xs text-muted-foreground">No active subscriptions</div>
+                <div className="py-10 text-center text-xs text-text-secondary">No active subscriptions</div>
               )}
             </div>
           </CardContent>
@@ -276,7 +276,7 @@ export default function RevenuePage() {
             <h3 className="text-lg font-bold">Active Subscriptions</h3>
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-secondary" />
                 <Input placeholder="Search workspace..." className="pl-8 h-8 text-xs w-48" value={search} onChange={e => setSearch(e.target.value)} />
               </div>
               <Select value={filterPlan} onValueChange={setFilterPlan}>
@@ -296,31 +296,31 @@ export default function RevenuePage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b bg-muted/30">
-                      <th className="text-left p-3 font-medium text-muted-foreground">Workspace</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Plan</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Expiry</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Value</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Status</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Actions</th>
+                    <tr className="border-b bg-muted">
+                      <th className="text-left p-3 font-medium text-text-secondary">Workspace</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Plan</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Expiry</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Value</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Status</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {subs.map((sub: any) => (
-                      <tr key={sub.id} className="border-b hover:bg-muted/20">
+                      <tr key={sub.id} className="border-b hover:bg-muted">
                         <td className="p-3">
                           <p className="font-medium">{sub.name}</p>
-                          <p className="text-[10px] text-muted-foreground truncate max-w-40">{sub.owner?.email}</p>
+                          <p className="text-[10px] text-text-secondary truncate max-w-40">{sub.owner?.email}</p>
                         </td>
                         <td className="p-3 capitalize text-xs font-medium">{sub.plan}</td>
                         <td className="p-3">
                           <div className="flex flex-col">
                             <span className="text-xs">{sub.expires_at?.split('T')[0]}</span>
                             <span className={`text-[10px] font-medium ${
-                              sub.expiry_status === 'critical' ? 'text-red-500' :
-                              sub.expiry_status === 'warning' ? 'text-amber-500' :
-                              sub.expiry_status === 'expired' ? 'text-red-600 font-bold' :
-                              'text-emerald-600'
+                              sub.expiry_status === 'critical' ? 'text-destructive' :
+                              sub.expiry_status === 'warning' ? 'text-warning' :
+                              sub.expiry_status === 'expired' ? 'text-destructive font-bold' :
+ 'text-success'
                             }`}>
                               {sub.days_remaining < 0 ? 'Expired' : `${sub.days_remaining} days left`}
                             </span>
@@ -329,7 +329,7 @@ export default function RevenuePage() {
                         <td className="p-3 text-right font-medium">{fmt(sub.plan_price)}</td>
                         <td className="p-3">
                           <Badge variant="outline" className={`text-[10px] ${
-                            sub.is_expired ? 'text-red-500 border-red-300 bg-red-50' : 'text-emerald-600 border-emerald-300 bg-emerald-50'
+                            sub.is_expired ? 'text-destructive border-destructive-border bg-destructive-bg' : 'text-success border-success-border bg-success-bg'
                           }`}>
                             {sub.is_expired ? 'Expired' : 'Active'}
                           </Badge>
@@ -344,7 +344,7 @@ export default function RevenuePage() {
                       </tr>
                     ))}
                     {subs.length === 0 && (
-                      <tr><td colSpan={6} className="p-10 text-center text-muted-foreground">No subscriptions found matching filters</td></tr>
+                      <tr><td colSpan={6} className="p-10 text-center text-text-secondary">No subscriptions found matching filters</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -364,18 +364,18 @@ export default function RevenuePage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b bg-muted/30">
-                      <th className="text-left p-3 font-medium text-muted-foreground">Date</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Company</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Type</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Description</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Amount</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Recorded By</th>
+                    <tr className="border-b bg-muted">
+                      <th className="text-left p-3 font-medium text-text-secondary">Date</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Company</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Type</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Description</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Amount</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Recorded By</th>
                     </tr>
                   </thead>
                   <tbody>
                     {adjustments.map((adj: any) => (
-                      <tr key={adj.id} className="border-b hover:bg-muted/20">
+                      <tr key={adj.id} className="border-b hover:bg-muted">
                         <td className="p-3 text-xs">{adj.effective_date}</td>
                         <td className="p-3 font-medium">{adj.company?.name}</td>
                         <td className="p-3 capitalize">
@@ -383,15 +383,15 @@ export default function RevenuePage() {
                             {adj.type.replace('_',' ')}
                           </Badge>
                         </td>
-                        <td className="p-3 text-xs text-muted-foreground max-w-xs truncate">{adj.description || '—'}</td>
-                        <td className={`p-3 text-right font-bold ${adj.amount < 0 ? 'text-red-500' : 'text-emerald-600'}`}>
+                        <td className="p-3 text-xs text-text-secondary max-w-xs truncate">{adj.description || '—'}</td>
+                        <td className={`p-3 text-right font-bold ${adj.amount < 0 ? 'text-destructive' : 'text-success'}`}>
                           {fmt(adj.amount)}
                         </td>
-                        <td className="p-3 text-xs text-muted-foreground">{adj.recorded_by?.name}</td>
+                        <td className="p-3 text-xs text-text-secondary">{adj.recorded_by?.name}</td>
                       </tr>
                     ))}
                     {adjustments.length === 0 && (
-                      <tr><td colSpan={6} className="p-10 text-center text-muted-foreground">No adjustments recorded yet</td></tr>
+                      <tr><td colSpan={6} className="p-10 text-center text-text-secondary">No adjustments recorded yet</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -415,7 +415,7 @@ export default function RevenuePage() {
             <div className="space-y-1.5">
               <Label className="text-xs">Renewal Amount (₹)</Label>
               <Input type="number" value={renewForm.amount} onChange={e => setRenewForm(f => ({ ...f, amount: e.target.value }))} />
-              <p className="text-[10px] text-muted-foreground italic">Enter 0 if this is a free/promotional extension</p>
+              <p className="text-[10px] text-text-secondary ">Enter 0 if this is a free/promotional extension</p>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Notes</Label>
@@ -424,7 +424,7 @@ export default function RevenuePage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" size="sm" onClick={() => setShowRenew(false)}>Cancel</Button>
-            <Button size="sm" onClick={handleRenew} className="bg-primary hover:bg-primary/90 text-white">
+            <Button size="sm" onClick={handleRenew} className="bg-primary hover:bg-brand-hover text-white">
               Process Renewal
             </Button>
           </DialogFooter>
@@ -467,7 +467,7 @@ export default function RevenuePage() {
             <div className="space-y-1.5">
               <Label className="text-xs">Effective Date *</Label>
               <Input type="date" value={adjForm.effective_date} onChange={e => setAdjForm(f => ({ ...f, effective_date: e.target.value }))} />
-              <p className="text-[10px] text-muted-foreground italic">Revenue will be attributed to this date's month</p>
+              <p className="text-[10px] text-text-secondary ">Revenue will be attributed to this date's month</p>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Description</Label>
@@ -480,7 +480,7 @@ export default function RevenuePage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" size="sm" onClick={() => setShowAdj(false)}>Cancel</Button>
-            <Button size="sm" onClick={handleAddAdjustment} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2">
+            <Button size="sm" onClick={handleAddAdjustment} className="bg-success hover:bg-success text-white gap-2">
               <CheckCircle className="h-4 w-4" /> Save Adjustment
             </Button>
           </DialogFooter>

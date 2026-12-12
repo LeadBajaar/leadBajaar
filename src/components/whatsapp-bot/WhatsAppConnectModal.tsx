@@ -104,10 +104,10 @@ export function WhatsAppConnectModal() {
 
   return (
     <Dialog open={isConnectModalOpen} onOpenChange={setIsConnectModalOpen}>
-      <DialogContent className="sm:max-w-[425px] bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl">
+      <DialogContent className="sm:max-w-[425px] bg-card border-border rounded-2xl shadow-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-black text-slate-900 dark:text-white">Connect WhatsApp</DialogTitle>
-          <DialogDescription className="text-slate-500 dark:text-slate-400 font-medium">
+          <DialogTitle className="text-2xl font-bold text-foreground ">Connect WhatsApp</DialogTitle>
+          <DialogDescription className="text-text-secondary font-medium">
             Enter a unique identifier for this account and scan the QR code.
           </DialogDescription>
         </DialogHeader>
@@ -115,16 +115,16 @@ export function WhatsAppConnectModal() {
         <div className="grid gap-6 py-4 text-center">
           {connectionStatus === 'idle' && (
             <div className="grid gap-3 text-left">
-              <Label htmlFor="newId" className="text-xs font-bold uppercase tracking-widest text-slate-500">Account Identifier</Label>
+              <Label htmlFor="newId" className="text-xs font-bold uppercase tracking-widest text-text-secondary">Account Identifier</Label>
               <div className="flex flex-col gap-3">
                 <input
                   id="newId"
                   value={newUserId}
                   onChange={(e) => setNewUserId(e.target.value)}
-                  className="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+                  className="flex-1 bg-muted border border-border rounded-xl px-4 py-3 text-sm font-bold text-foreground   outline-none transition-all"
                   placeholder="e.g. support_desk or phone"
                 />
-                <Button onClick={handleConnectRequest} disabled={isConnecting} className="h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-black shadow-lg shadow-primary/20 transition-all">
+                <Button onClick={handleConnectRequest} disabled={isConnecting} className="h-12 rounded-xl bg-primary hover:bg-brand-hover text-white font-bold shadow-lg shadow-primary/20 transition-all">
                   {isConnecting ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Starting Engine...</>
                   ) : 'Initialize Session'}
@@ -134,15 +134,15 @@ export function WhatsAppConnectModal() {
           )}
 
           {connectionStatus === 'qr' && (
-            <div className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-900 rounded-2xl mx-auto min-h-[280px] min-w-[280px] border border-slate-100 dark:border-slate-800 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="flex flex-col items-center justify-center p-8 bg-muted rounded-2xl mx-auto min-h-[280px] min-w-[280px] border border-border relative overflow-hidden group">
+              <div className="absolute inset-0 bg-brand opacity-0 group-hover:opacity-100 transition-opacity" />
               {qrCode ? (
                 <div className="flex flex-col items-center">
-                  <div className="p-4 bg-white rounded-xl shadow-xl ring-1 ring-slate-200">
+                  <div className="p-4 bg-card rounded-xl shadow-xl ring-1 ">
                     <img src={qrCode} alt="WhatsApp QR Code" className="w-full h-full" />
                   </div>
-                  <div className="mt-4 bg-primary/10 dark:bg-indigo-900/30 px-4 py-1.5 rounded-full border border-indigo-100 dark:border-indigo-800/50 shadow-sm">
-                    <span className="text-[10px] font-black text-primary dark:text-indigo-400 uppercase tracking-widest flex items-center gap-2">
+                  <div className="mt-4 bg-brand-soft px-4 py-1.5 rounded-full border border-brand-soft shadow-sm">
+                    <span className="text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-2">
                       <Bot className="h-3 w-3" /> ID: {newUserId}
                     </span>
                   </div>
@@ -151,12 +151,12 @@ export function WhatsAppConnectModal() {
                 <div className="flex flex-col items-center">
                   <div className="relative">
                     <Loader2 className="h-12 w-12 text-primary animate-spin mb-6" />
-                    <Bot className="h-5 w-5 text-indigo-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                    <Bot className="h-5 w-5 text-brand absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                   </div>
-                  <p className="text-slate-900 dark:text-white text-xs font-black uppercase tracking-widest animate-pulse">Generating Secure QR...</p>
+                  <p className="text-foreground text-xs font-bold uppercase tracking-widest animate-pulse">Generating Secure QR...</p>
                 </div>
               )}
-              <div className="mt-6 flex items-center text-slate-400 text-[10px] font-bold uppercase tracking-wider">
+              <div className="mt-6 flex items-center text-text-tertiary text-[10px] font-bold uppercase tracking-wider">
                 <RefreshCw className="h-3 w-3 mr-2 animate-spin" />
                 Auto-refreshing every 5s
               </div>
@@ -164,12 +164,12 @@ export function WhatsAppConnectModal() {
           )}
 
           {connectionStatus === 'success' && (
-            <div className="flex flex-col items-center justify-center p-8 text-emerald-500">
-              <div className="h-20 w-20 bg-emerald-50 dark:bg-emerald-500/10 rounded-full flex items-center justify-center mb-6 border border-emerald-100 dark:border-emerald-500/20 shadow-inner">
+            <div className="flex flex-col items-center justify-center p-8 text-success">
+              <div className="h-20 w-20 bg-success-bg rounded-full flex items-center justify-center mb-6 border border-success-border shadow-inner">
                 <Activity className="h-10 w-10 animate-pulse" />
               </div>
-              <h3 className="text-2xl font-black">Authenticated!</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2">Redirecting to session view...</p>
+              <h3 className="text-2xl font-bold">Authenticated!</h3>
+              <p className="text-sm text-text-secondary font-medium mt-2">Redirecting to session view...</p>
             </div>
           )}
         </div>
