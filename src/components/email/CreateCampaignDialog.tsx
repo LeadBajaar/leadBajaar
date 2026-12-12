@@ -239,7 +239,7 @@ export function CreateCampaignDialog({
                 Select Email Template <span className="text-destructive">*</span>
               </Label>
               {selectedTemplateObj && (
-                <span className="text-[11px] text-info font-bold">
+                <span className="text-xs text-info font-bold">
                   Using: {selectedTemplateObj.name}
                 </span>
               )}
@@ -266,8 +266,8 @@ export function CreateCampaignDialog({
 
             {/* Template Preview Snippet */}
             {selectedTemplateObj?.content && (
-              <div className="p-3 rounded-xl bg-muted border border-border text-[11px] text-text-tertiary max-h-24 overflow-y-auto">
-                <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block mb-1">
+              <div className="p-3 rounded-xl bg-muted border border-border text-xs text-text-tertiary max-h-24 overflow-y-auto">
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block mb-1">
                   Template Preview:
                 </span>
                 <p className="line-clamp-3 whitespace-pre-wrap font-sans">
@@ -283,7 +283,7 @@ export function CreateCampaignDialog({
               <Label className="text-xs font-bold text-foreground ">
                 Target Audience & Recipients
               </Label>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-success-bg text-success rounded-lg text-[11px] font-bold border border-success-border">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-success-bg text-success rounded-lg text-xs font-bold border border-success-border">
                 <Users className="h-3.5 w-3.5" />
                 <span>
                   {isLoadingLeads ? "Counting..." : `${estimatedRecipients.length} Recipient(s) Targeted`}
@@ -336,7 +336,7 @@ export function CreateCampaignDialog({
             {/* Stage filter dropdown */}
             {audienceType === "stage" && (
               <div className="space-y-1.5 pt-1">
-                <Label className="text-[11px] font-bold text-text-secondary ">
+                <Label className="text-xs font-bold text-text-secondary ">
                   Select Stage
                 </Label>
                 <Select value={selectedStage} onValueChange={setSelectedStage}>
@@ -357,7 +357,7 @@ export function CreateCampaignDialog({
             {/* Custom Emails Textarea */}
             {audienceType === "custom" && (
               <div className="space-y-1.5 pt-1">
-                <Label className="text-[11px] font-bold text-text-secondary ">
+                <Label className="text-xs font-bold text-text-secondary ">
                   Paste Email Addresses (comma or line separated)
                 </Label>
                 <Textarea

@@ -142,7 +142,7 @@ export function WhatsAppConnectModal() {
                     <img src={qrCode} alt="WhatsApp QR Code" className="w-full h-full" />
                   </div>
                   <div className="mt-4 bg-brand-soft px-4 py-1.5 rounded-full border border-brand-soft shadow-sm">
-                    <span className="text-[10px] font-bold text-primary uppercase tracking-widest flex items-center gap-2">
+                    <span className="text-xs font-bold text-primary uppercase tracking-widest flex items-center gap-2">
                       <Bot className="h-3 w-3" /> ID: {newUserId}
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export function WhatsAppConnectModal() {
                   <p className="text-foreground text-xs font-bold uppercase tracking-widest animate-pulse">Generating Secure QR...</p>
                 </div>
               )}
-              <div className="mt-6 flex items-center text-text-tertiary text-[10px] font-bold uppercase tracking-wider">
+              <div className="mt-6 flex items-center text-text-tertiary text-xs font-bold uppercase tracking-wider">
                 <RefreshCw className="h-3 w-3 mr-2 animate-spin" />
                 Auto-refreshing every 5s
               </div>

@@ -33,7 +33,7 @@ export function SidebarGroup({ id, label, isCollapsed, open, onToggle, children 
         aria-controls={`sidebar-group-${id}`}
         className="group flex w-full items-center justify-between rounded-md px-4 py-1 text-left crm-focus-ring"
       >
-        <span className="truncate text-[11.5px] font-medium uppercase tracking-[0.06em] text-shell-faint transition-colors group-hover:text-shell-dim">
+        <span className="truncate text-xs font-medium uppercase tracking-[0.06em] text-shell-faint transition-colors group-hover:text-shell-dim">
           {label}
         </span>
         <ChevronDown

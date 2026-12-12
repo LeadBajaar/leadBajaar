@@ -36,7 +36,7 @@ function AiNode({ data, selected }: { data: AiNodeData; selected?: boolean }) {
         </div>
         <Badge
           variant="outline"
-          className="text-[10px] font-medium bg-purple-bg text-purple border-purple px-1.5 py-0"
+          className="text-xs font-medium bg-purple-bg text-purple border-purple px-1.5 py-0"
         >
           AI Response
         </Badge>
@@ -55,13 +55,13 @@ function AiNode({ data, selected }: { data: AiNodeData; selected?: boolean }) {
         {/* Feature Badges */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           {data.knowledge_base && (
-            <div className="flex items-center gap-1 text-[10px] bg-brand-soft text-brand px-1.5 py-0.5 rounded border border-brand-soft ">
+            <div className="flex items-center gap-1 text-xs bg-brand-soft text-brand px-1.5 py-0.5 rounded border border-brand-soft ">
               <BookOpen className="w-2.5 h-2.5" />
               <span>KB Attached</span>
             </div>
           )}
           {data.fallback_message && (
-            <div className="flex items-center gap-1 text-[10px] bg-warning-bg text-warning px-1.5 py-0.5 rounded border border-warning-border ">
+            <div className="flex items-center gap-1 text-xs bg-warning-bg text-warning px-1.5 py-0.5 rounded border border-warning-border ">
               <UserCheck className="w-2.5 h-2.5" />
               <span>Fallback</span>
             </div>

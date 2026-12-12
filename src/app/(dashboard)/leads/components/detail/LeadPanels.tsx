@@ -77,7 +77,7 @@ export function NotesCard({ lead, notes, onAdd, onRemove, full }: {
             <p className="whitespace-pre-line text-sm text-foreground">{n.body}</p>
             <div className="mt-2 flex items-center justify-between text-micro text-text-secondary">
               <span className="flex items-center gap-1.5">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-shell-bg text-[9px] font-bold text-white">{initialOf(n.author)}</span>
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-shell-bg text-xs font-bold text-white">{initialOf(n.author)}</span>
                 {n.author || 'Team'} · {stamp(n.created_at)}
               </span>
               <button type="button" aria-label="Delete note" onClick={() => onRemove(n.id)} className="opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 focus:opacity-100">

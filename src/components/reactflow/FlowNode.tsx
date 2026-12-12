@@ -20,7 +20,7 @@ function FlowNode({ data, selected }: { data: FlowNodeData; selected?: boolean }
       )}
     >
       {/* Header Banner */}
-      <div className="flex items-center justify-between px-3.5 py-2.5 bg-brand rounded-t-xl text-white">
+      <div className="flex items-center justify-between px-3.5 py-2.5 bg-primary rounded-t-xl text-white">
         <div className="flex items-center gap-2">
            <div className="w-6 h-6 rounded-md bg-card flex items-center justify-center">
             <Zap className="w-3.5 h-3.5 text-white/80" />
@@ -29,7 +29,7 @@ function FlowNode({ data, selected }: { data: FlowNodeData; selected?: boolean }
             {data.label || 'Trigger'}
           </span>
         </div>
-        <span className="text-[10px] font-semibold bg-card px-2 py-0.5 rounded-full uppercase tracking-wider">
+        <span className="text-xs font-semibold bg-card px-2 py-0.5 rounded-full uppercase tracking-wider">
           Start
         </span>
       </div>
@@ -37,14 +37,14 @@ function FlowNode({ data, selected }: { data: FlowNodeData; selected?: boolean }
       {/* Body Content */}
       <div className="p-3.5 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-medium text-text-secondary ">Trigger Keyword</span>
+          <span className="text-xs font-medium text-text-secondary ">Trigger Keyword</span>
           <span className="inline-flex items-center gap-1 font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-brand-soft text-brand border border-brand ">
             {data.trigger || 'message'}
           </span>
         </div>
 
         {data.content && (
-          <p className="text-[11px] text-text-secondary leading-relaxed line-clamp-2">
+          <p className="text-xs text-text-secondary leading-relaxed line-clamp-2">
             {data.content}
           </p>
         )}

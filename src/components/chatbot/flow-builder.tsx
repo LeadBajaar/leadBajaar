@@ -610,7 +610,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
             <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-brand " />
             Templates
           </Button>
-          <Button onClick={saveFlow} disabled={isSaving} className="w-full sm:w-auto bg-brand hover:bg-brand-hover text-white shadow-sm h-9 rounded-xl font-semibold transition-all">
+          <Button onClick={saveFlow} disabled={isSaving} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white shadow-sm h-9 rounded-xl font-semibold transition-all">
             {isSaving ? 'Saving...' : 'Save Flow'}
           </Button>
         </div>
@@ -715,7 +715,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                           {(selectedNode.data as MessageNodeData).messageType === 'cta_url' ? (
                             <div className="space-y-4 bg-card p-3 rounded-lg border">
                               <div>
-                                <Label className="text-[10px] uppercase font-bold text-text-tertiary">Header</Label>
+                                <Label className="text-xs uppercase font-bold text-text-tertiary">Header</Label>
                                 <Input
                                   value={(selectedNode.data as MessageNodeData).ctaUrl?.header || ''}
                                   onChange={(e) => updateNodeData(selectedNode.id, {
@@ -729,7 +729,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                 />
                               </div>
                               <div>
-                                <Label className="text-[10px] uppercase font-bold text-text-tertiary">Body</Label>
+                                <Label className="text-xs uppercase font-bold text-text-tertiary">Body</Label>
                                 <Textarea
                                   value={(selectedNode.data as MessageNodeData).ctaUrl?.body || ''}
                                   onChange={(e) => updateNodeData(selectedNode.id, {
@@ -744,7 +744,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                               </div>
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
-                                  <Label className="text-[10px] uppercase font-bold text-text-tertiary">Button Text</Label>
+                                  <Label className="text-xs uppercase font-bold text-text-tertiary">Button Text</Label>
                                   <Input
                                     value={(selectedNode.data as MessageNodeData).ctaUrl?.button?.display_text || ''}
                                     onChange={(e) => updateNodeData(selectedNode.id, {
@@ -760,7 +760,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                   />
                                 </div>
                                 <div>
-                                  <Label className="text-[10px] uppercase font-bold text-text-tertiary">URL</Label>
+                                  <Label className="text-xs uppercase font-bold text-text-tertiary">URL</Label>
                                   <Input
                                     value={(selectedNode.data as MessageNodeData).ctaUrl?.button?.url || ''}
                                     onChange={(e) => updateNodeData(selectedNode.id, {
@@ -806,7 +806,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
 
                       {selectedNode.type === 'ai' && (
                         <div className="space-y-4">
-                          <div className="p-2.5 bg-purple-bg rounded-lg border border-purple text-[11px] text-purple ">
+                          <div className="p-2.5 bg-purple-bg rounded-lg border border-purple text-xs text-purple ">
                             <strong>Multi-Turn Chat:</strong> AI handles back-and-forth conversation. To advance to connected next steps when finished, end instructions with <em>"Output FLOW_COMPLETED when done."</em>
                           </div>
                           <div>
@@ -904,7 +904,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                   const buttons = selectedNode.data.buttons?.filter(b => b.id !== button.id) || [];
                                   updateNodeData(selectedNode.id, { buttons });
                                 }}
-                                className="h-7 text-[10px]"
+                                className="h-7 text-xs"
                               >
                                 Remove
                               </Button>
@@ -959,7 +959,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                               <Textarea
                                 value={(selectedNode.data as FunctionNodeData).functionBody || ''}
                                 onChange={(e) => updateNodeData(selectedNode.id, { functionBody: e.target.value })}
-                                className="min-h-[150px] font-mono text-[10px]"
+                                className="min-h-[150px] font-mono text-xs"
                               />
                             </div>
                           )}

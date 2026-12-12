@@ -91,7 +91,7 @@ export default function ChurnPage() {
               </div>
             </div>
             <p className="text-2xl font-bold text-destructive">{metrics?.churn_rate}%</p>
-            <p className="text-[10px] text-text-secondary mt-1">Target: &lt; 5% per month</p>
+            <p className="text-xs text-text-secondary mt-1">Target: &lt; 5% per month</p>
           </CardContent>
         </Card>
 
@@ -99,7 +99,7 @@ export default function ChurnPage() {
           <CardContent className="pt-5">
             <p className="text-xs text-text-secondary uppercase tracking-wider font-medium mb-2">Lost MRR</p>
             <p className="text-2xl font-bold text-destructive">{fmt(metrics?.churned_mrr)}</p>
-            <p className="text-[10px] text-text-secondary mt-1">{metrics?.churned_count} companies lost this month</p>
+            <p className="text-xs text-text-secondary mt-1">{metrics?.churned_count} companies lost this month</p>
           </CardContent>
         </Card>
 
@@ -107,7 +107,7 @@ export default function ChurnPage() {
           <CardContent className="pt-5">
             <p className="text-xs text-text-secondary uppercase tracking-wider font-medium mb-2">At-Risk MRR</p>
             <p className="text-2xl font-bold text-warning">{fmt(at_risk?.reduce((s: number, c: any) => s + (c.plan_price || 0), 0))}</p>
-            <p className="text-[10px] text-text-secondary mt-1">{at_risk?.length} companies expiring within 7 days</p>
+            <p className="text-xs text-text-secondary mt-1">{at_risk?.length} companies expiring within 7 days</p>
           </CardContent>
         </Card>
 
@@ -115,7 +115,7 @@ export default function ChurnPage() {
           <CardContent className="pt-5">
             <p className="text-xs text-text-secondary uppercase tracking-wider font-medium mb-2">Recoverable</p>
             <p className="text-2xl font-bold text-primary">{fmt(win_back?.reduce((s: number, c: any) => s + (c.monthly_value || 0), 0))}</p>
-            <p className="text-[10px] text-text-secondary mt-1">Churned in last 30 days</p>
+            <p className="text-xs text-text-secondary mt-1">Churned in last 30 days</p>
           </CardContent>
         </Card>
       </div>
@@ -137,7 +137,7 @@ export default function ChurnPage() {
                 <div key={comp.id} className="p-4 hover:bg-muted transition-colors flex items-center justify-between">
                   <div className="space-y-1">
                     <p className="text-sm font-bold">{comp.name}</p>
-                    <div className="flex items-center gap-2 text-[10px] text-text-secondary">
+                    <div className="flex items-center gap-2 text-xs text-text-secondary">
                       <Badge variant="outline" className="px-1 py-0 h-4 capitalize">{comp.plan}</Badge>
                       <span>Expires {comp.expires_at?.split('T')[0]}</span>
                     </div>
@@ -172,9 +172,9 @@ export default function ChurnPage() {
                 <div key={log.id} className="p-4 hover:bg-muted transition-colors flex items-center justify-between">
                   <div>
                     <p className="text-sm font-bold">{log.company?.name}</p>
-                    <p className="text-[10px] text-text-secondary">Churned on {log.churned_at} • Reason: <span className="capitalize">{log.reason?.replace('_',' ')}</span></p>
+                    <p className="text-xs text-text-secondary">Churned on {log.churned_at} • Reason: <span className="capitalize">{log.reason?.replace('_',' ')}</span></p>
                   </div>
-                  <Badge variant="outline" className="text-[10px] border-brand-soft text-primary bg-brand-soft">
+                  <Badge variant="outline" className="text-xs border-brand-soft text-primary bg-brand-soft">
                     Recover {fmt(log.monthly_value)}
                   </Badge>
                 </div>
@@ -210,16 +210,16 @@ export default function ChurnPage() {
                       <td className="p-3 capitalize text-xs">{log.plan}</td>
                       <td className="p-3 text-xs text-text-secondary">{log.churned_at}</td>
                       <td className="p-3">
-                        <Badge variant="outline" className="text-[10px] capitalize font-normal border-muted-foreground/30">
+                        <Badge variant="outline" className="text-xs capitalize font-normal border-muted-foreground/30">
                           {log.reason?.replace('_',' ')}
                         </Badge>
                       </td>
                       <td className="p-3 text-right font-semibold text-destructive">{fmt(log.monthly_value)}</td>
                       <td className="p-3 text-right">
                         {log.reactivated_at ? (
-                          <Badge variant="outline" className="text-[10px] text-success border-success-border bg-success-bg">Reactivated</Badge>
+                          <Badge variant="outline" className="text-xs text-success border-success-border bg-success-bg">Reactivated</Badge>
                         ) : (
-                          <Badge variant="outline" className="text-[10px] text-text-secondary">Churned</Badge>
+                          <Badge variant="outline" className="text-xs text-text-secondary">Churned</Badge>
                         )}
                       </td>
                     </tr>

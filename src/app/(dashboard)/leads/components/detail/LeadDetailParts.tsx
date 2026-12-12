@@ -102,7 +102,7 @@ export function AgentAvatar({ agent }: { agent?: { id: number; name: string } | 
   }
   return (
     <div
-      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white"
+      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
       style={{ backgroundColor: getAgentColor(agent.id).bg }}
     >
       {initials(agent.name)}

@@ -85,7 +85,7 @@ Header: Authorization Bearer {YOUR_TOKEN}`
                     <section className="space-y-6">
                         <h2 className="text-2xl font-bold text-foreground border-b-2 border-border pb-2 flex items-center justify-between">
                             2. Authentication
-                            <Badge className="bg-success-bg text-success border-success-border font-bold text-[10px] tracking-widest uppercase py-1">Secure</Badge>
+                            <Badge className="bg-success-bg text-success border-success-border font-bold text-xs tracking-widest uppercase py-1">Secure</Badge>
                         </h2>
                         <div className="p-10 rounded-2xl bg-primary text-white shadow-xl relative overflow-hidden">
                             <div className="absolute bottom-0 right-0 p-8 opacity-10">
@@ -136,15 +136,15 @@ Header: Authorization Bearer {YOUR_TOKEN}`
                         </h3>
                         <ul className="space-y-4 font-medium">
                             <li className="flex gap-4">
-                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-[10px] font-bold shrink-0">1</div>
+                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-xs font-bold shrink-0">1</div>
                                 <p className="text-sm text-white/80">Generate your API Sandbox token in Account Settings.</p>
                             </li>
                             <li className="flex gap-4">
-                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-[10px] font-bold shrink-0">2</div>
+                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-xs font-bold shrink-0">2</div>
                                 <p className="text-sm text-white/80">Use the Pixel Tester to send a dry-run event.</p>
                             </li>
                             <li className="flex gap-4">
-                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-[10px] font-bold shrink-0">3</div>
+                                <div className="w-8 h-8 rounded-full bg-card flex items-center justify-center text-xs font-bold shrink-0">3</div>
                                 <p className="text-sm text-white/80">Download our Postman collection for local testing.</p>
                             </li>
                         </ul>
@@ -158,7 +158,7 @@ Header: Authorization Bearer {YOUR_TOKEN}`
                         <p className="text-sm text-text-secondary mb-8 font-medium">Current infrastructure benchmarks.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>API Uptime</span>
                                     <span className="text-success font-mono">99.98%</span>
                                 </div>
@@ -167,7 +167,7 @@ Header: Authorization Bearer {YOUR_TOKEN}`
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>P99 Real-time Latency</span>
                                     <span className="text-primary font-mono">84ms</span>
                                 </div>

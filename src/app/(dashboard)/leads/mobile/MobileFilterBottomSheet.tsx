@@ -30,7 +30,7 @@ const FilterChip = ({
     className={cn(
  "h-9 px-3.5 rounded-full text-[12px] font-medium whitespace-nowrap border transition-colors",
       active
-        ? "bg-brand text-white border-brand"
+        ? "bg-primary text-white border-brand"
         : "bg-muted text-text-secondary border-border"
     )}
   >
@@ -39,7 +39,7 @@ const FilterChip = ({
 )
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <div className="text-[11px] font-semibold tracking-[0.06em] uppercase text-text-tertiary mb-2">
+  <div className="text-xs font-semibold tracking-[0.06em] uppercase text-text-tertiary mb-2">
     {children}
   </div>
 )
@@ -107,7 +107,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
                 Filters
               </h3>
               {activeCount > 0 && (
-                <span className="h-5 min-w-5 px-1.5 rounded-full bg-brand text-white text-[11px] font-bold flex items-center justify-center">
+                <span className="h-5 min-w-5 px-1.5 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                   {activeCount}
                 </span>
               )}
@@ -231,7 +231,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
             </div>
             <div className="flex gap-2 mt-2.5">
               <div className="flex-1">
-                <div className="text-[11px] text-text-tertiary mb-1">From</div>
+                <div className="text-xs text-text-tertiary mb-1">From</div>
                 <input
                   type="date"
                   value={filters.createdAt?.from ? format(filters.createdAt.from, 'yyyy-MM-dd') : ''}
@@ -247,7 +247,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
                 />
               </div>
               <div className="flex-1">
-                <div className="text-[11px] text-text-tertiary mb-1">To</div>
+                <div className="text-xs text-text-tertiary mb-1">To</div>
                 <input
                   type="date"
                   value={filters.createdAt?.to ? format(filters.createdAt.to, 'yyyy-MM-dd') : ''}
@@ -279,7 +279,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
             Clear All
           </Button>
           <Button
-            className="flex-1 h-12 rounded-full bg-brand hover:opacity-90 text-white font-medium"
+            className="flex-1 h-12 rounded-full bg-primary hover:opacity-90 text-white font-medium"
             onClick={() => handleOpenChange(false)}
           >
             Apply Filters

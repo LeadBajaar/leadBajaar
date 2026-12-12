@@ -210,7 +210,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold truncate">Document Attachment</p>
-                <p className="text-[9px] opacity-75 font-semibold uppercase tracking-wider">PDF / DOC / CSV</p>
+                <p className="text-xs opacity-75 font-semibold uppercase tracking-wider">PDF / DOC / CSV</p>
               </div>
               <Download className="h-4 w-4 shrink-0 opacity-60" />
             </a>
@@ -323,11 +323,11 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                         <p className="font-bold text-foreground truncate text-sm">
                           {chat.name || 'Unknown Contact'}
                         </p>
-                        <p className="text-[10px] text-text-tertiary font-bold tracking-tighter">
+                        <p className="text-xs text-text-tertiary font-bold tracking-tighter">
                           +{chat.phone}
                         </p>
                       </div>
-                      <span className="text-[10px] text-text-tertiary font-medium">
+                      <span className="text-xs text-text-tertiary font-medium">
                         {chat.last_message_at ? format(new Date(chat.last_message_at), 'HH:mm') : ''}
                       </span>
                     </div>
@@ -381,12 +381,12 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                   <p className="font-bold text-foreground text-sm">
                     {conversations.find(c => c.phone === selectedContact)?.name || 'Unknown Contact'}
                   </p>
-                  <p className="text-[10px] text-text-secondary font-bold">
+                  <p className="text-xs text-text-secondary font-bold">
                     +{selectedContact}
                   </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
-                    <span className="text-[10px] font-bold text-success uppercase tracking-widest">Active Chat</span>
+                    <span className="text-xs font-bold text-success uppercase tracking-widest">Active Chat</span>
                   </div>
                 </div>
               </div>
@@ -440,7 +440,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                     <React.Fragment key={msg.id}>
                       {showDate && (
                         <div className="flex justify-center my-6">
-                          <Badge variant="outline" className="bg-muted border-none text-text-secondary text-[10px] font-bold tracking-widest px-3">
+                          <Badge variant="outline" className="bg-muted border-none text-text-secondary text-xs font-bold tracking-widest px-3">
                             {format(new Date(msg.created_at), 'MMMM dd, yyyy')}
                           </Badge>
                         </div>
@@ -458,7 +458,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                           {renderMessageBubbleContent(msg, isOutgoing)}
                         </div>
                         <div className="flex items-center gap-1.5 mt-1.5 px-1">
-                          <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-tighter">
+                          <span className="text-xs text-text-tertiary font-bold uppercase tracking-tighter">
                             {format(new Date(msg.created_at), 'HH:mm')}
                           </span>
                           {isOutgoing && (

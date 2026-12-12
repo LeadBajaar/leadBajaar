@@ -104,21 +104,21 @@ export default function LeadDocsPage() {
                                         <div className="w-10 h-10 rounded-xl bg-warning-bg flex items-center justify-center border border-warning-border ">
                                             <Zap className="w-6 h-6 text-warning " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest">Real-time</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest">Real-time</h4>
                                         <p className="text-xs text-text-secondary font-bold">Webhooks deliver leads in &lt; 2 seconds.</p>
                                     </div>
                                     <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm hover:border-brand-soft transition-all">
                                         <div className="w-10 h-10 rounded-xl bg-success-bg flex items-center justify-center border border-success-border ">
                                             <RefreshCw className="w-6 h-6 text-success " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest">Sync History</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest">Sync History</h4>
                                         <p className="text-xs text-text-secondary font-bold">Retrieve up to 90 days of missed leads.</p>
                                     </div>
                                     <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm hover:border-brand-soft transition-all">
                                         <div className="w-10 h-10 rounded-xl bg-info-bg flex items-center justify-center border border-info-border ">
                                             <FileText className="w-6 h-6 text-primary " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest">Form Mapping</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest">Form Mapping</h4>
                                         <p className="text-xs text-text-secondary font-bold">Automatic schema detection for fields.</p>
                                     </div>
                                 </div>
@@ -155,11 +155,11 @@ export default function LeadDocsPage() {
                             <h3 className="text-xl font-bold text-foreground ">Form Life-cycle</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm">
-                                    <Badge className="bg-success text-white border-none uppercase font-bold text-[10px] tracking-widest px-3 py-1">Active</Badge>
+                                    <Badge className="bg-success text-white border-none uppercase font-bold text-xs tracking-widest px-3 py-1">Active</Badge>
                                     <p className="text-sm text-text-secondary font-medium leading-relaxed">Forms currently accepting leads. Webhooks are auto-subscribed on creation via the CRM.</p>
                                 </div>
                                 <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm">
-                                    <Badge className="bg-secondary text-text-secondary border-none uppercase font-bold text-[10px] tracking-widest px-3 py-1">Archived</Badge>
+                                    <Badge className="bg-secondary text-text-secondary border-none uppercase font-bold text-xs tracking-widest px-3 py-1">Archived</Badge>
                                     <p className="text-sm text-text-secondary font-medium leading-relaxed">Archived forms stop receiving leads but retain historical data. Use the toggle to reactivate.</p>
                                 </div>
                             </div>
@@ -197,7 +197,7 @@ export default function LeadDocsPage() {
                         <p className="text-sm text-text-secondary mb-8 font-medium">Monitoring sync jobs for all connected pages.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Queue Health</span>
                                     <span className="text-success font-mono">100% OK</span>
                                 </div>
@@ -206,7 +206,7 @@ export default function LeadDocsPage() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Avg Retrieval Time</span>
                                     <span className="text-primary font-mono">0.8s</span>
                                 </div>

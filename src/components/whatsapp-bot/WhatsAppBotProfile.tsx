@@ -108,7 +108,7 @@ export function WhatsAppBotProfile({ userId }: WhatsAppBotProfileProps) {
                 <Fingerprint className="h-5 w-5 text-primary" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary">Account Identifier</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary">Account Identifier</p>
                 <p className="text-sm font-bold text-foreground truncate mt-0.5">
                   {userId.includes('_') ? userId.split('_')[1] : userId}
                 </p>
@@ -120,7 +120,7 @@ export function WhatsAppBotProfile({ userId }: WhatsAppBotProfileProps) {
                 <Phone className="h-5 w-5 text-success" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary">Phone Number</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary">Phone Number</p>
                 <p className="text-sm font-bold text-foreground truncate mt-0.5">
                   {details?.phone ? `+${details.phone}` : 'Not Available (Requires Active Session)'}
                 </p>

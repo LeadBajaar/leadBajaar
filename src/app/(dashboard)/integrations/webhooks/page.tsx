@@ -307,7 +307,7 @@ export default function WebhooksPage() {
                 setSelectedWebhookId(null);
                 setShowNewWebhookDialog(true);
               }}
-              className="bg-brand hover:bg-brand text-white rounded-xl shadow-xs cursor-pointer font-semibold h-9 px-4 text-xs"
+              className="bg-primary hover:bg-primary text-white rounded-xl shadow-xs cursor-pointer font-semibold h-9 px-4 text-xs"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Add Webhook Endpoint
@@ -337,7 +337,7 @@ export default function WebhooksPage() {
                 setSelectedWebhookId(null);
                 setShowNewWebhookDialog(true);
               }}
-              className="bg-brand hover:bg-brand text-white rounded-xl text-xs cursor-pointer"
+              className="bg-primary hover:bg-primary text-white rounded-xl text-xs cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               Create First Webhook
@@ -365,7 +365,7 @@ export default function WebhooksPage() {
                           {webhook.name}
                         </h3>
                         <span className={cn(
- "text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border",
+ "text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border",
                           webhook.isActive
                             ? "bg-success-bg text-success border-success-border "
                             : "bg-muted text-text-secondary border-border "
@@ -376,7 +376,7 @@ export default function WebhooksPage() {
                           {webhook.events.map((event) => (
                             <span
                               key={event}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-muted text-text-tertiary border border-border "
+                              className="text-xs font-mono px-2 py-0.5 rounded-md bg-muted text-text-tertiary border border-border "
                             >
                               {event}
                             </span>
@@ -386,7 +386,7 @@ export default function WebhooksPage() {
 
                       {/* Inbound URL Bar */}
                       <div className="flex items-center gap-2 max-w-xl">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-text-tertiary shrink-0">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-tertiary shrink-0">
                           Inbound URL:
                         </span>
                         <code className="text-xs font-mono bg-card px-2.5 py-1 rounded-lg border border-border text-foreground truncate select-all flex-1">
@@ -413,7 +413,7 @@ export default function WebhooksPage() {
                       </div>
 
                       {webhook.url && (
-                        <div className="text-[11px] font-mono text-text-secondary flex items-center gap-1.5 truncate">
+                        <div className="text-xs font-mono text-text-secondary flex items-center gap-1.5 truncate">
                           <span className="text-text-tertiary">Outbound URL:</span>
                           <span className="truncate">{webhook.url}</span>
                         </div>

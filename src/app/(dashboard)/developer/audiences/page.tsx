@@ -113,12 +113,12 @@ export default function AudienceDocsPage() {
                                 </h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <Card className="p-8 bg-card border-border space-y-4 shadow-sm hover:border-brand-soft transition-all">
-                                        <Badge className="bg-brand-soft text-primary border-none px-3 font-bold text-[10px] tracking-widest uppercase mb-2">PULL</Badge>
+                                        <Badge className="bg-brand-soft text-primary border-none px-3 font-bold text-xs tracking-widest uppercase mb-2">PULL</Badge>
                                         <h4 className="font-bold text-foreground ">Automated Upload</h4>
                                         <p className="text-sm text-text-secondary leading-relaxed font-medium">Job scheduler automatically hashes and uploads new CRM leads to Meta every 24 hours.</p>
                                     </Card>
                                     <Card className="p-8 bg-card border-border space-y-4 shadow-sm hover:border-destructive-border transition-all">
-                                        <Badge className="bg-destructive-bg text-destructive border-none px-3 font-bold text-[10px] tracking-widest uppercase mb-2">PUSH</Badge>
+                                        <Badge className="bg-destructive-bg text-destructive border-none px-3 font-bold text-xs tracking-widest uppercase mb-2">PUSH</Badge>
                                         <h4 className="font-bold text-foreground ">Opt-Out Handling</h4>
                                         <p className="text-sm text-text-secondary leading-relaxed font-medium">If a lead is marked as "Spam", they are instantly removed from all active Meta audiences.</p>
                                     </Card>
@@ -171,7 +171,7 @@ export default function AudienceDocsPage() {
                         <p className="text-sm text-text-secondary mb-8 font-medium">Optimizing audience matching algorithms.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Match Accuracy</span>
                                     <span className="text-success font-mono">92%</span>
                                 </div>
@@ -180,7 +180,7 @@ export default function AudienceDocsPage() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>DAILY SYNC</span>
                                     <span className="text-primary font-mono">15.4k leads</span>
                                 </div>

@@ -125,13 +125,13 @@ export default function LoginPage() {
                     {...register('email', { required: 'Email is required' })}
                   />
                 </div>
-                {errors.email && <p className="text-[11px] text-destructive font-medium mt-1 ml-1">{errors.email.message}</p>}
+                {errors.email && <p className="text-xs text-destructive font-medium mt-1 ml-1">{errors.email.message}</p>}
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between px-0.5">
                   <Label htmlFor="password" className="text-xs font-semibold text-foreground ">Password</Label>
-                  <Link href="/forgot-password" className="text-[11px] font-medium text-primary hover:underline">Forgot password?</Link>
+                  <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</Link>
                 </div>
                 <div className="relative group transition-all">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary group-focus-within:text-info transition-colors" />
@@ -154,7 +154,7 @@ export default function LoginPage() {
                     )}
                   </button>
                 </div>
-                {errors.password && <p className="text-[11px] text-destructive font-medium mt-1 ml-1">{errors.password.message}</p>}
+                {errors.password && <p className="text-xs text-destructive font-medium mt-1 ml-1">{errors.password.message}</p>}
               </div>
 
               <div className="flex items-center space-x-2 py-1">
@@ -167,7 +167,7 @@ export default function LoginPage() {
               </div>
 
               {errors.root && (
-                <div className="p-3 bg-destructive-bg border border-destructive-border rounded-xl text-[11px] text-destructive font-medium">
+                <div className="p-3 bg-destructive-bg border border-destructive-border rounded-xl text-xs text-destructive font-medium">
                   {errors.root.message}
                 </div>
               )}
@@ -202,9 +202,9 @@ export default function LoginPage() {
 
         {/* Footer info */}
         <div className="flex items-center justify-center gap-6 mt-4">
-          <span className="text-[10px] text-text-tertiary font-medium uppercase tracking-widest">Secure Login</span>
+          <span className="text-xs text-text-tertiary font-medium uppercase tracking-widest">Secure Login</span>
           <div className="h-1 w-1 bg-secondary rounded-full" />
-          <span className="text-[10px] text-text-tertiary font-medium uppercase tracking-widest">Encrypted Data</span>
+          <span className="text-xs text-text-tertiary font-medium uppercase tracking-widest">Encrypted Data</span>
         </div>
       </div>
     </div>

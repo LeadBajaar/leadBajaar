@@ -169,7 +169,7 @@ export default function RevenuePage() {
               </div>
             </div>
             <p className="text-2xl font-bold text-success">{fmt(mrrData?.total_mrr)}</p>
-            <div className="flex items-center gap-1 mt-1 text-[10px]">
+            <div className="flex items-center gap-1 mt-1 text-xs">
               <span className={mrrData?.mrr_growth >= 0 ? 'text-success' : 'text-destructive'}>
                 {mrrData?.mrr_growth >= 0 ? '+' : ''}{mrrData?.mrr_growth}%
               </span>
@@ -228,8 +228,8 @@ export default function RevenuePage() {
             <ResponsiveContainer width="100%" height={240}>
               <LineChart data={mrrHistory}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                <YAxis tickFormatter={(v) => `₹${(v/1000).toFixed(0)}k`} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                <YAxis tickFormatter={(v) => `₹${(v/1000).toFixed(0)}k`} tick={{ fontSize: 12 }} />
                 <Tooltip formatter={(v: any) => fmt(v)} contentStyle={{ borderRadius: 8, fontSize: 12 }} />
                 <Line type="monotone" dataKey="mrr" stroke="#10b981" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
               </LineChart>
@@ -247,12 +247,12 @@ export default function RevenuePage() {
               {mrrData?.plan_breakdown?.map((p: any) => (
                 <div key={p.plan} className="p-3 rounded-xl border bg-muted">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-[10px] font-bold uppercase text-text-secondary">{p.plan}</span>
-                    <Badge variant="outline" className="text-[10px] px-1 py-0">{p.count} users</Badge>
+                    <span className="text-xs font-bold uppercase text-text-secondary">{p.plan}</span>
+                    <Badge variant="outline" className="text-xs px-1 py-0">{p.count} users</Badge>
                   </div>
                   <div className="flex items-baseline gap-2">
                     <p className="text-lg font-bold">{fmt(p.mrr)}</p>
-                    <p className="text-[10px] text-text-secondary ">at {fmt(p.price)}/mo</p>
+                    <p className="text-xs text-text-secondary ">at {fmt(p.price)}/mo</p>
                   </div>
                 </div>
               ))}
@@ -310,13 +310,13 @@ export default function RevenuePage() {
                       <tr key={sub.id} className="border-b hover:bg-muted">
                         <td className="p-3">
                           <p className="font-medium">{sub.name}</p>
-                          <p className="text-[10px] text-text-secondary truncate max-w-40">{sub.owner?.email}</p>
+                          <p className="text-xs text-text-secondary truncate max-w-40">{sub.owner?.email}</p>
                         </td>
                         <td className="p-3 capitalize text-xs font-medium">{sub.plan}</td>
                         <td className="p-3">
                           <div className="flex flex-col">
                             <span className="text-xs">{sub.expires_at?.split('T')[0]}</span>
-                            <span className={`text-[10px] font-medium ${
+                            <span className={`text-xs font-medium ${
                               sub.expiry_status === 'critical' ? 'text-destructive' :
                               sub.expiry_status === 'warning' ? 'text-warning' :
                               sub.expiry_status === 'expired' ? 'text-destructive font-bold' :
@@ -328,7 +328,7 @@ export default function RevenuePage() {
                         </td>
                         <td className="p-3 text-right font-medium">{fmt(sub.plan_price)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className={`text-[10px] ${
+                          <Badge variant="outline" className={`text-xs ${
                             sub.is_expired ? 'text-destructive border-destructive-border bg-destructive-bg' : 'text-success border-success-border bg-success-bg'
                           }`}>
                             {sub.is_expired ? 'Expired' : 'Active'}
@@ -336,7 +336,7 @@ export default function RevenuePage() {
                         </td>
                         <td className="p-3">
                           <div className="flex justify-end gap-1">
-                            <Button size="sm" variant="outline" className="h-7 text-[10px]" onClick={() => { setSelectedComp(sub); setShowRenew(true) }}>
+                            <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => { setSelectedComp(sub); setShowRenew(true) }}>
                               Renew
                             </Button>
                           </div>
@@ -379,7 +379,7 @@ export default function RevenuePage() {
                         <td className="p-3 text-xs">{adj.effective_date}</td>
                         <td className="p-3 font-medium">{adj.company?.name}</td>
                         <td className="p-3 capitalize">
-                          <Badge variant="secondary" className="text-[10px] font-normal">
+                          <Badge variant="secondary" className="text-xs font-normal">
                             {adj.type.replace('_',' ')}
                           </Badge>
                         </td>
@@ -415,7 +415,7 @@ export default function RevenuePage() {
             <div className="space-y-1.5">
               <Label className="text-xs">Renewal Amount (₹)</Label>
               <Input type="number" value={renewForm.amount} onChange={e => setRenewForm(f => ({ ...f, amount: e.target.value }))} />
-              <p className="text-[10px] text-text-secondary ">Enter 0 if this is a free/promotional extension</p>
+              <p className="text-xs text-text-secondary ">Enter 0 if this is a free/promotional extension</p>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Notes</Label>
@@ -467,7 +467,7 @@ export default function RevenuePage() {
             <div className="space-y-1.5">
               <Label className="text-xs">Effective Date *</Label>
               <Input type="date" value={adjForm.effective_date} onChange={e => setAdjForm(f => ({ ...f, effective_date: e.target.value }))} />
-              <p className="text-[10px] text-text-secondary ">Revenue will be attributed to this date's month</p>
+              <p className="text-xs text-text-secondary ">Revenue will be attributed to this date's month</p>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Description</Label>

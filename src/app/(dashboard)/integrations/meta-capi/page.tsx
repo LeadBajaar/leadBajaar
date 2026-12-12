@@ -149,7 +149,7 @@ export default function MetaCapiHubPage() {
           </div>
           <div>
             <div className="text-3xl font-extrabold text-foreground tracking-tight">{metrics?.total_events || 0}</div>
-            <p className="text-[11px] font-semibold text-success flex items-center mt-1.5 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-success flex items-center mt-1.5 uppercase tracking-wide">
               <TrendingUp className="h-3.5 w-3.5 mr-1" />
               Live server-side signals
             </p>
@@ -166,7 +166,7 @@ export default function MetaCapiHubPage() {
           </div>
           <div>
             <div className="text-3xl font-extrabold text-foreground tracking-tight">{metrics?.total_conversions || 0}</div>
-            <p className="text-[11px] font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               Matched attribution data
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function MetaCapiHubPage() {
             <div className="text-3xl font-extrabold text-foreground tracking-tight">
               {metrics?.currency || 'INR'} {metrics?.total_revenue?.toLocaleString() || 0}
             </div>
-            <p className="text-[11px] font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               From Purchase events
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function MetaCapiHubPage() {
           </div>
           <div>
             <div className="text-3xl font-extrabold text-foreground tracking-tight">{pixels.filter(p => p.is_active).length}</div>
-            <p className="text-[11px] font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               Of {pixels.length} total synced
             </p>
           </div>
@@ -226,7 +226,7 @@ export default function MetaCapiHubPage() {
                   dataKey="date" 
                   stroke="currentColor" 
                   className="opacity-50"
-                  fontSize={10} 
+                  fontSize={12} 
                   tickLine={false} 
                   axisLine={false}
                   tickFormatter={(val) => new Date(val).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
@@ -234,7 +234,7 @@ export default function MetaCapiHubPage() {
                 <YAxis 
                   stroke="currentColor" 
                   className="opacity-50"
-                  fontSize={10} 
+                  fontSize={12} 
                   tickLine={false} 
                   axisLine={false}
                   tickFormatter={(val) => `${val}`}
@@ -277,7 +277,7 @@ export default function MetaCapiHubPage() {
                     type="category" 
                     stroke="currentColor" 
                     className="opacity-50"
-                    fontSize={11} 
+                    fontSize={12} 
                     tickLine={false} 
                     axisLine={false}
                     width={80}
@@ -343,7 +343,7 @@ export default function MetaCapiHubPage() {
             <div className="p-5">
               <div className="rounded-xl border border-border overflow-x-auto bg-muted ">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-muted text-text-secondary font-bold uppercase tracking-wider text-[10px] border-b border-border ">
+                  <thead className="bg-muted text-text-secondary font-bold uppercase tracking-wider text-xs border-b border-border ">
                     <tr>
                       <th className="px-4 py-3">Pixel Name</th>
                       <th className="px-4 py-3">Pixel ID</th>
@@ -366,7 +366,7 @@ export default function MetaCapiHubPage() {
                           <td className="px-4 py-4 font-mono text-text-secondary">{pixel.pixel_id}</td>
                           <td className="px-4 py-4 text-text-secondary">{pixel.ad_account_id}</td>
                           <td className="px-4 py-4">
-                            <span className={cn("text-[11px] font-bold tracking-wider px-2 py-1 rounded-md", pixel.is_active ? "bg-success-bg text-success border border-success-border " : "bg-muted text-text-secondary border border-border ")}>
+                            <span className={cn("text-xs font-bold tracking-wider px-2 py-1 rounded-md", pixel.is_active ? "bg-success-bg text-success border border-success-border " : "bg-muted text-text-secondary border border-border ")}>
                               {pixel.is_active ? 'ACTIVE' : 'INACTIVE'}
                             </span>
                           </td>

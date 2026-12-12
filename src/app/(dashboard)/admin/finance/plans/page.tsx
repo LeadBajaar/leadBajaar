@@ -159,7 +159,7 @@ export default function PlansPage() {
               <Label className="text-xs">Reason for Change</Label>
               <Input placeholder="Market adjustment, new features, etc." value={notes} onChange={e => setNotes(e.target.value)} />
             </div>
-            <div className="p-3 rounded-lg bg-warning-bg border border-warning-border text-[10px] text-warning ">
+            <div className="p-3 rounded-lg bg-warning-bg border border-warning-border text-xs text-warning ">
               <p className="font-bold flex items-center gap-1 mb-1"><Settings className="h-3 w-3" /> IMPORTANT</p>
               Updating the price will only affect NEW subscriptions. Existing users will continue on their current billing until manual renewal or migration.
             </div>

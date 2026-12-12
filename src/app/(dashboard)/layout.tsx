@@ -29,7 +29,7 @@ export default function DashboardLayout({
   }
   const pathname = usePathname()
 
-  const isFullHeightPage = pathname.includes('/live-chat') || pathname.includes('/evolution/inbox') || pathname.includes('/builder') || pathname.includes('/meetings/event-types/')
+  const isFullHeightPage = pathname.includes('/live-chat') || pathname.includes('/evolution/inbox') || pathname.includes('/builder') || pathname.includes('/meetings/event-types/') || pathname === '/meetings'
 
   return (
     <UserProvider>

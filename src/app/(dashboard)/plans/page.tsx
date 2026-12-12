@@ -136,7 +136,7 @@ export default function PlansPage() {
           </button>
           <span className={`text-xs font-extrabold transition-all duration-150 flex items-center gap-1.5 ${isYearly ? 'text-foreground' : 'text-text-tertiary'}`}>
             Yearly 
-            <span className="bg-success-bg text-success text-[9px] font-extrabold px-1.5 py-0.5 rounded-md leading-none select-none">
+            <span className="bg-success-bg text-success text-xs font-extrabold px-1.5 py-0.5 rounded-md leading-none select-none">
               Save 17%
             </span>
           </span>
@@ -160,7 +160,7 @@ export default function PlansPage() {
               }`}
             >
               {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2  text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2  text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
                   <Sparkles className="h-2.5 w-2.5" />
                   Most Popular
                 </span>
@@ -174,7 +174,7 @@ export default function PlansPage() {
                 </div>
                 <div>
                   <h3 className="text-[16px] font-extrabold text-foreground satoshi-heading">{p.name}</h3>
-                  <p className="text-[11px] font-bold text-text-tertiary capitalize">{p.id} tier</p>
+                  <p className="text-xs font-bold text-text-tertiary capitalize">{p.id} tier</p>
                 </div>
               </div>
 
@@ -205,7 +205,7 @@ export default function PlansPage() {
 
               {/* Features List */}
               <div className="flex-1 flex flex-col gap-3">
-                <p className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest leading-none mb-1">Features</p>
+                <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest leading-none mb-1">Features</p>
                 {p.features.map((feat, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
                     <div className="h-4.5 w-4.5 rounded-full bg-success-bg text-success flex items-center justify-center shrink-0 border border-success-border mt-0.5">

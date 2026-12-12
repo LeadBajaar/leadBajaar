@@ -113,7 +113,7 @@ export const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
           ) : null}
         </div>
         {lastUpdatedLabel ? (
-          <p className="text-[11px] text-text-tertiary">
+          <p className="text-xs text-text-tertiary">
             Showing data from {lastUpdatedLabel}
           </p>
         ) : null}

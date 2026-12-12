@@ -345,7 +345,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                             <div className="flex items-center gap-2">
                                                                 <div className={`h-2 w-2 rounded-full ${px.is_active ? 'bg-success' : 'bg-muted'}`} />
                                                                 <span className="font-medium">{px.name}</span>
-                                                                <span className="text-[10px] text-text-secondary font-mono">{px.pixel_id}</span>
+                                                                <span className="text-xs text-text-secondary font-mono">{px.pixel_id}</span>
                                                             </div>
                                                         </SelectItem>
                                                     ))}
@@ -370,7 +370,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                 <button
                                                     key={src.value}
                                                     onClick={() => setActionSource(src.value)}
-                                                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all text-[10px] font-bold ${actionSource === src.value
+                                                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all text-xs font-bold ${actionSource === src.value
                                                         ? 'bg-primary text-white border-primary shadow-sm'
                                                         : 'bg-muted text-text-secondary border-border hover:border-info-border '
                                                         }`}
@@ -483,7 +483,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                         <div className="space-y-3 min-w-0">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-xs font-bold uppercase tracking-widest text-text-secondary">Live Event Log</h4>
-                                <Button variant="ghost" size="sm" className="h-7 text-[10px]" onClick={clearLogs}>
+                                <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={clearLogs}>
                                     Clear
                                 </Button>
                             </div>
@@ -510,7 +510,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                         }`}>{log.event_name}</span>
                                                     <span className="text-text-secondary">[CAPI]</span>
                                                 </div>
-                                                <span className="text-text-secondary text-[10px]">{log.timestamp}</span>
+                                                <span className="text-text-secondary text-xs">{log.timestamp}</span>
                                             </div>
                                             <div className="text-text-secondary space-y-0.5 pl-5">
                                                 <div>pixel: <span className="text-text-tertiary">{log.pixel_id}</span></div>
@@ -535,7 +535,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                             <Alert className="bg-info-bg border-info-border ">
                                 <Info className="h-4 w-4 text-primary" />
                                 <AlertTitle className="text-info font-bold text-xs">How Test Events Work</AlertTitle>
-                                <AlertDescription className="text-[11px] text-brand space-y-1 mt-1">
+                                <AlertDescription className="text-xs text-brand space-y-1 mt-1">
                                     <p>1. Test events use a <strong>Test Event Code</strong> so they appear in Meta Events Manager → Test Events tab without polluting real data.</p>
                                     <p>2. LeadBajaar sends the event server-side via CAPI and automatically hashes all PII.</p>
                                     <p>3. Check your Meta Events Manager to see the event appear within ~30 seconds.</p>
@@ -574,7 +574,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                                         <div className={`h-2 w-2 rounded-full shrink-0 ${px.is_active ? 'bg-success' : 'bg-muted'}`} />
                                                         <p className="font-bold text-sm truncate">{px.name}</p>
                                                     </div>
-                                                    <p className="text-[10px] text-text-secondary font-mono pl-4">{px.pixel_id}</p>
+                                                    <p className="text-xs text-text-secondary font-mono pl-4">{px.pixel_id}</p>
                                                 </button>
                                             ))}
                                         </div>
@@ -582,12 +582,12 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                 </CardContent>
                             </Card>
 
-                            <div className="mt-4 space-y-3 p-4 bg-accent rounded-2xl text-text-secondary text-[11px] leading-relaxed">
-                                <p className="text-foreground font-bold uppercase tracking-wider text-[10px]">Installation Steps</p>
+                            <div className="mt-4 space-y-3 p-4 bg-accent rounded-2xl text-text-secondary text-xs leading-relaxed">
+                                <p className="text-foreground font-bold uppercase tracking-wider text-xs">Installation Steps</p>
                                 <div className="space-y-2">
                                     {['Copy the script on the right', 'Paste it inside <head> on every page', 'Call lbTrack() on form submits', 'Check Meta Events Manager → Test Events'].map((step, i) => (
                                         <div key={i} className="flex items-start gap-2">
-                                            <span className="h-4 w-4 rounded-full bg-primary text-white text-[9px] flex items-center justify-center shrink-0 mt-0.5 font-bold">{i + 1}</span>
+                                            <span className="h-4 w-4 rounded-full bg-primary text-white text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">{i + 1}</span>
                                             <span>{step}</span>
                                         </div>
                                     ))}
@@ -628,9 +628,9 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                             <div className="h-3 w-3 rounded-full bg-destructive opacity-70" />
                                             <div className="h-3 w-3 rounded-full bg-warning opacity-70" />
                                             <div className="h-3 w-3 rounded-full bg-success opacity-70" />
-                                            <span className="ml-2 text-text-secondary text-[10px] font-mono">tracking-script.html</span>
+                                            <span className="ml-2 text-text-secondary text-xs font-mono">tracking-script.html</span>
                                         </div>
-                                        <pre className="p-5 text-[11px] font-mono leading-relaxed overflow-auto h-[calc(100%-36px)] text-text-tertiary theme-scrollbar">
+                                        <pre className="p-5 text-xs font-mono leading-relaxed overflow-auto h-[calc(100%-36px)] text-text-tertiary theme-scrollbar">
                                             {getTrackingScript(selectedPixelForScript)
                                                 .split('\n')
                                                 .map((line, i) => {

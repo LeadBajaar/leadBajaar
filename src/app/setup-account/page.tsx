@@ -124,7 +124,7 @@ function SetupAccount() {
         <Card className="border-border shadow-xl dark:shadow-none bg-card backdrop-blur-sm rounded-[32px] overflow-hidden">
           <CardHeader className="space-y-1 pb-6 pt-8 px-8 border-b border-border ">
             <CardTitle className="text-lg font-bold tracking-tight">Setup Your Account</CardTitle>
-            <CardDescription className="text-[11px] text-text-secondary font-medium">
+            <CardDescription className="text-xs text-text-secondary font-medium">
               You are joining as <span className="text-primary font-bold">{invitedEmail}</span>
             </CardDescription>
           </CardHeader>
@@ -141,7 +141,7 @@ function SetupAccount() {
                     {...register('fullName', { required: 'Name is required' })}
                   />
                 </div>
-                {errors.fullName && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.fullName.message}</p>}
+                {errors.fullName && <p className="text-xs text-destructive font-bold mt-1 ml-1">{errors.fullName.message}</p>}
               </div>
 
               <div className="space-y-2">
@@ -166,7 +166,7 @@ function SetupAccount() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.password.message}</p>}
+                {errors.password && <p className="text-xs text-destructive font-bold mt-1 ml-1">{errors.password.message}</p>}
               </div>
 
               <div className="space-y-2">
@@ -184,7 +184,7 @@ function SetupAccount() {
                     })}
                   />
                 </div>
-                {errors.confirmPassword && <p className="text-[10px] text-destructive font-bold mt-1 ml-1">{errors.confirmPassword.message}</p>}
+                {errors.confirmPassword && <p className="text-xs text-destructive font-bold mt-1 ml-1">{errors.confirmPassword.message}</p>}
               </div>
 
               <div className="pt-2">
@@ -210,11 +210,11 @@ function SetupAccount() {
         {/* Footer info */}
         <div className="flex flex-col items-center gap-4">
           <div className="flex items-center gap-6">
-            <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest">Workspace Invite</span>
+            <span className="text-xs text-text-tertiary font-bold uppercase tracking-widest">Workspace Invite</span>
             <div className="h-1 w-1 bg-secondary rounded-full" />
-            <span className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest">Direct Access</span>
+            <span className="text-xs text-text-tertiary font-bold uppercase tracking-widest">Direct Access</span>
           </div>
-          <p className="text-[11px] text-text-tertiary text-center font-medium opacity-80">
+          <p className="text-xs text-text-tertiary text-center font-medium opacity-80">
             By activating your account, you agree to LeadBajaar's <br className="hidden sm:block" /> 
             <span className="text-text-secondary cursor-pointer hover:underline">Terms of Service</span> and <span className="text-text-secondary cursor-pointer hover:underline">Privacy Policy</span>.
           </p>

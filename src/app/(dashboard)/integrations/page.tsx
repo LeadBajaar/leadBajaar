@@ -664,7 +664,7 @@ export default function IntegrationsPage() {
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-['Satoshi']">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
               Integrations
             </h1>
             <p className="text-xs sm:text-sm text-text-secondary mt-1 font-medium">
@@ -948,7 +948,7 @@ export default function IntegrationsPage() {
               <Button variant="ghost" onClick={() => setIntegrationToConfirm(null)} disabled={isConnecting}>
                 Cancel
               </Button>
-              <Button onClick={handleConfirmConnect} disabled={isConnecting} className="bg-brand hover:bg-brand text-white font-bold">
+              <Button onClick={handleConfirmConnect} disabled={isConnecting} className="bg-primary hover:bg-primary text-white font-bold">
                 {isConnecting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
                 Yes, Connect
               </Button>
@@ -1003,7 +1003,7 @@ export default function IntegrationsPage() {
                   setRequestToolName("");
                   setRequestUseCase("");
                 }}
-                className="bg-brand hover:bg-brand text-white font-bold"
+                className="bg-primary hover:bg-primary text-white font-bold"
               >
                 <Send className="h-3.5 w-3.5 mr-1.5" /> Submit Request
               </Button>

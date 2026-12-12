@@ -84,7 +84,7 @@ export function ConfirmationModal({
             variant="ghost"
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="h-10 px-6 text-[10px] font-bold uppercase tracking-widest text-text-secondary hover:text-foreground hover:bg-secondary transition-all rounded-xl"
+            className="h-10 px-6 text-xs font-bold uppercase tracking-widest text-text-secondary hover:text-foreground hover:bg-secondary transition-all rounded-xl"
             disabled={isLoading}
           >
             {cancelText}
@@ -93,7 +93,7 @@ export function ConfirmationModal({
             variant={currentStyles.btnVariant}
             size="sm"
             onClick={onConfirm}
-            className={cn("h-10 px-6 text-[10px] font-bold uppercase tracking-widest transition-all rounded-xl flex items-center gap-2 shadow-lg", currentStyles.button, variant !== 'destructive' && 'text-white')}
+            className={cn("h-10 px-6 text-xs font-bold uppercase tracking-widest transition-all rounded-xl flex items-center gap-2 shadow-lg", currentStyles.button, variant !== 'destructive' && 'text-white')}
             disabled={isLoading}
           >
             {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}

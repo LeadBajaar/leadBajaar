@@ -1,6 +1,7 @@
 'use client'
 
 import { toneFromColor, toneStyles } from '@/components/ui/panel'
+import { companyStatus } from '@/lib/company'
 import React, { useState, useEffect, useMemo } from 'react'
 import { api, adminApi, integrationApi } from '@/lib/api'
 import { RoleGuard } from '@/components/RoleGuard'
@@ -746,7 +747,7 @@ export default function SuperAdminPage() {
                 className={cn(
  "h-8 w-8 rounded-lg text-xs font-bold transition-all",
                   currentPage === page
-                    ? "bg-brand text-white shadow-sm shadow-primary/20 hover:opacity-90"
+                    ? "bg-selected text-selected-foreground hover:bg-selected"
                     : "text-text-secondary hover:bg-secondary"
                 )}
               >
@@ -1181,9 +1182,10 @@ export default function SuperAdminPage() {
     }
   }
 
-  const getStatusBadge = (status: AccountStatus) => {
+  const getStatusBadge = (status: AccountStatus | 'Expired') => {
     switch (status) {
       case 'Active': return <Badge className="bg-success-bg text-success border-success-border">Active</Badge>
+      case 'Expired': return <Badge className="bg-destructive-bg text-destructive border-destructive-border">Expired</Badge>
       case 'Delinquent': return <Badge className="bg-warning-bg text-warning border-warning-border">Delinquent</Badge>
       case 'Suspended': return <Badge className="bg-destructive-bg text-destructive border-destructive-border">Suspended</Badge>
     }
@@ -1197,7 +1199,7 @@ export default function SuperAdminPage() {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <div className="h-6 w-6 rounded bg-brand flex items-center justify-center text-[10px] font-bold text-white">SA</div>
+                <div className="h-6 w-6 rounded bg-primary flex items-center justify-center text-xs font-bold text-white">SA</div>
                 <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Super Admin Portal</h1>
               </div>
               <p className="text-sm text-text-secondary font-medium">Master control for LeadBajaar Platform</p>
@@ -1261,8 +1263,8 @@ export default function SuperAdminPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-0.5">
-                      <p className="text-[10px] font-bold text-text-secondary uppercase tracking-wider truncate mr-2">{stat.label}</p>
-                      <div className={cn("text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0", stat.trend.includes('+') ? "bg-success-bg text-success" : "bg-secondary text-text-secondary")}>
+                      <p className="text-xs font-bold text-text-secondary uppercase tracking-wider truncate mr-2">{stat.label}</p>
+                      <div className={cn("text-xs font-bold px-1.5 py-0.5 rounded-full shrink-0", stat.trend.includes('+') ? "bg-success-bg text-success" : "bg-secondary text-text-secondary")}>
                         {stat.trend}
                       </div>
                     </div>
@@ -1271,7 +1273,7 @@ export default function SuperAdminPage() {
                     ) : (
                       <div className="flex items-baseline gap-1.5 overflow-hidden">
                         <p className="text-lg font-bold text-foreground leading-none">{stat.value}</p>
-                        <p className="text-[9px] text-text-secondary font-medium truncate">{stat.sub}</p>
+                        <p className="text-xs text-text-secondary font-medium truncate">{stat.sub}</p>
                       </div>
                     )}
                   </div>
@@ -1335,7 +1337,7 @@ export default function SuperAdminPage() {
                 <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
                   {/* Role Filter */}
                   <Select value={filterRole} onValueChange={setFilterRole}>
-                    <SelectTrigger className="h-10 w-full sm:w-32 rounded-xl bg-card border-border font-bold text-[10px] uppercase">
+                    <SelectTrigger className="h-10 w-full sm:w-32 rounded-xl bg-card border-border font-bold text-xs uppercase">
                       <Users className="h-3 w-3 mr-2 text-primary" />
                       <SelectValue placeholder="Role" />
                     </SelectTrigger>
@@ -1350,7 +1352,7 @@ export default function SuperAdminPage() {
 
                   {/* Account Type Filter */}
                   <Select value={filterUserType} onValueChange={setFilterUserType}>
-                    <SelectTrigger className="h-10 w-full sm:w-36 rounded-xl bg-card border-border font-bold text-[10px] uppercase">
+                    <SelectTrigger className="h-10 w-full sm:w-36 rounded-xl bg-card border-border font-bold text-xs uppercase">
                       <Building2 className="h-3 w-3 mr-2 text-primary" />
                       <SelectValue placeholder="Account" />
                     </SelectTrigger>
@@ -1363,7 +1365,7 @@ export default function SuperAdminPage() {
 
                   {/* Status Filter */}
                   <Select value={filterUserStatus} onValueChange={setFilterUserStatus}>
-                    <SelectTrigger className="h-10 w-full sm:w-32 rounded-xl bg-card border-border font-bold text-[10px] uppercase">
+                    <SelectTrigger className="h-10 w-full sm:w-32 rounded-xl bg-card border-border font-bold text-xs uppercase">
                       <Activity className="h-3 w-3 mr-2 text-primary" />
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
@@ -1377,7 +1379,7 @@ export default function SuperAdminPage() {
 
                   {/* Tag Filter */}
                   <Select value={filterTag} onValueChange={setFilterTag}>
-                    <SelectTrigger className="h-10 w-full sm:w-40 rounded-xl bg-card border-border font-bold text-[10px] uppercase">
+                    <SelectTrigger className="h-10 w-full sm:w-40 rounded-xl bg-card border-border font-bold text-xs uppercase">
                       <div className="flex items-center">
                         <Tag className="h-3 w-3 mr-2 text-primary" />
                         <SelectValue placeholder="Tag" />
@@ -1440,14 +1442,14 @@ export default function SuperAdminPage() {
                                 <p className="font-bold text-sm text-foreground">{u.name}</p>
                                 <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-0.5">
                                   {u.email && (
-                                    <p className="text-[10px] text-text-secondary font-medium">{u.email}</p>
+                                    <p className="text-xs text-text-secondary font-medium">{u.email}</p>
                                   )}
                                   {getUserPhone(u) && (
                                     <>
-                                      {u.email && <span className="text-text-tertiary text-[10px]">•</span>}
+                                      {u.email && <span className="text-text-tertiary text-xs">•</span>}
                                       <a
                                         href={`tel:${getUserPhone(u)}`}
-                                        className="text-[10px] text-text-secondary hover:text-primary transition-colors font-medium flex items-center gap-1"
+                                        className="text-xs text-text-secondary hover:text-primary transition-colors font-medium flex items-center gap-1"
                                         onClick={(e) => e.stopPropagation()}
                                         title="Call phone number"
                                       >
@@ -1461,24 +1463,24 @@ export default function SuperAdminPage() {
                             </TableCell>
                             <TableCell className="text-sm font-medium text-text-secondary">{u.company?.name || 'No Company'}</TableCell>
                             <TableCell>
-                              <Badge variant="outline" className="text-[10px] font-bold uppercase bg-muted text-text-secondary border-border">{u.user_type || 'Individual'}</Badge>
+                              <Badge variant="outline" className="text-xs font-bold uppercase bg-muted text-text-secondary border-border">{u.user_type || 'Individual'}</Badge>
                             </TableCell>
                             <TableCell>
-                              <Badge variant="default" className={cn("text-[10px] font-bold uppercase border-none", ROLE_STYLE[u.role] ?? toneStyles.neutral.soft)}>{u.role}</Badge>
+                              <Badge variant="default" className={cn("text-xs font-bold uppercase border-none", ROLE_STYLE[u.role] ?? toneStyles.neutral.soft)}>{u.role}</Badge>
                             </TableCell>
                             <TableCell>
-                              <Badge className={cn("text-[10px] font-bold py-0.5", u.status === 'Active' ? "bg-success-bg text-success border-success-border" : "bg-secondary text-text-secondary border-border")}>
+                              <Badge className={cn("text-xs font-bold py-0.5", u.status === 'Active' ? "bg-success-bg text-success border-success-border" : "bg-secondary text-text-secondary border-border")}>
                                 {u.status}
                               </Badge>
                             </TableCell>
                             <TableCell>
                               <div className="flex flex-wrap gap-1 max-w-[150px]">
                                 {u.tags && u.tags.length > 0 ? u.tags.map((tag, idx) => (
-                                  <Badge key={idx} variant="secondary" className="text-[9px] px-1.5 h-4 bg-brand-soft text-brand border-none">
+                                  <Badge key={idx} variant="secondary" className="text-xs px-1.5 h-4 bg-brand-soft text-brand border-none">
                                     {tag}
                                   </Badge>
                                 )) : (
-                                  <span className="text-[10px] text-text-secondary ">No tags</span>
+                                  <span className="text-xs text-text-secondary ">No tags</span>
                                 )}
                               </div>
                             </TableCell>
@@ -1575,7 +1577,7 @@ export default function SuperAdminPage() {
                   {/* Plan Filter */}
                   <Select value={filterPlan} onValueChange={setFilterPlan}>
                     <SelectTrigger className={cn(
- "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-[10px] uppercase group transition-all duration-300 overflow-hidden",
+ "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-xs uppercase group transition-all duration-300 overflow-hidden",
                       filterPlan !== 'all' && "w-auto px-4"
                     )}>
                       <div className="flex items-center justify-center w-full">
@@ -1599,7 +1601,7 @@ export default function SuperAdminPage() {
                   {/* Status Filter */}
                   <Select value={filterStatus} onValueChange={setFilterStatus}>
                     <SelectTrigger className={cn(
- "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-[10px] uppercase group transition-all duration-300 overflow-hidden",
+ "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-xs uppercase group transition-all duration-300 overflow-hidden",
                       filterStatus !== 'all' && "w-auto px-4"
                     )}>
                       <div className="flex items-center justify-center w-full">
@@ -1623,7 +1625,7 @@ export default function SuperAdminPage() {
                   {/* Tag Filter */}
                   <Select value={filterTag} onValueChange={setFilterTag}>
                     <SelectTrigger className={cn(
- "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-[10px] uppercase group transition-all duration-300 overflow-hidden",
+ "h-10 w-10 px-0 flex items-center justify-center hover:w-auto hover:px-4 rounded-xl bg-card border-border font-bold text-xs uppercase group transition-all duration-300 overflow-hidden",
                       filterTag !== 'all' && "w-auto px-4"
                     )}>
                       <div className="flex items-center justify-center w-full">
@@ -1708,7 +1710,7 @@ export default function SuperAdminPage() {
                   >
                     <div className="flex items-center justify-center w-full">
                       <RefreshCw className="h-3.5 w-3.5" />
-                      <span className="max-w-0 group-hover:max-w-[120px] opacity-0 group-hover:opacity-100 transition-all duration-300 ml-0 group-hover:ml-2 text-[10px] font-bold uppercase whitespace-nowrap">
+                      <span className="max-w-0 group-hover:max-w-[120px] opacity-0 group-hover:opacity-100 transition-all duration-300 ml-0 group-hover:ml-2 text-xs font-bold uppercase whitespace-nowrap">
                         Reset Filters
                       </span>
                     </div>
@@ -1721,7 +1723,7 @@ export default function SuperAdminPage() {
                   >
                     <div className="flex items-center justify-center w-full">
                       <Download className="h-4 w-4" />
-                      <span className="max-w-0 group-hover:max-w-[120px] opacity-0 group-hover:opacity-100 transition-all duration-300 ml-0 group-hover:ml-2 text-[10px] font-bold uppercase whitespace-nowrap">
+                      <span className="max-w-0 group-hover:max-w-[120px] opacity-0 group-hover:opacity-100 transition-all duration-300 ml-0 group-hover:ml-2 text-xs font-bold uppercase whitespace-nowrap">
                         Export Data
                       </span>
                     </div>
@@ -1739,12 +1741,12 @@ export default function SuperAdminPage() {
                         <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Plan</TableHead>
                         <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Entity Type</TableHead>
                         <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Status</TableHead>
-                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5">Node</TableHead>
-                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5">Users</TableHead>
-                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5">Expiration</TableHead>
-                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5">Started</TableHead>
-                        <TableHead className="text-right font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5 pr-6">Monthly MRR</TableHead>
-                        <TableHead className="text-right font-bold text-text-secondary uppercase tracking-wider text-[10px] py-5 pr-6"></TableHead>
+                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Node</TableHead>
+                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Users</TableHead>
+                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Expiration</TableHead>
+                        <TableHead className="font-bold text-text-secondary uppercase tracking-wider text-xs py-5">Started</TableHead>
+                        <TableHead className="text-right font-bold text-text-secondary uppercase tracking-wider text-xs py-5 pr-6">Monthly MRR</TableHead>
+                        <TableHead className="text-right font-bold text-text-secondary uppercase tracking-wider text-xs py-5 pr-6"></TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -1771,11 +1773,11 @@ export default function SuperAdminPage() {
                                   <div className="flex items-center gap-1.5 mt-0.5">
                                     <p className="text-xs text-text-secondary font-medium">{company.owner}</p>
                                     <span className="text-text-tertiary">•</span>
-                                    <p className="text-[11px] text-text-secondary">{company.email}</p>
+                                    <p className="text-xs text-text-secondary">{company.email}</p>
                                   </div>
                                   <div className="flex flex-wrap gap-1 mt-1.5">
                                     {company.tags?.map((tag, idx) => (
-                                      <Badge key={idx} variant="secondary" className="text-[8px] px-1.5 h-3.5 bg-secondary text-text-secondary border-none font-bold">
+                                      <Badge key={idx} variant="secondary" className="text-xs px-1.5 h-3.5 bg-secondary text-text-secondary border-none font-bold">
                                         {tag}
                                       </Badge>
                                     ))}
@@ -1789,12 +1791,12 @@ export default function SuperAdminPage() {
                               </Badge>
                             </TableCell>
                             <TableCell>
-                              <Badge variant="secondary" className={cn("text-[10px] uppercase font-bold tracking-widest px-2 py-0.5", company.type === 'agency' ? "bg-brand-soft text-primary border-brand-soft" : "bg-muted text-text-secondary border-border")}>
+                              <Badge variant="secondary" className={cn("text-xs uppercase font-bold tracking-widest px-2 py-0.5", company.type === 'agency' ? "bg-brand-soft text-primary border-brand-soft" : "bg-muted text-text-secondary border-border")}>
                                 {company.type || 'individual'}
                               </Badge>
                             </TableCell>
                             <TableCell>
-                              {getStatusBadge(company.status)}
+                              {getStatusBadge(companyStatus(company))}
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-1.5">
@@ -1813,7 +1815,7 @@ export default function SuperAdminPage() {
                                 <p className="text-xs font-bold text-brand">
                                   {company.expires_at ? new Date(company.expires_at).toLocaleDateString(undefined, { day: '2-digit', month: 'short' }) : 'Never'}
                                 </p>
-                                <p className="text-[9px] text-text-secondary font-bold uppercase tracking-tighter">Automatic Expiry</p>
+                                <p className="text-xs text-text-secondary font-bold uppercase tracking-tighter">Automatic Expiry</p>
                               </div>
                             </TableCell>
                             <TableCell>
@@ -1821,12 +1823,12 @@ export default function SuperAdminPage() {
                                 <p className="text-xs font-bold text-foreground">
                                   {company.subscription_started_at ? new Date(company.subscription_started_at).toLocaleDateString(undefined, { day: '2-digit', month: 'short' }) : 'N/A'}
                                 </p>
-                                <p className="text-[9px] text-text-secondary font-bold uppercase tracking-tighter">Plan Started</p>
+                                <p className="text-xs text-text-secondary font-bold uppercase tracking-tighter">Plan Started</p>
                               </div>
                             </TableCell>
                             <TableCell className="text-right pr-6">
                               <p className="font-bold text-foreground text-sm">₹{company.monthlySpend}</p>
-                              <p className="text-[10px] text-text-secondary">Joined {company.joinedDate}</p>
+                              <p className="text-xs text-text-secondary">Joined {company.joinedDate}</p>
                             </TableCell>
                             <TableCell className="text-right pr-6">
                               <DropdownMenu>
@@ -1867,7 +1869,7 @@ export default function SuperAdminPage() {
                                     <ExternalLink className="mr-3 h-4 w-4" /> Enter Account
                                   </DropdownMenuItem>
                                   <DropdownMenuSeparator className="bg-secondary" />
-                                  <DropdownMenuLabel className="font-bold text-[10px] uppercase tracking-wider text-text-secondary px-3 py-1">Advanced Actions</DropdownMenuLabel>
+                                  <DropdownMenuLabel className="font-bold text-xs uppercase tracking-wider text-text-secondary px-3 py-1">Advanced Actions</DropdownMenuLabel>
                                   <DropdownMenuItem
                                     className="cursor-pointer font-bold py-2.5 px-3 text-success focus:bg-emerald-50:bg-success rounded-xl"
                                     onClick={() => setRenewModal({ isOpen: true, companyId: Number(company.id), companyName: company.name, days: 30, notes: '' })}
@@ -1945,11 +1947,11 @@ export default function SuperAdminPage() {
                     <Table>
                       <TableHeader className="bg-muted">
                         <TableRow>
-                          <TableHead className="font-bold text-[11px] uppercase pl-6">ID</TableHead>
-                          <TableHead className="font-bold text-[11px] uppercase">Company</TableHead>
-                          <TableHead className="font-bold text-[11px] uppercase">Type</TableHead>
-                          <TableHead className="font-bold text-[11px] uppercase text-right">Amount</TableHead>
-                          <TableHead className="font-bold text-[11px] uppercase text-right pr-6">Date</TableHead>
+                          <TableHead className="font-bold text-xs uppercase pl-6">ID</TableHead>
+                          <TableHead className="font-bold text-xs uppercase">Company</TableHead>
+                          <TableHead className="font-bold text-xs uppercase">Type</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-right">Amount</TableHead>
+                          <TableHead className="font-bold text-xs uppercase text-right pr-6">Date</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -1968,7 +1970,7 @@ export default function SuperAdminPage() {
                               <TableCell className="font-medium pl-6 text-sm">#{inv.id}</TableCell>
                               <TableCell className="font-bold text-sm text-foreground">{inv.company?.name || 'Deleted'}</TableCell>
                               <TableCell>
-                                <Badge variant="outline" className="text-[10px] font-bold uppercase">{inv.type}</Badge>
+                                <Badge variant="outline" className="text-xs font-bold uppercase">{inv.type}</Badge>
                               </TableCell>
                               <TableCell className="text-right font-bold text-sm">
                                 ₹{inv.amount && parseFloat(inv.amount) > 0 ? parseFloat(inv.amount).toLocaleString() : '0'}
@@ -2007,7 +2009,7 @@ export default function SuperAdminPage() {
                       <div className="group relative">
                         <Activity className="h-3.5 w-3.5 text-white/80 cursor-help" />
                         <div className="absolute right-0 bottom-full mb-2 w-64 p-3 bg-card rounded-xl shadow-xl border border-border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
-                          <p className="text-[10px] font-bold text-text-secondary uppercase mb-2">Calculation Logic</p>
+                          <p className="text-xs font-bold text-text-secondary uppercase mb-2">Calculation Logic</p>
                           <ul className="space-y-1.5 text-xs font-medium text-foreground">
                             <li className="flex justify-between">
                               <span>Pro Tier:</span>
@@ -2068,7 +2070,7 @@ export default function SuperAdminPage() {
                     )}></div>
 
                     <CardHeader className="pt-8 pb-4 text-center">
-                      <Badge variant="outline" className={cn("mx-auto mb-2 font-bold tracking-widest uppercase text-[10px] px-3", getPlanColor(plan.name))}>
+                      <Badge variant="outline" className={cn("mx-auto mb-2 font-bold tracking-widest uppercase text-xs px-3", getPlanColor(plan.name))}>
                         {/tier$/i.test(plan.name) ? plan.name : `${plan.name} Tier`}
                       </Badge>
                       <div className="flex items-center justify-center gap-1 mt-2">
@@ -2149,7 +2151,7 @@ export default function SuperAdminPage() {
                         <m.icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-[10px] font-bold text-text-secondary uppercase">{m.label}</p>
+                        <p className="text-xs font-bold text-text-secondary uppercase">{m.label}</p>
                         <p className="text-xl font-bold">{m.value}</p>
                       </div>
                     </div>
@@ -2175,11 +2177,11 @@ export default function SuperAdminPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-3 bg-muted rounded-xl border border-border">
-                        <p className="text-[10px] font-bold text-text-secondary uppercase mb-1">Response Time</p>
+                        <p className="text-xs font-bold text-text-secondary uppercase mb-1">Response Time</p>
                         <p className="text-lg font-bold text-foreground">124ms</p>
                       </div>
                       <div className="p-3 bg-muted rounded-xl border border-border">
-                        <p className="text-[10px] font-bold text-text-secondary uppercase mb-1">Active Hooks</p>
+                        <p className="text-xs font-bold text-text-secondary uppercase mb-1">Active Hooks</p>
                         <p className="text-lg font-bold text-foreground">4,281</p>
                       </div>
                     </div>
@@ -2203,11 +2205,11 @@ export default function SuperAdminPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-3 bg-muted rounded-xl border border-border">
-                        <p className="text-[10px] font-bold text-text-secondary uppercase mb-1">Queue Size</p>
+                        <p className="text-xs font-bold text-text-secondary uppercase mb-1">Queue Size</p>
                         <p className="text-lg font-bold text-foreground">14 pkts</p>
                       </div>
                       <div className="p-3 bg-muted rounded-xl border border-border">
-                        <p className="text-[10px] font-bold text-text-secondary uppercase mb-1">Success Rate</p>
+                        <p className="text-xs font-bold text-text-secondary uppercase mb-1">Success Rate</p>
                         <p className="text-lg font-bold text-foreground">98.2%</p>
                       </div>
                     </div>
@@ -2257,7 +2259,7 @@ export default function SuperAdminPage() {
                             <TableCell className="py-4 pl-6">
                               <div>
                                 <p className="font-bold text-sm text-foreground">{req.user?.name || 'Unknown'}</p>
-                                <p className="text-[10px] text-text-secondary font-medium tracking-tight uppercase">USER ID: {req.user?.id}</p>
+                                <p className="text-xs text-text-secondary font-medium tracking-tight uppercase">USER ID: {req.user?.id}</p>
                               </div>
                             </TableCell>
                             <TableCell>
@@ -2269,7 +2271,7 @@ export default function SuperAdminPage() {
                               {req.requested_at ? new Date(req.requested_at).toLocaleString() : 'N/A'}
                             </TableCell>
                             <TableCell>
-                              <Badge className="bg-warning-bg text-warning border-none font-bold text-[10px] uppercase">
+                              <Badge className="bg-warning-bg text-warning border-none font-bold text-xs uppercase">
                                 {req.status.replace('_', ' ')}
                               </Badge>
                             </TableCell>
@@ -2301,7 +2303,7 @@ export default function SuperAdminPage() {
                   </Table>
                 </CardContent>
                 <CardFooter className="bg-muted border-t border-border py-3 px-6">
-                  <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest flex items-center gap-2">
+                  <p className="text-xs font-bold text-text-secondary uppercase tracking-widest flex items-center gap-2">
                     <Lock className="h-3 w-3" /> Encrypted Compliance Log
                   </p>
                 </CardFooter>
@@ -2425,7 +2427,7 @@ export default function SuperAdminPage() {
                       <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
                         <div className="flex justify-between items-center">
                           <Label className="text-xs font-bold uppercase text-text-secondary tracking-wider">Target Workspaces</Label>
-                          <Badge variant="outline" className="text-[10px] bg-brand-soft text-brand border-brand-soft">
+                          <Badge variant="outline" className="text-xs bg-brand-soft text-brand border-brand-soft">
                             {broadcastData.company_ids.length} Selected
                           </Badge>
                         </div>
@@ -2443,7 +2445,7 @@ export default function SuperAdminPage() {
 
                           <div className="max-h-[200px] overflow-y-auto border border-border rounded-xl p-2 space-y-1 bg-muted custom-scrollbar">
                             {filteredSelectionCompanies.length === 0 ? (
-                              <p className="text-[10px] text-center py-4 text-text-secondary font-bold uppercase tracking-widest">No results found</p>
+                              <p className="text-xs text-center py-4 text-text-secondary font-bold uppercase tracking-widest">No results found</p>
                             ) : (
                               filteredSelectionCompanies.map((c: Company) => {
                                 const isSelected = broadcastData.company_ids.includes(Number(c.id))
@@ -2461,13 +2463,13 @@ export default function SuperAdminPage() {
                                     className={cn(
  "flex items-center justify-between p-2.5 rounded-lg cursor-pointer transition-all border group",
                                       isSelected 
-                                        ? "bg-brand border-brand text-white shadow-md shadow-primary/20" 
+                                        ? "bg-primary border-brand text-white shadow-md shadow-primary/20" 
                                         : "bg-card border-border hover:border-indigo-300:border-brand"
                                     )}
                                   >
                                     <div className="flex flex-col">
                                       <span className={cn("text-xs font-bold", isSelected ? "text-white" : "text-foreground")}>{c.name}</span>
-                                      <span className={cn("text-[9px] font-bold uppercase tracking-tight", isSelected ? "text-white/80" : "text-text-secondary")}>{c.plan} Plan</span>
+                                      <span className={cn("text-xs font-bold uppercase tracking-tight", isSelected ? "text-white/80" : "text-text-secondary")}>{c.plan} Plan</span>
                                     </div>
                                     <div className={cn(
  "h-4 w-4 rounded-full border flex items-center justify-center transition-all",
@@ -2487,7 +2489,7 @@ export default function SuperAdminPage() {
                     <div className="flex flex-col gap-3 p-4 bg-brand-soft rounded-2xl border border-brand-soft mt-4">
                       <div className="space-y-0.5">
                         <Label className="text-sm font-bold text-brand">Display Format</Label>
-                        <p className="text-[10px] text-primary font-medium">Choose how users will see this broadcast.</p>
+                        <p className="text-xs text-primary font-medium">Choose how users will see this broadcast.</p>
                       </div>
                       <Select 
                         value={broadcastData.display_format}
@@ -2507,7 +2509,7 @@ export default function SuperAdminPage() {
                     <div className="flex items-center justify-between p-4 bg-card rounded-2xl border border-border mt-4">
                       <div className="space-y-0.5">
                         <Label className="text-sm font-bold text-foreground">Allow 'Remind me later'</Label>
-                        <p className="text-[10px] text-text-secondary font-medium">Give users the option to snooze this announcement.</p>
+                        <p className="text-xs text-text-secondary font-medium">Give users the option to snooze this announcement.</p>
                       </div>
                       <Switch 
                         checked={broadcastData.allow_snooze}
@@ -2519,7 +2521,7 @@ export default function SuperAdminPage() {
                       <div className="space-y-5 p-4 bg-muted rounded-2xl border border-border animate-in fade-in zoom-in-95 duration-200 mt-4">
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Frequency</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Frequency</Label>
                             <Select
                               value={broadcastData.frequency}
                               onValueChange={(val: any) => setBroadcastData({ ...broadcastData, frequency: val })}
@@ -2535,7 +2537,7 @@ export default function SuperAdminPage() {
                             </Select>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Expiry Date</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Expiry Date</Label>
                             <Input
                               type="date"
                               value={broadcastData.expires_at}
@@ -2547,7 +2549,7 @@ export default function SuperAdminPage() {
 
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">CTA Text</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">CTA Text</Label>
                             <Input
                               placeholder="e.g. Claim Offer"
                               value={broadcastData.cta_text}
@@ -2556,7 +2558,7 @@ export default function SuperAdminPage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">CTA Link</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">CTA Link</Label>
                             <Input
                               placeholder="https://..."
                               value={broadcastData.cta_link}
@@ -2568,7 +2570,7 @@ export default function SuperAdminPage() {
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Background</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Background</Label>
                             <div className="flex gap-2 items-center">
                               <input 
                                 type="color" 
@@ -2580,7 +2582,7 @@ export default function SuperAdminPage() {
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Accent/Button</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Accent/Button</Label>
                             <div className="flex gap-2 items-center">
                               <input 
                                 type="color" 
@@ -2592,7 +2594,7 @@ export default function SuperAdminPage() {
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Main Text</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Main Text</Label>
                             <div className="flex gap-2 items-center">
                               <input 
                                 type="color" 
@@ -2604,7 +2606,7 @@ export default function SuperAdminPage() {
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-[10px] font-bold uppercase text-text-secondary">Subtitle Text</Label>
+                            <Label className="text-xs font-bold uppercase text-text-secondary">Subtitle Text</Label>
                             <div className="flex gap-2 items-center">
                               <input 
                                 type="color" 
@@ -2637,7 +2639,7 @@ export default function SuperAdminPage() {
                       <Button
                         onClick={handleSendBroadcast}
                         disabled={isSendingBroadcast}
-                        className="w-2/3 h-12 rounded-xl bg-brand hover:opacity-90 text-white font-bold uppercase tracking-widest shadow-lg shadow-primary/20 group"
+                        className="w-2/3 h-12 rounded-xl bg-primary hover:opacity-90 text-white font-bold uppercase tracking-widest shadow-lg shadow-primary/20 group"
                       >
                         {isSendingBroadcast ? (
                           <Loader2 className="h-5 w-5 animate-spin" />
@@ -2660,7 +2662,7 @@ export default function SuperAdminPage() {
                         <CardTitle className="text-lg font-bold text-foreground">Broadcast History</CardTitle>
                         <CardDescription>Track previous platform-wide announcements.</CardDescription>
                       </div>
-                      <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-[10px] uppercase">{broadcastHistory.length} SENT</Badge>
+                      <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-xs uppercase">{broadcastHistory.length} SENT</Badge>
                     </div>
                   </CardHeader>
                   <CardContent className="p-0">
@@ -2697,21 +2699,21 @@ export default function SuperAdminPage() {
                                     <div>
                                       <p className="font-bold text-foreground text-sm">{log.title}</p>
                                     <div className="flex items-center gap-2 mt-1">
-                                      <p className="text-[10px] text-text-secondary font-bold uppercase">{new Date(log.created_at).toLocaleString()}</p>
+                                      <p className="text-xs text-text-secondary font-bold uppercase">{new Date(log.created_at).toLocaleString()}</p>
                                       <span className="h-1 w-1 rounded-full bg-secondary"></span>
-                                      <p className="text-[10px] text-brand font-bold uppercase">Sent by Admin</p>
+                                      <p className="text-xs text-brand font-bold uppercase">Sent by Admin</p>
                                     </div>
                                     <p className="text-xs text-text-secondary mt-2 line-clamp-1 max-w-md font-medium ">"{log.message}"</p>
                                     </div>
                                   </div>
                                 </TableCell>
                                 <TableCell>
-                                  <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-[10px] uppercase border-border">
+                                  <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-xs uppercase border-border">
                                     {log.target === 'all' ? 'All Platform' : (log.company?.name || 'Specific Node')}
                                   </Badge>
                                 </TableCell>
                                 <TableCell>
-                                  <Badge className={cn("text-[10px] font-bold uppercase px-2 py-0 h-5", 
+                                  <Badge className={cn("text-xs font-bold uppercase px-2 py-0 h-5", 
                                     log.type === 'info' ? 'bg-brand-soft text-brand' :
                                     log.type === 'warning' ? 'bg-warning-bg text-warning' :
  'bg-success-bg text-success'
@@ -2736,7 +2738,7 @@ export default function SuperAdminPage() {
                                           variant="outline" 
                                           size="sm" 
                                           onClick={() => handleToggleBroadcastStatus(log.id)}
-                                          className="h-7 px-3 text-[10px] font-bold uppercase border-warning-border text-warning hover:bg-warning-bg"
+                                          className="h-7 px-3 text-xs font-bold uppercase border-warning-border text-warning hover:bg-warning-bg"
                                         >
                                           Stop
                                         </Button>
@@ -2784,7 +2786,7 @@ export default function SuperAdminPage() {
                     </div>
                   </CardContent>
                   <CardFooter className="bg-muted border-t border-border py-4 px-6 flex justify-between items-center">
-                    <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Platform Sync Active</p>
+                    <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Platform Sync Active</p>
                     {broadcastMeta && (
                       <PaginationSection 
                         currentPage={broadcastMeta.current_page}
@@ -2842,7 +2844,7 @@ export default function SuperAdminPage() {
                             <TableCell className="py-4 pl-6">
                               <div>
                                 <p className="font-bold text-sm text-foreground">{req.name}</p>
-                                <p className="text-[10px] text-brand font-bold">{req.email}</p>
+                                <p className="text-xs text-brand font-bold">{req.email}</p>
                               </div>
                             </TableCell>
                             <TableCell className="text-sm font-medium text-text-secondary">{req.phone}</TableCell>
@@ -2851,7 +2853,7 @@ export default function SuperAdminPage() {
                             </TableCell>
                             <TableCell>
                               <Badge className={cn(
- "text-[10px] font-bold py-0.5", 
+ "text-xs font-bold py-0.5", 
                                 req.status === 'notified' ? "bg-success-bg text-success" : 
                                 req.status === 'approved' ? "bg-info-bg text-info" : 
  "bg-warning-bg text-warning"
@@ -2864,7 +2866,7 @@ export default function SuperAdminPage() {
                                 {req.status === 'pending' && (
                                   <Button 
                                     size="sm" 
-                                    className="bg-primary hover:bg-brand-hover text-white text-[10px] font-bold h-7 rounded-lg"
+                                    className="bg-primary hover:bg-brand-hover text-white text-xs font-bold h-7 rounded-lg"
                                     onClick={() => handleUpdateTesterStatus(req.id, 'approved')}
                                     disabled={isUpdatingTester}
                                   >
@@ -2874,7 +2876,7 @@ export default function SuperAdminPage() {
                                 {req.status === 'approved' && (
                                   <Button 
                                     size="sm" 
-                                    className="bg-success hover:bg-success text-white text-[10px] font-bold h-7 rounded-lg"
+                                    className="bg-success hover:bg-success text-white text-xs font-bold h-7 rounded-lg"
                                     onClick={() => handleUpdateTesterStatus(req.id, 'notified')}
                                     disabled={isUpdatingTester}
                                   >
@@ -3042,7 +3044,7 @@ export default function SuperAdminPage() {
                   <div className="flex items-center justify-between p-4 bg-brand-soft border border-brand-soft rounded-2xl">
                     <div className="space-y-0.5">
                       <Label className="text-sm font-bold text-foreground">Email Feature</Label>
-                      <p className="text-[10px] text-text-secondary font-medium">Enable/Disable platform email sending for this company.</p>
+                      <p className="text-xs text-text-secondary font-medium">Enable/Disable platform email sending for this company.</p>
                     </div>
                     <Switch 
                       checked={editingCompany?.is_email_enabled ?? false}
@@ -3098,7 +3100,7 @@ export default function SuperAdminPage() {
                                 <TableCell className="py-2 text-xs font-medium">{new Date(hist.created_at).toLocaleDateString()}</TableCell>
                                 <TableCell className="py-2 text-xs font-bold text-foreground">₹{hist.amount}</TableCell>
                                 <TableCell className="py-2 text-xs">
-                                  <Badge variant="outline" className="text-[9px] uppercase font-bold bg-muted">
+                                  <Badge variant="outline" className="text-xs uppercase font-bold bg-muted">
                                     {hist.type || 'PAID'}
                                   </Badge>
                                 </TableCell>
@@ -3199,7 +3201,7 @@ export default function SuperAdminPage() {
                       Active Modules: {Object.values(companyAddonsState).filter(Boolean).length} of {PLATFORM_PREMIUM_ADDONS.filter(a => a.isAvailable).length} Available
                     </span>
                   </div>
-                  <Badge variant="outline" className="text-[10px] font-bold text-text-secondary">
+                  <Badge variant="outline" className="text-xs font-bold text-text-secondary">
                     Tier: {selectedCompanyForAddons?.plan || 'Free'}
                   </Badge>
                 </div>
@@ -3223,7 +3225,7 @@ export default function SuperAdminPage() {
                         <div className={cn(
  "h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 border mt-0.5",
                           isEnabled
-                            ? "bg-brand text-white border-brand shadow-xs"
+                            ? "bg-primary text-white border-brand shadow-xs"
                             : "bg-muted text-text-secondary border-border"
                         )}>
                           <IconComponent className="h-5 w-5" />
@@ -3234,16 +3236,16 @@ export default function SuperAdminPage() {
                             <h4 className="text-sm font-bold text-foreground">
                               {addon.name}
                             </h4>
-                            <Badge variant="secondary" className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 bg-secondary text-text-secondary border-none">
+                            <Badge variant="secondary" className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-secondary text-text-secondary border-none">
                               {addon.category}
                             </Badge>
                             {addon.badge && (
-                              <Badge className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 bg-warning-bg text-warning border border-warning-border ">
+                              <Badge className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 bg-warning-bg text-warning border border-warning-border ">
                                 {addon.badge}
                               </Badge>
                             )}
                             {addon.comingSoon && (
-                              <Badge variant="outline" className="text-[9px] font-bold text-text-tertiary border-dashed">
+                              <Badge variant="outline" className="text-xs font-bold text-text-tertiary border-dashed">
                                 Coming Soon
                               </Badge>
                             )}
@@ -3253,7 +3255,7 @@ export default function SuperAdminPage() {
                           </p>
                           <div className="mt-2 flex items-center gap-2">
                             <span className={cn(
- "text-[10px] font-bold inline-flex items-center gap-1",
+ "text-xs font-bold inline-flex items-center gap-1",
                               isEnabled ? "text-success " : "text-text-secondary"
                             )}>
                               <span className={cn("h-1.5 w-1.5 rounded-full", isEnabled ? "bg-success animate-pulse" : "bg-secondary ")} />
@@ -3275,7 +3277,7 @@ export default function SuperAdminPage() {
         
                             />
                           ) : (
-                            <span className="text-[10px] font-bold text-text-tertiary ">Locked</span>
+                            <span className="text-xs font-bold text-text-tertiary ">Locked</span>
                           )}
                         </div>
                       </div>
@@ -3296,7 +3298,7 @@ export default function SuperAdminPage() {
                 <Button
                   onClick={handleSaveCompanyAddons}
                   disabled={isSavingAddons}
-                  className="rounded-xl h-10 px-6 text-xs font-bold bg-brand text-white hover:opacity-90 shadow-sm"
+                  className="rounded-xl h-10 px-6 text-xs font-bold bg-primary text-white hover:opacity-90 shadow-sm"
                 >
                   {isSavingAddons ? (
                     <>
@@ -3335,7 +3337,7 @@ export default function SuperAdminPage() {
                   {/* Left Column: Core Pricing & Marketing */}
                   <div className="w-[40%] border-r border-border p-6 space-y-6 overflow-y-auto custom-scrollbar">
                     <div className="space-y-4">
-                      <Label className="text-[10px] font-bold uppercase text-brand tracking-tighter">Core Economics</Label>
+                      <Label className="text-xs font-bold uppercase text-brand tracking-tighter">Core Economics</Label>
                       <div className="grid grid-cols-1 gap-4">
                         <div className="space-y-2">
                           <Label className="text-xs font-bold text-text-secondary">Plan Name</Label>
@@ -3359,12 +3361,12 @@ export default function SuperAdminPage() {
 
                     <div className="space-y-4 pt-6 border-t border-border">
                       <div className="flex items-center justify-between">
-                        <Label className="text-[10px] font-bold uppercase text-brand tracking-tighter">Marketing Bullets</Label>
+                        <Label className="text-xs font-bold uppercase text-brand tracking-tighter">Marketing Bullets</Label>
                         <Button 
                           variant="ghost" 
                           size="sm"
                           onClick={() => setEditingPlan(p => p ? { ...p, features: [...p.features, { name: 'New Feature', included: true }] } : null)}
-                          className="h-6 text-[10px] rounded-lg font-bold bg-brand-soft text-brand"
+                          className="h-6 text-xs rounded-lg font-bold bg-brand-soft text-brand"
                         >
                           <Plus className="h-3 w-3 mr-1" /> Add Bullet
                         </Button>
@@ -3381,7 +3383,7 @@ export default function SuperAdminPage() {
                                   features: prev.features.map((f, idx) => idx === i ? { ...f, name: newName } : f)
                                 } : null)
                               }}
-                              className="h-7 text-[11px] border-none bg-transparent font-medium  px-1 flex-1"
+                              className="h-7 text-xs border-none bg-transparent font-medium  px-1 flex-1"
                             />
                             <div className="flex items-center gap-1.5">
                               <Switch 
@@ -3417,8 +3419,8 @@ export default function SuperAdminPage() {
                   {/* Right Column: System Engine */}
                   <div className="flex-1 p-6 space-y-6 overflow-y-auto custom-scrollbar bg-muted">
                     <div className="flex items-center justify-between mb-2">
-                      <Label className="text-[10px] font-bold uppercase text-brand tracking-tighter">System Capabilities & RBAC</Label>
-                      <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-tighter text-primary border-brand-soft bg-brand-soft px-2">Backend Logic</Badge>
+                      <Label className="text-xs font-bold uppercase text-brand tracking-tighter">System Capabilities & RBAC</Label>
+                      <Badge variant="outline" className="text-xs font-bold uppercase tracking-tighter text-primary border-brand-soft bg-brand-soft px-2">Backend Logic</Badge>
                     </div>
                     
                     <div className="grid grid-cols-1 gap-3">
@@ -3461,13 +3463,13 @@ export default function SuperAdminPage() {
                             {isEnabled && (
                               <div className="pt-3 border-t border-border space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <Label className="text-[10px] font-bold uppercase text-text-secondary">Restricted Roles</Label>
-                                  <span className="text-[10px] text-primary font-bold">{activeRoles.includes('*') ? "Global Access" : `${activeRoles.length} Roles`}</span>
+                                  <Label className="text-xs font-bold uppercase text-text-secondary">Restricted Roles</Label>
+                                  <span className="text-xs text-primary font-bold">{activeRoles.includes('*') ? "Global Access" : `${activeRoles.length} Roles`}</span>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                   <Badge 
                                     variant={activeRoles.includes('*') ? "default" : "outline"}
-                                    className="text-[10px] py-1 px-3 cursor-pointer rounded-lg font-bold transition-all"
+                                    className="text-xs py-1 px-3 cursor-pointer rounded-lg font-bold transition-all"
                                     onClick={() => {
                                       setEditingPlan(prev => {
                                         if (!prev) return null;
@@ -3483,7 +3485,7 @@ export default function SuperAdminPage() {
                                     <Badge 
                                       key={role}
                                       variant={activeRoles.includes(role) && !activeRoles.includes('*') ? "default" : "outline"}
-                                      className="text-[10px] py-1 px-3 cursor-pointer rounded-lg font-bold transition-all"
+                                      className="text-xs py-1 px-3 cursor-pointer rounded-lg font-bold transition-all"
                                       onClick={() => {
                                         setEditingPlan(prev => {
                                           if (!prev) return null;
@@ -3524,7 +3526,7 @@ export default function SuperAdminPage() {
                   </Button>
                   <Button
                     onClick={handleSavePlan}
-                    className="rounded-xl h-11 font-bold bg-brand hover:opacity-90 text-white px-10 shadow-xl shadow-primary/20 w-full sm:w-auto"
+                    className="rounded-xl h-11 font-bold bg-primary hover:opacity-90 text-white px-10 shadow-xl shadow-primary/20 w-full sm:w-auto"
                     disabled={isUpdatingPlan}
                   >
                     {isUpdatingPlan ? (
@@ -3560,7 +3562,7 @@ export default function SuperAdminPage() {
                     />
                     <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary" />
                   </div>
-                  <p className="text-[10px] text-text-secondary font-medium ">* To reduce duration, use negative values.</p>
+                  <p className="text-xs text-text-secondary font-medium ">* To reduce duration, use negative values.</p>
                 </div>
                 <div className="space-y-2">
                   <Label className="text-xs font-bold uppercase text-text-secondary">Audit Notes (Optional)</Label>
@@ -3582,14 +3584,14 @@ export default function SuperAdminPage() {
           {/* Global Audit History Modal */}
           <Dialog open={historyModal.isOpen} onOpenChange={(open) => setHistoryModal({ ...historyModal, isOpen: open })}>
             <DialogContent className="sm:max-w-[700px] border-border rounded-2xl overflow-hidden p-0 shadow-2xl">
-              <div className="p-6 bg-brand text-white relative overflow-hidden">
+              <div className="p-6 bg-primary text-white relative overflow-hidden">
                 <div className="absolute top-0 right-0 -mt-8 -mr-8 h-32 w-32 rounded-full bg-white/5 blur-3xl"></div>
                 <div className="relative z-10">
                   <DialogTitle className="text-xl font-bold flex items-center gap-2 text-white">
                     <History className="h-5 w-5 text-white/80" />
                     Subscription Audit Trail
                   </DialogTitle>
-                  <p className="text-[10px] text-white/80 font-bold uppercase tracking-widest mt-1">Workspace: {historyModal.companyName}</p>
+                  <p className="text-xs text-white/80 font-bold uppercase tracking-widest mt-1">Workspace: {historyModal.companyName}</p>
                 </div>
               </div>
 
@@ -3597,11 +3599,11 @@ export default function SuperAdminPage() {
                 <Table>
                   <TableHeader className="bg-muted sticky top-0 z-10 border-b border-border">
                     <TableRow>
-                      <TableHead className="text-[10px] uppercase font-bold py-4 pl-6 whitespace-nowrap">Timestamp</TableHead>
-                      <TableHead className="text-[10px] uppercase font-bold py-4 whitespace-nowrap">Event Node</TableHead>
-                      <TableHead className="text-[10px] uppercase font-bold py-4 whitespace-nowrap">Processor</TableHead>
-                      <TableHead className="text-[10px] uppercase font-bold py-4 whitespace-nowrap">New Expiry</TableHead>
-                      <TableHead className="text-[10px] uppercase font-bold py-4 pr-6 whitespace-nowrap">Narrative</TableHead>
+                      <TableHead className="text-xs uppercase font-bold py-4 pl-6 whitespace-nowrap">Timestamp</TableHead>
+                      <TableHead className="text-xs uppercase font-bold py-4 whitespace-nowrap">Event Node</TableHead>
+                      <TableHead className="text-xs uppercase font-bold py-4 whitespace-nowrap">Processor</TableHead>
+                      <TableHead className="text-xs uppercase font-bold py-4 whitespace-nowrap">New Expiry</TableHead>
+                      <TableHead className="text-xs uppercase font-bold py-4 pr-6 whitespace-nowrap">Narrative</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -3621,7 +3623,7 @@ export default function SuperAdminPage() {
                             {new Date(log.created_at).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                           </TableCell>
                           <TableCell className="whitespace-nowrap">
-                            <Badge variant="outline" className={cn("text-[8px] font-bold uppercase px-2",
+                            <Badge variant="outline" className={cn("text-xs font-bold uppercase px-2",
                               log.type === 'RENEWAL' ? 'bg-success-bg text-success border-success-border' :
                                 log.type === 'ADJUSTMENT' ? 'bg-warning-bg text-warning border-warning-border' : 'bg-muted text-text-secondary'
                             )}>
@@ -3634,7 +3636,7 @@ export default function SuperAdminPage() {
                           <TableCell className="text-xs font-bold text-brand whitespace-nowrap">
                             {log.new_expiry ? new Date(log.new_expiry).toLocaleDateString() : '—'}
                           </TableCell>
-                          <TableCell className="text-[10px] text-text-secondary font-medium pr-6 max-w-[200px] sm:max-w-none truncate ">
+                          <TableCell className="text-xs text-text-secondary font-medium pr-6 max-w-[200px] sm:max-w-none truncate ">
                             {log.notes || 'No narrative provided.'}
                           </TableCell>
                         </TableRow>
@@ -3644,7 +3646,7 @@ export default function SuperAdminPage() {
                 </Table>
               </div>
               <div className="p-4 bg-muted border-t border-border flex flex-col sm:flex-row justify-between items-center px-6 gap-3 sm:gap-0">
-                <p className="text-[10px] text-text-secondary font-bold uppercase">End of audit log</p>
+                <p className="text-xs text-text-secondary font-bold uppercase">End of audit log</p>
                 <Button onClick={() => setHistoryModal({ ...historyModal, isOpen: false })} className="rounded-xl font-bold bg-brand px-8 h-10 w-full sm:w-auto">Close Audit</Button>
               </div>
             </DialogContent>
@@ -3726,7 +3728,7 @@ export default function SuperAdminPage() {
                     </div>
                     <div className="flex flex-wrap gap-2 min-h-[44px] p-2.5 rounded-2xl bg-muted border border-border">
                       {editingUser?.tags && editingUser.tags.length > 0 ? editingUser.tags.map((tag, idx) => (
-                        <Badge key={idx} className="bg-brand-soft text-primary border-brand-soft px-3 py-1 rounded-full group font-bold text-[10px] uppercase tracking-wide">
+                        <Badge key={idx} className="bg-brand-soft text-primary border-brand-soft px-3 py-1 rounded-full group font-bold text-xs uppercase tracking-wide">
                           {tag}
                           <X
                             className="h-3 w-3 ml-2 cursor-pointer hover:text-destructive transition-colors"
@@ -3742,7 +3744,7 @@ export default function SuperAdminPage() {
                         </Badge>
                       )) : (
                         <div className="flex items-center justify-center w-full py-2">
-                          <p className="text-[10px] text-text-secondary font-bold uppercase tracking-widest ">No tags assigned</p>
+                          <p className="text-xs text-text-secondary font-bold uppercase tracking-widest ">No tags assigned</p>
                         </div>
                       )}
                     </div>
@@ -3750,7 +3752,7 @@ export default function SuperAdminPage() {
                     {/* Tag Suggestions */}
                     {globalTags.length > 0 && (
                       <div className="space-y-2">
-                        <Label className="text-[10px] font-bold uppercase text-text-secondary tracking-widest">Library Suggestions</Label>
+                        <Label className="text-xs font-bold uppercase text-text-secondary tracking-widest">Library Suggestions</Label>
                         <div className="flex flex-wrap gap-1.5">
                           {globalTags
                             .filter(tag => !editingUser?.tags?.includes(tag))
@@ -3765,7 +3767,7 @@ export default function SuperAdminPage() {
                                     setEditingUser({ ...editingUser, tags: [...tags, tag] });
                                   }
                                 }}
-                                className="text-[9px] px-2.5 py-1 rounded-lg bg-brand-soft text-brand border border-brand-soft hover:bg-brand-hover:bg-brand transition-all font-bold uppercase h-auto hover:bg-transparent"
+                                className="text-xs px-2.5 py-1 rounded-lg bg-brand-soft text-brand border border-brand-soft hover:bg-brand-hover:bg-brand transition-all font-bold uppercase h-auto hover:bg-transparent"
                               >
                                 + {tag}
                               </Button>
@@ -3787,7 +3789,7 @@ export default function SuperAdminPage() {
                 </Button>
                 <Button
                   onClick={handleUpdateUser}
-                  className="rounded-xl font-bold bg-brand hover:opacity-90 text-white shadow-lg shadow-primary/20 px-8 h-11 transition-all active:scale-95 w-full sm:w-auto"
+                  className="rounded-xl font-bold bg-primary hover:opacity-90 text-white shadow-lg shadow-primary/20 px-8 h-11 transition-all active:scale-95 w-full sm:w-auto"
                   disabled={isUpdatingUser}
                 >
                   {isUpdatingUser ? (
@@ -3860,8 +3862,8 @@ export default function SuperAdminPage() {
                 <div className="space-y-4 py-2">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Status</p>
-                      <Badge variant="outline" className={cn("text-[10px] font-bold uppercase px-2 py-0 h-5",
+                      <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Status</p>
+                      <Badge variant="outline" className={cn("text-xs font-bold uppercase px-2 py-0 h-5",
                         detailsBroadcast.status === 'stopped' ? 'bg-muted text-text-secondary' :
                         detailsBroadcast.frequency === 'once' ? 'bg-success-bg text-success' :
  'bg-success-bg text-success border-success-border'
@@ -3870,29 +3872,29 @@ export default function SuperAdminPage() {
                       </Badge>
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Type / Category</p>
-                      <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-[10px] uppercase border-border">
+                      <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Type / Category</p>
+                      <Badge variant="outline" className="bg-muted text-text-secondary font-bold text-xs uppercase border-border">
                         {detailsBroadcast.type} / {detailsBroadcast.category || 'Announcement'}
                       </Badge>
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Target Audience</p>
+                    <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Target Audience</p>
                     <div className="text-sm font-medium text-foreground">
                       {detailsBroadcast.target === 'all' ? 'All Platform Workspaces' : (detailsBroadcast.company?.name || 'Specific Node')}
                     </div>
                   </div>
 
                   <div>
-                    <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Frequency</p>
+                    <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Frequency</p>
                     <div className="text-sm font-medium text-foreground capitalize">
                       {detailsBroadcast.frequency}
                     </div>
                   </div>
                   
                   <div>
-                    <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Modal Type</p>
+                    <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Modal Type</p>
                     <div className="text-sm font-medium text-foreground">
                       {detailsBroadcast.is_modal ? 'Center Screen Modal' : 'Notification Bell Only'}
                     </div>
@@ -3900,7 +3902,7 @@ export default function SuperAdminPage() {
 
                   {(detailsBroadcast.cta_text || detailsBroadcast.cta_link) && (
                     <div className="bg-muted p-3 rounded-lg border border-border">
-                      <p className="text-[10px] font-bold text-text-tertiary uppercase mb-2">Call to Action Configuration</p>
+                      <p className="text-xs font-bold text-text-tertiary uppercase mb-2">Call to Action Configuration</p>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div><span className="text-text-secondary font-medium">Text:</span> {detailsBroadcast.cta_text || '—'}</div>
                         <div className="truncate"><span className="text-text-secondary font-medium">Link:</span> {detailsBroadcast.cta_link ? <a href={detailsBroadcast.cta_link} target="_blank" rel="noopener noreferrer" className="text-info hover:underline">{detailsBroadcast.cta_link}</a> : '—'}</div>
@@ -3910,7 +3912,7 @@ export default function SuperAdminPage() {
 
                   {detailsBroadcast.expires_at && (
                     <div>
-                      <p className="text-[10px] font-bold text-text-tertiary uppercase mb-1">Expiration Date</p>
+                      <p className="text-xs font-bold text-text-tertiary uppercase mb-1">Expiration Date</p>
                       <div className="text-sm font-medium text-foreground">
                         {new Date(detailsBroadcast.expires_at).toLocaleString()}
                       </div>
@@ -3945,7 +3947,7 @@ export default function SuperAdminPage() {
                 <div className="mb-6">
                   <h3 className="text-sm font-bold text-foreground mb-4">Line Items</h3>
                   <div className="space-y-3">
-                    <div className="grid grid-cols-12 gap-3 pb-2 border-b border-border text-[10px] font-bold text-text-tertiary uppercase px-2">
+                    <div className="grid grid-cols-12 gap-3 pb-2 border-b border-border text-xs font-bold text-text-tertiary uppercase px-2">
                       <div className="col-span-6">Description</div>
                       <div className="col-span-2 text-center">Qty</div>
                       <div className="col-span-3 text-right">Price (₹)</div>

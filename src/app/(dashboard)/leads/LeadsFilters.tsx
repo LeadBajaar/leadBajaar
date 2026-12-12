@@ -137,7 +137,7 @@ export const LeadsFilters: React.FC<LeadsFiltersProps> = ({
             <Button variant="subtle" size="icon" onClick={() => onOpenMobileFilters?.()} aria-label="Filters" className="relative h-8 w-8 rounded-xl">
               <SlidersHorizontal className="h-3.5 w-3.5" />
               {activeFiltersCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-brand px-1 text-[9px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-white">
                   {activeFiltersCount}
                 </span>
               )}
@@ -181,7 +181,7 @@ export const LeadsFilters: React.FC<LeadsFiltersProps> = ({
               <PopoverTrigger asChild>
                 <Button
                   variant="subtle"
-                  className={cn(TOOL, activeFiltersCount > 0 && 'border-brand bg-brand text-white hover:bg-brand-hover hover:text-white')}
+                  className={cn(TOOL, activeFiltersCount > 0 && 'border-brand bg-primary text-white hover:bg-primary-hover hover:text-white')}
                 >
                   <SlidersHorizontal className={cn('h-3.5 w-3.5', activeFiltersCount > 0 ? 'text-white' : 'text-text-secondary')} aria-hidden="true" />
                   Filters

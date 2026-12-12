@@ -112,7 +112,7 @@ export default function ResetPasswordPage() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-destructive font-medium ml-1">{errors.password.message}</p>}
+                {errors.password && <p className="text-xs text-destructive font-medium ml-1">{errors.password.message}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -140,7 +140,7 @@ export default function ResetPasswordPage() {
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
-                {errors.password_confirmation && <p className="text-[10px] text-destructive font-medium ml-1">{errors.password_confirmation.message}</p>}
+                {errors.password_confirmation && <p className="text-xs text-destructive font-medium ml-1">{errors.password_confirmation.message}</p>}
               </div>
 
               <Button

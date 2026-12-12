@@ -414,7 +414,7 @@ export default function SettingsPage() {
               <Button 
                 onClick={handleSaveProfile} 
                 disabled={isSaving}
-                className="h-10 rounded-xl bg-brand hover:opacity-90 px-6 font-semibold shadow-sm text-white gap-2 border-0"
+                className="h-10 rounded-xl bg-primary hover:opacity-90 px-6 font-semibold shadow-sm text-white gap-2 border-0"
               >
                 {isSaving && <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />}
                 {isSaving ? 'Saving...' : 'Save Changes'}
@@ -442,7 +442,7 @@ export default function SettingsPage() {
                   <div className={cn(
  "h-10 w-10 shrink-0 rounded-[14px] flex items-center justify-center transition-colors",
                     activeTab === section.id
-                      ? "bg-brand text-white shadow-sm"
+                      ? "bg-primary text-white shadow-sm"
                       : "bg-muted text-text-secondary group-hover:bg-muted"
                   )}>
                     <section.icon className="h-5 w-5" />
@@ -557,7 +557,7 @@ export default function SettingsPage() {
                       <Textarea value={profileSettings.bio} onChange={e => setProfileSettings(p => ({ ...p, bio: e.target.value }))} className="pl-[38px] h-24 bg-card border-border rounded-[10px] py-3.5 font-medium resize-none" placeholder="Write a few lines about yourself...&#10;For example: your role, expertise, interests, etc." />
                     </div>
                     <div className="flex justify-end mt-1">
-                      <span className="text-[11px] text-text-tertiary">{profileSettings.bio.length}/500 characters</span>
+                      <span className="text-xs text-text-tertiary">{profileSettings.bio.length}/500 characters</span>
                     </div>
                   </div>
                 </div>
@@ -578,7 +578,7 @@ export default function SettingsPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <h4 className="font-bold text-foreground text-[16px]">{profileSettings.name || 'Your Name'}</h4>
-                        <Badge variant="secondary" className="bg-brand-soft text-brand text-[10px] uppercase font-bold tracking-wider hover:bg-brand-soft px-2 py-0.5 rounded-full border-0">Admin</Badge>
+                        <Badge variant="secondary" className="bg-brand-soft text-brand text-xs uppercase font-bold tracking-wider hover:bg-brand-soft px-2 py-0.5 rounded-full border-0">Admin</Badge>
                       </div>
                       <p className="text-[13px] text-text-secondary mt-0.5">{profileSettings.company || 'Your Workspace'}</p>
                       <div className="flex items-center gap-5 mt-2.5 text-[12px] text-text-secondary font-medium">
@@ -623,7 +623,7 @@ export default function SettingsPage() {
                     <p className="text-xs font-bold text-brand ">
                       Email Pipeline Configured
                     </p>
-                    <p className="text-[11px] text-brand mt-0.5 leading-relaxed">
+                    <p className="text-xs text-brand mt-0.5 leading-relaxed">
                       Emails are dispatched using LeadBajaar's reliable platform mailer or your custom connected SES/SMTP. You can switch between platform email or your own server anytime.
                     </p>
                   </div>
@@ -641,7 +641,7 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex items-center gap-6 shrink-0">
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
+                           <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
                            <Switch 
                             checked={localNotificationSettings?.email_notifications?.new_lead === true}
                             onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'new_lead', checked)}
@@ -649,7 +649,7 @@ export default function SettingsPage() {
                           />
                         </div>
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
+                           <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
                            <Switch 
                             checked={localNotificationSettings?.push_notifications?.new_lead !== false}
                             onCheckedChange={(checked) => handleToggleSetting('push_notifications', 'new_lead', checked)}
@@ -669,7 +669,7 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex items-center gap-6 shrink-0">
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
+                           <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter">Email</span>
                            <Switch 
                             checked={localNotificationSettings?.email_notifications?.meeting_booked === true}
                             onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'meeting_booked', checked)}
@@ -677,7 +677,7 @@ export default function SettingsPage() {
                           />
                         </div>
                         <div className="flex flex-col items-center gap-1.5">
-                           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
+                           <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter">Push</span>
                            <Switch 
                             checked={localNotificationSettings?.push_notifications?.meeting_booked !== false}
                             onCheckedChange={(checked) => handleToggleSetting('push_notifications', 'meeting_booked', checked)}
@@ -695,7 +695,7 @@ export default function SettingsPage() {
                       <p className="text-xs text-text-secondary leading-relaxed">A summary of your daily conversion rates and top lead rankings at 9:00 AM.</p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                       <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter mr-2">Email Only</span>
+                       <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter mr-2">Email Only</span>
                        <Switch 
                         checked={localNotificationSettings?.email_notifications?.daily_digest === true}
                         onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'daily_digest', checked)}
@@ -724,7 +724,7 @@ export default function SettingsPage() {
                       </div>
                       <div>
                         <p className="font-bold text-foreground text-sm">Password Authentication</p>
-                        <p className="text-[11px] text-text-secondary uppercase font-bold tracking-wider pt-0.5">Last updated 3 months ago</p>
+                        <p className="text-xs text-text-secondary uppercase font-bold tracking-wider pt-0.5">Last updated 3 months ago</p>
                       </div>
                     </div>
                     <Button 
@@ -878,7 +878,7 @@ export default function SettingsPage() {
                         }}
                       />
                     </div>
-                    <p className="text-[11px] text-text-secondary mt-2">Emails are sent via AWS SES and include full tracking. Count resets on the 1st of every month.</p>
+                    <p className="text-xs text-text-secondary mt-2">Emails are sent via AWS SES and include full tracking. Count resets on the 1st of every month.</p>
                   </div>
                 </div>
               </div>
@@ -909,7 +909,7 @@ export default function SettingsPage() {
                               <td className="px-4 py-4 capitalize whitespace-nowrap">{inv.plan_name || '-'}</td>
                               <td className="px-4 py-4 whitespace-nowrap">
                                 <Badge variant="outline" className={cn(
- "text-[10px] uppercase font-bold",
+ "text-xs uppercase font-bold",
                                   (!inv.status || inv.status.toLowerCase() === 'success' || inv.status.toLowerCase() === 'approved') 
                                     ? 'bg-success-bg text-success border-success-border' 
                                     : 'bg-warning-bg text-warning border-warning-border'

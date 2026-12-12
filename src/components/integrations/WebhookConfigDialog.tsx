@@ -192,10 +192,10 @@ export function WebhookConfigDialog({
                 {/* Receiver URL Box */}
                 <div className="p-4 bg-muted rounded-2xl border border-border space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <Label className="text-[11px] font-bold text-foreground flex items-center gap-1.5">
+                    <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
                       RECEIVER WEBHOOK URL
                     </Label>
-                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-success ">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold text-success ">
                       <span className="h-2 w-2 rounded-full bg-success animate-pulse" /> Active Endpoint
                     </span>
                   </div>
@@ -230,7 +230,7 @@ export function WebhookConfigDialog({
                     <div className="h-4 w-4 rounded-sm bg-info-bg text-info flex items-center justify-center shrink-0 mt-0.5">
                       <Play className="h-2.5 w-2.5" />
                     </div>
-                    <p className="text-[11px] text-text-secondary leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       Send a POST request with JSON payload to this URL. The system will automatically parse and route incoming leads.
                     </p>
                   </div>
@@ -240,8 +240,8 @@ export function WebhookConfigDialog({
                 <div className="p-4 bg-muted rounded-2xl border border-border flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <h4 className="text-xs font-bold text-foreground ">Data Enrichment (HubSpot / CRM)</h4>
-                    <p className="text-[11px] text-text-secondary ">
-                      Fetch full contact object details using <code className="font-mono text-[10px] bg-muted px-1 py-0.5 rounded">objectId</code> from incoming webhook payload.
+                    <p className="text-xs text-text-secondary ">
+                      Fetch full contact object details using <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">objectId</code> from incoming webhook payload.
                     </p>
                   </div>
                   <Switch
@@ -272,8 +272,8 @@ export function WebhookConfigDialog({
                   <div className="flex items-center justify-between">
                     <div>
                       <h4 className="text-xs font-bold text-foreground ">Incoming Data Mapping</h4>
-                      <p className="text-[11px] text-text-secondary mt-0.5">
-                        Map incoming JSON properties to CRM fields (supports dot notation like <code className="font-mono text-[10px] bg-muted px-1 py-0.5 rounded">data.customer.email</code>).
+                      <p className="text-xs text-text-secondary mt-0.5">
+                        Map incoming JSON properties to CRM fields (supports dot notation like <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">data.customer.email</code>).
                       </p>
                     </div>
                     <Button
@@ -309,7 +309,7 @@ export function WebhookConfigDialog({
                             className="group flex gap-2.5 items-center bg-muted p-2.5 rounded-xl border border-border "
                           >
                             <div className="flex-1 space-y-1">
-                              <Label className="text-[10px] font-bold text-text-secondary ml-1">
+                              <Label className="text-xs font-bold text-text-secondary ml-1">
                                 JSON PAYLOAD FIELD
                               </Label>
                               {availableFields.length > 0 ? (
@@ -328,7 +328,7 @@ export function WebhookConfigDialog({
                                         <SelectItem key={f.key} value={f.key} className="text-xs cursor-pointer">
                                           <div className="flex flex-col gap-0.5 py-0.5">
                                             <span className="font-mono font-semibold text-foreground ">{f.key}</span>
-                                            <span className="text-[10px] text-text-tertiary font-mono truncate max-w-[260px]">
+                                            <span className="text-xs text-text-tertiary font-mono truncate max-w-[260px]">
                                               = {truncated}
                                             </span>
                                           </div>
@@ -352,7 +352,7 @@ export function WebhookConfigDialog({
                             </div>
 
                             <div className="flex-1 space-y-1">
-                              <Label className="text-[10px] font-bold text-text-secondary ml-1">
+                              <Label className="text-xs font-bold text-text-secondary ml-1">
                                 CRM DESTINATION FIELD
                               </Label>
                               <Select
@@ -392,7 +392,7 @@ export function WebhookConfigDialog({
                           <Webhook className="h-4 w-4" />
                         </div>
                         <p className="text-xs font-semibold text-foreground ">No field mappings configured</p>
-                        <p className="text-[11px] text-text-tertiary mt-0.5">Click &quot;Auto-Detect Fields&quot; or add mapping rows manually below.</p>
+                        <p className="text-xs text-text-tertiary mt-0.5">Click &quot;Auto-Detect Fields&quot; or add mapping rows manually below.</p>
                       </div>
                     )}
 
@@ -423,14 +423,14 @@ export function WebhookConfigDialog({
                         setWebhooks((prev) => prev.map((w) => (w.id === webhookId ? { ...w, url: val } : w)));
                       }}
                     />
-                    <p className="text-[11px] text-text-secondary ">
+                    <p className="text-xs text-text-secondary ">
                       LeadBajaar will send an HTTP POST payload with lead data to this URL whenever a lead is created or updated.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-2xl border border-border bg-muted space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <Label className="text-[11px] font-bold flex items-center gap-1.5 text-foreground ">
+                      <Label className="text-xs font-bold flex items-center gap-1.5 text-foreground ">
                         <ShieldCheck className="h-4 w-4 text-info" /> HMAC SECURITY SIGNATURE SECRET
                       </Label>
                       <Button
@@ -459,8 +459,8 @@ export function WebhookConfigDialog({
                     <div className="bg-card p-2.5 rounded-xl border border-border font-mono text-xs truncate select-all text-foreground shadow-2xs">
                       {activeWebhook.webhook_secret || activeWebhook.secret || "Auto-generated upon save"}
                     </div>
-                    <p className="text-[11px] text-text-secondary leading-relaxed">
-                      Outgoing payloads are signed using HMAC-SHA256. Use this secret to verify the <code className="font-mono text-[10px] bg-secondary px-1 py-0.5 rounded">X-LeadBajaar-Signature</code> header on your server.
+                    <p className="text-xs text-text-secondary leading-relaxed">
+                      Outgoing payloads are signed using HMAC-SHA256. Use this secret to verify the <code className="font-mono text-xs bg-secondary px-1 py-0.5 rounded">X-LeadBajaar-Signature</code> header on your server.
                     </p>
                   </div>
                 </div>
@@ -477,7 +477,7 @@ export function WebhookConfigDialog({
                   onChange={(e) => setNewWebhook((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="e.g. Website Contact Form, Zapier Lead Receiver, n8n Automation"
                 />
-                <p className="text-[11px] text-text-secondary ">Choose a clear, descriptive name to identify this lead stream.</p>
+                <p className="text-xs text-text-secondary ">Choose a clear, descriptive name to identify this lead stream.</p>
               </div>
 
               <div className="space-y-1.5">
@@ -489,7 +489,7 @@ export function WebhookConfigDialog({
                   onChange={(e) => setNewWebhook((prev) => ({ ...prev, url: e.target.value }))}
                   placeholder="https://your-domain.com/webhook-receiver"
                 />
-                <p className="text-[11px] text-text-secondary ">Leave blank if you are only receiving leads into LeadBajaar CRM.</p>
+                <p className="text-xs text-text-secondary ">Leave blank if you are only receiving leads into LeadBajaar CRM.</p>
               </div>
 
               

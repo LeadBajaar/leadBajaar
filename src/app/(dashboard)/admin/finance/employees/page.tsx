@@ -183,7 +183,7 @@ export default function EmployeesPage() {
               <CardContent className="pt-4">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-brand flex items-center justify-center text-white font-bold text-sm">
+                    <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-sm">
                       {emp.name?.charAt(0)?.toUpperCase()}
                     </div>
                     <div>
@@ -191,7 +191,7 @@ export default function EmployeesPage() {
                       <p className="text-xs text-text-secondary">{emp.role ?? 'No role'}</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className={`text-[10px] capitalize ${emp.is_active ? 'text-success border-success-border' : 'text-destructive border-destructive-border'}`}>
+                  <Badge variant="outline" className={`text-xs capitalize ${emp.is_active ? 'text-success border-success-border' : 'text-destructive border-destructive-border'}`}>
                     {emp.is_active ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>
@@ -231,7 +231,7 @@ export default function EmployeesPage() {
                 {/* Current month payout badge */}
                 {emp.current_month_payout && (
                   <div className="mt-2">
-                    <Badge variant="outline" className={`text-[10px] w-full justify-center py-1 ${emp.current_month_payout.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
+                    <Badge variant="outline" className={`text-xs w-full justify-center py-1 ${emp.current_month_payout.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
                       {emp.current_month_payout.status === 'paid' ? `✓ Paid ${fmt(emp.current_month_payout.net_salary)}` : `⏳ Pending ${fmt(emp.current_month_payout.net_salary)}`}
                     </Badge>
                   </div>
@@ -382,7 +382,7 @@ export default function EmployeesPage() {
                           <td className="p-3 text-right text-destructive">{fmt(p.tds_deducted)}</td>
                           <td className="p-3 text-right font-bold text-primary">{fmt(p.net_salary)}</td>
                           <td className="p-3 text-center">
-                            <Badge variant="outline" className={`text-[10px] capitalize ${p.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
+                            <Badge variant="outline" className={`text-xs capitalize ${p.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
                               {p.status}
                             </Badge>
                           </td>
@@ -410,14 +410,14 @@ export default function EmployeesPage() {
                             <span className="text-xs text-text-secondary line-through">{fmt(rev.old_salary)}</span>
                             <ChevronRight className="h-3 w-3 text-text-secondary" />
                             <span className="text-sm font-bold text-success">{fmt(rev.new_salary)}</span>
-                            <Badge className="text-[10px] bg-success-bg text-success hover:bg-success-bg border-none">+{rev.hike_percentage}%</Badge>
+                            <Badge className="text-xs bg-success-bg text-success hover:bg-success-bg border-none">+{rev.hike_percentage}%</Badge>
                           </div>
                           <p className="text-xs font-medium">{rev.reason}</p>
-                          <p className="text-[10px] text-text-secondary">Effective: {rev.effective_date}</p>
+                          <p className="text-xs text-text-secondary">Effective: {rev.effective_date}</p>
                         </div>
                         {rev.notes && (
                           <div className="max-w-[200px]">
-                            <p className="text-[10px] text-text-secondary truncate" title={rev.notes}>{rev.notes}</p>
+                            <p className="text-xs text-text-secondary truncate" title={rev.notes}>{rev.notes}</p>
                           </div>
                         )}
                       </CardContent>
@@ -439,12 +439,12 @@ export default function EmployeesPage() {
           <div className="space-y-4 py-2">
             <div className="flex items-center justify-between p-3 rounded-lg bg-muted border">
               <div>
-                <p className="text-[10px] text-text-secondary uppercase font-bold">Current Salary</p>
+                <p className="text-xs text-text-secondary uppercase font-bold">Current Salary</p>
                 <p className="text-sm font-bold">{fmt(viewEmp?.base_salary)}</p>
               </div>
               <ArrowUpRight className="h-5 w-5 text-text-secondary" />
               <div className="text-right">
-                <p className="text-[10px] text-text-secondary uppercase font-bold">New Salary</p>
+                <p className="text-xs text-text-secondary uppercase font-bold">New Salary</p>
                 <p className="text-sm font-bold text-success">{revForm.new_salary ? fmt(parseFloat(revForm.new_salary)) : '—'}</p>
               </div>
             </div>

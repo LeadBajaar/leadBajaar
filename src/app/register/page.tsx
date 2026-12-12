@@ -93,7 +93,7 @@ export default function RegisterPage() {
                     {...register('name', { required: 'Name is required' })}
                   />
                 </div>
-                {errors.name && <p className="text-[10px] text-destructive font-medium ml-1">{errors.name.message}</p>}
+                {errors.name && <p className="text-xs text-destructive font-medium ml-1">{errors.name.message}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -114,7 +114,7 @@ export default function RegisterPage() {
                     })}
                   />
                 </div>
-                {errors.email && <p className="text-[10px] text-destructive font-medium ml-1">{errors.email.message}</p>}
+                {errors.email && <p className="text-xs text-destructive font-medium ml-1">{errors.email.message}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -131,7 +131,7 @@ export default function RegisterPage() {
                     })}
                   />
                 </div>
-                {errors.phone && <p className="text-[10px] text-destructive font-medium ml-1">{errors.phone.message}</p>}
+                {errors.phone && <p className="text-xs text-destructive font-medium ml-1">{errors.phone.message}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -160,7 +160,7 @@ export default function RegisterPage() {
                     )}
                   </button>
                 </div>
-                {errors.password && <p className="text-[10px] text-destructive font-medium ml-1">{errors.password.message}</p>}
+                {errors.password && <p className="text-xs text-destructive font-medium ml-1">{errors.password.message}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -192,7 +192,7 @@ export default function RegisterPage() {
                     )}
                   </button>
                 </div>
-                {errors.password_confirmation && <p className="text-[10px] text-destructive font-medium ml-1">{errors.password_confirmation.message}</p>}
+                {errors.password_confirmation && <p className="text-xs text-destructive font-medium ml-1">{errors.password_confirmation.message}</p>}
               </div>
 
               <Button
@@ -222,9 +222,9 @@ export default function RegisterPage() {
 
         {/* Footer info */}
         <div className="flex items-center justify-center gap-6 mt-2 opacity-50 transition-opacity hover:opacity-100">
-          <span className="text-[10px] text-text-tertiary font-medium uppercase tracking-widest">Privacy Protected</span>
+          <span className="text-xs text-text-tertiary font-medium uppercase tracking-widest">Privacy Protected</span>
           <div className="h-1 w-1 bg-secondary rounded-full" />
-          <span className="text-[10px] text-text-tertiary font-medium uppercase tracking-widest">Global Access</span>
+          <span className="text-xs text-text-tertiary font-medium uppercase tracking-widest">Global Access</span>
         </div>
       </div>
     </div>

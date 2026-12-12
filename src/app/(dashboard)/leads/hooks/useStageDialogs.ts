@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { LucideIcon } from 'lucide-react';
-import { updateLeadStage, createPayment, createStage, updateStage, deleteStage, syncDefaultStages } from '@/lib/api';
+import { updateLead, updateLeadStage, createPayment, createStage, updateStage, deleteStage, syncDefaultStages } from '@/lib/api';
 import { Lead, defaultStages, iconMapping } from '../types';
 import { Stage as ApiStage } from '@/lib/api/types/stages.types';
 
@@ -38,7 +38,13 @@ export function useStageDialogs({
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
 
   // Deal Value State
-  const [showDealValue, setShowDealValue] = useState(false);
+  const [showDealValue, setDealValueOpen] = useState(false);
+  // Set only while a stage change is waiting for its deal value.
+  const [closingStage, setClosingStage] = useState<string | null>(null);
+  const setShowDealValue = (open: boolean) => {
+    if (!open) setClosingStage(null);
+    setDealValueOpen(open);
+  };
   const [dealValueAmount, setDealValueAmount] = useState('');
   const [recordInitialPayment, setRecordInitialPayment] = useState(false);
   const [initialPaymentAmount, setInitialPaymentAmount] = useState('');
@@ -46,6 +52,7 @@ export function useStageDialogs({
   const [isSavingDealValue, setIsSavingDealValue] = useState(false);
 
   const handleDealValueClick = (lead: Lead) => {
+    setClosingStage(null);
     setEditingLead(lead);
     setShowDealValue(true);
   }
@@ -57,7 +64,9 @@ export function useStageDialogs({
     try {
       const amount = parseFloat(dealValueAmount);
 
-      await updateLeadStage(editingLead.id, 'Deal Closed', amount);
+      // Saving a value on its own never moves the lead to another stage.
+      if (closingStage) await updateLeadStage(editingLead.id, closingStage, amount);
+      else await updateLead(editingLead.id, { deal_value: amount });
 
       if (recordInitialPayment && initialPaymentAmount) {
         await createPayment({
@@ -71,7 +80,8 @@ export function useStageDialogs({
 
       await fetchLeads()
 
-      toast.success(recordInitialPayment ? "Deal closed and payment recorded!" : "Deal closed successfully");
+      const saved = closingStage ? "Deal closed" : "Deal value saved";
+      toast.success(recordInitialPayment ? `${saved} and payment recorded` : saved);
       setShowDealValue(false);
       setEditingLead(null);
       setDealValueAmount('');
@@ -94,6 +104,7 @@ export function useStageDialogs({
         if (lead && lead.stage !== 'Deal Closed' && lead.stage !== 'Closed Won') {
           setEditingLead(lead || null);
           setShowStageChange(false);
+          setClosingStage(newStage);
           setShowDealValue(true);
           return;
         }
@@ -135,7 +146,7 @@ export function useStageDialogs({
   const handleEditStage = (stageName: string) => {
     setEditingStage(stageName)
     setEditedStageName(stageName)
-    setEditedStageColor(stages[stageName].color.split(' ')[0].replace('bg-', '').replace('-100', ''))
+    setEditedStageColor(stages[stageName].color.split(' ')[0].replace('bg-', '').replace(/-\d+$/, ''))
   }
 
   const handleUpdateStage = async () => {

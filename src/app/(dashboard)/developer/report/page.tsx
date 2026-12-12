@@ -66,12 +66,12 @@ export default function VerificationReportPage() {
                     </div>
                     <Card className="bg-card border-border px-6 py-4 flex items-center gap-6 shadow-sm rounded-2xl">
                         <div className="text-center">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary mb-1">Status</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary mb-1">Status</p>
                             <Badge className="bg-success text-white border-none py-1 px-4 font-bold">100% COMPLETE</Badge>
                         </div>
                         <div className="w-px h-10 bg-muted " />
                         <div className="text-center">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary mb-1">Generated</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary mb-1">Generated</p>
                             <p className="text-sm font-bold text-foreground ">March 11, 2026</p>
                         </div>
                     </Card>
@@ -91,7 +91,7 @@ export default function VerificationReportPage() {
                             <stat.icon className="w-6 h-6" />
                         </div>
                         <div>
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">{stat.label}</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary ">{stat.label}</p>
                             <p className="text-xl font-bold text-foreground ">{stat.value}</p>
                         </div>
                     </Card>
@@ -126,7 +126,7 @@ export default function VerificationReportPage() {
                                         <div className="font-bold text-foreground ">{row.api}</div>
                                     </TableCell>
                                     <TableCell>
-                                        <code className="text-[11px] bg-muted px-2 py-1 rounded text-text-secondary font-mono">{row.endpoint}</code>
+                                        <code className="text-xs bg-muted px-2 py-1 rounded text-text-secondary font-mono">{row.endpoint}</code>
                                     </TableCell>
                                     <TableCell className="text-center">
                                         <span className="text-lg" title={row.priority === "🔴" ? "Critical" : row.priority === "🟡" ? "Important" : "Standard"}>

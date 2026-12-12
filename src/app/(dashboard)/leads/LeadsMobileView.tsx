@@ -167,7 +167,7 @@ const SwipeableLeadCard = React.memo(({
               className={cn(
  "h-4 w-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors",
                 isSelected
-                  ? "bg-brand border-brand text-white"
+                  ? "bg-primary border-brand text-white"
                   : "border-border bg-card"
               )}
             >
@@ -180,7 +180,7 @@ const SwipeableLeadCard = React.memo(({
                   {lead.name}
                 </h4>
                 <span className={cn(
- "shrink-0 px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wider",
+ "shrink-0 px-1.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wider",
                   stage.tonalClass || stage.color
                 )}>
                   {lead.stage}
@@ -198,7 +198,7 @@ const SwipeableLeadCard = React.memo(({
                  </div>
                  
                  {/* Time + deal */}
-                 <div className="flex items-center gap-2 text-[10px] text-text-tertiary shrink-0">
+                 <div className="flex items-center gap-2 text-xs text-text-tertiary shrink-0">
                     {lead.deal_value > 0 && (
                       <Button
                         variant="ghost"
@@ -218,7 +218,7 @@ const SwipeableLeadCard = React.memo(({
 
               {/* Tags row */}
               {(lead.city || lead.profession || lead.company) && (
-                <div className="flex items-center gap-2 mt-1 text-[11px] text-text-tertiary font-medium truncate">
+                <div className="flex items-center gap-2 mt-1 text-xs text-text-tertiary font-medium truncate">
                   {lead.profession && <span className="truncate">{lead.profession}</span>}
                   {lead.profession && (lead.company || lead.city) && <span>•</span>}
                   {lead.company && <span className="truncate">{lead.company}</span>}
@@ -323,7 +323,7 @@ export const LeadsMobileView: React.FC<LeadsMobileViewProps> = ({
         {onRetry && (
           <Button
             onClick={onRetry}
-            className="h-10 px-5 rounded-full bg-brand hover:opacity-90 text-white text-[13px] font-medium"
+            className="h-10 px-5 rounded-full bg-primary hover:opacity-90 text-white text-[13px] font-medium"
           >
             <RefreshCcw className="h-4 w-4 mr-2" />
             Try again
@@ -365,7 +365,7 @@ export const LeadsMobileView: React.FC<LeadsMobileViewProps> = ({
         {onAddLead && (
           <Button
             onClick={onAddLead}
-            className="h-10 px-5 rounded-full bg-brand hover:opacity-90 text-white text-[13px] font-medium"
+            className="h-10 px-5 rounded-full bg-primary hover:opacity-90 text-white text-[13px] font-medium"
           >
             <Plus className="h-4 w-4 mr-2" />
             Add your first lead

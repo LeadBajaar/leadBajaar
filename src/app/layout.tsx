@@ -1,3 +1,4 @@
+import { IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { ErrorProvider } from '@/contexts/ErrorContext'
@@ -7,13 +8,29 @@ import '@tabler/icons-webfont/dist/tabler-icons.min.css'
 import '@/lib/globalErrorHandler'
 import { ReactQueryProvider } from './ReactQueryProvider'
 
+const plex = IBM_Plex_Sans({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex',
+  display: 'swap',
+})
+
+// Fallback for Hindi text; downloaded only when a page actually contains it.
+const plexDevanagari = IBM_Plex_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-devanagari',
+  display: 'swap',
+  preload: false,
+})
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${plex.variable} ${plexDevanagari.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider>
           <ReactQueryProvider>

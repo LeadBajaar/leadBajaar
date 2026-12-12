@@ -227,11 +227,11 @@ export function MetaLeadFormsPanel({
                         {form.name}
                       </h4>
                       {isActive ? (
-                        <span className="inline-flex items-center rounded-full bg-success-bg text-success text-[11px] font-semibold px-2.5 py-0.5">
+                        <span className="inline-flex items-center rounded-full bg-success-bg text-success text-xs font-semibold px-2.5 py-0.5">
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center rounded-full bg-muted text-text-tertiary text-[11px] font-semibold px-2 py-0.5">
+                        <span className="inline-flex items-center rounded-full bg-muted text-text-tertiary text-xs font-semibold px-2 py-0.5">
                           {form.status || 'Draft'}
                         </span>
                       )}
@@ -339,7 +339,7 @@ export function MetaLeadFormsPanel({
                 <Label className="text-xs font-semibold text-foreground ">
                   Contact Information Fields to Collect <span className="text-destructive">*</span>
                 </Label>
-                <span className="text-[11px] text-text-tertiary font-normal">
+                <span className="text-xs text-text-tertiary font-normal">
                   {selectedFields.length} selected
                 </span>
               </div>
@@ -368,12 +368,12 @@ export function MetaLeadFormsPanel({
                             {field.label}
                           </p>
                           {field.required && (
-                            <span className="text-[10px] text-text-tertiary font-normal">
+                            <span className="text-xs text-text-tertiary font-normal">
                               (Required)
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-text-tertiary truncate">
+                        <p className="text-xs text-text-tertiary truncate">
                           {field.description}
                         </p>
                       </div>

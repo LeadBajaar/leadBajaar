@@ -50,7 +50,7 @@ export function EventTemplateSelectionModal({
                 <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-foreground ">
                   <CalendarCheck className="h-4 w-4" />
                 </div>
-                <DialogTitle className="text-lg sm:text-xl font-extrabold text-foreground font-['Satoshi']">
+                <DialogTitle className="text-lg sm:text-xl font-extrabold text-foreground">
                   Choose an Event Template
                 </DialogTitle>
               </div>
@@ -131,7 +131,7 @@ export function EventTemplateSelectionModal({
                       {renderIcon(template.icon)}
                     </div>
                     {template.badge && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-muted text-text-secondary uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-muted text-text-secondary uppercase tracking-wider">
                         {template.badge}
                       </span>
                     )}

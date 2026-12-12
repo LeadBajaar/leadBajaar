@@ -170,9 +170,9 @@ export default function ErrorMonitoringPage() {
                   <TableHeader className="bg-muted">
                     <TableRow className="border-border hover:bg-transparent">
                       <TableHead className="w-10"></TableHead>
-                      <TableHead className="w-[200px] font-bold text-text-secondary uppercase text-[11px] tracking-wider">Timestamp</TableHead>
-                      <TableHead className="w-[150px] font-bold text-text-secondary uppercase text-[11px] tracking-wider text-center">Severity</TableHead>
-                      <TableHead className="font-bold text-text-secondary uppercase text-[11px] tracking-wider">Exception / Message</TableHead>
+                      <TableHead className="w-[200px] font-bold text-text-secondary uppercase text-xs tracking-wider">Timestamp</TableHead>
+                      <TableHead className="w-[150px] font-bold text-text-secondary uppercase text-xs tracking-wider text-center">Severity</TableHead>
+                      <TableHead className="font-bold text-text-secondary uppercase text-xs tracking-wider">Exception / Message</TableHead>
                       <TableHead className="w-10 text-right"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -203,7 +203,7 @@ export default function ErrorMonitoringPage() {
                               {log.message}
                             </div>
                             {log.details?.ip && (
-                              <div className="text-[10px] text-text-secondary font-mono mt-1 flex items-center gap-1.5">
+                              <div className="text-xs text-text-secondary font-mono mt-1 flex items-center gap-1.5">
                                 <RefreshCcw className="h-3 w-3" />
                                 IP: {log.details.ip}
                               </div>
@@ -223,7 +223,7 @@ export default function ErrorMonitoringPage() {
                                   <div className="space-y-3">
                                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary w-fit">
                                       <Terminal className="h-4 w-4 text-text-secondary" />
-                                      <span className="text-[11px] font-bold text-foreground uppercase tracking-widest">Metadata</span>
+                                      <span className="text-xs font-bold text-foreground uppercase tracking-widest">Metadata</span>
                                     </div>
                                     <pre className="p-5 rounded-2xl bg-card border border-border text-[12px] leading-relaxed overflow-x-auto shadow-inner text-foreground font-mono">
                                       {JSON.stringify(log.details?.data || { no_data: true }, null, 2)}
@@ -232,27 +232,27 @@ export default function ErrorMonitoringPage() {
                                   <div className="space-y-3">
                                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary w-fit">
                                       <Code className="h-4 w-4 text-text-secondary" />
-                                      <span className="text-[11px] font-bold text-foreground uppercase tracking-widest">System Context</span>
+                                      <span className="text-xs font-bold text-foreground uppercase tracking-widest">System Context</span>
                                     </div>
                                     <div className="grid grid-cols-2 gap-3">
                                        <div className="p-4 rounded-2xl border border-border bg-card">
-                                          <p className="text-[10px] text-text-secondary uppercase font-bold tracking-wider mb-1">Environment</p>
+                                          <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">Environment</p>
                                           <p className="font-mono text-sm font-bold text-brand">{log.env}</p>
                                        </div>
                                        <div className="p-4 rounded-2xl border border-border bg-card">
-                                          <p className="text-[10px] text-text-secondary uppercase font-bold tracking-wider mb-1">User IP</p>
+                                          <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">User IP</p>
                                           <p className="font-mono text-sm font-bold text-brand">{log.details?.ip || 'N/A'}</p>
                                        </div>
                                        {log.details?.data?.status && (
                                          <div className="p-4 rounded-2xl border border-border bg-card">
-                                            <p className="text-[10px] text-text-secondary uppercase font-bold tracking-wider mb-1">HTTP Status</p>
+                                            <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">HTTP Status</p>
                                             <p className="font-mono text-sm font-bold text-destructive">{log.details.data.status}</p>
                                          </div>
                                        )}
                                        {log.details?.data?.time && (
                                          <div className="p-4 rounded-2xl border border-border bg-card">
-                                            <p className="text-[10px] text-text-secondary uppercase font-bold tracking-wider mb-1">Client Time</p>
-                                            <p className="font-mono text-[11px] font-bold text-brand line-clamp-1">{log.details.data.time}</p>
+                                            <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">Client Time</p>
+                                            <p className="font-mono text-xs font-bold text-brand line-clamp-1">{log.details.data.time}</p>
                                          </div>
                                        )}
                                     </div>

@@ -21,7 +21,7 @@ export function Checkbox({ state, onChange }: {
 }) {
   return (
     <div className={`checkbox ${state}`} onClick={onChange}>
-      {state === 'checked'       && <i className="ti ti-check" style={{ fontSize: 11, color: '#fff' }} aria-hidden="true" />}
+      {state === 'checked'       && <i className="ti ti-check" style={{ fontSize: 12, color: '#fff' }} aria-hidden="true" />}
       {state === 'indeterminate' && <div className="checkbox-bar" />}
     </div>
   );

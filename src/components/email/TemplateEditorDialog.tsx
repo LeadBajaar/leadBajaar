@@ -211,7 +211,7 @@ export function TemplateEditorDialog({
           {/* Quick Preset Buttons (if creating new) */}
           {!templateToEdit && (
             <div className="p-3 rounded-xl bg-muted border border-border space-y-2">
-              <span className="text-[11px] font-bold text-text-secondary flex items-center gap-1">
+              <span className="text-xs font-bold text-text-secondary flex items-center gap-1">
                 <Sparkles className="h-3.5 w-3.5 text-warning" /> Quick Starters (1-Click Fill):
               </span>
               <div className="flex flex-wrap gap-2">
@@ -220,7 +220,7 @@ export function TemplateEditorDialog({
                     key={idx}
                     type="button"
                     onClick={() => loadPreset(p)}
-                    className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-card text-foreground border border-border hover:border-info-border hover:text-text-tertiary transition-all shadow-2xs"
+                    className="text-xs font-bold px-2.5 py-1 rounded-lg bg-card text-foreground border border-border hover:border-info-border hover:text-text-tertiary transition-all shadow-2xs"
                   >
                     + {p.name}
                   </button>
@@ -262,7 +262,7 @@ export function TemplateEditorDialog({
               <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
                 <Tag className="h-3.5 w-3.5 text-info" /> Insert Dynamic Tags
               </Label>
-              <span className="text-[10px] text-text-tertiary font-semibold">
+              <span className="text-xs text-text-tertiary font-semibold">
                 Click to insert into email body
               </span>
             </div>
@@ -278,9 +278,9 @@ export function TemplateEditorDialog({
                   key={v.token}
                   type="button"
                   onClick={() => insertVariable(v.token)}
-                  className="px-2.5 py-1 rounded-lg bg-info-bg text-info border border-info-border text-[11px] font-bold hover:bg-info-bg transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-info-bg text-info border border-info-border text-xs font-bold hover:bg-info-bg transition-colors cursor-pointer"
                 >
-                  + {v.label} <code className="text-[10px] opacity-75 font-mono ml-0.5">{v.token}</code>
+                  + {v.label} <code className="text-xs opacity-75 font-mono ml-0.5">{v.token}</code>
                 </button>
               ))}
             </div>
@@ -310,7 +310,7 @@ export function TemplateEditorDialog({
                   <div className="font-bold text-foreground ">
                     Subject: {subject.replace(/{{name}}/gi, "Alex Johnson")}
                   </div>
-                  <div className="text-[11px] text-text-tertiary">To: Alex Johnson &lt;alex@example.com&gt;</div>
+                  <div className="text-xs text-text-tertiary">To: Alex Johnson &lt;alex@example.com&gt;</div>
                 </div>
                 <div className="text-xs text-foreground whitespace-pre-wrap leading-relaxed">
                   {renderPreview() || "No content entered yet."}

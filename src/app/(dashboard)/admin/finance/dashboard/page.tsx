@@ -152,12 +152,12 @@ export default function FinanceDashboardPage() {
             <p className="text-2xl font-bold text-brand">{fmt(payroll?.total ?? 0)}</p>
             <div className="flex items-center gap-2 mt-1">
               {payroll?.pending_count > 0 && (
-                <Badge variant="outline" className="text-[10px] text-warning border-warning-border py-0">
+                <Badge variant="outline" className="text-xs text-warning border-warning-border py-0">
                   {payroll.pending_count} pending
                 </Badge>
               )}
               {payroll?.pending_count === 0 && (
-                <Badge variant="outline" className="text-[10px] text-success border-success-border py-0">
+                <Badge variant="outline" className="text-xs text-success border-success-border py-0">
                   All paid ✓
                 </Badge>
               )}
@@ -232,7 +232,7 @@ export default function FinanceDashboardPage() {
                   <span className="text-4xl font-bold text-info">{projections?.runway_months ?? '—'}</span>
                   <span className="text-sm text-text-secondary">Months</span>
                 </div>
-                <p className="text-[10px] text-text-secondary mt-2">Based on avg burn of {fmt(projections?.avg_monthly_burn ?? 0)}/mo</p>
+                <p className="text-xs text-text-secondary mt-2">Based on avg burn of {fmt(projections?.avg_monthly_burn ?? 0)}/mo</p>
               </CardContent>
             </Card>
 
@@ -241,7 +241,7 @@ export default function FinanceDashboardPage() {
               <CardContent className="pt-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">Cash Flow Projection</p>
                 <p className="text-xl font-bold mt-2 text-success">Stable & Growing</p>
-                <p className="text-[10px] text-text-secondary mt-2">Retention rate is healthy. Net margin trending up.</p>
+                <p className="text-xs text-text-secondary mt-2">Retention rate is healthy. Net margin trending up.</p>
               </CardContent>
             </Card>
           </div>
@@ -256,8 +256,8 @@ export default function FinanceDashboardPage() {
                 <ResponsiveContainer width="100%" height={250}>
                   <BarChart data={burn_trend} barSize={32}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                    <YAxis tickFormatter={(v) => `₹${(v/1000).toFixed(0)}k`} tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                    <YAxis tickFormatter={(v) => `₹${(v/1000).toFixed(0)}k`} tick={{ fontSize: 12 }} />
                     <Tooltip formatter={(v: any) => fmt(v)} contentStyle={{ borderRadius: 12, border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
                     <Legend verticalAlign="top" align="right" />
                     <Bar dataKey="payroll" stackId="a" name="Payroll" fill="var(--crm-accent)" radius={[0,0,0,0]} />
@@ -297,7 +297,7 @@ export default function FinanceDashboardPage() {
                   <Tooltip formatter={(v: any) => fmt(v)} />
                 </PieChart>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-[10px] font-bold text-text-secondary uppercase">Burn</span>
+                  <span className="text-xs font-bold text-text-secondary uppercase">Burn</span>
                   <span className="text-lg font-bold">{fmt(expenses?.total ?? 0)}</span>
                 </div>
               </div>
@@ -310,7 +310,7 @@ export default function FinanceDashboardPage() {
                     </div>
                     <div className="text-right">
                       <p className="font-bold">{fmt(cat.total)}</p>
-                      <p className="text-[10px] text-text-secondary">{((cat.total / expenses.total) * 100).toFixed(1)}%</p>
+                      <p className="text-xs text-text-secondary">{((cat.total / expenses.total) * 100).toFixed(1)}%</p>
                     </div>
                   </div>
                 ))}

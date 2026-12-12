@@ -204,10 +204,10 @@ export default function AdminEmailPage() {
                 <TableHeader className="bg-muted">
                   <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="w-[30px]"></TableHead>
-                    <TableHead className="text-text-secondary font-bold text-[11px] uppercase tracking-widest">Company</TableHead>
-                    <TableHead className="text-text-secondary font-bold text-[11px] uppercase tracking-widest">Plan</TableHead>
-                    <TableHead className="text-text-secondary font-bold text-[11px] uppercase tracking-widest">Usage</TableHead>
-                    <TableHead className="text-text-secondary font-bold text-[11px] uppercase tracking-widest text-right pr-6">Controls</TableHead>
+                    <TableHead className="text-text-secondary font-bold text-xs uppercase tracking-widest">Company</TableHead>
+                    <TableHead className="text-text-secondary font-bold text-xs uppercase tracking-widest">Plan</TableHead>
+                    <TableHead className="text-text-secondary font-bold text-xs uppercase tracking-widest">Usage</TableHead>
+                    <TableHead className="text-text-secondary font-bold text-xs uppercase tracking-widest text-right pr-6">Controls</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -228,24 +228,24 @@ export default function AdminEmailPage() {
                           <TableCell className="font-medium">
                              <div className="flex flex-col">
                                 <span className="text-foreground text-sm font-bold tracking-tight">{company.name}</span>
-                                <span className="text-[10px] text-text-secondary uppercase tracking-widest font-bold">ID: {company.id}</span>
+                                <span className="text-xs text-text-secondary uppercase tracking-widest font-bold">ID: {company.id}</span>
                              </div>
                           </TableCell>
                           <TableCell>
-                             <Badge variant="secondary" className="text-[10px] bg-secondary text-text-secondary border-border font-bold uppercase">
+                             <Badge variant="secondary" className="text-xs bg-secondary text-text-secondary border-border font-bold uppercase">
                                 {company.plan || 'Free'}
                              </Badge>
                           </TableCell>
                           <TableCell>
                              <div className="flex flex-col">
                                 <span className="text-xs font-bold text-foreground">{(company.monthly_email_count || 0).toLocaleString()}</span>
-                                <span className="text-[9px] text-text-secondary uppercase font-bold tracking-tighter">Sent this month</span>
+                                <span className="text-xs text-text-secondary uppercase font-bold tracking-tighter">Sent this month</span>
                              </div>
                           </TableCell>
                           <TableCell className="text-right pr-6">
                              <div className="flex justify-end items-center gap-2" onClick={(e) => e.stopPropagation()}>
                                 {!company.is_email_enabled && (
-                                  <Badge variant="danger" className="text-[9px] h-5 font-bold uppercase tracking-tighter">DISABLED</Badge>
+                                  <Badge variant="danger" className="text-xs h-5 font-bold uppercase tracking-tighter">DISABLED</Badge>
                                 )}
                                 <Button
                                   variant="ghost"
@@ -283,9 +283,9 @@ export default function AdminEmailPage() {
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-border pb-2">
                                    <div className="flex items-center gap-2">
                                       <div className="h-1 w-4 bg-primary rounded-full" />
-                                      <h4 className="text-[10px] font-bold text-primary uppercase tracking-widest">Workspace Users & Email Toggles</h4>
+                                      <h4 className="text-xs font-bold text-primary uppercase tracking-widest">Workspace Users & Email Toggles</h4>
                                    </div>
-                                   <p className="text-[10px] text-text-secondary ">Toggle "Stop" to prevent Lead Notification emails for specific agents.</p>
+                                   <p className="text-xs text-text-secondary ">Toggle "Stop" to prevent Lead Notification emails for specific agents.</p>
                                 </div>
                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-2">
                                    {(() => {
@@ -305,12 +305,12 @@ export default function AdminEmailPage() {
                                        return (
                                          <div key={user.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-card p-3 rounded-xl border border-border shadow-sm gap-3">
                                             <div className="flex items-center gap-3">
-                                               <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center text-[10px] font-bold text-text-secondary">
+                                               <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center text-xs font-bold text-text-secondary">
                                                   {user.name[0]?.toUpperCase()}
                                                </div>
                                                <div className="min-w-0">
                                                   <p className="text-xs font-bold text-foreground truncate">{user.name}</p>
-                                                  <p className="text-[10px] text-text-secondary truncate">{user.email}</p>
+                                                  <p className="text-xs text-text-secondary truncate">{user.email}</p>
                                                </div>
                                             </div>
                                             <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -320,7 +320,7 @@ export default function AdminEmailPage() {
                                                 disabled={isToggling === user.id}
                                                 onClick={(e) => { e.stopPropagation(); handleToggleNotification(user.id, 'new_lead'); }}
                                                 className={cn(
- "h-7 text-[9px] font-bold px-3 flex-1 sm:flex-none",
+ "h-7 text-xs font-bold px-3 flex-1 sm:flex-none",
                                                   leadEnabled 
                                                     ? "bg-success-bg text-success hover:bg-destructive-bg hover:text-destructive hover:border-destructive"
                                                     : "border-border text-text-secondary hover:bg-success-bg hover:text-success hover:border-success"
@@ -334,7 +334,7 @@ export default function AdminEmailPage() {
                                                 disabled={isToggling === user.id}
                                                 onClick={(e) => { e.stopPropagation(); handleToggleNotification(user.id, 'meeting_booked'); }}
                                                 className={cn(
- "h-7 text-[9px] font-bold px-3 flex-1 sm:flex-none",
+ "h-7 text-xs font-bold px-3 flex-1 sm:flex-none",
                                                   meetingEnabled 
                                                     ? "bg-brand-soft text-brand hover:bg-destructive-bg hover:text-destructive hover:border-destructive"
                                                     : "border-border text-text-secondary hover:bg-brand-soft hover:text-primary hover:border-brand-soft"
@@ -348,7 +348,7 @@ export default function AdminEmailPage() {
                                      })
                                    })()}
                                    {(!company.members?.length && !company.owner) && (
-                                     <p className="text-[10px] text-text-secondary py-2 pl-2">No users found for this workspace.</p>
+                                     <p className="text-xs text-text-secondary py-2 pl-2">No users found for this workspace.</p>
                                    )}
                                 </div>
                              </div>
@@ -409,11 +409,11 @@ export default function AdminEmailPage() {
                    <div key={err.id} className="p-4 hover:bg-muted transition-colors">
                       <div className="flex justify-between items-start mb-1">
                          <p className="text-xs font-bold text-foreground max-w-[180px] overflow-hidden text-ellipsis whitespace-nowrap">{err.recipient_email}</p>
-                         <span className="text-[10px] text-text-secondary font-mono">{format(new Date(err.created_at), 'hh:mm:ss a')}</span>
+                         <span className="text-xs text-text-secondary font-mono">{format(new Date(err.created_at), 'hh:mm:ss a')}</span>
                       </div>
-                      <p className="text-[10px] font-bold text-primary capitalize mb-1">{err.company?.name || 'Unknown Company'}</p>
+                      <p className="text-xs font-bold text-primary capitalize mb-1">{err.company?.name || 'Unknown Company'}</p>
                       <div className="bg-destructive-bg border border-destructive rounded p-2 mt-2">
-                        <p className="text-[10px] text-destructive font-medium leading-tight">{err.error || 'Connection timed out or limit exceeded.'}</p>
+                        <p className="text-xs text-destructive font-medium leading-tight">{err.error || 'Connection timed out or limit exceeded.'}</p>
                       </div>
                    </div>
                  ))

@@ -124,7 +124,7 @@ export function MetaPagesPanel({
                 {/* Left: Avatar & Info */}
                 <div className="flex items-center gap-3 min-w-0 pr-2">
                   {/* LeadBajaar Page Avatar */}
-                  <div className="h-9 w-9 rounded-lg bg-brand text-white flex items-center justify-center text-sm font-bold shrink-0 uppercase shadow-2xs">
+                  <div className="h-9 w-9 rounded-lg bg-primary text-white flex items-center justify-center text-sm font-bold shrink-0 uppercase shadow-2xs">
                     {page.name.charAt(0)}
                   </div>
 
@@ -153,7 +153,7 @@ export function MetaPagesPanel({
                 {/* Right: Webhook Indicator & Chevron */}
                 <div className="flex items-center gap-2.5 shrink-0">
                   {isSubscribed ? (
-                    <span className="inline-flex items-center rounded-full bg-success-bg text-success text-[11px] font-semibold px-2.5 py-0.5">
+                    <span className="inline-flex items-center rounded-full bg-success-bg text-success text-xs font-semibold px-2.5 py-0.5">
                       Webhook Active
                     </span>
                   ) : null}

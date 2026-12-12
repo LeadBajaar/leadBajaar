@@ -170,7 +170,7 @@ export default function PublicFormPage() {
             <h2 className="text-[17px] font-semibold text-foreground mb-2">Thank You!</h2>
             <p className="text-[13px] text-text-secondary">Your submission has been received.</p>
             {form.redirect_url && (
-              <p className="text-[11px] font-mono text-text-tertiary mt-6 animate-pulse uppercase tracking-wider">Redirecting...</p>
+              <p className="text-xs font-mono text-text-tertiary mt-6 animate-pulse uppercase tracking-wider">Redirecting...</p>
             )}
           </div>
         </div>
@@ -290,7 +290,7 @@ export default function PublicFormPage() {
             </div>
             
             <div className="text-center mt-6">
-              <span className="text-[10px] text-text-tertiary font-mono uppercase tracking-widest opacity-60">
+              <span className="text-xs text-text-tertiary font-mono uppercase tracking-widest opacity-60">
                 Powered by LeadBajaar
               </span>
             </div>

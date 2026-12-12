@@ -67,7 +67,7 @@ export function NotificationItem({ notification: n, onMarkRead, onDelete, isSele
             <p className={cn("text-[13px] font-bold break-words leading-tight flex-1 min-w-[120px]", n.is_read ? "text-foreground" : "text-info ")}>
               {n.title}
             </p>
-            <span className="shrink-0 text-[11px] font-medium text-text-tertiary ml-2">
+            <span className="shrink-0 text-xs font-medium text-text-tertiary ml-2">
               {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
             </span>
           </div>
@@ -80,7 +80,7 @@ export function NotificationItem({ notification: n, onMarkRead, onDelete, isSele
           {n.data?.days_since_creation !== undefined && (
             <div className="mt-2.5 flex items-center gap-1.5">
                <div className="h-1.5 w-1.5 rounded-full bg-[var(--crm-text-tertiary)]" />
-               <p className="text-[9px] font-bold text-text-tertiary uppercase tracking-widest">
+               <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest">
                  CREATED {Math.round(n.data.days_since_creation)} DAYS AGO
                </p>
             </div>
@@ -90,7 +90,7 @@ export function NotificationItem({ notification: n, onMarkRead, onDelete, isSele
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             {n.lead && (
               <Link href={`/leads?id=${n.lead.id}`}>
-                <Button variant="outline" className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest bg-card border-border text-foreground hover:bg-secondary transition-all rounded-lg gap-1.5">
+                <Button variant="outline" className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest bg-card border-border text-foreground hover:bg-secondary transition-all rounded-lg gap-1.5">
                   View Lead <ChevronRight className="h-3 w-3" />
                 </Button>
               </Link>
@@ -99,7 +99,7 @@ export function NotificationItem({ notification: n, onMarkRead, onDelete, isSele
               <Button
                 variant="outline"
                 onClick={() => onMarkRead([n.id])}
-                className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest bg-card border-border text-foreground hover:bg-secondary rounded-lg gap-1.5 transition-all"
+                className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest bg-card border-border text-foreground hover:bg-secondary rounded-lg gap-1.5 transition-all"
               >
                 <Check className="h-3.5 w-3.5 text-info" /> Mark Read
               </Button>

@@ -33,7 +33,7 @@ export const MobileBulkActionBar: React.FC<MobileBulkActionBarProps> = ({
         {/* Header line */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
           <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white text-[11px] font-bold">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white text-xs font-bold">
               {selectedCount}
             </div>
             <span className="text-[13px] font-semibold text-foreground">Selected</span>
@@ -59,7 +59,7 @@ export const MobileBulkActionBar: React.FC<MobileBulkActionBarProps> = ({
             <span className="h-11 w-11 rounded-full bg-[var(--crm-green-soft)] text-[var(--crm-green)] flex items-center justify-center">
               <MessageSquare className="h-5 w-5" />
             </span>
-            <span className="text-[11px] font-medium text-text-secondary">Broadcast</span>
+            <span className="text-xs font-medium text-text-secondary">Broadcast</span>
           </button>
 
           <button
@@ -69,7 +69,7 @@ export const MobileBulkActionBar: React.FC<MobileBulkActionBarProps> = ({
             <span className="h-11 w-11 rounded-full bg-brand-soft text-brand flex items-center justify-center">
               <Tag className="h-5 w-5" />
             </span>
-            <span className="text-[11px] font-medium text-text-secondary">Stage</span>
+            <span className="text-xs font-medium text-text-secondary">Stage</span>
           </button>
 
           {onExport && (
@@ -80,7 +80,7 @@ export const MobileBulkActionBar: React.FC<MobileBulkActionBarProps> = ({
               <span className="h-11 w-11 rounded-full bg-info-bg text-info flex items-center justify-center">
                 <DownloadCloud className="h-5 w-5" />
               </span>
-              <span className="text-[11px] font-medium text-text-secondary">Export</span>
+              <span className="text-xs font-medium text-text-secondary">Export</span>
             </button>
           )}
 
@@ -91,7 +91,7 @@ export const MobileBulkActionBar: React.FC<MobileBulkActionBarProps> = ({
             <span className="h-11 w-11 rounded-full bg-[var(--crm-red-soft)] text-[var(--crm-red)] flex items-center justify-center">
               <Trash2 className="h-5 w-5" />
             </span>
-            <span className="text-[11px] font-medium text-text-secondary">Delete</span>
+            <span className="text-xs font-medium text-text-secondary">Delete</span>
           </button>
         </div>
       </div>

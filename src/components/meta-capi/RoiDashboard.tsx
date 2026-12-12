@@ -139,7 +139,7 @@ export function RoiDashboard() {
                                     <div className="h-10 w-10 bg-info-bg rounded-xl flex items-center justify-center">
                                         <Zap className="h-5 w-5 text-primary" />
                                     </div>
-                                    <Badge variant="outline" className="text-[10px] font-bold border-border">
+                                    <Badge variant="outline" className="text-xs font-bold border-border">
                                         {days}d
                                     </Badge>
                                 </div>
@@ -158,7 +158,7 @@ export function RoiDashboard() {
                                     <div className="h-10 w-10 bg-purple-bg rounded-xl flex items-center justify-center">
                                         <Target className="h-5 w-5 text-purple" />
                                     </div>
-                                    <Badge variant="outline" className="text-[10px] font-bold border-border">
+                                    <Badge variant="outline" className="text-xs font-bold border-border">
                                         CAPI
                                     </Badge>
                                 </div>
@@ -177,7 +177,7 @@ export function RoiDashboard() {
                                     <div className="h-10 w-10 bg-success-bg rounded-xl flex items-center justify-center">
                                         <DollarSign className="h-5 w-5 text-success" />
                                     </div>
-                                    <Badge variant="outline" className="text-[10px] font-bold border-border">
+                                    <Badge variant="outline" className="text-xs font-bold border-border">
                                         {data?.summary.currency || 'INR'}
                                     </Badge>
                                 </div>
@@ -216,7 +216,7 @@ export function RoiDashboard() {
                                                         />
                                                     </div>
                                                     {data.chart_data.length <= 14 && (
-                                                        <span className="text-[8px] text-text-tertiary rotate-45 origin-left">
+                                                        <span className="text-xs text-text-tertiary rotate-45 origin-left">
                                                             {new Date(d.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}
                                                         </span>
                                                     )}

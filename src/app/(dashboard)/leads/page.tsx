@@ -62,7 +62,7 @@ import { MobileFilterBottomSheet } from './mobile/MobileFilterBottomSheet'
 import { MobileBulkActionBar } from './mobile/MobileBulkActionBar'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useDebounce } from '@/hooks/use-debounce'
 import { RoleGuard } from '@/components/RoleGuard'
 import { handleError as baseHandleError } from '@/utils/handleError'
@@ -89,6 +89,7 @@ import { LeadsFilters } from './LeadsFilters'
 import { LeadsTable, LeadsTableSkeleton } from './LeadsTable'
 import { PaginationControls } from './components/PaginationControls'
 import { toTelHref, toWhatsAppPhone } from '@/lib/phone'
+import { BOARD_LIMIT } from './hooks/useLeadsData'
 
 const ErrorAlert = ({ message }: { message: string }) => (
   <Alert variant="destructive" className="mb-4">
@@ -144,6 +145,14 @@ export default function LeadsPage() {
   const [stagesList, setStagesList] = useState<ApiStage[]>([]);
   const [selectedLeads, setSelectedLeads] = useState<number[]>([]);
   const router = useRouter();
+
+  // Notification and webhook links point here with ?id= or ?leadId=.
+  const searchParams = useSearchParams();
+  const linkedLead = searchParams.get('id') || searchParams.get('leadId');
+  useEffect(() => {
+    if (linkedLead && /^\d+$/.test(linkedLead)) router.replace(`/leads/${linkedLead}`);
+  }, [linkedLead, router]);
+
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
 
   // Sync horizontal scroll between table body and sticky bottom scrollbar
@@ -326,7 +335,7 @@ export default function LeadsPage() {
     fetchStagesData();
     fetchTeamMembers();
     fetchLeads();
-  }, [currentPage, itemsPerPage, debouncedSearch, filters.status, filters.stage, filters.source, filters.webhookId, filters.dateRange, filters.createdAt]);
+  }, [currentPage, itemsPerPage, viewMode, debouncedSearch, filters.status, filters.stage, filters.source, filters.webhookId, filters.dateRange, filters.createdAt]);
 
   useEffect(() => {
     if (showDealValue && editingLead) {
@@ -652,7 +661,7 @@ export default function LeadsPage() {
         {leads.length > 0 && selectedLeads.length > 0 && !isMobile && (
           <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 shadow-card animate-in fade-in slide-in-from-top-1 duration-300">
             <div className="flex items-center gap-2.5 px-1">
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[10px] font-bold text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-white">
                 {selectedLeads.length}
               </span>
               <span className="text-body-lg font-semibold text-foreground">selected</span>
@@ -664,7 +673,7 @@ export default function LeadsPage() {
               <Button variant="subtle" size="sm" onClick={() => setShowBroadcastDialog(true)} className="gap-1.5">
                 <MessageCircle className="h-3.5 w-3.5 text-success" aria-hidden="true" /> Broadcast
               </Button>
-              <Button variant="subtle" size="sm" onClick={() => setShowStageChange(true)}>
+              <Button variant="subtle" size="sm" onClick={() => { setEditingLead(null); setShowStageChange(true); }}>
                 Change stage
               </Button>
               <Button variant="subtle" size="sm" onClick={() => setShowExportDialog(true)} className="gap-1.5">
@@ -743,6 +752,10 @@ export default function LeadsPage() {
             )}
           </div>
         ) : viewMode === 'kanban' ? (
+          <>
+          {totalItems > BOARD_LIMIT && (
+            <p className="mb-2 text-xs text-text-secondary">The board shows the newest {BOARD_LIMIT} of {totalItems.toLocaleString('en-IN')} leads. Use filters to narrow it.</p>
+          )}
           <KanbanBoard
             leads={leads}
             stages={stages}
@@ -757,6 +770,7 @@ export default function LeadsPage() {
             handleDelete={handleDeleteLead}
             handleCardClick={(id) => router.push(`/leads/${id}`)}
           />
+          </>
         ) : (
           <LeadsTable
             leads={leads}
@@ -822,7 +836,7 @@ export default function LeadsPage() {
           onClearSelection={() => setSelectedLeads([])}
           onSelectAll={() => setSelectedLeads(leads.map(lead => lead.id))}
           onBroadcast={() => setShowBroadcastDialog(true)}
-          onChangeStage={() => setShowStageChange(true)}
+          onChangeStage={() => { setEditingLead(null); setShowStageChange(true); }}
           onExport={() => setShowExportDialog(true)}
           onDelete={handleBulkDelete}
         />
@@ -833,7 +847,7 @@ export default function LeadsPage() {
         <button
           onClick={() => setShowNewLead(true)}
           aria-label="Add lead"
-          className="fixed bottom-6 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-card-md transition-transform active:scale-95"
+          className="fixed bottom-6 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-card-md transition-transform active:scale-95"
         >
           <Plus className="h-6 w-6" aria-hidden="true" />
         </button>

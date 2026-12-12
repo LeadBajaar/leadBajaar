@@ -69,12 +69,12 @@ export function MetaAccountHeader({
                     Checking status...
                   </span>
                 ) : isConnected ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg text-success text-[11px] font-semibold px-2.5 py-0.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg text-success text-xs font-semibold px-2.5 py-0.5">
                     <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                     Active · Connected
                   </span>
                 ) : (
-                  <span className="inline-flex items-center rounded-full bg-muted text-foreground text-[11px] font-semibold px-2.5 py-0.5">
+                  <span className="inline-flex items-center rounded-full bg-muted text-foreground text-xs font-semibold px-2.5 py-0.5">
                     Not Connected
                   </span>
                 )}

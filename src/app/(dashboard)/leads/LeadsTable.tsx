@@ -218,7 +218,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 <>
                                   <div className="flex items-center gap-1.5 min-w-0">
                                     <div
-                                      className="h-6 w-6 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0 shadow-xs"
+                                      className="h-6 w-6 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0 shadow-xs"
                                       style={{ backgroundColor: getAgentColor(lead.agent.id).bg }}
                                     >
                                       {lead.agent.name ? lead.agent.name.charAt(0).toUpperCase() : 'A'}
@@ -263,7 +263,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               ) : null}
                             </div>
                           ) : column.id === 'stage' ? (
-                            <Badge className={cn("border-none font-medium text-white text-[11px]", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
+                            <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
                               {lead.stage}
                             </Badge>
                           ) : column.id === 'status' ? (
@@ -277,18 +277,22 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               })()}
                               <span className="font-medium">{lead.source || 'Direct'}</span>
                             </div>
+                          ) : column.id === 'lastContact' ? (
+                            <span className="text-text-secondary text-xs tabular-nums font-normal">
+                              {lead.last_contact ? format(new Date(lead.last_contact), 'dd MMM, yy') : '-'}
+                            </span>
                           ) : column.id === 'created_at' ? (
                             <span className="text-text-secondary text-xs tabular-nums font-normal">
                               {format(new Date(lead.created_at), 'dd MMM, yy | hh:mm a')}
                             </span>
                           ) : column.id === 'deal_value' ? (
                             <div className="flex items-center gap-0.5 text-foreground font-semibold text-[13px] tabular-nums">
-                              <span className="text-[11px] text-text-tertiary font-normal">₹</span>
+                              <span className="text-xs text-text-tertiary font-normal">₹</span>
                               <span>{Number(lead.deal_value || 0).toLocaleString('en-IN')}</span>
                             </div>
                           ) : column.id === 'paid_amount' ? (
                             <div className="flex items-center gap-0.5 text-success font-semibold text-[13px] tabular-nums">
-                              <span className="text-[11px] text-success font-normal">₹</span>
+                              <span className="text-xs text-success font-normal">₹</span>
                               <span>{Number(lead.paid_amount || 0).toLocaleString('en-IN')}</span>
                             </div>
                           ) : column.id === 'notes' ? (

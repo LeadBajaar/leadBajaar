@@ -76,7 +76,7 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="h-7 text-[11px] font-bold uppercase text-primary tracking-tight border-info-border bg-info-bg hover:bg-info-bg">
+        <Button variant="outline" size="sm" className="h-7 text-xs font-bold uppercase text-primary tracking-tight border-info-border bg-info-bg hover:bg-info-bg">
           <ShieldCheck className="h-3 w-3 mr-1" />
           Verify Setup
         </Button>
@@ -118,13 +118,13 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
                       <span className="text-xs font-semibold">Required Scopes Present</span>
                     </div>
                     {checklist.permissions.required_present ? (
-                      <Badge className="bg-success text-[10px]">VERIFIED</Badge>
+                      <Badge className="bg-success text-xs">VERIFIED</Badge>
                     ) : (
-                      <Badge variant="danger" className="text-[10px]">MISSING</Badge>
+                      <Badge variant="danger" className="text-xs">MISSING</Badge>
                     )}
                   </div>
                   {!checklist.permissions.required_present && (
-                    <Alert variant="destructive" className="py-2 text-[11px]">
+                    <Alert variant="destructive" className="py-2 text-xs">
                       Your account is missing: {checklist.permissions.missing.join(', ')}. 
                       Please reconnect and grant all requested permissions.
                     </Alert>
@@ -148,15 +148,15 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
                     )}
                     <div>
                       <span className="text-xs font-semibold block">LeadGen Webhook</span>
-                      <span className="text-[10px] text-text-secondary">
+                      <span className="text-xs text-text-secondary">
                         {checklist.subscription?.is_subscribed ? 'Active and receiving leadgen field' : 'Subscription not active for this page'}
                       </span>
                     </div>
                   </div>
                   {checklist.subscription?.is_subscribed ? (
-                    <Badge className="bg-success text-[10px]">ACTIVE</Badge>
+                    <Badge className="bg-success text-xs">ACTIVE</Badge>
                   ) : (
-                    <Button size="sm" variant="outline" className="h-7 text-[10px] font-bold" onClick={async () => {
+                    <Button size="sm" variant="outline" className="h-7 text-xs font-bold" onClick={async () => {
                       setLoading(true);
                       try {
                         await integrationApi.subscribeMetaPage(pageId);
@@ -180,7 +180,7 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
             {/* 3. Round-Trip Test */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold">3. Perform Round-Trip Data Retrieval</h3>
-              <p className="text-[11px] text-text-secondary">
+              <p className="text-xs text-text-secondary">
                 Testing a real Lead ID (e.g. from an Ad Preview) confirms that LeadBajaar can decode the payload 
                 and fetch the full lead data from Meta Graph API.
               </p>
@@ -206,11 +206,11 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
               {testResult && (
                 <div className="mt-2 p-3 bg-muted border border-border rounded-lg">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold text-text-secondary uppercase">Lead Structure verified</span>
-                    <Badge variant="outline" className="bg-success-bg text-success border-success-border text-[10px]">VALID</Badge>
+                    <span className="text-xs font-bold text-text-secondary uppercase">Lead Structure verified</span>
+                    <Badge variant="outline" className="bg-success-bg text-success border-success-border text-xs">VALID</Badge>
                   </div>
                   <ScrollArea className="h-24">
-                    <pre className="text-[9px] text-text-secondary font-mono">
+                    <pre className="text-xs text-text-secondary font-mono">
                       {JSON.stringify(testResult, null, 2)}
                     </pre>
                   </ScrollArea>
@@ -226,11 +226,11 @@ export function WebhookVerificationDialog({ pageId, pageName }: WebhookVerificat
                 <ExternalLink className="h-3.5 w-3.5" />
                 Step 4: Real-world Submission
               </h3>
-              <p className="text-[11px] text-info">
+              <p className="text-xs text-info">
                 The most direct way to test is to submit a lead via Meta's <strong>Ad Preview</strong> system.
                 Submit a lead from a preview and check "Managed Leads" in 2-3 minutes.
               </p>
-              <Button variant="link" className="h-auto p-0 text-[11px] font-bold text-primary" asChild>
+              <Button variant="link" className="h-auto p-0 text-xs font-bold text-primary" asChild>
                 <a href="https://developers.facebook.com/tools/lead-ads-testing" target="_blank" rel="noopener noreferrer">
                   Open Meta Lead Ads Testing Tool
                 </a>

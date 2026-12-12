@@ -151,13 +151,13 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                         {stageName}
                       </h3>
                     </div>
-                    <span className="text-[11px] font-bold text-text-secondary bg-card border border-border px-2 py-0.5 rounded-full shadow-xs shrink-0">
+                    <span className="text-xs font-bold text-text-secondary bg-card border border-border px-2 py-0.5 rounded-full shadow-xs shrink-0">
                       {stageLeads.length}
                     </span>
                   </div>
 
                   {totalStageValue > 0 && (
-                    <div className="flex items-center justify-between text-[11px] font-bold text-text-secondary px-0.5">
+                    <div className="flex items-center justify-between text-xs font-bold text-text-secondary px-0.5">
                       <span>Total Value:</span>
                       <span className="text-foreground font-extrabold tabular-nums">₹{totalStageValue.toLocaleString('en-IN')}</span>
                     </div>
@@ -215,7 +215,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                         )}
                                       </span>
                                       {(lead.company || lead.profession || lead.city || lead.email) ? (
-                                        <span className="text-[11px] text-text-secondary truncate font-normal mt-0.5">
+                                        <span className="text-xs text-text-secondary truncate font-normal mt-0.5">
                                           {lead.company || lead.profession || lead.city || lead.email}
                                         </span>
                                       ) : null}
@@ -229,7 +229,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                 </div>
 
                                 {/* Contact & Details Row */}
-                                <div className="space-y-1 my-2 py-1.5 border-y border-border text-[11.5px] text-text-secondary font-normal">
+                                <div className="space-y-1 my-2 py-1.5 border-y border-border text-xs text-text-secondary font-normal">
                                   {lead.phone && (
                                     <div className="flex items-center gap-1.5 truncate">
                                       <Phone className="h-3 w-3 text-text-tertiary shrink-0" />
@@ -237,7 +237,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                     </div>
                                   )}
                                   {lead.source && (
-                                    <div className="flex items-center gap-1.5 text-[11px] text-text-secondary">
+                                    <div className="flex items-center gap-1.5 text-xs text-text-secondary">
                                       <Globe className="h-3 w-3 text-text-tertiary shrink-0" />
                                       <span className="truncate">{lead.source}</span>
                                     </div>
@@ -250,7 +250,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                     {lead.deal_value ? (
                                       <span className="text-link font-semibold">₹{Number(lead.deal_value).toLocaleString('en-IN')}</span>
                                     ) : (
-                                      <span className="text-[11px] text-text-tertiary font-normal">₹0</span>
+                                      <span className="text-xs text-text-tertiary font-normal">₹0</span>
                                     )}
                                   </div>
                                   
@@ -276,7 +276,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                             } : {}}
                                           >
                                             {lead.agent ? (
-                                              <span className="text-[10px] font-bold">{lead.agent.name.charAt(0).toUpperCase()}</span>
+                                              <span className="text-xs font-bold">{lead.agent.name.charAt(0).toUpperCase()}</span>
                                             ) : (
                                               <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                                             )}

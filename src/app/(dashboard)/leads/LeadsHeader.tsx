@@ -34,7 +34,7 @@ export const LeadsHeader: React.FC<LeadsHeaderProps> = ({
         <div className="flex items-center gap-1.5 px-2 py-1 rounded-[var(--r-sm)] bg-muted text-[12px] font-medium text-text-secondary cursor-pointer hover:text-foreground transition-colors">
           <i className="ti ti-users-group text-success" />
           <span>All Leads</span>
-          <i className="ti ti-chevron-down text-[10px]" />
+          <i className="ti ti-chevron-down text-xs" />
         </div>
       </div>
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">

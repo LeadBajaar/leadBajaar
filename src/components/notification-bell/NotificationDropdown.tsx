@@ -84,7 +84,7 @@ export function NotificationDropdown({
             </SheetTitle>
           </div>
         </div>
-        <p className="text-[11px] text-text-secondary font-medium text-left mt-1 ml-[44px]">
+        <p className="text-xs text-text-secondary font-medium text-left mt-1 ml-[44px]">
           {selectedIds.length > 0 
             ? `${selectedIds.length} notification${selectedIds.length > 1 ? 's' : ''} selected` 
             : `You have ${unreadCount} unread alerts requiring your attention`}
@@ -100,7 +100,7 @@ export function NotificationDropdown({
                 variant="outline"
                 size="sm"
                 onClick={handleBulkRead}
-                className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest text-info border-info hover:bg-info-bg rounded-lg transition-all"
+                className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest text-info border-info hover:bg-info-bg rounded-lg transition-all"
               >
                 Mark Selected Read
               </Button>
@@ -108,7 +108,7 @@ export function NotificationDropdown({
                 variant="ghost"
                 size="sm"
                 onClick={handleBulkDelete}
-                className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest text-destructive hover:text-destructive hover:bg-destructive-bg rounded-lg transition-colors gap-1.5"
+                className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest text-destructive hover:text-destructive hover:bg-destructive-bg rounded-lg transition-colors gap-1.5"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Delete
               </Button>
@@ -120,7 +120,7 @@ export function NotificationDropdown({
                   variant="outline"
                   size="sm"
                   onClick={onMarkAllRead}
-                  className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest text-foreground border-border hover:bg-secondary rounded-lg transition-all"
+                  className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest text-foreground border-border hover:bg-secondary rounded-lg transition-all"
                 >
                   Mark all read
                 </Button>
@@ -129,7 +129,7 @@ export function NotificationDropdown({
                 variant="ghost"
                 size="sm"
                 onClick={onClearAll}
-                className="h-7 px-2.5 text-[10px] font-bold uppercase tracking-widest text-text-secondary hover:text-destructive hover:bg-destructive-bg rounded-lg transition-colors gap-1.5"
+                className="h-7 px-2.5 text-xs font-bold uppercase tracking-widest text-text-secondary hover:text-destructive hover:bg-destructive-bg rounded-lg transition-colors gap-1.5"
               >
                 <Trash2 className="h-3.5 w-3.5" /> Clear All
               </Button>
@@ -143,7 +143,7 @@ export function NotificationDropdown({
         {loading ? (
           <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center space-y-3">
             <div className="h-6 w-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
-            <p className="text-[11px] text-text-secondary font-bold uppercase tracking-widest">Scanning for updates...</p>
+            <p className="text-xs text-text-secondary font-bold uppercase tracking-widest">Scanning for updates...</p>
           </div>
         ) : notifications.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center p-8">
@@ -151,7 +151,7 @@ export function NotificationDropdown({
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <p className="text-[14px] font-bold text-foreground">All caught up!</p>
-            <p className="text-[11px] text-text-secondary mt-1.5 leading-relaxed font-medium">No new notifications at the moment. We'll alert you when something happens.</p>
+            <p className="text-xs text-text-secondary mt-1.5 leading-relaxed font-medium">No new notifications at the moment. We'll alert you when something happens.</p>
           </div>
         ) : (
           <div className="flex flex-col">

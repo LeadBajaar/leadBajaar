@@ -34,13 +34,13 @@ interface StatGridProps {
   periodLabel?: string;
 }
 
-const GRID = "grid grid-cols-2 xl:grid-cols-4 gap-4";
+const GRID = "grid grid-cols-1 sm:grid-cols-3 gap-4";
 
 export function StatGrid({ isLoading, stats, periodLabel = "vs last 7 days" }: StatGridProps) {
   if (isLoading) {
     return (
       <div className={cn(GRID, "animate-in fade-in duration-300")} role="status" aria-label="Loading stats">
-        {Array.from({ length: 4 }).map((_, i) => (
+        {Array.from({ length: 3 }).map((_, i) => (
           <SkeletonCard key={i} variant="stat" />
         ))}
       </div>

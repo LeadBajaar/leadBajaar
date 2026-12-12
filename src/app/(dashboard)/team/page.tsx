@@ -142,21 +142,21 @@ export default function TeamManagementPage() {
     switch (role) {
       case 'Admin':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-purple shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-xs bg-purple shadow-xs flex w-fit items-center gap-1">
             <ShieldCheck className="h-3 w-3" />
             Admin
           </Badge>
         )
       case 'Manager':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-warning shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-xs bg-warning shadow-xs flex w-fit items-center gap-1">
             <Star className="h-3 w-3" />
             Manager
           </Badge>
         )
       case 'Agent':
         return (
-          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-[11px] bg-info shadow-xs flex w-fit items-center gap-1">
+          <Badge className="border-none rounded-full px-2.5 py-0.5 font-semibold text-white text-xs bg-info shadow-xs flex w-fit items-center gap-1">
             <User className="h-3 w-3" />
             Agent
           </Badge>
@@ -180,7 +180,7 @@ export default function TeamManagementPage() {
             }}>
               <DialogTrigger asChild>
                 {/* TODO: Migrate raw button to shared <Button> component later (complex styling) */}
-                <button className="w-full sm:w-auto px-4 py-2 bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
+                <button className="w-full sm:w-auto px-4 py-2 bg-primary hover:bg-primary-hover text-white font-semibold text-xs rounded-xl shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
                   <UserPlus className="h-4 w-4 shrink-0" />
                   <span>Invite Member</span>
                 </button>
@@ -224,7 +224,7 @@ export default function TeamManagementPage() {
                             <ShieldCheck className="h-4 w-4 text-purple" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Admin</p>
-                              <p className="text-[10px] text-text-tertiary">Full workspace and billing control</p>
+                              <p className="text-xs text-text-tertiary">Full workspace and billing control</p>
                             </div>
                           </div>
                         </SelectItem>
@@ -233,7 +233,7 @@ export default function TeamManagementPage() {
                             <Star className="h-4 w-4 text-warning" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Manager</p>
-                              <p className="text-[10px] text-text-tertiary">Manage leads, representatives & reports</p>
+                              <p className="text-xs text-text-tertiary">Manage leads, representatives & reports</p>
                             </div>
                           </div>
                         </SelectItem>
@@ -242,7 +242,7 @@ export default function TeamManagementPage() {
                             <User className="h-4 w-4 text-info" />
                             <div className="text-left">
                               <p className="font-semibold text-xs">Agent</p>
-                              <p className="text-[10px] text-text-tertiary">Access assigned leads and communications only</p>
+                              <p className="text-xs text-text-tertiary">Access assigned leads and communications only</p>
                             </div>
                           </div>
                         </SelectItem>
@@ -253,7 +253,7 @@ export default function TeamManagementPage() {
 
                 <DialogFooter className="mt-4 gap-2">
                   <Button variant="ghost" onClick={() => setIsInviteModalOpen(false)} className="rounded-xl h-9 text-xs font-medium" disabled={isInviting}>Cancel</Button>
-                  <Button onClick={handleInvite} className="rounded-xl h-9 text-xs font-semibold bg-brand hover:bg-brand-hover text-white px-5 shadow-xs" disabled={!inviteEmail || isInviting}>
+                  <Button onClick={handleInvite} className="rounded-xl h-9 text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-5 shadow-xs" disabled={!inviteEmail || isInviting}>
                     {isInviting ? 'Sending...' : 'Send Invitation'}
                   </Button>
                 </DialogFooter>
@@ -269,7 +269,7 @@ export default function TeamManagementPage() {
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Total Members</span>
+              <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider block">Total Members</span>
               <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.length}</span>
             </div>
           </div>
@@ -279,17 +279,17 @@ export default function TeamManagementPage() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Admins</span>
+              <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider block">Admins</span>
               <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.role === 'Admin').length}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 p-2">
-            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-brand text-white shadow-xs shrink-0">
+            <div className="h-10 w-10 flex items-center justify-center rounded-full bg-primary text-white shadow-xs shrink-0">
               <User className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Agents</span>
+              <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider block">Agents</span>
               <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.role === 'Agent').length}</span>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function TeamManagementPage() {
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider block">Pending</span>
+              <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider block">Pending</span>
               <span className="text-xl font-bold font-heading text-foreground tabular-nums">{members.filter(m => m.status === 'Invited').length}</span>
             </div>
           </div>
@@ -339,11 +339,11 @@ export default function TeamManagementPage() {
                 <Table className="w-full">
                   <TableHeader className="bg-muted border-b border-border ">
                     <TableRow>
-                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5 pl-6">Member</TableHead>
-                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Role</TableHead>
-                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Status</TableHead>
-                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5">Last Active</TableHead>
-                      <TableHead className="text-right font-semibold text-text-secondary uppercase tracking-wider text-[11px] py-3.5 pr-6">Actions</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-xs py-3.5 pl-6">Member</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-xs py-3.5">Role</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-xs py-3.5">Status</TableHead>
+                      <TableHead className="font-semibold text-text-secondary uppercase tracking-wider text-xs py-3.5">Last Active</TableHead>
+                      <TableHead className="text-right font-semibold text-text-secondary uppercase tracking-wider text-xs py-3.5 pr-6">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody className="divide-y divide-border ">
@@ -390,7 +390,7 @@ export default function TeamManagementPage() {
                                   </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="w-44 rounded-xl border-border shadow-lg bg-card p-1">
-                                  <DropdownMenuLabel className="font-semibold text-[10.5px] uppercase tracking-wider text-text-tertiary px-2 py-1">Manage Member</DropdownMenuLabel>
+                                  <DropdownMenuLabel className="font-semibold text-xs uppercase tracking-wider text-text-tertiary px-2 py-1">Manage Member</DropdownMenuLabel>
                                   <DropdownMenuSeparator className="bg-muted " />
                                   <DropdownMenuItem 
                                     className="cursor-pointer text-xs font-medium py-1.5 px-2.5 rounded-lg text-foreground hover:bg-muted "
@@ -487,14 +487,14 @@ export default function TeamManagementPage() {
 
                         <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-border text-xs">
                           <div>
-                            <span className="text-[10px] text-text-tertiary uppercase font-semibold block mb-0.5">Status</span>
+                            <span className="text-xs text-text-tertiary uppercase font-semibold block mb-0.5">Status</span>
                             <div className="flex items-center gap-1.5">
                               <div className={cn("h-2 w-2 rounded-full", member.status === 'Active' ? 'bg-success' : member.status === 'Invited' ? 'bg-warning-bg' : 'bg-destructive')} />
                               <span className="font-medium text-foreground ">{member.status}</span>
                             </div>
                           </div>
                           <div>
-                            <span className="text-[10px] text-text-tertiary uppercase font-semibold block mb-0.5">Last Active</span>
+                            <span className="text-xs text-text-tertiary uppercase font-semibold block mb-0.5">Last Active</span>
                             <span className="font-normal text-text-secondary ">{member.lastActive}</span>
                           </div>
                         </div>
@@ -645,7 +645,7 @@ export default function TeamManagementPage() {
                         <ShieldCheck className="h-4 w-4 text-purple" />
                         <div>
                           <p className="font-semibold text-xs">Admin</p>
-                          <p className="text-[10px] text-text-tertiary">Full workspace access and billing</p>
+                          <p className="text-xs text-text-tertiary">Full workspace access and billing</p>
                         </div>
                       </div>
                     </SelectItem>
@@ -654,7 +654,7 @@ export default function TeamManagementPage() {
                         <Star className="h-4 w-4 text-warning" />
                         <div>
                           <p className="font-semibold text-xs">Manager</p>
-                          <p className="text-[10px] text-text-tertiary">Manage leads, representatives, and reports</p>
+                          <p className="text-xs text-text-tertiary">Manage leads, representatives, and reports</p>
                         </div>
                       </div>
                     </SelectItem>
@@ -663,7 +663,7 @@ export default function TeamManagementPage() {
                         <User className="h-4 w-4 text-info" />
                         <div>
                           <p className="font-semibold text-xs">Agent</p>
-                          <p className="text-[10px] text-text-tertiary">Process assigned leads and conversations</p>
+                          <p className="text-xs text-text-tertiary">Process assigned leads and conversations</p>
                         </div>
                       </div>
                     </SelectItem>
@@ -673,7 +673,7 @@ export default function TeamManagementPage() {
             </div>
             <DialogFooter className="mt-4 gap-2">
               <Button variant="ghost" onClick={() => setIsEditModalOpen(false)} className="rounded-xl h-9 text-xs font-medium" disabled={isUpdating}>Cancel</Button>
-              <Button onClick={handleUpdateRole} className="rounded-xl h-9 text-xs font-semibold bg-brand hover:bg-brand-hover text-white px-5 shadow-xs" disabled={isUpdating}>
+              <Button onClick={handleUpdateRole} className="rounded-xl h-9 text-xs font-semibold bg-primary hover:bg-primary-hover text-white px-5 shadow-xs" disabled={isUpdating}>
                 {isUpdating ? 'Saving...' : 'Save Changes'}
               </Button>
             </DialogFooter>

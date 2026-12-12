@@ -360,7 +360,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <div className="p-2.5 bg-brand-soft text-primary rounded-xl">
                     <Users className="h-5 w-5" />
                   </div>
-                  <Badge variant="outline" className="bg-muted text-[10px] font-bold uppercase tracking-widest">{group.contact_count} Contacts</Badge>
+                  <Badge variant="outline" className="bg-muted text-xs font-bold uppercase tracking-widest">{group.contact_count} Contacts</Badge>
                 </div>
                 <CardTitle className="text-lg font-bold mt-4 truncate">{group.name}</CardTitle>
                 <CardDescription className="text-xs font-medium line-clamp-1">{group.description || 'No description'}</CardDescription>
@@ -370,7 +370,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <Button 
                     variant="outline" 
                     size="sm" 
-                    className="flex-1 rounded-lg font-bold text-[10px] uppercase tracking-wider h-9 border-border hover:bg-muted "
+                    className="flex-1 rounded-lg font-bold text-xs uppercase tracking-wider h-9 border-border hover:bg-muted "
                     onClick={() => {
                       setSelectedGroup(group);
                       fetchContacts(group.id);
@@ -382,7 +382,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <Button 
                     variant="outline" 
                     size="sm" 
-                    className="flex-1 rounded-lg font-bold text-[10px] uppercase tracking-wider h-9 border-border hover:bg-muted "
+                    className="flex-1 rounded-lg font-bold text-xs uppercase tracking-wider h-9 border-border hover:bg-muted "
                     onClick={() => {
                       setSelectedGroup(group);
                       setIsImportModalOpen(true);
@@ -414,7 +414,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <Users className="h-5 w-5 text-primary" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-[0.2em] leading-none mb-1">Group Management</span>
+                  <span className="text-xs font-bold text-text-tertiary uppercase tracking-[0.2em] leading-none mb-1">Group Management</span>
                   <DialogHeader className="p-0">
                     <DialogTitle className="font-bold text-xl text-foreground ">{selectedGroup?.name}</DialogTitle>
                   </DialogHeader>
@@ -467,7 +467,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
                 <div className="px-3 flex flex-col items-center">
-                  <span className="text-[10px] font-bold text-text-tertiary uppercase leading-none mb-0.5">Page</span>
+                  <span className="text-xs font-bold text-text-tertiary uppercase leading-none mb-0.5">Page</span>
                   <span className="text-xs font-bold text-foreground ">
                     {currentPage} <span className="text-text-tertiary">/</span> {totalPages || 1}
                   </span>
@@ -499,13 +499,13 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                     {paginatedContacts.map(contact => (
                       <div key={contact.id} className="flex items-center justify-between p-3 bg-card rounded-xl border border-border shadow-sm hover:border-brand-soft transition-colors group/item">
                         <div className="flex items-center gap-3">
-                          <div className="h-8 w-8 rounded-lg bg-brand-soft dark:bg-brand-soft flex items-center justify-center font-bold text-[10px] text-primary">
+                          <div className="h-8 w-8 rounded-lg bg-brand-soft dark:bg-brand-soft flex items-center justify-center font-bold text-xs text-primary">
                             {contact.phone.substring(0, 2)}
                           </div>
                           <div className="flex flex-col">
                             <p className="text-sm font-bold text-foreground ">+{contact.phone}</p>
                             {contact.name && (
-                              <p className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">
+                              <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest">
                                 {contact.name}
                               </p>
                             )}
@@ -514,7 +514,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                         <div className="flex items-center gap-4">
                           {contact.is_verified && (
                             <Badge className={cn(
- "text-[9px] font-bold tracking-widest px-3",
+ "text-xs font-bold tracking-widest px-3",
                               contact.exists_on_whatsapp ? 'bg-success-bg text-success border-success-border' : 'bg-destructive-bg text-destructive border-destructive-border'
                             )}>
                               {contact.exists_on_whatsapp ? 'WA ACTIVE' : 'NO WA'}
@@ -566,7 +566,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
 
               <TabsContent value="manual" className="space-y-4">
                 <div className="p-4 bg-warning-bg border border-warning-border rounded-2xl">
-                  <p className="text-[10px] font-bold text-warning uppercase tracking-widest mb-1">Format Guide</p>
+                  <p className="text-xs font-bold text-warning uppercase tracking-widest mb-1">Format Guide</p>
                   <p className="text-xs text-warning font-medium leading-relaxed">
                     Enter contacts in <code className="font-bold">phone,name</code> format (one per line). <br/>
                     Example: <code className="font-bold">919876543210,John Doe</code>
@@ -624,7 +624,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                           className="flex flex-col space-y-2 p-3.5 rounded-2xl border border-border bg-card transition-all hover:shadow-sm"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary truncate pr-2">
+                            <span className="text-xs font-bold uppercase tracking-widest text-text-tertiary truncate pr-2">
                               CSV Column
                             </span>
                             {mapping.contactField !== 'skip' && (
@@ -638,7 +638,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                             value={mapping.contactField}
                             onValueChange={(value) => handleColumnMapChange(mapping.csvHeader, value)}
                           >
-                            <SelectTrigger className="w-full h-9 bg-muted border-border text-[11px] font-semibold rounded-xl ">
+                            <SelectTrigger className="w-full h-9 bg-muted border-border text-xs font-semibold rounded-xl ">
                               <SelectValue placeholder="Map to..." />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl shadow-xl border-border ">
@@ -653,18 +653,18 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
 
                     <div className="bg-card rounded-2xl p-4 border border-border shadow-sm">
                       <div className="flex items-center justify-between mb-4">
-                        <p className="text-[10px] font-bold text-text-tertiary uppercase tracking-[0.2em]">Data Preview</p>
-                        <Button variant="ghost" size="sm" className="h-7 text-[10px] font-bold text-destructive hover:bg-destructive-bg rounded-lg" onClick={() => { resetImport(); }}>
+                        <p className="text-xs font-bold text-text-tertiary uppercase tracking-[0.2em]">Data Preview</p>
+                        <Button variant="ghost" size="sm" className="h-7 text-xs font-bold text-destructive hover:bg-destructive-bg rounded-lg" onClick={() => { resetImport(); }}>
                           Change File
                         </Button>
                       </div>
                       <div className="space-y-2">
                         {csvData.slice(0, 3).map((row, i) => (
-                          <div key={i} className="flex items-center gap-3 p-2 rounded-xl bg-muted text-[11px] font-bold text-text-tertiary border border-border ">
-                            <div className="w-5 h-5 bg-brand-soft text-primary flex items-center justify-center rounded-lg text-[9px] shrink-0">{i+1}</div>
+                          <div key={i} className="flex items-center gap-3 p-2 rounded-xl bg-muted text-xs font-bold text-text-tertiary border border-border ">
+                            <div className="w-5 h-5 bg-brand-soft text-primary flex items-center justify-center rounded-lg text-xs shrink-0">{i+1}</div>
                             {columnMapping.map(m => m.contactField !== 'skip' ? (
                               <div key={m.csvHeader} className="flex flex-col min-w-0">
-                                <span className="text-[8px] text-text-tertiary uppercase leading-none mb-0.5">{m.contactField}</span>
+                                <span className="text-xs text-text-tertiary uppercase leading-none mb-0.5">{m.contactField}</span>
                                 <span className="truncate">{row[csvHeaders.indexOf(m.csvHeader)] || '---'}</span>
                               </div>
                             ) : null)}
@@ -696,15 +696,15 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                   <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="bg-card rounded-2xl p-5 border border-border text-center shadow-sm">
-                        <div className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mb-1">Total</div>
+                        <div className="text-xs font-bold text-text-tertiary uppercase tracking-widest mb-1">Total</div>
                         <div className="text-2xl font-bold text-foreground ">{importStats.totalRows}</div>
                       </div>
                       <div className="bg-success-bg rounded-2xl p-5 border border-success-border text-center shadow-sm">
-                        <div className="text-[10px] font-bold text-success uppercase tracking-widest mb-1">Success</div>
+                        <div className="text-xs font-bold text-success uppercase tracking-widest mb-1">Success</div>
                         <div className="text-2xl font-bold text-success">{importStats.successfulRows}</div>
                       </div>
                       <div className="bg-warning-bg rounded-2xl p-5 border border-warning-border text-center shadow-sm">
-                        <div className="text-[10px] font-bold text-warning uppercase tracking-widest mb-1">Skipped</div>
+                        <div className="text-xs font-bold text-warning uppercase tracking-widest mb-1">Skipped</div>
                         <div className="text-2xl font-bold text-warning">{importStats.skippedRows}</div>
                       </div>
                     </div>
@@ -719,7 +719,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
                         </div>
                         <div className="max-h-[200px] overflow-y-auto p-2 space-y-1.5 no-scrollbar">
                           {importStats.errors.map((error, index) => (
-                            <div key={index} className="text-[11px] flex items-center gap-4 p-2.5 rounded-xl hover:bg-muted transition-colors">
+                            <div key={index} className="text-xs flex items-center gap-4 p-2.5 rounded-xl hover:bg-muted transition-colors">
                               <span className="font-bold text-text-tertiary shrink-0 w-12">Row {error.row || index + 1}</span>
                               <div className="flex-1 truncate">
                                 <span className="font-bold text-destructive mr-2">{error.reason || 'Failed to import'}</span>

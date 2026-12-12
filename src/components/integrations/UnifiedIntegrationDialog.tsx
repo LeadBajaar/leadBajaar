@@ -88,18 +88,18 @@ export function UnifiedIntegrationDialog({
                       <Globe className="h-3.5 w-3.5" /> WhatsApp Webhook
                       Configuration
                     </Label>
-                    <Badge className="bg-info-bg text-primary border-brand-soft text-[10px]">
+                    <Badge className="bg-info-bg text-primary border-brand-soft text-xs">
                       Meta Dashboard Setup
                     </Badge>
                   </div>
 
                   <div className="space-y-3 pt-2">
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-text-secondary uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Cloud API Webhook URL
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
                           {`https://api.leadbajaar.com/api/webhook/whatsapp?id=${currentUserId}`}
                         </code>
                         <Button
@@ -119,11 +119,11 @@ export function UnifiedIntegrationDialog({
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-text-secondary uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Verify Token
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
                           123abc
                         </code>
                         <Button
@@ -145,7 +145,7 @@ export function UnifiedIntegrationDialog({
                     <div className="h-5 w-5 rounded-full bg-info-bg flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="h-3 w-3 text-primary" />
                     </div>
-                    <p className="text-[10px] text-text-secondary leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       Copy these values into your Meta Developer Dashboard under{" "}
                       <strong>WhatsApp → Configuration</strong> to enable
                       messaging features.
@@ -236,18 +236,18 @@ export function UnifiedIntegrationDialog({
                       <Globe className="h-3.5 w-3.5" /> Facebook Lead Form
                       Webhook
                     </Label>
-                    <Badge className="bg-info-bg text-primary border-brand-soft text-[10px]">
+                    <Badge className="bg-info-bg text-primary border-brand-soft text-xs">
                       Meta Dashboard Setup
                     </Badge>
                   </div>
 
                   <div className="space-y-3 pt-2">
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-text-secondary uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Webhook URL
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
                           {`https://api.leadbajaar.com/api/webhook/leadform?id=${currentUserId}`}
                         </code>
                         <Button
@@ -267,11 +267,11 @@ export function UnifiedIntegrationDialog({
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-text-secondary uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Verify Token
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
                           123abc
                         </code>
                         <Button
@@ -293,7 +293,7 @@ export function UnifiedIntegrationDialog({
                     <div className="h-5 w-5 rounded-full bg-info-bg flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="h-3 w-3 text-primary" />
                     </div>
-                    <p className="text-[10px] text-text-secondary leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       Copy these values into your Meta Developer Dashboard under{" "}
                       <strong>Webhooks → Leadgen</strong> to enable real-time
                       lead capture.

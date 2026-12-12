@@ -48,7 +48,7 @@ export function SidebarNavItem({ item, isCollapsed, pathname, pendingHref, onCli
       <span
         className={cn(
  "block min-w-0 truncate",
-          isCollapsed ? "max-w-full text-[11px] leading-tight" : "flex-1 text-[15px] leading-[1.35]",
+          isCollapsed ? "max-w-full text-xs leading-tight" : "flex-1 text-[15px] leading-[1.35]",
           isActive ? "font-medium" : "font-normal"
         )}
       >

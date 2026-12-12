@@ -221,7 +221,7 @@ const NodeProperties = memo(({
         {activeTab === 'config' ? (
           <div className="space-y-4 flex-1">
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                 Step Title
               </Label>
               <Input
@@ -234,14 +234,14 @@ const NodeProperties = memo(({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                   Media Attachment (Optional)
                 </Label>
                 {data.media_url && (
                   <button
                     type="button"
                     onClick={() => onChange({ ...data, media_url: undefined })}
-                    className="text-[10px] font-semibold text-destructive hover:text-destructive transition-colors flex items-center gap-1"
+                    className="text-xs font-semibold text-destructive hover:text-destructive transition-colors flex items-center gap-1"
                   >
                     <X className="w-3 h-3" />
                     Remove Media
@@ -299,10 +299,10 @@ const NodeProperties = memo(({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                   Message Copy
                 </Label>
-                <span className="text-[10px] text-text-tertiary font-mono">
+                <span className="text-xs text-text-tertiary font-mono">
                   {content.length} chars
                 </span>
               </div>
@@ -316,7 +316,7 @@ const NodeProperties = memo(({
 
             {/* Helper Tokens */}
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">
+              <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">
                 Quick Insert Helpers
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -324,7 +324,7 @@ const NodeProperties = memo(({
                   variant="outline"
                   type="button"
                   onClick={() => insertVariable('{{name}}')}
-                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-[10.5px] font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
+                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-xs font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
                 >
                   + &#123;&#123;name&#125;&#125;
                 </Button>
@@ -332,14 +332,14 @@ const NodeProperties = memo(({
                   variant="outline"
                   type="button"
                   onClick={() => insertVariable('[Hi|Hello|Hey]')}
-                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-[10.5px] font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
+                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-xs font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
                 >
                   + Spintax
                 </Button>
               </div>
             </div>
 
-            <div className="text-[11px] text-text-secondary space-y-1 mt-2">
+            <div className="text-xs text-text-secondary space-y-1 mt-2">
               <div className="flex items-center gap-1 font-bold text-foreground ">
                 <Info className="w-3.5 h-3.5 text-text-tertiary" />
                 <span>Message Tips</span>
@@ -386,14 +386,14 @@ const NodeProperties = memo(({
                   </div>
                 )}
                 {simulatedPreview && <p>{simulatedPreview}</p>}
-                <div className="text-[9px] text-text-tertiary text-right flex items-center justify-end gap-1 font-mono">
+                <div className="text-xs text-text-tertiary text-right flex items-center justify-end gap-1 font-mono">
                   <span>10:45 AM</span>
                   <Check className="w-3 h-3 text-info" />
                 </div>
               </div>
             </div>
 
-            <p className="text-[10.5px] text-text-tertiary text-center">
+            <p className="text-xs text-text-tertiary text-center">
               Spintax and &#123;&#123;name&#125;&#125; variables are evaluated live when sent by Evolution engine.
             </p>
           </div>
@@ -407,7 +407,7 @@ const NodeProperties = memo(({
     return (
       <div className="space-y-4">
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Flow Trigger Keyword
           </Label>
           <Input
@@ -416,13 +416,13 @@ const NodeProperties = memo(({
             placeholder="e.g. hello, quote, or *"
             className="mt-1 h-9 text-xs rounded-xl font-mono font-bold bg-muted border-border "
           />
-          <p className="text-[11px] text-text-tertiary mt-1">
-            Type an exact keyword or <code className="bg-secondary px-1 py-0.5 rounded text-[10px] font-bold">*</code> for all inbound messages.
+          <p className="text-xs text-text-tertiary mt-1">
+            Type an exact keyword or <code className="bg-secondary px-1 py-0.5 rounded text-xs font-bold">*</code> for all inbound messages.
           </p>
         </div>
 
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Flow Notes
           </Label>
           <Textarea
@@ -441,7 +441,7 @@ const NodeProperties = memo(({
     return (
       <div className="space-y-4">
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Condition Label
           </Label>
           <Input
@@ -453,7 +453,7 @@ const NodeProperties = memo(({
         </div>
 
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Matching Expression / Keyword
           </Label>
           <Input
@@ -511,7 +511,7 @@ const NodeProperties = memo(({
         {activeTab === 'config' ? (
           <div className="space-y-4">
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                 AI Node Label
               </Label>
               <Input
@@ -523,9 +523,9 @@ const NodeProperties = memo(({
             </div>
 
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
                 <span>System Instructions / Persona</span>
-                <span className="text-[10px] text-purple font-normal">Supports {'{{name}}'}</span>
+                <span className="text-xs text-purple font-normal">Supports {'{{name}}'}</span>
               </Label>
               <Textarea
                 value={data.system_prompt || data.prompt || ''}
@@ -536,9 +536,9 @@ const NodeProperties = memo(({
             </div>
 
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
                 <span>Business Knowledge / FAQs</span>
-                <span className="text-[10px] text-brand font-normal">Context</span>
+                <span className="text-xs text-brand font-normal">Context</span>
               </Label>
               <Textarea
                 value={data.knowledge_base || ''}
@@ -549,7 +549,7 @@ const NodeProperties = memo(({
             </div>
 
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                 Fallback Message (On Timeout / Error)
               </Label>
               <Input
@@ -573,22 +573,22 @@ const NodeProperties = memo(({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="p-3 bg-purple-bg rounded-xl border border-purple text-[11px] text-purple space-y-1">
+            <div className="p-3 bg-purple-bg rounded-xl border border-purple text-xs text-purple space-y-1">
               <p className="font-semibold flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-3.5 h-3.5" /> Multi-Turn AI Agent Execution
               </p>
               <p>When a user reaches this node, the AI Agent conducts the conversation across multiple turns using your prompt and business context.</p>
-              <p className="text-[10px] text-purple pt-1 border-t border-purple ">
+              <p className="text-xs text-purple pt-1 border-t border-purple ">
                 <strong>Next Step Trigger:</strong> To advance to connected subsequent nodes once the conversation finishes, instruct your prompt: <em>"Output FLOW_COMPLETED when the goal is achieved."</em>
               </p>
             </div>
 
             <div className="bg-[#EFEAE2] p-4 rounded-xl border border-border space-y-2">
-              <div className="text-[10px] text-center text-text-secondary my-1 font-sans">
+              <div className="text-xs text-center text-text-secondary my-1 font-sans">
                 WhatsApp Preview
               </div>
               <div className="bg-card p-3 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] space-y-1">
-                <div className="flex items-center gap-1 text-[10px] text-purple font-bold">
+                <div className="flex items-center gap-1 text-xs text-purple font-bold">
                   <Sparkles className="w-3 h-3" /> AI Generated Reply
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
@@ -596,7 +596,7 @@ const NodeProperties = memo(({
                     ? `[AI replies intelligently according to your prompt: "${data.system_prompt.slice(0, 80)}..."]`
                     : "Hello! Based on your query, here is the information from our catalog..."}
                 </p>
-                <div className="text-[9px] text-right text-text-tertiary">10:00 AM</div>
+                <div className="text-xs text-right text-text-tertiary">10:00 AM</div>
               </div>
             </div>
           </div>
@@ -811,11 +811,11 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             />
             <div className="hidden sm:flex items-center gap-2 bg-muted px-3 py-1.5 rounded-md border border-border text-xs shrink-0 transition-colors hover:border-border ">
               <Zap className="w-3.5 h-3.5 text-warning shrink-0" />
-              <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider">Trigger:</span>
+              <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Trigger:</span>
               <Input
                 value={flowTrigger}
                 onChange={(e) => setFlowTrigger(e.target.value)}
-                className="w-[120px] h-6 text-[11px] font-mono font-bold border-transparent hover:border-border bg-card px-2 rounded-sm  focus-visible:ring-brand transition-all"
+                className="w-[120px] h-6 text-xs font-mono font-bold border-transparent hover:border-border bg-card px-2 rounded-sm  focus-visible:ring-brand transition-all"
                 placeholder="keyword"
               />
             </div>
@@ -848,7 +848,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
           <Button
             onClick={handleSave}
             disabled={isSaving}
-            className="bg-brand hover:bg-brand-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all cursor-pointer active:scale-95"
+            className="bg-primary hover:bg-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all cursor-pointer active:scale-95"
           >
             {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
             Save Flow
@@ -933,11 +933,11 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
               </h3>
             </div>
             {selectedNode ? (
-              <Badge variant="outline" className="text-[10px] font-mono capitalize">
+              <Badge variant="outline" className="text-xs font-mono capitalize">
                 {selectedNode.type}
               </Badge>
             ) : selectedEdge ? (
-              <Badge variant="outline" className="text-[10px] font-mono capitalize">
+              <Badge variant="outline" className="text-xs font-mono capitalize">
                 Edge
               </Badge>
             ) : null}
@@ -996,14 +996,14 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                 </div>
                 <div className="space-y-1">
                   <h4 className="text-xs font-bold text-foreground ">No Node Selected</h4>
-                  <p className="text-[11px] text-text-tertiary leading-relaxed">
+                  <p className="text-xs text-text-tertiary leading-relaxed">
                     Click any node on the canvas to edit message copy, preview WhatsApp bubbles, or add a new step below.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 w-full max-w-[210px] mt-4">
                   <Button
                     onClick={() => addNode('message')}
-                    className="w-full bg-brand hover:bg-brand-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                    className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
                   >
                     <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
                     + Message Step
@@ -1042,7 +1042,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                 </SheetTitle>
               </div>
               {selectedNode && (
-                <Badge variant="outline" className="text-[10px] font-mono capitalize">
+                <Badge variant="outline" className="text-xs font-mono capitalize">
                   {selectedNode.type}
                 </Badge>
               )}
@@ -1101,7 +1101,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-xs font-bold text-foreground ">No Node Selected</h4>
-                    <p className="text-[11px] text-text-tertiary leading-relaxed">
+                    <p className="text-xs text-text-tertiary leading-relaxed">
                       Tap any node on the canvas to edit its properties or add a new step.
                     </p>
                   </div>
@@ -1111,7 +1111,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                         addNode('message')
                         setIsSidebarOpen(false)
                       }}
-                      className="w-full bg-brand hover:bg-brand-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                      className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
                     >
                       <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
                       + Message Step

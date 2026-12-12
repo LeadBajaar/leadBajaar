@@ -63,7 +63,7 @@ export default function Loading() {
           </div>
 
           {/* Wordmark */}
-          <div className="flex items-center text-[19px] font-bold tracking-tight text-foreground font-['Satoshi']">
+          <div className="flex items-center text-[19px] font-bold tracking-tight text-foreground">
             <span>Lead</span>
             <span className="text-brand ">Bajaar</span>
           </div>
@@ -77,7 +77,7 @@ export default function Loading() {
           </div>
 
           {/* Clean subtitle */}
-          <p className="mt-2.5 text-[11px] font-medium text-text-tertiary tracking-wide">
+          <p className="mt-2.5 text-xs font-medium text-text-tertiary tracking-wide">
             Loading...
           </p>
 

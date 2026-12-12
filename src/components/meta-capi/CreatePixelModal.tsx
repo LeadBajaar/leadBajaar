@@ -150,7 +150,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
     // ─── Step Indicator ───────────────────────────────────────────────
     const StepDot = ({ idx, label, active, done }: { idx: number; label: string; active: boolean; done: boolean }) => (
         <div className="flex items-center gap-1.5">
-            <div className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all
+            <div className={`h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold transition-all
                 ${done ? 'bg-success text-white' : active ? 'bg-primary text-white ring-4 ' : 'bg-secondary text-text-tertiary'}`}>
                 {done ? <CheckCircle2 className="h-3.5 w-3.5" /> : idx}
             </div>
@@ -220,7 +220,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                         >
                                             <div>
                                                 <p className="font-semibold text-sm text-foreground">{account.name}</p>
-                                                <p className="text-[11px] text-text-tertiary font-mono mt-0.5">{account.id}</p>
+                                                <p className="text-xs text-text-tertiary font-mono mt-0.5">{account.id}</p>
                                             </div>
                                             <ChevronRight className="h-4 w-4 text-text-tertiary group-hover:text-primary transition-colors" />
                                         </button>
@@ -239,7 +239,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                 <div className="flex-1 min-w-0">
                                     <p className="text-xs text-text-secondary">Ad Account</p>
                                     <p className="font-semibold text-sm text-foreground truncate">{selectedAccount.name}</p>
-                                    <p className="text-[10px] font-mono text-text-tertiary">{selectedAccount.id}</p>
+                                    <p className="text-xs font-mono text-text-tertiary">{selectedAccount.id}</p>
                                 </div>
                                 <button onClick={() => setStep('select-account')} className="text-xs text-primary hover:underline shrink-0">Change</button>
                             </div>
@@ -256,11 +256,11 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                     className="h-10"
                                     autoFocus
                                 />
-                                <p className="text-[11px] text-text-tertiary">This name appears in Meta Events Manager.</p>
+                                <p className="text-xs text-text-tertiary">This name appears in Meta Events Manager.</p>
                             </div>
 
                             {/* Hierarchy reminder */}
-                            <div className="p-3 bg-info-bg rounded-xl border border-info-border text-[11px] text-info space-y-1">
+                            <div className="p-3 bg-info-bg rounded-xl border border-info-border text-xs text-info space-y-1">
                                 <p className="font-bold text-xs">Pixel Hierarchy</p>
                                 <div className="flex items-center gap-1 flex-wrap">
                                     <span className="bg-info-bg px-2 py-0.5 rounded-full">Business Manager</span>
@@ -294,8 +294,8 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                 <CheckCircle2 className="h-7 w-7 text-success shrink-0" />
                                 <div>
                                     <p className="font-bold text-success">{createdPixel.name}</p>
-                                    <p className="text-[11px] text-success font-mono mt-0.5">ID: {createdPixel.pixel_id}</p>
-                                    <p className="text-[11px] text-success">Account: {createdPixel.ad_account_id}</p>
+                                    <p className="text-xs text-success font-mono mt-0.5">ID: {createdPixel.pixel_id}</p>
+                                    <p className="text-xs text-success">Account: {createdPixel.ad_account_id}</p>
                                 </div>
                             </div>
 
@@ -323,9 +323,9 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
                                         <div className="h-2.5 w-2.5 rounded-full bg-destructive-bg opacity-70" />
                                         <div className="h-2.5 w-2.5 rounded-full bg-warning-bg opacity-70" />
                                         <div className="h-2.5 w-2.5 rounded-full bg-success-bg opacity-70" />
-                                        <span className="ml-2 text-text-secondary text-[10px] font-mono">tracking-script.html</span>
+                                        <span className="ml-2 text-text-secondary text-xs font-mono">tracking-script.html</span>
                                     </div>
-                                    <pre className="p-4 text-[10px] font-mono text-text-tertiary overflow-auto max-h-56 leading-relaxed">
+                                    <pre className="p-4 text-xs font-mono text-text-tertiary overflow-auto max-h-56 leading-relaxed">
                                         {getInstallScript()}
                                     </pre>
                                 </div>
@@ -338,8 +338,8 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
  'Call lbTrack(\'Lead\', { email, phone }) on form submissions',
  'Verify in Meta Events Manager → Test Events tab',
                                     ].map((s, i) => (
-                                        <div key={i} className="flex items-start gap-2 text-[11px] text-text-secondary">
-                                            <span className="h-4 w-4 rounded-full bg-primary text-white text-[9px] flex items-center justify-center shrink-0 font-bold mt-0.5">{i + 1}</span>
+                                        <div key={i} className="flex items-start gap-2 text-xs text-text-secondary">
+                                            <span className="h-4 w-4 rounded-full bg-primary text-white text-xs flex items-center justify-center shrink-0 font-bold mt-0.5">{i + 1}</span>
                                             <span>{s}</span>
                                         </div>
                                     ))}

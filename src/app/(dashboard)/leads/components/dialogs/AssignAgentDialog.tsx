@@ -126,7 +126,7 @@ export function AssignAgentDialog({
         <DialogHeader className="text-left space-y-1">
           <div className="flex items-center justify-between pr-8">
             <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-full bg-brand text-white flex items-center justify-center shadow-xs shrink-0">
+              <div className="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center shadow-xs shrink-0">
                 <UserCheck className="h-4 w-4" />
               </div>
               <div>
@@ -139,7 +139,7 @@ export function AssignAgentDialog({
               </div>
             </div>
             
-            <Badge variant="outline" className="hidden sm:inline-flex text-[11px] font-medium text-text-tertiary border-border bg-muted ">
+            <Badge variant="outline" className="hidden sm:inline-flex text-xs font-medium text-text-tertiary border-border bg-muted ">
               <Users className="h-3 w-3 mr-1 text-text-tertiary" />
               {activeMembers.length} Agents
             </Badge>
@@ -196,9 +196,9 @@ export function AssignAgentDialog({
                 type="button"
                 onClick={() => setRoleFilter('all')}
                 className={cn(
- "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 h-auto",
+ "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 h-auto",
                   roleFilter === 'all'
-                    ? "bg-brand text-white shadow-xs"
+                    ? "bg-primary text-white shadow-xs"
                     : "bg-muted text-text-secondary hover:bg-secondary "
                 )}
               >
@@ -209,7 +209,7 @@ export function AssignAgentDialog({
                   type="button"
                   onClick={() => setRoleFilter('agent')}
                   className={cn(
- "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 h-auto",
+ "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 h-auto",
                     roleFilter === 'agent'
                       ? "bg-info text-white shadow-xs"
                       : "bg-muted text-text-secondary hover:bg-secondary "
@@ -223,7 +223,7 @@ export function AssignAgentDialog({
                   type="button"
                   onClick={() => setRoleFilter('manager')}
                   className={cn(
- "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 h-auto",
+ "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 h-auto",
                     roleFilter === 'manager'
                       ? "bg-warning text-white shadow-xs"
                       : "bg-muted text-text-secondary hover:bg-secondary "
@@ -237,7 +237,7 @@ export function AssignAgentDialog({
                   type="button"
                   onClick={() => setRoleFilter('admin')}
                   className={cn(
- "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 h-auto",
+ "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 h-auto",
                     roleFilter === 'admin'
                       ? "bg-purple text-white shadow-xs"
                       : "bg-muted text-text-secondary hover:bg-secondary "
@@ -278,7 +278,7 @@ export function AssignAgentDialog({
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-1">
                       <div
-                        className="h-8 w-8 rounded-full flex items-center justify-center text-white text-[11px] font-bold font-heading shrink-0 shadow-xs"
+                        className="h-8 w-8 rounded-full flex items-center justify-center text-white text-xs font-bold font-heading shrink-0 shadow-xs"
                         style={{ backgroundColor: colors.bg }}
                       >
                         {initials}
@@ -289,14 +289,14 @@ export function AssignAgentDialog({
                             {member.name}
                           </p>
                           {isCurrent && !isSelected && (
-                            <span className="text-[9px] px-1 py-0.2 rounded bg-muted text-text-secondary font-medium shrink-0">
+                            <span className="text-xs px-1 py-0.2 rounded bg-muted text-text-secondary font-medium shrink-0">
                               Current
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-1 mt-0.5">
                           {getRoleIcon(member.role)}
-                          <span className="text-[10px] text-text-secondary font-normal truncate">
+                          <span className="text-xs text-text-secondary font-normal truncate">
                             {member.role || 'Agent'}
                           </span>
                         </div>
@@ -304,7 +304,7 @@ export function AssignAgentDialog({
                     </div>
 
                     {isSelected && (
-                      <div className="h-5 w-5 rounded-full bg-brand text-white flex items-center justify-center shrink-0 shadow-xs ml-1">
+                      <div className="h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center shrink-0 shadow-xs ml-1">
                         <Check className="h-3 w-3 stroke-[3]" />
                       </div>
                     )}
@@ -321,7 +321,7 @@ export function AssignAgentDialog({
 
         {/* Footer */}
         <DialogFooter className="mt-3 pt-3 border-t border-border flex flex-row items-center justify-between gap-2">
-          <span className="text-[11px] text-text-tertiary font-normal">
+          <span className="text-xs text-text-tertiary font-normal">
             {filteredMembers.length} {filteredMembers.length === 1 ? 'agent' : 'agents'} available
           </span>
 
@@ -337,7 +337,7 @@ export function AssignAgentDialog({
             <Button
               onClick={() => onAssign(selectedAgent)}
               disabled={!selectedAgent || isAssigning}
-              className="bg-brand hover:bg-brand text-white rounded-xl h-9 px-5 text-xs font-semibold shadow-xs"
+              className="bg-primary hover:bg-primary text-white rounded-xl h-9 px-5 text-xs font-semibold shadow-xs"
             >
               {isAssigning ? (
                 <>

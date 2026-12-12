@@ -31,10 +31,12 @@ function Summary({ label, value }: { label: string; value: string }) {
 }
 
 export function PipelineCard({ pipeline }: { pipeline: PipelineStage[] }) {
-  const total = pipeline.find((p) => p.stage.toLowerCase() === "lead")?.count ?? pipeline[0]?.count ?? 0;
-  const closed = pipeline.find((p) => p.stage.toLowerCase().includes("close"))?.count ?? 0;
+  // The API returns every stage that has leads, so the rows add up to the total.
+  const total = pipeline.reduce((sum, p) => sum + p.count, 0);
+  const closed = pipeline
+    .filter((p) => ["deal closed", "closed won"].includes(p.stage.toLowerCase()))
+    .reduce((sum, p) => sum + p.count, 0);
   const conversion = total > 0 ? ((closed / total) * 100).toFixed(1) : "0.0";
-  const stacked = pipeline.reduce((sum, p) => sum + Math.max(p.count, 0), 0);
 
   return (
     <Panel className="gap-4">
@@ -42,7 +44,7 @@ export function PipelineCard({ pipeline }: { pipeline: PipelineStage[] }) {
         className="mb-0"
         title="Pipeline Overview"
         subtitle="Leads by stage"
-        action={{ label: "Full funnel", href: "/pipeline" }}
+        action={{ label: "Full funnel", href: "/leads" }}
       />
 
       {pipeline.length === 0 ? (
@@ -65,10 +67,10 @@ export function PipelineCard({ pipeline }: { pipeline: PipelineStage[] }) {
             role="img"
             aria-label={pipeline.map((p) => `${p.stage}: ${p.count}`).join(", ")}
           >
-            {stacked > 0 &&
+            {total > 0 &&
               pipeline.map((p, i) =>
                 p.count > 0 ? (
-                  <span key={p.stage} style={{ width: `${(p.count / stacked) * 100}%`, backgroundColor: colorFor(i) }} />
+                  <span key={p.stage} style={{ width: `${(p.count / total) * 100}%`, backgroundColor: colorFor(i) }} />
                 ) : null
               )}
           </div>

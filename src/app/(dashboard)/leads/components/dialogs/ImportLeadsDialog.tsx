@@ -88,7 +88,7 @@ export const ImportLeadsDialog: React.FC<ImportLeadsDialogProps> = ({
                     className="flex flex-col space-y-2 p-3.5 rounded-2xl border border-border bg-card transition-all hover:shadow-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-text-tertiary truncate pr-2">
+                      <span className="text-xs font-bold uppercase tracking-widest text-text-tertiary truncate pr-2">
                         CSV Column
                       </span>
                       {mapping.leadField !== 'skip' && (
@@ -102,7 +102,7 @@ export const ImportLeadsDialog: React.FC<ImportLeadsDialogProps> = ({
                       value={mapping.leadField}
                       onValueChange={(value) => handleColumnMapChange(mapping.csvHeader, value)}
                     >
-                      <SelectTrigger className="w-full h-8.5 bg-muted border-border text-[11px] font-semibold rounded-xl ">
+                      <SelectTrigger className="w-full h-8.5 bg-muted border-border text-xs font-semibold rounded-xl ">
                         <SelectValue placeholder="Map to..." />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl shadow-xl border-border ">
@@ -147,15 +147,15 @@ export const ImportLeadsDialog: React.FC<ImportLeadsDialogProps> = ({
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="bg-card rounded-2xl p-5 border border-border text-center shadow-sm">
-                    <div className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest mb-1">Total Rows</div>
+                    <div className="text-xs font-bold text-text-tertiary uppercase tracking-widest mb-1">Total Rows</div>
                     <div className="text-2xl font-bold text-foreground ">{importStats.totalRows}</div>
                   </div>
                   <div className="bg-success-bg rounded-2xl p-5 border border-success-border text-center shadow-sm">
-                    <div className="text-[10px] font-bold text-success uppercase tracking-widest mb-1">Success</div>
+                    <div className="text-xs font-bold text-success uppercase tracking-widest mb-1">Success</div>
                     <div className="text-2xl font-bold text-success">{importStats.successfulRows}</div>
                   </div>
                   <div className="bg-warning-bg rounded-2xl p-5 border border-warning-border text-center shadow-sm">
-                    <div className="text-[10px] font-bold text-warning uppercase tracking-widest mb-1">Skipped</div>
+                    <div className="text-xs font-bold text-warning uppercase tracking-widest mb-1">Skipped</div>
                     <div className="text-2xl font-bold text-warning">{importStats.skippedRows}</div>
                   </div>
                 </div>
@@ -170,13 +170,13 @@ export const ImportLeadsDialog: React.FC<ImportLeadsDialogProps> = ({
                     </div>
                     <div className="max-h-[250px] overflow-y-auto p-2 space-y-1.5 no-scrollbar">
                       {importStats.errors.map((error, index) => (
-                        <div key={index} className="text-[11px] flex items-center gap-4 p-2.5 rounded-xl hover:bg-muted transition-colors">
+                        <div key={index} className="text-xs flex items-center gap-4 p-2.5 rounded-xl hover:bg-muted transition-colors">
                           <span className="font-bold text-text-tertiary shrink-0 w-12">Row {error.row}</span>
                           <div className="flex-1 truncate">
                              <span className="font-bold text-destructive mr-2">{error.reason}</span>
                              <span className="text-text-tertiary font-medium">Field: {error.field}</span>
                           </div>
-                          <div className="text-[10px] font-medium text-text-tertiary truncate max-w-[100px]">
+                          <div className="text-xs font-medium text-text-tertiary truncate max-w-[100px]">
                             {error.value || 'null'}
                           </div>
                         </div>

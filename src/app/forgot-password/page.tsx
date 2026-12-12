@@ -97,7 +97,7 @@ export default function ForgotPasswordPage() {
                       })}
                     />
                   </div>
-                  {errors.email && <p className="text-[10px] text-destructive font-medium ml-1">{errors.email.message}</p>}
+                  {errors.email && <p className="text-xs text-destructive font-medium ml-1">{errors.email.message}</p>}
                 </div>
 
                 <Button

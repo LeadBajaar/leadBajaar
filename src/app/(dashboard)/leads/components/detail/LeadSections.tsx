@@ -158,13 +158,13 @@ export function LeadStatusCard({ stage, stages, onChange, disabled }: { stage: s
               {i > 0 && <span className={cn('absolute right-1/2 top-[11px] h-0.5 w-full', idx <= current ? 'bg-brand' : 'bg-border')} />}
               <span className={cn(
  'relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 bg-card',
-                done && 'border-brand bg-brand text-white',
+                done && 'border-brand bg-primary text-white',
                 active && 'border-brand',
                 !done && !active && 'border-border'
               )}>
                 {done ? <CheckIcon className="h-3.5 w-3.5" /> : active ? <span className="h-2 w-2 rounded-full bg-brand" /> : null}
               </span>
-              <span className={cn('w-full truncate px-0.5 text-center text-[10px] leading-tight', active ? 'font-bold text-brand' : 'text-text-secondary')} title={s}>{s}</span>
+              <span className={cn('w-full truncate px-0.5 text-center text-xs leading-tight', active ? 'font-bold text-brand' : 'text-text-secondary')} title={s}>{s}</span>
             </li>
           )
         })}

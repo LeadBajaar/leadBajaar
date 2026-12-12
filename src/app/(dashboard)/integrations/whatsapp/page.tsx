@@ -1501,7 +1501,7 @@ export default function WhatsAppManagementPage() {
                                   <div className="flex flex-col gap-1 items-start">
                                     <span>{template.category}</span>
                                     {template.correct_category && template.correct_category !== template.category && (
-                                      <Badge variant="outline" className="text-[10px] bg-warning-bg text-warning border-warning-border flex items-center gap-1 w-fit">
+                                      <Badge variant="outline" className="text-xs bg-warning-bg text-warning border-warning-border flex items-center gap-1 w-fit">
                                         <AlertCircle className="h-3 w-3" />
                                         Meta: {template.correct_category}
                                       </Badge>
@@ -1648,7 +1648,7 @@ export default function WhatsAppManagementPage() {
                     className="gap-1.5 h-8 text-xs font-medium"
                   >
                     <BookOpen className="h-3.5 w-3.5" /> Template Library
-                    <Badge variant="secondary" className="text-[10px] bg-success-bg text-success ml-1 py-0 px-1.5 font-normal">
+                    <Badge variant="secondary" className="text-xs bg-success-bg text-success ml-1 py-0 px-1.5 font-normal">
                       Instant Approval
                     </Badge>
                   </Button>
@@ -1698,10 +1698,10 @@ export default function WhatsAppManagementPage() {
                         <Card key={item.id} className="border flex flex-col justify-between hover:border-success transition-colors shadow-sm">
                           <CardHeader className="p-3.5 pb-2">
                             <div className="flex items-center justify-between mb-1">
-                              <Badge variant="outline" className="text-[10px] font-mono uppercase">
+                              <Badge variant="outline" className="text-xs font-mono uppercase">
                                 {item.category}
                               </Badge>
-                              <Badge className="text-[10px] bg-success-bg text-success font-normal">
+                              <Badge className="text-xs bg-success-bg text-success font-normal">
                                 Pre-Approved
                               </Badge>
                             </div>
@@ -1765,7 +1765,7 @@ export default function WhatsAppManagementPage() {
                               type="button"
                               size="sm"
                               variant={parameterFormat === 'positional' ? 'default' : 'ghost'}
-                              className="h-6 text-[11px] px-2"
+                              className="h-6 text-xs px-2"
                               onClick={() => setParameterFormat('positional')}
                             >
                               Positional ({'{{1}}'})
@@ -1774,7 +1774,7 @@ export default function WhatsAppManagementPage() {
                               type="button"
                               size="sm"
                               variant={parameterFormat === 'named' ? 'default' : 'ghost'}
-                              className="h-6 text-[11px] px-2"
+                              className="h-6 text-xs px-2"
                               onClick={() => setParameterFormat('named')}
                             >
                               Named ({'{{name}}'})
@@ -1866,7 +1866,7 @@ export default function WhatsAppManagementPage() {
                             <p className="font-semibold flex items-center gap-1.5">
                               <ShieldCheck className="h-4 w-4 text-warning " /> Authentication Template Guidelines
                             </p>
-                            <p className="text-[11px] leading-relaxed text-warning ">
+                            <p className="text-xs leading-relaxed text-warning ">
                               Authentication templates must only deliver one-time passcodes or verification codes. Media headers and URL/phone buttons are prohibited. Only Text headers and Copy Code buttons are permitted by Meta.
                             </p>
                           </div>
@@ -1878,7 +1878,7 @@ export default function WhatsAppManagementPage() {
                             <p className="font-semibold flex items-center gap-1.5">
                               <AlertCircle className="h-4 w-4 text-info " /> Utility Template Guidelines
                             </p>
-                            <p className="text-[11px] leading-relaxed text-info ">
+                            <p className="text-xs leading-relaxed text-info ">
                               Utility templates must be directly triggered by customer actions or requests (e.g. order tracking, account updates, receipts). Promotional or marketing content will be reclassified to Marketing by Meta, and repeated misuse may restrict your WhatsApp Business Account.
                             </p>
                           </div>
@@ -1930,7 +1930,7 @@ export default function WhatsAppManagementPage() {
                             <div className="grid gap-2">
                               <div className="flex items-center justify-between">
                                 <Label htmlFor="header-text">Header Text</Label>
-                                <span className="text-[11px] text-text-secondary">{headerText.length} / 60</span>
+                                <span className="text-xs text-text-secondary">{headerText.length} / 60</span>
                               </div>
                               <Input
                                 id="header-text"
@@ -1981,7 +1981,7 @@ export default function WhatsAppManagementPage() {
                             <p className="font-semibold text-foreground flex items-center gap-1.5">
                               <Globe className="h-4 w-4 text-success " /> Dynamic Location Header
                             </p>
-                            <p className="text-[11px] leading-relaxed">
+                            <p className="text-xs leading-relaxed">
                               No media file or sample text is required. Location coordinates (latitude, longitude, name, address) are dynamic and provided directly in the message payload when sending.
                             </p>
                           </div>
@@ -2013,7 +2013,7 @@ export default function WhatsAppManagementPage() {
                               </div>
                             ) : uploadedMediaHandle ? (
                               <div className="flex items-center gap-1.5 text-xs text-success mt-1 font-medium">
-                                <Check className="h-3.5 w-3.5" /> Media handle ready: <code className="bg-success-bg px-1 py-0.5 rounded text-[11px] font-mono">{uploadedMediaHandle.slice(0, 20)}...</code>
+                                <Check className="h-3.5 w-3.5" /> Media handle ready: <code className="bg-success-bg px-1 py-0.5 rounded text-xs font-mono">{uploadedMediaHandle.slice(0, 20)}...</code>
                               </div>
                             ) : null}
                             <p className="text-xs text-text-secondary">
@@ -2033,7 +2033,7 @@ export default function WhatsAppManagementPage() {
                         <div className="grid gap-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor="body-text">Message Body *</Label>
-                            <span className="text-[11px] text-text-secondary">
+                            <span className="text-xs text-text-secondary">
                               {(newTemplate.components[1]?.text || '').length} / 1024
                             </span>
                           </div>
@@ -2128,7 +2128,7 @@ export default function WhatsAppManagementPage() {
                         <div className="grid gap-2">
                           <div className="flex items-center justify-between">
                             <Label htmlFor="footer-text">Footer Text</Label>
-                            <span className="text-[11px] text-text-secondary">
+                            <span className="text-xs text-text-secondary">
                               {(newTemplate.components[2]?.text || '').length} / 60
                             </span>
                           </div>
@@ -2283,7 +2283,7 @@ export default function WhatsAppManagementPage() {
                                                     }
                                                   }}
                                                 />
-                                                <p className="text-[11px] text-text-secondary">
+                                                <p className="text-xs text-text-secondary">
                                                   Sample value used to validate the URL syntax during template creation.
                                                 </p>
                                               </div>
@@ -2405,7 +2405,7 @@ export default function WhatsAppManagementPage() {
                                 <Globe className="h-5 w-5 text-success " />
                                 <div>
                                   <div className="font-semibold">Dynamic Location Pin</div>
-                                  <div className="text-[11px] opacity-80">Supplied at time of sending</div>
+                                  <div className="text-xs opacity-80">Supplied at time of sending</div>
                                 </div>
                               </div>
                             )}
@@ -2546,7 +2546,7 @@ export default function WhatsAppManagementPage() {
                         <div className="flex items-center justify-between mb-1">
                           <h4 className={`text-xs font-medium ${selectedLibraryTemplateName ? 'text-success ' : 'text-info '}`}>Template Information</h4>
                           {selectedLibraryTemplateName && (
-                            <Badge className="text-[10px] bg-success text-white font-normal py-0 px-1.5">
+                            <Badge className="text-xs bg-success text-white font-normal py-0 px-1.5">
                               ⚡ Instant Approval
                             </Badge>
                           )}
@@ -2826,7 +2826,7 @@ export default function WhatsAppManagementPage() {
                           <span className="font-semibold font-mono text-warning">{compareResult?.template_a?.block_rate ?? '0.4%'}</span>
                         </div>
                         {compareResult?.template_a?.top_block_reason && (
-                          <div className="pt-1.5 border-t text-[11px] text-text-secondary">
+                          <div className="pt-1.5 border-t text-xs text-text-secondary">
                             Top block reason: <strong>{compareResult.template_a.top_block_reason}</strong>
                           </div>
                         )}
@@ -2859,7 +2859,7 @@ export default function WhatsAppManagementPage() {
                           <span className="font-semibold font-mono text-warning">{compareResult?.template_b?.block_rate ?? '0.9%'}</span>
                         </div>
                         {compareResult?.template_b?.top_block_reason && (
-                          <div className="pt-1.5 border-t text-[11px] text-text-secondary">
+                          <div className="pt-1.5 border-t text-xs text-text-secondary">
                             Top block reason: <strong>{compareResult.template_b.top_block_reason}</strong>
                           </div>
                         )}

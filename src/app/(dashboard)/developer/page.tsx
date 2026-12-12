@@ -146,7 +146,7 @@ export default function DeveloperHubPage() {
                                             <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                                                 {feature.title}
                                             </CardTitle>
-                                            <Badge className="bg-muted text-text-secondary border-none text-[10px] uppercase font-bold px-2 py-0">
+                                            <Badge className="bg-muted text-text-secondary border-none text-xs uppercase font-bold px-2 py-0">
                                                 {feature.badge}
                                             </Badge>
                                         </div>

@@ -165,7 +165,7 @@ export default function NewLBFormPage() {
           <Button 
             onClick={handleSubmit} 
             disabled={isSubmitting}
-            className="bg-[var(--crm-primary)] hover:opacity-90 text-white h-7 px-4 text-[12px] font-medium rounded-full shadow-sm"
+            className="bg-primary hover:opacity-90 text-white h-7 px-4 text-[12px] font-medium rounded-full shadow-sm"
           >
             {isSubmitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Save Form'}
           </Button>
@@ -181,7 +181,7 @@ export default function NewLBFormPage() {
             <Plus className="h-3.5 w-3.5" /> Add Fields
           </div>
           <div className="p-3 overflow-y-auto space-y-2 flex-1">
-            <div className="text-[10px] font-semibold text-text-tertiary uppercase tracking-wider mb-2 px-1">Basic Fields</div>
+            <div className="text-xs font-semibold text-text-tertiary uppercase tracking-wider mb-2 px-1">Basic Fields</div>
             <div className="grid grid-cols-2 gap-2">
               {FIELD_TYPES.map((ft) => (
                 <button
@@ -190,7 +190,7 @@ export default function NewLBFormPage() {
                   className="flex flex-col items-center justify-center p-2.5 gap-1.5 bg-muted border border-border rounded-[8px] hover:border-[var(--crm-primary)]/50 hover:bg-secondary transition-colors text-foreground shadow-sm"
                 >
                   <ft.icon className="h-4 w-4 text-text-secondary" />
-                  <span className="text-[11px] font-medium text-center">{ft.label}</span>
+                  <span className="text-xs font-medium text-center">{ft.label}</span>
                 </button>
               ))}
             </div>
@@ -305,7 +305,7 @@ export default function NewLBFormPage() {
               </div>
               <div className="p-4 space-y-5">
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Field Label</Label>
+                  <Label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Field Label</Label>
                   <Input 
                     value={activeField.label} 
                     onChange={(e) => updateField(activeField.id, { label: e.target.value })} 
@@ -314,7 +314,7 @@ export default function NewLBFormPage() {
                 </div>
                 {!['radio', 'checkbox'].includes(activeField.type) && (
                   <div className="space-y-1.5">
-                    <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Placeholder</Label>
+                    <Label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Placeholder</Label>
                     <Input 
                       value={activeField.placeholder || ''} 
                       onChange={(e) => updateField(activeField.id, { placeholder: e.target.value })} 
@@ -326,7 +326,7 @@ export default function NewLBFormPage() {
                 <div className="flex items-center justify-between p-2.5 bg-muted rounded-[8px] border border-border shadow-sm">
                   <div className="space-y-0.5">
                     <Label className="text-[12px] font-medium">Required</Label>
-                    <p className="text-[10px] text-text-tertiary">Make mandatory</p>
+                    <p className="text-xs text-text-tertiary">Make mandatory</p>
                   </div>
                   <Switch 
                     checked={activeField.required} 
@@ -335,7 +335,7 @@ export default function NewLBFormPage() {
                 </div>
                 {['select', 'radio', 'checkbox'].includes(activeField.type) && (
                   <div className="space-y-3 pt-3 border-t border-border">
-                    <Label className="text-[10px] font-semibold text-text-secondary uppercase tracking-wider">Options</Label>
+                    <Label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Options</Label>
                     <div className="space-y-2">
                       {activeField.options?.map((opt, idx) => (
                         <div key={idx} className="flex gap-1.5 items-center">
@@ -356,7 +356,7 @@ export default function NewLBFormPage() {
                           </Button>
                         </div>
                       ))}
-                      <Button variant="outline" size="sm" className="w-full h-7 text-[11px] border-dashed text-text-secondary" onClick={() => {
+                      <Button variant="outline" size="sm" className="w-full h-7 text-xs border-dashed text-text-secondary" onClick={() => {
                           const newOpts = [...(activeField.options || []), `Option ${(activeField.options?.length || 0) + 1}`];
                           updateField(activeField.id, { options: newOpts });
                         }}>
@@ -376,20 +376,20 @@ export default function NewLBFormPage() {
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5 pr-4">
                     <Label className="text-[12px] font-medium">Active Status</Label>
-                    <p className="text-[10px] text-text-tertiary">Allow submissions</p>
+                    <p className="text-xs text-text-tertiary">Allow submissions</p>
                   </div>
                   <Switch checked={active} onCheckedChange={setActive} />
                 </div>
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <div className="space-y-0.5 pr-4">
                     <Label className="text-[12px] font-medium">Auto Lead Creation</Label>
-                    <p className="text-[10px] text-text-tertiary">Create a CRM lead</p>
+                    <p className="text-xs text-text-tertiary">Create a CRM lead</p>
                   </div>
                   <Switch checked={autoCreateLead} onCheckedChange={setAutoCreateLead} />
                 </div>
                 <div className="space-y-1.5 pt-4 border-t border-border">
-                  <Label className="text-[12px] font-medium">Redirect URL <span className="text-text-tertiary font-normal text-[10px]">(Optional)</span></Label>
-                  <p className="text-[10px] text-text-tertiary">Send users here after submit</p>
+                  <Label className="text-[12px] font-medium">Redirect URL <span className="text-text-tertiary font-normal text-xs">(Optional)</span></Label>
+                  <p className="text-xs text-text-tertiary">Send users here after submit</p>
                   <Input 
                     value={redirectUrl} 
                     onChange={e => setRedirectUrl(e.target.value)} 

@@ -652,21 +652,21 @@ export default function BookingPage() {
               {/* Meeting Summary */}
               {selectedDate && selectedTime && (
                 <div className="hidden sm:block mt-4 p-[12px_14px] bg-[var(--lb-s2)] border-[0.5px] border-[var(--lb-border)] rounded-xl w-full">
-                  <div className="text-[10px] font-semibold tracking-[0.08em] uppercase text-[var(--lb-navy)] mb-2">
+                  <div className="text-xs font-semibold tracking-[0.08em] uppercase text-[var(--lb-navy)] mb-2">
                     Meeting summary
                   </div>
                   <div className="space-y-0">
                     <div className="flex justify-between items-center py-1.5 border-b-[0.5px] border-[var(--lb-border)]">
-                      <span className="text-[11px] text-[var(--lb-t3)]">Date</span>
-                      <span className="text-[11px] font-medium text-[var(--lb-t1)]">{format(selectedDate, 'MMM d, yyyy')}</span>
+                      <span className="text-xs text-[var(--lb-t3)]">Date</span>
+                      <span className="text-xs font-medium text-[var(--lb-t1)]">{format(selectedDate, 'MMM d, yyyy')}</span>
                     </div>
                     <div className="flex justify-between items-center py-1.5 border-b-[0.5px] border-[var(--lb-border)]">
-                      <span className="text-[11px] text-[var(--lb-t3)]">Time</span>
-                      <span className="text-[11px] font-medium text-[var(--lb-t1)]">{selectedTime ? format(new Date(selectedTime), 'h:mm a') : ''}</span>
+                      <span className="text-xs text-[var(--lb-t3)]">Time</span>
+                      <span className="text-xs font-medium text-[var(--lb-t1)]">{selectedTime ? format(new Date(selectedTime), 'h:mm a') : ''}</span>
                     </div>
                     <div className="flex justify-between items-center py-1.5 border-b-[0.5px] border-[var(--lb-border)]">
-                      <span className="text-[11px] text-[var(--lb-t3)]">Duration</span>
-                      <span className="text-[11px] font-medium text-[var(--lb-t1)]">{eventType?.duration} minutes</span>
+                      <span className="text-xs text-[var(--lb-t3)]">Duration</span>
+                      <span className="text-xs font-medium text-[var(--lb-t1)]">{eventType?.duration} minutes</span>
                     </div>
                   </div>
                 </div>
@@ -688,7 +688,7 @@ export default function BookingPage() {
                   </p>
 
                   <div className="bg-[var(--lb-s2)] border-[0.5px] border-[var(--lb-border)] rounded-xl overflow-hidden mb-3 w-full max-w-md mx-auto">
-                    <div className="text-[10px] font-semibold tracking-[0.10em] uppercase text-[var(--lb-navy)] px-3.5 py-2.5 border-b-[0.5px] border-[var(--lb-border)]">
+                    <div className="text-xs font-semibold tracking-[0.10em] uppercase text-[var(--lb-navy)] px-3.5 py-2.5 border-b-[0.5px] border-[var(--lb-border)]">
                       Meeting Details
                     </div>
                     <div className="flex justify-between items-center px-3.5 py-[9px] border-b-[0.5px] border-[var(--lb-border)]">
@@ -761,7 +761,7 @@ export default function BookingPage() {
  'Select date & time'
                       )}
                     </h3>
-                    <div className="flex items-center gap-[5px] text-[11px] text-[var(--lb-t2)] bg-[var(--lb-s2)] border-[0.5px] border-[var(--lb-border)] rounded-full px-2.5 py-1 whitespace-nowrap shrink-0">
+                    <div className="flex items-center gap-[5px] text-xs text-[var(--lb-t2)] bg-[var(--lb-s2)] border-[0.5px] border-[var(--lb-border)] rounded-full px-2.5 py-1 whitespace-nowrap shrink-0">
                       <Globe className="h-[13px] w-[13px]" />
                       <span>{eventType.scheduling.timezone}</span>
                     </div>
@@ -814,7 +814,7 @@ export default function BookingPage() {
                           </Button>
                           <div className="flex items-center gap-2">
                             {availableSlots.length > 0 && (
-                              <span className="text-[11px] font-medium text-[var(--lb-navy)] bg-[var(--lb-navy-soft)] rounded-full px-2.5 py-0.5">
+                              <span className="text-xs font-medium text-[var(--lb-navy)] bg-[var(--lb-navy-soft)] rounded-full px-2.5 py-0.5">
                                 {availableSlots.length} slots available
                               </span>
                             )}
@@ -843,7 +843,7 @@ export default function BookingPage() {
                               >
                                 <span>{format(new Date(slot.startTime), 'h:mm a')}</span>
                                 {slot.maxInvitees && slot.maxInvitees > 1 && (
-                                  <span className={cn("text-[9px] font-bold uppercase tracking-widest", selectedTime === slot.startTime ? "text-success" : "text-success ")}>
+                                  <span className={cn("text-xs font-bold uppercase tracking-widest", selectedTime === slot.startTime ? "text-success" : "text-success ")}>
                                     {slot.spotsRemaining} spot{slot.spotsRemaining !== 1 ? 's' : ''} left
                                   </span>
                                 )}
@@ -894,7 +894,7 @@ export default function BookingPage() {
                               <React.Fragment key={index}>
                                 <div
                                   className={cn(
- "flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-[12px] font-medium transition-all duration-300 shrink-0",
+ "flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-xs sm:text-[12px] font-medium transition-all duration-300 shrink-0",
                                     isCompleted
                                       ? "bg-[var(--lb-green)] text-white border border-[var(--lb-green)]"
                                       : isCurrent
@@ -916,7 +916,7 @@ export default function BookingPage() {
                             );
                           })}
                         </div>
-                        <div className="text-[11px] text-[var(--lb-t3)]">
+                        <div className="text-xs text-[var(--lb-t3)]">
                           Question {currentQuestionIndex + 1} of {eventType.questions.length}
                         </div>
                       </div>
@@ -927,14 +927,14 @@ export default function BookingPage() {
                       key={eventType.questions[currentQuestionIndex].id} 
                       className="space-y-1.5 min-h-[120px] sm:min-h-[200px]"
                     >
-                      <div className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[var(--lb-navy)] flex items-center gap-1">
+                      <div className="text-xs font-semibold tracking-[0.08em] uppercase text-[var(--lb-navy)] flex items-center gap-1">
                         {eventType.questions[currentQuestionIndex].question}
                         {eventType.questions[currentQuestionIndex].required && (
                           <span className="text-[var(--lb-red)] text-[12px]">*</span>
                         )}
                       </div>
                       {eventType.questions[currentQuestionIndex].description && (
-                        <p className="text-[11px] text-[var(--lb-t3)]">
+                        <p className="text-xs text-[var(--lb-t3)]">
                           {eventType.questions[currentQuestionIndex].description}
                         </p>
                       )}
@@ -986,7 +986,7 @@ export default function BookingPage() {
       </Card>
       
       {!isEmbed && (
-        <div className="py-3 sm:py-0 sm:mt-4 text-center flex items-center justify-center text-[var(--lb-t3)] text-[11px] font-medium space-x-1">
+        <div className="py-3 sm:py-0 sm:mt-4 text-center flex items-center justify-center text-[var(--lb-t3)] text-xs font-medium space-x-1">
            <Zap className="h-3 w-3" />
            <span>Powered by LeadBajaar</span>
         </div>

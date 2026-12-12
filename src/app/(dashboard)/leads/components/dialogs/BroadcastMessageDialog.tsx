@@ -232,7 +232,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                                 <p className="text-sm text-text-secondary text-center">
                                   📄 Document Attachment
                                   {component.example?.header_handle?.[0] && (
-                                    <span className="block text-[10px] mt-1 truncate">
+                                    <span className="block text-xs mt-1 truncate">
                                       {component.example.header_handle[0].split('/').pop()}
                                     </span>
                                   )}
@@ -256,7 +256,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
 
                     if (component.type === 'FOOTER') {
                       return (
-                        <div key={idx} className="text-[10px] text-text-secondary ">
+                        <div key={idx} className="text-xs text-text-secondary ">
                           {component.text?.replace(/{{([^}]+)}}/g, (_, variable) =>
                             variables[variable] || `{{${variable}}}`
                           )}
@@ -270,7 +270,7 @@ export const BroadcastMessageDialog: React.FC<BroadcastMessageDialogProps> = ({
                           {component.buttons.map((button, buttonIdx) => (
                             <div
                               key={buttonIdx}
-                              className="bg-brand-soft hover:bg-brand-hover transition-colors rounded-md p-2 text-[11px] font-medium text-center cursor-pointer shadow-sm"
+                              className="bg-brand-soft hover:bg-brand-hover transition-colors rounded-md p-2 text-xs font-medium text-center cursor-pointer shadow-sm"
                             >
                               {button.type === 'URL' && (
                                 <div className="flex items-center justify-center gap-1">

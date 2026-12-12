@@ -121,7 +121,7 @@ export function CampaignStatsDialog({
               </div>
             </div>
 
-            <Badge className="capitalize text-[10px] font-extrabold px-3 py-1 rounded-full bg-muted text-foreground border-none">
+            <Badge className="capitalize text-xs font-extrabold px-3 py-1 rounded-full bg-muted text-foreground border-none">
               Status: {campaign?.status || "draft"}
             </Badge>
           </div>
@@ -137,19 +137,19 @@ export function CampaignStatsDialog({
             {/* Metadata bar */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-muted border border-border text-xs">
               <div>
-                <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block">Subject</span>
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Subject</span>
                 <span className="font-semibold text-foreground truncate block">
                   {campaign?.subject || "No subject"}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block">Template</span>
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Template</span>
                 <span className="font-semibold text-foreground truncate block">
                   {campaign?.template?.name || "Default Template"}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block">Created</span>
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Created</span>
                 <span className="font-semibold text-foreground block">
                   {campaign?.created_at ? format(new Date(campaign.created_at), "MMM d, yyyy") : "-"}
                 </span>
@@ -161,12 +161,12 @@ export function CampaignStatsDialog({
               <div className="p-4 rounded-xl border border-info-border bg-info-bg ">
                 <div className="flex items-center gap-1.5 text-info mb-1">
                   <Send className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Dispatched</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Dispatched</span>
                 </div>
                 <div className="text-2xl font-bold text-foreground ">
                   {sentCount}
                 </div>
-                <div className="text-[10px] text-text-secondary font-semibold mt-0.5">
+                <div className="text-xs text-text-secondary font-semibold mt-0.5">
                   of {totalRecipients} queued
                 </div>
               </div>
@@ -174,12 +174,12 @@ export function CampaignStatsDialog({
               <div className="p-4 rounded-xl border border-success-border bg-success-bg ">
                 <div className="flex items-center gap-1.5 text-success mb-1">
                   <Eye className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Opened</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Opened</span>
                 </div>
                 <div className="text-2xl font-bold text-foreground ">
                   {openedCount}
                 </div>
-                <div className="text-[10px] text-success font-bold mt-0.5">
+                <div className="text-xs text-success font-bold mt-0.5">
                   {openRate}% Open Rate
                 </div>
               </div>
@@ -187,12 +187,12 @@ export function CampaignStatsDialog({
               <div className="p-4 rounded-xl border border-brand-soft bg-brand-soft ">
                 <div className="flex items-center gap-1.5 text-brand mb-1">
                   <MousePointerClick className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Clicked</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Clicked</span>
                 </div>
                 <div className="text-2xl font-bold text-foreground ">
                   {clickedCount}
                 </div>
-                <div className="text-[10px] text-brand font-bold mt-0.5">
+                <div className="text-xs text-brand font-bold mt-0.5">
                   {clickRate}% Click-to-Open
                 </div>
               </div>
@@ -200,12 +200,12 @@ export function CampaignStatsDialog({
               <div className="p-4 rounded-xl border border-destructive-border bg-destructive-bg ">
                 <div className="flex items-center gap-1.5 text-destructive mb-1">
                   <AlertTriangle className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Bounced</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Bounced</span>
                 </div>
                 <div className="text-2xl font-bold text-foreground ">
                   {bouncedCount}
                 </div>
-                <div className="text-[10px] text-destructive font-bold mt-0.5">
+                <div className="text-xs text-destructive font-bold mt-0.5">
                   {sentCount > 0 ? ((bouncedCount / sentCount) * 100).toFixed(1) : 0}% Bounce Rate
                 </div>
               </div>
@@ -218,7 +218,7 @@ export function CampaignStatsDialog({
                   <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                     📱 Reader Device Breakdown
                   </span>
-                  <span className="text-[11px] text-text-tertiary">({totalDeviceEvents} total interactions)</span>
+                  <span className="text-xs text-text-tertiary">({totalDeviceEvents} total interactions)</span>
                 </div>
                 
                 <div className="flex items-center gap-4 text-xs font-bold">
@@ -251,7 +251,7 @@ export function CampaignStatsDialog({
                   <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
                     <Users className="h-4 w-4 text-brand" /> Recipient Activity Logs
                   </h4>
-                  <p className="text-[11px] text-text-secondary font-medium">
+                  <p className="text-xs text-text-secondary font-medium">
                     Inspect individual lead delivery status, open counts, and click telemetry.
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export function CampaignStatsDialog({
               ) : (
                 <div className="rounded-xl border border-border overflow-hidden bg-card max-h-64 overflow-y-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-muted text-[10px] font-bold text-text-secondary uppercase tracking-wider border-b border-border sticky top-0 z-10">
+                    <thead className="bg-muted text-xs font-bold text-text-secondary uppercase tracking-wider border-b border-border sticky top-0 z-10">
                       <tr>
                         <th className="py-2.5 px-3">Recipient</th>
                         <th className="py-2.5 px-3">Status</th>
@@ -292,7 +292,7 @@ export function CampaignStatsDialog({
                         return (
                           <tr key={log.id} className="hover:bg-muted transition-colors">
                             <td className="py-2.5 px-3 font-semibold text-foreground flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-muted flex items-center justify-center text-[10px] text-text-secondary font-bold shrink-0">
+                              <span className="w-5 h-5 rounded-full bg-muted flex items-center justify-center text-xs text-text-secondary font-bold shrink-0">
                                 {log.recipient_email?.charAt(0).toUpperCase()}
                               </span>
                               <span className="truncate max-w-[180px]">{log.recipient_email}</span>
@@ -300,7 +300,7 @@ export function CampaignStatsDialog({
 
                             <td className="py-2.5 px-3">
                               <span className={cn(
- "px-2 py-0.5 rounded-full text-[10px] font-extrabold capitalize border",
+ "px-2 py-0.5 rounded-full text-xs font-extrabold capitalize border",
                                 hasClicked && "bg-brand-soft text-brand border-brand-soft",
                                 !hasClicked && hasOpened && "bg-success-bg text-success border-success-border",
                                 !hasClicked && !hasOpened && log.status === "sent" && "bg-info-bg text-info border-info-border",
@@ -325,7 +325,7 @@ export function CampaignStatsDialog({
 
                             <td className="py-2.5 px-3 text-text-secondary font-medium">
                               {log.device ? (
-                                <span className="flex items-center gap-1 text-[11px]">
+                                <span className="flex items-center gap-1 text-xs">
                                   {log.device === "Mobile" ? <Smartphone className="h-3 w-3 text-brand" /> : <Monitor className="h-3 w-3 text-text-secondary" />}
                                   {log.device}
                                 </span>
@@ -336,11 +336,11 @@ export function CampaignStatsDialog({
 
                             <td className="py-2.5 px-3 text-text-secondary font-medium">
                               {log.last_event?.time ? (
-                                <span className="text-[11px] block truncate max-w-[140px]" title={log.last_event.url || ""}>
+                                <span className="text-xs block truncate max-w-[140px]" title={log.last_event.url || ""}>
                                   {formatDistanceToNow(new Date(log.last_event.time), { addSuffix: true })}
                                 </span>
                               ) : (
-                                <span className="text-text-tertiary text-[11px]">Awaiting read</span>
+                                <span className="text-text-tertiary text-xs">Awaiting read</span>
                               )}
                             </td>
                           </tr>
@@ -353,7 +353,7 @@ export function CampaignStatsDialog({
             </div>
 
             {/* Smart Telemetry Banner */}
-            <div className="p-3.5 rounded-xl bg-muted border border-border text-[11px] text-text-secondary leading-relaxed flex items-start gap-2">
+            <div className="p-3.5 rounded-xl bg-muted border border-border text-xs text-text-secondary leading-relaxed flex items-start gap-2">
               <ShieldCheck className="h-4 w-4 text-success shrink-0 mt-0.5" />
               <span>
                 <strong>CRM Integrated Telemetry:</strong> Every email open and link click is also automatically recorded onto the lead's CRM Timeline and triggers Meta CAPI conversion attribution.

@@ -88,17 +88,17 @@ export function TestEmailDialog({
               />
             </div>
             
-            <p className="text-[11px] text-text-tertiary font-medium leading-relaxed">
+            <p className="text-xs text-text-tertiary font-medium leading-relaxed">
               We'll send an authentication handshake message with custom headers to verify your mail pipeline.
             </p>
           </div>
 
           {/* Diagnostic Features Card */}
           <div className="p-3.5 rounded-xl bg-muted border border-border space-y-2">
-            <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider block">
+            <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">
               Automated Diagnostic Checks Included:
             </span>
-            <div className="grid grid-cols-2 gap-2 text-[11px] text-text-tertiary font-semibold">
+            <div className="grid grid-cols-2 gap-2 text-xs text-text-tertiary font-semibold">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
                 <span>DKIM Signature</span>

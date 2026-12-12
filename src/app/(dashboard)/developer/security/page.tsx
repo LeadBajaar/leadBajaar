@@ -166,7 +166,7 @@ public function hashData($data) {
                         <p className="text-sm text-text-secondary mb-8 font-medium">Reviewing last 24h security events.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Hashing Accuracy</span>
                                     <span className="text-success font-mono">100% Correct</span>
                                 </div>
@@ -175,7 +175,7 @@ public function hashData($data) {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Threat Blocking</span>
                                     <span className="text-destructive font-mono">Active</span>
                                 </div>

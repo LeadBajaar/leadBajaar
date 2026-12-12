@@ -301,7 +301,7 @@ export default function EmailMarketingPage() {
         {/* Hero Left Content */}
         <div className="flex-1 flex flex-col justify-center relative z-10 w-full md:max-w-[62%]">
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border shadow-2xs">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border shadow-2xs">
               Email Marketing & Drip Engine
             </span>
             <span className="text-text-tertiary text-xs">•</span>
@@ -353,9 +353,9 @@ export default function EmailMarketingPage() {
         {/* Hero Right Card: Live Mail Engine Overview */}
         <div className="mt-6 md:mt-0 relative z-10 w-full md:w-auto md:min-w-[270px] bg-card rounded-2xl p-5 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Active Mail Engine</span>
+            <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Active Mail Engine</span>
             <span className={cn(
- "px-2 py-0.5 rounded-md text-[10px] font-extrabold border uppercase tracking-wider",
+ "px-2 py-0.5 rounded-md text-xs font-extrabold border uppercase tracking-wider",
               isPlatformActive 
                 ? "bg-success-bg text-success border-success-border" 
                 : "bg-brand-soft text-brand border-brand-soft"
@@ -397,7 +397,7 @@ export default function EmailMarketingPage() {
             >
               <Send className="h-3.5 w-3.5 text-brand" />
               <span>Campaigns</span>
-              <Badge className="ml-1 text-[10px] font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
+              <Badge className="ml-1 text-xs font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
                 {campaigns.length}
               </Badge>
             </TabsTrigger>
@@ -408,7 +408,7 @@ export default function EmailMarketingPage() {
             >
               <FileText className="h-3.5 w-3.5 text-brand" />
               <span>Templates</span>
-              <Badge className="ml-1 text-[10px] font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
+              <Badge className="ml-1 text-xs font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
                 {templates.length}
               </Badge>
             </TabsTrigger>
@@ -419,7 +419,7 @@ export default function EmailMarketingPage() {
             >
               <Zap className="h-3.5 w-3.5 text-success" />
               <span>Drip Automations</span>
-              <Badge className="ml-1 text-[10px] font-extrabold px-1.5 py-0 rounded-full bg-success-bg text-success border-none">
+              <Badge className="ml-1 text-xs font-extrabold px-1.5 py-0 rounded-full bg-success-bg text-success border-none">
                 {automations.filter(a => a.is_active).length}
               </Badge>
             </TabsTrigger>
@@ -475,7 +475,7 @@ export default function EmailMarketingPage() {
               </div>
               <Button
                 onClick={() => setShowCreateCampaign(true)}
-                className="bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl h-10 px-6"
+                className="bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-xl h-10 px-6"
               >
                 Create Your First Campaign
               </Button>
@@ -499,7 +499,7 @@ export default function EmailMarketingPage() {
                         </h3>
                         
                         <Badge className={cn(
- "text-[10px] font-extrabold px-2.5 py-0.5 rounded-full capitalize",
+ "text-xs font-extrabold px-2.5 py-0.5 rounded-full capitalize",
                           isDraft && "bg-muted text-foreground border-border",
                           isSending && "bg-info-bg text-info border-info-border animate-pulse",
                           isSent && "bg-success-bg text-success border-success-border"
@@ -508,7 +508,7 @@ export default function EmailMarketingPage() {
                         </Badge>
 
                         {camp.template && (
-                          <span className="text-[11px] font-bold text-text-secondary bg-muted px-2 py-0.5 rounded-md border border-border">
+                          <span className="text-xs font-bold text-text-secondary bg-muted px-2 py-0.5 rounded-md border border-border">
                             Template: {camp.template.name}
                           </span>
                         )}
@@ -518,7 +518,7 @@ export default function EmailMarketingPage() {
                         <strong>Subject:</strong> {camp.subject}
                       </div>
 
-                      <div className="flex items-center gap-4 text-[11px] text-text-tertiary font-semibold pt-1">
+                      <div className="flex items-center gap-4 text-xs text-text-tertiary font-semibold pt-1">
                         <span>Created: {camp.created_at ? format(new Date(camp.created_at), "MMM d, yyyy") : "-"}</span>
                         <span>•</span>
                         <span>Recipients: <strong>{camp.total_recipients || 0}</strong></span>
@@ -601,7 +601,7 @@ export default function EmailMarketingPage() {
                   setTemplateToEdit(null);
                   setShowTemplateEditor(true);
                 }}
-                className="bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl h-10 px-6"
+                className="bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-xl h-10 px-6"
               >
                 Create Email Template
               </Button>
@@ -646,16 +646,16 @@ export default function EmailMarketingPage() {
                     </div>
 
                     <div className="text-xs text-text-tertiary ">
-                      <span className="font-bold text-text-tertiary uppercase text-[10px] block">Subject:</span>
+                      <span className="font-bold text-text-tertiary uppercase text-xs block">Subject:</span>
                       <p className="line-clamp-1 font-semibold">{tpl.subject || "No subject"}</p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-muted border border-border text-[11px] text-text-secondary line-clamp-3 leading-relaxed whitespace-pre-wrap">
+                    <div className="p-3 rounded-xl bg-muted border border-border text-xs text-text-secondary line-clamp-3 leading-relaxed whitespace-pre-wrap">
                       {tpl.content ? tpl.content.replace(/<[^>]*>?/gm, "") : "Empty template body"}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 mt-3 border-t border-border text-[11px]">
+                  <div className="flex items-center justify-between pt-4 mt-3 border-t border-border text-xs">
                     <span className="text-text-tertiary font-semibold">
                       {tpl.created_at ? format(new Date(tpl.created_at), "MMM d, yyyy") : "Custom"}
                     </span>
@@ -688,7 +688,7 @@ export default function EmailMarketingPage() {
                 <h2 className="text-base font-bold text-foreground satoshi-heading">
                   Automated Email Drip Sequences
                 </h2>
-                <Badge className="bg-success-bg text-success border-success-border text-[10px]">
+                <Badge className="bg-success-bg text-success border-success-border text-xs">
                   Real-Time Triggers
                 </Badge>
               </div>
@@ -739,7 +739,7 @@ export default function EmailMarketingPage() {
               </div>
               <Button
                 onClick={() => router.push('/automations')}
-                className="bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl h-10 px-6"
+                className="bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-xl h-10 px-6"
               >
                 Build Drip Sequence in Automations Studio
               </Button>
@@ -761,7 +761,7 @@ export default function EmailMarketingPage() {
                             {seq.name}
                           </h3>
                           <Badge className={cn(
- "text-[10px] font-extrabold px-2 py-0.5 rounded-full capitalize",
+ "text-xs font-extrabold px-2 py-0.5 rounded-full capitalize",
                             seq.is_active 
                               ? "bg-success-bg text-success border-success-border" 
                               : "bg-muted text-text-secondary border-border"
@@ -803,7 +803,7 @@ export default function EmailMarketingPage() {
 
                     {/* Step Visualizer */}
                     <div className="p-3.5 rounded-xl bg-muted border border-border ">
-                      <div className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider mb-2">
+                      <div className="text-xs font-bold text-text-tertiary uppercase tracking-wider mb-2">
                         Execution Pipeline:
                       </div>
 
@@ -835,7 +835,7 @@ export default function EmailMarketingPage() {
                                     }
                                   </span>
                                   {st.delay_hours > 0 && (
-                                    <span className="text-[10px] opacity-75 font-normal ml-0.5">
+                                    <span className="text-xs opacity-75 font-normal ml-0.5">
                                       (+{st.delay_hours}h)
                                     </span>
                                   )}
@@ -868,7 +868,7 @@ export default function EmailMarketingPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <h2 className="text-[15px] font-bold text-foreground ">Delivery Mode Configuration</h2>
-              <span className="text-[11px] font-semibold text-text-tertiary">Switch between shared system or private server anytime</span>
+              <span className="text-xs font-semibold text-text-tertiary">Switch between shared system or private server anytime</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -897,7 +897,7 @@ export default function EmailMarketingPage() {
                           <h3 className="text-sm font-bold text-foreground ">
                             LeadBajaar Platform Mailer
                           </h3>
-                          <Badge className="bg-success-bg text-success border-success-border text-[10px] font-bold">
+                          <Badge className="bg-success-bg text-success border-success-border text-xs font-bold">
                             Recommended
                           </Badge>
                         </div>
@@ -908,7 +908,7 @@ export default function EmailMarketingPage() {
                     <div className={cn(
  "h-5 w-5 rounded-full border-2 flex items-center justify-center transition-all",
                       isPlatformActive 
-                        ? "border-brand bg-brand text-white" 
+                        ? "border-brand bg-primary text-white" 
                         : "border-border "
                     )}>
                       {isPlatformActive && <Check className="h-3 w-3 stroke-[3]" />}
@@ -919,7 +919,7 @@ export default function EmailMarketingPage() {
                     Emails are routed instantly through LeadBajaar's warm, high-reputation Amazon SES cluster. Automatically handles DKIM, SPF, bounce management, and TLS encryption.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border text-[11px] text-text-secondary font-semibold">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border text-xs text-text-secondary font-semibold">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                       <span>Dedicated warmup pool</span>
@@ -932,7 +932,7 @@ export default function EmailMarketingPage() {
                 </div>
 
                 <div className="mt-4 pt-3 flex items-center justify-between border-t border-border ">
-                  <span className="text-[11px] font-bold text-success flex items-center gap-1">
+                  <span className="text-xs font-bold text-success flex items-center gap-1">
                     <ShieldCheck className="h-4 w-4" /> Ready to dispatch
                   </span>
                   {!isPlatformActive && (
@@ -974,7 +974,7 @@ export default function EmailMarketingPage() {
                           <h3 className="text-sm font-bold text-foreground ">
                             Custom SMTP / Amazon SES
                           </h3>
-                          <Badge variant="outline" className="text-[10px] font-bold text-text-secondary border-border">
+                          <Badge variant="outline" className="text-xs font-bold text-text-secondary border-border">
                             BYO Mailer
                           </Badge>
                         </div>
@@ -985,7 +985,7 @@ export default function EmailMarketingPage() {
                     <div className={cn(
  "h-5 w-5 rounded-full border-2 flex items-center justify-center transition-all",
                       !isPlatformActive 
-                        ? "border-brand bg-brand text-white" 
+                        ? "border-brand bg-primary text-white" 
                         : "border-border "
                     )}>
                       {!isPlatformActive && <Check className="h-3 w-3 stroke-[3]" />}
@@ -996,7 +996,7 @@ export default function EmailMarketingPage() {
                     Route notifications and campaigns through your dedicated Amazon SES, Google Workspace, Mailgun, or standard SMTP server with your custom From-address.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border text-[11px] text-text-secondary font-semibold">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border text-xs text-text-secondary font-semibold">
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-info" />
                       <span>Custom domain reputation</span>
@@ -1009,7 +1009,7 @@ export default function EmailMarketingPage() {
                 </div>
 
                 <div className="mt-4 pt-3 flex items-center justify-between border-t border-border ">
-                  <span className="text-[11px] font-bold text-text-secondary">
+                  <span className="text-xs font-bold text-text-secondary">
                     Supports SES, SMTP & Mailgun
                   </span>
                   {isPlatformActive && (
@@ -1137,7 +1137,7 @@ export default function EmailMarketingPage() {
                 {emailConfig.provider === "smtp" ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-xl bg-muted border border-border ">
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">SMTP Host</Label>
+                      <Label className="text-xs font-bold text-text-secondary">SMTP Host</Label>
                       <Input
                         placeholder="smtp.gmail.com"
                         value={emailConfig.credentials?.host || ""}
@@ -1149,7 +1149,7 @@ export default function EmailMarketingPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">SMTP Port</Label>
+                      <Label className="text-xs font-bold text-text-secondary">SMTP Port</Label>
                       <Input
                         placeholder="587"
                         value={emailConfig.credentials?.port || ""}
@@ -1161,7 +1161,7 @@ export default function EmailMarketingPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">Username</Label>
+                      <Label className="text-xs font-bold text-text-secondary">Username</Label>
                       <Input
                         placeholder="user@example.com"
                         value={emailConfig.credentials?.username || ""}
@@ -1173,7 +1173,7 @@ export default function EmailMarketingPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">Password</Label>
+                      <Label className="text-xs font-bold text-text-secondary">Password</Label>
                       <Input
                         type="password"
                         placeholder="••••••••"
@@ -1189,7 +1189,7 @@ export default function EmailMarketingPage() {
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-muted border border-border ">
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">AWS Region</Label>
+                      <Label className="text-xs font-bold text-text-secondary">AWS Region</Label>
                       <Input
                         placeholder="ap-south-1"
                         value={emailConfig.credentials?.region || ""}
@@ -1201,7 +1201,7 @@ export default function EmailMarketingPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">Access Key ID</Label>
+                      <Label className="text-xs font-bold text-text-secondary">Access Key ID</Label>
                       <Input
                         placeholder="AKIA..."
                         value={emailConfig.credentials?.key || ""}
@@ -1213,7 +1213,7 @@ export default function EmailMarketingPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px] font-bold text-text-secondary">Secret Access Key</Label>
+                      <Label className="text-xs font-bold text-text-secondary">Secret Access Key</Label>
                       <Input
                         type="password"
                         placeholder="••••••••"

@@ -36,20 +36,20 @@ function ConditionNode({ data, selected }: { data: ConditionNodeData; selected?:
             {data.label || 'Condition'}
           </span>
         </div>
-        <span className="text-[10px] font-semibold text-warning bg-warning-bg px-2 py-0.5 rounded-full uppercase tracking-wider">
+        <span className="text-xs font-semibold text-warning bg-warning-bg px-2 py-0.5 rounded-full uppercase tracking-wider">
           Branch
         </span>
       </div>
 
       {/* Body Content */}
       <div className="p-3 text-xs text-text-tertiary ">
-        <div className="font-mono text-[11px] bg-muted p-2 rounded-lg border border-border ">
+        <div className="font-mono text-xs bg-muted p-2 rounded-lg border border-border ">
           {data.condition || data.content || 'If message matches...'}
         </div>
       </div>
 
       {/* Handles */}
-      <div className="relative flex justify-between px-4 pb-2 text-[10px] font-bold text-text-tertiary">
+      <div className="relative flex justify-between px-4 pb-2 text-xs font-bold text-text-tertiary">
         <span>True</span>
         <span>False</span>
         <Handle

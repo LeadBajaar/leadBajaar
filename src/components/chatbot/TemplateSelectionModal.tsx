@@ -120,7 +120,7 @@ export function TemplateSelectionModal({
                 <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-foreground ">
                   <Workflow className="h-4 w-4" />
                 </div>
-                <DialogTitle className="text-lg sm:text-xl font-extrabold text-foreground font-['Satoshi']">
+                <DialogTitle className="text-lg sm:text-xl font-extrabold text-foreground">
                   Choose a Chatbot Template
                 </DialogTitle>
               </div>
@@ -204,7 +204,7 @@ export function TemplateSelectionModal({
                         <Badge
                           variant="outline"
                           className={cn(
- 'text-[10px] font-bold px-2 py-0.5 rounded-md border-0',
+ 'text-xs font-bold px-2 py-0.5 rounded-md border-0',
                             isBlank
                               ? 'bg-muted text-text-tertiary '
                               : 'bg-info-bg text-info '
@@ -225,8 +225,8 @@ export function TemplateSelectionModal({
 
                   {/* Card Bottom Meta */}
                   <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-[11px] text-text-secondary font-medium">
-                      <span className="inline-flex items-center gap-1 bg-muted px-2 py-0.5 rounded-md font-mono text-[10px]">
+                    <div className="flex items-center gap-2 text-xs text-text-secondary font-medium">
+                      <span className="inline-flex items-center gap-1 bg-muted px-2 py-0.5 rounded-md font-mono text-xs">
                         Trigger: &quot;{template.trigger}&quot;
                       </span>
                       <span>•</span>

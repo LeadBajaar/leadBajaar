@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Panel, toneStyles, type Tone } from "@/components/ui/panel";
 import { cn } from "@/lib/utils";
+import { companyStatus } from "@/lib/company";
 
 interface Plan {
   name: string;
@@ -77,7 +78,7 @@ export function AccountInfoCard({ user }: { user: any }) {
   const initials =
     (user?.name || "User").split(" ").filter(Boolean).map((n: string) => n[0].toUpperCase()).slice(0, 2).join("") || "SA";
   const companyName = user?.company?.name || user?.company_name || (user?.name ? `${user.name}'s Workspace` : "My Workspace");
-  const status: string = user?.company?.status || "Active";
+  const status: string = companyStatus(user?.company);
   const isActive = status.toLowerCase() === "active";
   const memberSince = safeFormat(user?.created_at ?? user?.company?.created_at, "d MMM yyyy") ?? "—" // registration date, not subscription start;
   const expiryDate = safeFormat(user?.company?.expires_at, "d MMM yyyy") ?? (plan.chip === "Lifetime" ? "Never" : "—");

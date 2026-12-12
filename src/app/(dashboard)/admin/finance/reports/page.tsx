@@ -347,19 +347,19 @@ export default function ReportsPage() {
               <CardContent className="pt-6">
                 <div className="grid grid-cols-4 gap-4 mb-8">
                   <div className="p-4 border rounded-xl text-center">
-                    <p className="text-[10px] uppercase font-bold text-text-secondary">Total Gross</p>
+                    <p className="text-xs uppercase font-bold text-text-secondary">Total Gross</p>
                     <p className="text-lg font-bold">{fmt(report.totals?.gross)}</p>
                   </div>
                   <div className="p-4 border rounded-xl text-center border-destructive-border bg-destructive-bg">
-                    <p className="text-[10px] uppercase font-bold text-destructive">Total TDS</p>
+                    <p className="text-xs uppercase font-bold text-destructive">Total TDS</p>
                     <p className="text-lg font-bold text-destructive">{fmt(report.totals?.tds)}</p>
                   </div>
                   <div className="p-4 border rounded-xl text-center">
-                    <p className="text-[10px] uppercase font-bold text-text-secondary">Total Bonus</p>
+                    <p className="text-xs uppercase font-bold text-text-secondary">Total Bonus</p>
                     <p className="text-lg font-bold text-success">{fmt(report.totals?.bonus)}</p>
                   </div>
                   <div className="p-4 border rounded-xl text-center bg-brand-soft border-brand-soft">
-                    <p className="text-[10px] uppercase font-bold text-primary">Net Disbursed</p>
+                    <p className="text-xs uppercase font-bold text-primary">Net Disbursed</p>
                     <p className="text-lg font-bold text-primary">{fmt(report.totals?.net)}</p>
                   </div>
                 </div>
@@ -381,7 +381,7 @@ export default function ReportsPage() {
                       <tr key={emp.employee.id} className="border-b hover:bg-muted">
                         <td className="p-3">
                           <p className="font-bold">{emp.employee.name}</p>
-                          <p className="text-[10px] text-text-secondary">{emp.employee.email}</p>
+                          <p className="text-xs text-text-secondary">{emp.employee.email}</p>
                         </td>
                         <td className="p-3 uppercase">{emp.employee.department}</td>
                         <td className="p-3 text-right">{fmt(emp.gross_total)}</td>
@@ -416,12 +416,12 @@ export default function ReportsPage() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] text-text-secondary">Base Taxable Value: {fmt(report.total_base)}</p>
-                    <p className="text-[10px] text-text-secondary">Total Incl. GST: {fmt(report.total_incl_gst)}</p>
+                    <p className="text-xs text-text-secondary">Base Taxable Value: {fmt(report.total_base)}</p>
+                    <p className="text-xs text-text-secondary">Total Incl. GST: {fmt(report.total_incl_gst)}</p>
                   </div>
                 </div>
 
-                <table className="w-full text-[10px] font-mono">
+                <table className="w-full text-xs font-mono">
                   <thead>
                     <tr className="border-b bg-muted">
                       <th className="p-2 text-left">Date</th>

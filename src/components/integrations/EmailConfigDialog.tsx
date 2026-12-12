@@ -57,7 +57,7 @@ export function EmailConfigDialog({
       <DialogContent className="sm:max-w-[680px] rounded-2xl p-0 overflow-hidden border border-border shadow-2xl ">
         <div className="p-6 border-b border-border ">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border">
+            <span className="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border">
               Delivery Settings
             </span>
           </div>
@@ -84,12 +84,12 @@ export function EmailConfigDialog({
                 <Sparkles className="h-4 w-4 text-brand" />
                 <span className="font-bold text-[13px] text-foreground ">Platform Mailer</span>
                 {activeMode === "platform" && (
-                  <Badge className="bg-success text-white text-[9px] px-1.5 py-0 h-4 ml-auto">
+                  <Badge className="bg-success text-white text-xs px-1.5 py-0 h-4 ml-auto">
                     Active
                   </Badge>
                 )}
               </div>
-              <p className="text-[11px] text-text-secondary">
+              <p className="text-xs text-text-secondary">
                 Managed high-speed delivery with zero setup required.
               </p>
             </div>
@@ -106,12 +106,12 @@ export function EmailConfigDialog({
                 <Server className="h-4 w-4 text-brand" />
                 <span className="font-bold text-[13px] text-foreground ">Custom SES / SMTP</span>
                 {activeMode === "custom" && (
-                  <Badge className="bg-brand text-white text-[9px] px-1.5 py-0 h-4 ml-auto">
+                  <Badge className="bg-primary text-white text-xs px-1.5 py-0 h-4 ml-auto">
                     Selected
                   </Badge>
                 )}
               </div>
-              <p className="text-[11px] text-text-secondary">
+              <p className="text-xs text-text-secondary">
                 Connect your private Amazon SES, SMTP, or Mailgun domain.
               </p>
             </div>
@@ -135,7 +135,7 @@ export function EmailConfigDialog({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Provider Type
                   </Label>
                   <Select
@@ -154,7 +154,7 @@ export function EmailConfigDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Sender Name
                   </Label>
                   <Input
@@ -166,7 +166,7 @@ export function EmailConfigDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Sender Email
                   </Label>
                   <Input
@@ -182,7 +182,7 @@ export function EmailConfigDialog({
                 {emailConfig.provider === "ses" && (
                   <div className="animate-in fade-in slide-in-from-right-2 duration-300 space-y-4">
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Access Key
                       </Label>
                       <Input
@@ -198,7 +198,7 @@ export function EmailConfigDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Secret Key
                       </Label>
                       <Input
@@ -214,7 +214,7 @@ export function EmailConfigDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Region
                       </Label>
                       <Input
@@ -236,7 +236,7 @@ export function EmailConfigDialog({
                   <div className="animate-in fade-in slide-in-from-right-2 duration-300 space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                        <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                           Host
                         </Label>
                         <Input
@@ -252,7 +252,7 @@ export function EmailConfigDialog({
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                        <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                           Port
                         </Label>
                         <Input
@@ -269,7 +269,7 @@ export function EmailConfigDialog({
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         Username
                       </Label>
                       <Input
@@ -284,7 +284,7 @@ export function EmailConfigDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         Password
                       </Label>
                       <Input
@@ -304,7 +304,7 @@ export function EmailConfigDialog({
 
                 <div className="flex items-center gap-3 p-3 rounded-xl bg-warning-bg border border-warning-border text-warning shadow-sm mt-auto">
                   <Info className="h-4 w-4 text-warning shrink-0" />
-                  <p className="text-[10px] font-bold leading-relaxed">
+                  <p className="text-xs font-bold leading-relaxed">
                     Verify your sender email in dashboard. For Gmail, use an{" "}
                     <strong className="text-warning underline underline-offset-2">
                       App Password

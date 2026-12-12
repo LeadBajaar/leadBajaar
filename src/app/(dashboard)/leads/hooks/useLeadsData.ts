@@ -8,6 +8,8 @@ import { Lead } from '../types';
 import { getLeads } from '@/lib/api';
 import { useUser } from '@/contexts/UserContext';
 
+export const BOARD_LIMIT = 500;
+
 export function useLeadsData(isMobile: boolean) {
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
@@ -52,6 +54,7 @@ export function useLeadsData(isMobile: boolean) {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
+  const urlSearch = searchParams?.get('search') ?? '';
   const [filters, setFilters] = useState<{
     search: string;
     status: string[];
@@ -71,7 +74,7 @@ export function useLeadsData(isMobile: boolean) {
       }
     }
     return {
-      search: '',
+      search: urlSearch,
       status: [],
       stage: [],
       source: [],
@@ -90,6 +93,13 @@ export function useLeadsData(isMobile: boolean) {
       setCurrentPage(1);
     }
   }, [searchParams, canUseWebhookTracking, filters.webhookId]);
+
+  // Links such as /leads?search=name (Copilot) fill the search box.
+  useEffect(() => {
+    if (!urlSearch) return;
+    setFilters(prev => ({ ...prev, search: urlSearch }));
+    setCurrentPage(1);
+  }, [urlSearch]);
 
   const debouncedSearch = useDebounce(filters.search, 500);
   const [isSearching, setIsSearching] = useState(false);
@@ -140,13 +150,16 @@ export function useLeadsData(isMobile: boolean) {
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.delete('webhookId');
+      url.searchParams.delete('search');
       window.history.replaceState({}, '', url.toString());
     }
   };
 
+  // The board has no page controls, so it loads one large page instead.
+  const boardView = viewMode === 'kanban' && !isMobile;
   const queryParams = useMemo(() => ({
-    page: currentPage,
-    per_page: itemsPerPage,
+    page: boardView ? 1 : currentPage,
+    per_page: boardView ? BOARD_LIMIT : itemsPerPage,
     ...(debouncedSearch && { search: debouncedSearch }),
     ...(filters.status.length > 0 && { status: filters.status.join(',') }),
     ...(filters.stage.length > 0 && { stage: filters.stage.join(',') }),
@@ -165,6 +178,7 @@ export function useLeadsData(isMobile: boolean) {
       created_to: format(filters.createdAt.to, 'yyyy-MM-dd')
     })
   }), [
+    boardView,
     currentPage,
     itemsPerPage,
     debouncedSearch,
@@ -192,7 +206,6 @@ export function useLeadsData(isMobile: boolean) {
 
   // Sync with local states to preserve exact return shape
   useEffect(() => {
-    console.log('useQuery data changed:', data);
     if (data?.data) {
       setAccumulatedLeads(prev => (currentPage === 1 || !isMobile) ? data.data : [...prev, ...data.data]);
     }
@@ -203,14 +216,6 @@ export function useLeadsData(isMobile: boolean) {
       setIsInitialLoading(false);
     }
   }, [queryIsLoading, isInitialLoading]);
-
-  console.log('useLeadsData render:', { 
-    queryIsLoading, 
-    queryError, 
-    accumulatedLeadsCount: accumulatedLeads.length,
-    queryParams,
-    enabled: filters.search === debouncedSearch
-  });
 
   // The caller expects `fetchLeads` to be a function returning a promise.
   const fetchLeads = async () => {

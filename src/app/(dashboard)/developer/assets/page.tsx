@@ -80,21 +80,21 @@ export default function AssetDocsPage() {
                                         <div className="w-10 h-10 rounded-xl bg-success-bg flex items-center justify-center border border-success-border ">
                                             <Briefcase className="w-6 h-6 text-success " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest leading-none">Business IDs</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest leading-none">Business IDs</h4>
                                         <p className="text-xs text-text-secondary font-bold leading-relaxed">Identify agency-owned vs. client-owned assets.</p>
                                     </div>
                                     <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm hover:border-brand-soft transition-all">
                                         <div className="w-10 h-10 rounded-xl bg-info-bg flex items-center justify-center border border-info-border ">
                                             <Users className="w-6 h-6 text-primary " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest leading-none">Role Checks</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest leading-none">Role Checks</h4>
                                         <p className="text-xs text-text-secondary font-bold leading-relaxed">Verifies Admin status before allowing pixel creation.</p>
                                     </div>
                                     <div className="p-8 rounded-2xl bg-card border border-border space-y-4 shadow-sm hover:border-brand-soft transition-all">
                                         <div className="w-10 h-10 rounded-xl bg-purple-bg flex items-center justify-center border border-purple ">
                                             <RefreshCw className="w-6 h-6 text-purple " />
                                         </div>
-                                        <h4 className="font-bold text-foreground uppercase text-[10px] tracking-widest leading-none">Discovery</h4>
+                                        <h4 className="font-bold text-foreground uppercase text-xs tracking-widest leading-none">Discovery</h4>
                                         <p className="text-xs text-text-secondary font-bold leading-relaxed">Syncs sub-assets instantly upon OAuth connection.</p>
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@ export default function AssetDocsPage() {
                                 <p className="text-text-secondary font-medium">Query specific Business Managers to retrieve all linked ad accounts. Critical for multi-client agency setups.</p>
                                 <div className="relative rounded-2xl overflow-hidden border border-border bg-shell-bg p-6 shadow-2xl">
                                     <div className="flex items-center justify-between mb-4 border-b border-white/5 pb-2">
-                                        <Badge className="bg-success-bg text-success border-none uppercase font-bold text-[10px] tracking-widest px-2 py-0.5">GET</Badge>
+                                        <Badge className="bg-success-bg text-success border-none uppercase font-bold text-xs tracking-widest px-2 py-0.5">GET</Badge>
                                         <span className="text-xs font-mono text-text-secondary">/{"{business_id}"}/owned_ad_accounts</span>
                                     </div>
                                     <pre className="text-xs text-white/80 leading-relaxed font-mono overflow-x-auto">{businessAssetJson}</pre>
@@ -173,7 +173,7 @@ export default function AssetDocsPage() {
                         <p className="text-sm text-text-secondary mb-8 font-medium">Validating connection hierarchy for active user.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>BM Managed</span>
                                     <span className="text-success font-mono">128 assets</span>
                                 </div>
@@ -182,7 +182,7 @@ export default function AssetDocsPage() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Ad Accounts</span>
                                     <span className="text-primary font-mono">42 active</span>
                                 </div>

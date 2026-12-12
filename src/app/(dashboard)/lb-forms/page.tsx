@@ -163,7 +163,7 @@ export default function LBFormsPage() {
           description="Create contact forms and onboarding flows, and embed them anywhere."
           actions={
             <Link href="/lb-forms/new">
-              <Button className="bg-[var(--crm-primary)] hover:opacity-90 text-white gap-2 shadow-sm rounded-full h-8 text-xs px-4">
+              <Button className="bg-primary hover:opacity-90 text-white gap-2 shadow-sm rounded-full h-8 text-xs px-4">
                 <Plus className="h-3.5 w-3.5" />
                 New Form
               </Button>
@@ -212,7 +212,7 @@ export default function LBFormsPage() {
               Create your first form to start collecting submissions.
             </p>
             <Link href="/lb-forms/new">
-              <Button className="bg-[var(--crm-primary)] hover:opacity-90 text-white gap-2 px-6 h-9 text-xs rounded-full shadow-sm">
+              <Button className="bg-primary hover:opacity-90 text-white gap-2 px-6 h-9 text-xs rounded-full shadow-sm">
                 <Plus className="h-3.5 w-3.5" />
                 New Form
               </Button>
@@ -239,7 +239,7 @@ export default function LBFormsPage() {
                   {forms.map((form) => (
                     <tr key={form.id} className="hover:bg-muted transition-colors group">
                       <td className="px-4 py-2">
-                        <div className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-secondary text-[11px] font-mono text-foreground border border-border">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-secondary text-xs font-mono text-foreground border border-border">
                           {form.id}
                         </div>
                       </td>
@@ -248,7 +248,7 @@ export default function LBFormsPage() {
                           <Link href={`/lb-forms/${form.id}`} className="font-medium text-[13px] text-foreground hover:text-[var(--crm-primary)] hover:underline truncate">
                             {form.title}
                           </Link>
-                          <span className="text-[11px] text-text-tertiary font-mono truncate mt-0.5 max-w-[200px]">
+                          <span className="text-xs text-text-tertiary font-mono truncate mt-0.5 max-w-[200px]">
                             {form.slug}
                           </span>
                         </div>
@@ -258,7 +258,7 @@ export default function LBFormsPage() {
                           <Badge 
                             variant="secondary" 
                             className={`
-                              h-[22px] px-2 text-[10px] font-mono tracking-wider border-0 shadow-none uppercase rounded-full
+                              h-[22px] px-2 text-xs font-mono tracking-wider border-0 shadow-none uppercase rounded-full
                               ${form.active 
                                 ? 'bg-[var(--crm-green-soft)] text-[var(--crm-green)]' 
                                 : 'bg-secondary text-text-secondary'}
@@ -267,7 +267,7 @@ export default function LBFormsPage() {
                             {form.active ? 'Active' : 'Inactive'}
                           </Badge>
                           {form.auto_create_lead && (
-                            <Badge variant="secondary" className="h-[22px] px-2 text-[10px] font-mono tracking-wider border-0 shadow-none uppercase rounded-full bg-[var(--crm-primary)]/10 text-[var(--crm-primary)]">
+                            <Badge variant="secondary" className="h-[22px] px-2 text-xs font-mono tracking-wider border-0 shadow-none uppercase rounded-full bg-[var(--crm-primary)]/10 text-[var(--crm-primary)]">
                               Auto-Lead
                             </Badge>
                           )}
@@ -415,7 +415,7 @@ export default function LBFormsPage() {
 
                 <div className="flex gap-3">
                   <Button
-                    className="flex-1 bg-[var(--crm-primary)] hover:opacity-90 text-white rounded-2xl h-12 font-bold shadow-sm"
+                    className="flex-1 bg-primary hover:opacity-90 text-white rounded-2xl h-12 font-bold shadow-sm"
                     onClick={() => openPreview(selectedForm)}
                   >
                     <ExternalLink className="mr-2 h-4 w-4" />
@@ -433,7 +433,7 @@ export default function LBFormsPage() {
 
               <TabsContent value="embed" className="space-y-6 mt-0">
                 <div className="relative group rounded-2xl overflow-hidden border border-border">
-                  <div className="w-full bg-muted p-5 text-foreground font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
+                  <div className="w-full bg-muted p-5 text-foreground font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
                     {`<div style="width: 100%; display: flex; justify-content: center;">
   <iframe 
     src="${getPublicUrl(selectedForm)}?embed=true"

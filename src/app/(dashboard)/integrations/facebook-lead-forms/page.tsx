@@ -191,15 +191,15 @@ export default function FacebookLeadFormsPage() {
                           </h3>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
+                          <span className="text-xs font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
                             PAGE: {form.config?.page_id || form.config?.pageId}
                           </span>
                           {form.config?.routingOnly ? (
-                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-purple-bg border border-purple text-purple truncate max-w-[200px]">
+                            <span className="text-xs font-semibold tracking-wide px-2 py-0.5 rounded-md bg-purple-bg border border-purple text-purple truncate max-w-[200px]">
                               ROUTING ONLY
                             </span>
                           ) : (
-                            <span className="text-[11px] font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
+                            <span className="text-xs font-semibold tracking-wide px-2 py-0.5 rounded-md bg-muted border border-border text-text-tertiary truncate max-w-[200px]">
                               FORM: {form.config?.form_id || form.config?.formId}
                             </span>
                           )}
@@ -209,7 +209,7 @@ export default function FacebookLeadFormsPage() {
 
                     <div className="flex items-center gap-4 shrink-0 w-full sm:w-auto mt-2 sm:mt-0 justify-between sm:justify-end">
                       <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-xl border border-border ">
-                        <span className={cn("text-[11px] font-bold tracking-wider", form.is_active ? "text-success " : "text-text-tertiary")}>
+                        <span className={cn("text-xs font-bold tracking-wider", form.is_active ? "text-success " : "text-text-tertiary")}>
                           {form.is_active ? "ACTIVE" : "INACTIVE"}
                         </span>
                         <Switch
@@ -263,7 +263,7 @@ export default function FacebookLeadFormsPage() {
                 <Label className="text-[13px] font-bold text-foreground flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-info" /> Webhook Setup
                 </Label>
-                <Badge variant="secondary" className="bg-info-bg text-info border-none font-bold text-[10px] px-2 py-0.5 rounded-md">
+                <Badge variant="secondary" className="bg-info-bg text-info border-none font-bold text-xs px-2 py-0.5 rounded-md">
                   REQUIRED
                 </Badge>
               </div>
@@ -361,7 +361,7 @@ export default function FacebookLeadFormsPage() {
                 onChange={(e) => setConfig({ ...config, leadFormName: e.target.value })}
                 className={errors.leadFormName ? "border-destructive bg-card text-foreground h-9" : "bg-card text-foreground border-border h-9"}
               />
-              {errors.leadFormName && <p className="text-[10px] text-destructive font-medium">{errors.leadFormName}</p>}
+              {errors.leadFormName && <p className="text-xs text-destructive font-medium">{errors.leadFormName}</p>}
             </div>
 
             <div className="space-y-2">
@@ -372,13 +372,13 @@ export default function FacebookLeadFormsPage() {
                 onChange={(e) => setConfig({ ...config, pageId: e.target.value })}
                 className={errors.pageId ? "border-destructive bg-card text-foreground h-9 font-mono text-sm" : "bg-card text-foreground border-border h-9 font-mono text-sm"}
               />
-              {errors.pageId && <p className="text-[10px] text-destructive font-medium">{errors.pageId}</p>}
+              {errors.pageId && <p className="text-xs text-destructive font-medium">{errors.pageId}</p>}
             </div>
 
             <div className="flex items-center justify-between border border-border rounded-md p-3 bg-card">
               <div className="space-y-0.5">
                 <Label className="text-foreground text-xs font-semibold">HubSpot Routing Only</Label>
-                <p className="text-[10px] text-text-secondary">Use this only for routing HubSpot webhook leads (No Access Token or Form ID required).</p>
+                <p className="text-xs text-text-secondary">Use this only for routing HubSpot webhook leads (No Access Token or Form ID required).</p>
               </div>
               <Switch
                 checked={config.routingOnly}
@@ -396,7 +396,7 @@ export default function FacebookLeadFormsPage() {
                     onChange={(e) => setConfig({ ...config, formId: e.target.value })}
                     className={errors.formId ? "border-destructive bg-card text-foreground h-9 font-mono text-sm" : "bg-card text-foreground border-border h-9 font-mono text-sm"}
                   />
-                  {errors.formId && <p className="text-[10px] text-destructive font-medium">{errors.formId}</p>}
+                  {errors.formId && <p className="text-xs text-destructive font-medium">{errors.formId}</p>}
                 </div>
 
                 <div className="space-y-2">
@@ -417,7 +417,7 @@ export default function FacebookLeadFormsPage() {
                       {showToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                  {errors.accessToken && <p className="text-[10px] text-destructive font-medium">{errors.accessToken}</p>}
+                  {errors.accessToken && <p className="text-xs text-destructive font-medium">{errors.accessToken}</p>}
                 </div>
               </>
             )}

@@ -41,7 +41,7 @@ function StatCard({
     <div className="bg-card border border-border rounded-2xl p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">{title}</p>
+          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">{title}</p>
           <p className="text-2xl font-bold font-heading text-foreground mt-1 tabular-nums">{value}</p>
           <p className="text-xs text-text-secondary mt-0.5 font-normal">{sub}</p>
         </div>
@@ -220,8 +220,8 @@ export default function AnalyticsPage() {
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={activeMonthlyLeads} barGap={2} barCategoryGap="28%">
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28} />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28} />
                 <Tooltip content={<LeadsTooltip />} cursor={{ fill: 'var(--crm-surface-2)' }} />
                 <Bar dataKey="leads" name="Leads" fill="var(--crm-accent)" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="converted" name="Converted" fill="var(--crm-green)" radius={[4, 4, 0, 0]} />
@@ -255,8 +255,8 @@ export default function AnalyticsPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={32}
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={32}
                   tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
                 <Tooltip content={<RevenueTooltip />} />
                 <Area type="monotone" dataKey="revenue" name="Revenue"
@@ -280,12 +280,12 @@ export default function AnalyticsPage() {
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={activeConversionRateData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28}
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28}
                   tickFormatter={(v) => `${v}%`} domain={[35, 58]} />
                 <Tooltip
                   formatter={(v: number, n) => [`${v}%`, n === 'rate' ? 'Actual' : 'Target']}
-                  contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 11 }}
+                  contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                 />
                 <Line type="monotone" dataKey="target" stroke="var(--crm-border)" strokeWidth={2}
                   strokeDasharray="5 5" dot={false} name="target" />
@@ -315,7 +315,7 @@ export default function AnalyticsPage() {
                   </Pie>
                   <Tooltip
                     formatter={(v: number) => [v, 'Leads']}
-                    contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 11 }}
+                    contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -357,7 +357,7 @@ export default function AnalyticsPage() {
                         className="h-full rounded-full transition-all duration-500 flex items-center justify-end pr-2"
                         style={{ width: `${pct}%`, background: s.color }}
                       >
-                        <span className="text-[10px] text-white font-bold">{s.count}</span>
+                        <span className="text-xs text-white font-bold">{s.count}</span>
                       </div>
                     </div>
                   </div>
@@ -381,8 +381,8 @@ export default function AnalyticsPage() {
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={activeWeeklyActivity} barGap={2}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={24} />
+                <XAxis dataKey="day" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={24} />
                 <Tooltip content={<LeadsTooltip />} cursor={{ fill: 'var(--crm-surface-2)' }} />
                 <Bar dataKey="calls" name="Calls" fill="var(--crm-accent)" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="emails" name="Emails" fill="var(--crm-purple)" radius={[3, 3, 0, 0]} />
@@ -402,11 +402,11 @@ export default function AnalyticsPage() {
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={activeDealValueRanges} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
-                <YAxis dataKey="range" type="category" tick={{ fontSize: 10, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={60} />
+                <XAxis type="number" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="range" type="category" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={60} />
                 <Tooltip
                   formatter={(v: number) => [v, 'Leads']}
-                  contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 11 }}
+                  contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }}
                   cursor={{ fill: 'var(--crm-surface-2)' }}
                 />
                 <Bar dataKey="count" fill="var(--crm-accent)" radius={[0, 4, 4, 0]}>
@@ -443,9 +443,9 @@ export default function AnalyticsPage() {
                       <span className="text-xs font-bold font-heading text-success shrink-0 ml-2 tabular-nums">{convPct}%</span>
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[11px] text-text-secondary font-normal">{rep.leads} leads</span>
-                      <span className="text-[10px] text-text-tertiary ">·</span>
-                      <span className="text-[11px] text-text-tertiary font-medium tabular-nums">₹{(rep.revenue / 1000).toFixed(0)}K</span>
+                      <span className="text-xs text-text-secondary font-normal">{rep.leads} leads</span>
+                      <span className="text-xs text-text-tertiary ">·</span>
+                      <span className="text-xs text-text-tertiary font-medium tabular-nums">₹{(rep.revenue / 1000).toFixed(0)}K</span>
                     </div>
                     <div className="mt-1.5 h-1.5 bg-muted rounded-full overflow-hidden">
                       <div 

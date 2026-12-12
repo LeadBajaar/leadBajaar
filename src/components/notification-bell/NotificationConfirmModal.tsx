@@ -37,7 +37,7 @@ export function NotificationConfirmModal({
           <Button
             variant="outline"
             onClick={onClose}
-            className="rounded-lg text-[10px] font-bold uppercase tracking-wider"
+            className="rounded-lg text-xs font-bold uppercase tracking-wider"
           >
             Cancel
           </Button>
@@ -47,7 +47,7 @@ export function NotificationConfirmModal({
               onConfirm();
               onClose();
             }}
-            className="rounded-lg text-[10px] font-bold uppercase tracking-wider bg-destructive hover:bg-destructive text-white"
+            className="rounded-lg text-xs font-bold uppercase tracking-wider bg-destructive hover:bg-destructive text-white"
           >
             Confirm
           </Button>

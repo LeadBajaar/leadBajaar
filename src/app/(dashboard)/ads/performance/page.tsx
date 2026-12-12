@@ -233,7 +233,7 @@ export default function AdPerformancePage() {
                       <tr key={row.campaign_id ?? i} className="hover:bg-muted transition-colors">
                         <td className="px-5 py-4 font-semibold text-foreground max-w-[200px] truncate">{row.campaign_name || "—"}</td>
                         <td className="px-5 py-4">
-                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${
                             row.status === "ACTIVE"
                               ? "bg-success-bg text-success"
                               : row.status === "PAUSED"

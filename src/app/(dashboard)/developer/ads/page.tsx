@@ -147,15 +147,15 @@ export default function AdsDocsPage() {
                                     </p>
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4">
                                         <div className="space-y-1">
-                                            <span className="text-[10px] font-bold text-white/80 uppercase tracking-[0.2em]">Est. Reach</span>
+                                            <span className="text-xs font-bold text-white/80 uppercase tracking-[0.2em]">Est. Reach</span>
                                             <p className="text-2xl font-bold font-mono">45k - 120k</p>
                                         </div>
                                         <div className="space-y-1">
-                                            <span className="text-[10px] font-bold text-white/80 uppercase tracking-[0.2em]">Est. Leads</span>
+                                            <span className="text-xs font-bold text-white/80 uppercase tracking-[0.2em]">Est. Leads</span>
                                             <p className="text-2xl font-bold font-mono">12 - 45</p>
                                         </div>
                                         <div className="space-y-1">
-                                            <span className="text-[10px] font-bold text-white/80 uppercase tracking-[0.2em]">Confidence</span>
+                                            <span className="text-xs font-bold text-white/80 uppercase tracking-[0.2em]">Confidence</span>
                                             <p className="text-2xl font-bold font-mono text-white/80">High</p>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@ export default function AdsDocsPage() {
                         <p className="text-sm text-text-secondary mb-8 font-medium">Tracking automation frequency and API throughput.</p>
                         <div className="space-y-5">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Duplicate Speed</span>
                                     <span className="text-success font-mono">1.2s avg</span>
                                 </div>
@@ -204,7 +204,7 @@ export default function AdsDocsPage() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Creative Sync</span>
                                     <span className="text-warning font-mono">24/hr peak</span>
                                 </div>

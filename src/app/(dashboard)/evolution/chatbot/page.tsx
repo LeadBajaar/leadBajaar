@@ -182,7 +182,7 @@ export default function EvolutionChatbotPage() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 py-4">
           <div className="flex items-center gap-4">
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-foreground font-['Satoshi'] tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
                 Evolution Chatbots
               </h1>
               <p className="text-xs sm:text-sm text-text-secondary mt-1">
@@ -202,7 +202,7 @@ export default function EvolutionChatbotPage() {
             </Button>
             <Button
               onClick={() => setIsTemplateModalOpen(true)}
-              className="flex-1 md:flex-none bg-brand hover:bg-brand-hover text-white h-10 px-5 rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+              className="flex-1 md:flex-none bg-primary hover:bg-primary-hover text-white h-10 px-5 rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
             >
               <PlusCircle className="w-4 h-4 mr-2" />
               Create Flow
@@ -225,7 +225,7 @@ export default function EvolutionChatbotPage() {
               className={cn(
  'px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap h-auto w-auto hover:bg-transparent',
                 activeFilter === 'all'
-                  ? 'bg-brand text-white shadow-xs'
+                  ? 'bg-primary text-white shadow-xs'
                   : 'text-text-secondary hover:bg-muted '
               )}
             >
@@ -288,7 +288,7 @@ export default function EvolutionChatbotPage() {
                 <div className="h-16 w-16 mb-4 flex items-center justify-center text-text-secondary">
                   <Workflow className="h-8 w-8" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-foreground font-['Satoshi']">
+                <h3 className="text-lg sm:text-xl font-bold text-foreground">
                   No chatbot flows created yet
                 </h3>
                 <p className="text-xs sm:text-sm text-text-secondary max-w-md mt-1.5 mb-6 leading-relaxed">
@@ -297,7 +297,7 @@ export default function EvolutionChatbotPage() {
                 <div className="flex flex-wrap gap-3 justify-center">
                   <Button
                     onClick={() => setIsTemplateModalOpen(true)}
-                    className="bg-brand hover:bg-brand-hover text-white rounded-lg h-10 px-5 text-xs font-semibold shadow-sm transition-all"
+                    className="bg-primary hover:bg-primary-hover text-white rounded-lg h-10 px-5 text-xs font-semibold shadow-sm transition-all"
                   >
                     <LayoutTemplate className="w-4 h-4 mr-2" /> Start from Template
                   </Button>
@@ -343,7 +343,7 @@ export default function EvolutionChatbotPage() {
                           <div className={cn(
  'h-10 w-10 shrink-0 rounded-lg flex items-center justify-center border transition-colors',
                             flow.is_active
-                              ? 'bg-brand border-brand text-white'
+                              ? 'bg-primary border-brand text-white'
                               : 'bg-secondary border-border text-text-secondary '
                           )}>
                             <Workflow className="h-4 w-4" />
@@ -358,7 +358,7 @@ export default function EvolutionChatbotPage() {
                                 {flow.name}
                               </Button>
                             </h3>
-                            <div className="flex items-center gap-1.5 text-[11px] text-text-tertiary font-medium mt-0.5">
+                            <div className="flex items-center gap-1.5 text-xs text-text-tertiary font-medium mt-0.5">
                               <Clock className="w-3 h-3" />
                               <span>{formatUpdatedDate(flow.updatedAt)}</span>
                             </div>
@@ -385,19 +385,19 @@ export default function EvolutionChatbotPage() {
                       <div className="flex flex-wrap items-center gap-2 mt-auto pt-3 border-t border-border ">
                         <Badge
                           variant="outline"
-                          className="bg-muted text-foreground border-border text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-lg flex items-center gap-1"
+                          className="bg-muted text-foreground border-border text-xs font-mono font-bold px-2 py-0.5 rounded-lg flex items-center gap-1"
                         >
                           <span className="text-text-tertiary font-normal">Trigger:</span> {flow.trigger}
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="bg-muted text-text-secondary border-border text-[10.5px] font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1"
+                          className="bg-muted text-text-secondary border-border text-xs font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1"
                         >
                           <GitFork className="h-3 w-3 text-brand " />
                           <span>{flow.nodes?.length || 0} Steps</span>
                         </Badge>
                         <span className={cn(
- 'ml-auto inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider',
+ 'ml-auto inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider',
                           flow.is_active ? 'text-success ' : 'text-text-tertiary'
                         )}>
                           <span className={cn(

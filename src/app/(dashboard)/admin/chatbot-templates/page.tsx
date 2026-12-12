@@ -127,7 +127,7 @@ export default function AdminChatbotTemplatesPage() {
           <h1 className="text-2xl font-bold">Manage Chatbot Templates</h1>
           <p className="text-sm text-text-secondary">Add, edit, or remove Evolution Chatbot flow templates.</p>
         </div>
-        <Button onClick={() => router.push("/admin/chatbot-templates/builder/new")} className="bg-brand hover:bg-brand-hover text-white">
+        <Button onClick={() => router.push("/admin/chatbot-templates/builder/new")} className="bg-primary hover:bg-primary-hover text-white">
           <Plus className="w-4 h-4 mr-2" />
           New Template Flow
         </Button>
@@ -165,11 +165,11 @@ export default function AdminChatbotTemplatesPage() {
                     <div className="text-xs text-text-secondary line-clamp-1 max-w-[300px]">{tpl.description}</div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="font-mono text-[10px]">{tpl.trigger}</Badge>
+                    <Badge variant="outline" className="font-mono text-xs">{tpl.trigger}</Badge>
                   </TableCell>
                   <TableCell className="capitalize text-xs">{tpl.category}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="text-[10px]">{tpl.badge}</Badge>
+                    <Badge variant="secondary" className="text-xs">{tpl.badge}</Badge>
                   </TableCell>
                   <TableCell className="text-right space-x-2">
                     <Button variant="outline" size="sm" onClick={() => router.push(`/admin/chatbot-templates/builder/${tpl.id}`)} className="h-8">
@@ -269,7 +269,7 @@ export default function AdminChatbotTemplatesPage() {
 
           <div className="flex justify-end gap-3 pt-4 border-t">
             <Button variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-            <Button onClick={handleSave} className="bg-brand hover:bg-brand-hover text-white">
+            <Button onClick={handleSave} className="bg-primary hover:bg-primary-hover text-white">
               Save Template
             </Button>
           </div>

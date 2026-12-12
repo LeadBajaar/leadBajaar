@@ -1275,7 +1275,7 @@ export function FacebookDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-border mb-4 mt-2">
         <div className="flex items-center gap-2">
           <span className="text-[14px] font-medium text-foreground">Meta Business Suite</span>
-          <span className="bg-info-bg text-primary px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest leading-none h-[18px] flex items-center">AGENCY PRO</span>
+          <span className="bg-info-bg text-primary px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-widest leading-none h-[18px] flex items-center">AGENCY PRO</span>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
@@ -1305,7 +1305,7 @@ export function FacebookDashboard() {
           )}
 
           <div className="flex items-center gap-2">
-            <span className="bg-success-bg text-success px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest leading-none whitespace-nowrap h-[18px] flex items-center">
+            <span className="bg-success-bg text-success px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-widest leading-none whitespace-nowrap h-[18px] flex items-center">
               Active &middot; {pages.length}
             </span>
             <Button
@@ -1313,7 +1313,7 @@ export function FacebookDashboard() {
               disabled={isSyncingAssets || isLoading}
               variant="outline"
               size="sm"
-              className="h-7 text-[11px] px-3 whitespace-nowrap shadow-sm"
+              className="h-7 text-xs px-3 whitespace-nowrap shadow-sm"
             >
               {isSyncingAssets || isLoading ? (
                 <Loader2 className="h-3 w-3 animate-spin mr-1.5" />
@@ -1372,7 +1372,7 @@ export function FacebookDashboard() {
                 <div className="flex items-center gap-2 px-3 py-2.5 border-b border-border">
                   <Globe className="h-4 w-4 text-text-secondary" />
                   <h3 className="text-[13px] font-medium text-foreground">Managed Pages</h3>
-                  <span className="text-[11px] text-text-tertiary ml-auto">
+                  <span className="text-xs text-text-tertiary ml-auto">
                     {pages.filter(p => !!p.access_token).length}/{pages.length} Accessible
                   </span>
                 </div>
@@ -1393,7 +1393,7 @@ export function FacebookDashboard() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-[12px] font-medium text-foreground truncate">{page.name}</p>
-                          <p className="text-[10px] text-text-tertiary flex items-center gap-1 mt-0.5">
+                          <p className="text-xs text-text-tertiary flex items-center gap-1 mt-0.5">
                             {page.access_token ? (
                               <span className="text-success font-semibold uppercase tracking-widest">Connected</span>
                             ) : (
@@ -1420,14 +1420,14 @@ export function FacebookDashboard() {
                         {selectedPage.name}
                       </h3>
                       {selectedPage.access_token && (
-                        <span className="bg-success-bg text-success px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest leading-none h-[18px] flex items-center shrink-0">Connected</span>
+                        <span className="bg-success-bg text-success px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-widest leading-none h-[18px] flex items-center shrink-0">Connected</span>
                       )}
 
                       <div className="ml-auto flex items-center gap-2 shrink-0">
                         {process.env.NEXT_PUBLIC_FEATURE_ADS === 'true' && (
                           <Dialog open={isCreateFormDialogOpen} onOpenChange={setIsCreateFormDialogOpen}>
                             <DialogTrigger asChild>
-                              <Button size="sm" className="h-7 text-[11px] px-3 bg-primary hover:bg-brand-hover">
+                              <Button size="sm" className="h-7 text-xs px-3 bg-primary hover:bg-brand-hover">
                                 <Plus className="h-3 w-3 mr-1" />
                                 Create Form
                               </Button>
@@ -1494,7 +1494,7 @@ export function FacebookDashboard() {
                             <Button
                               variant="default"
                               size="sm"
-                              className="h-7 text-[11px] px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
+                              className="h-7 text-xs px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
                               style={{ backgroundColor: 'var(--crm-facebook)', color: 'white' }}
                               onClick={handleMetaConnect}
                               disabled={isConnectingMeta}
@@ -1515,14 +1515,14 @@ export function FacebookDashboard() {
                             <FileText className="h-4 w-4 text-primary shrink-0" />
                             <div className="flex-1 min-w-[150px]">
                               <label htmlFor={`track-form-${form.id}`} className="text-[12px] font-medium text-foreground cursor-pointer truncate block">{form.name}</label>
-                              <p className="text-[10px] text-text-tertiary flex items-center gap-1 mt-0.5">
+                              <p className="text-xs text-text-tertiary flex items-center gap-1 mt-0.5">
                                 ID: {form.id}
                               </p>
                             </div>
 
                             <div className="flex items-center gap-2 shrink-0">
                               <span className={cn(
- "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest leading-none h-[18px] flex items-center",
+ "px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-widest leading-none h-[18px] flex items-center",
                                 form.status === 'ACTIVE' ? "bg-success-bg text-success" : "bg-muted text-text-secondary"
                               )}>
                                 {form.status}
@@ -1530,7 +1530,7 @@ export function FacebookDashboard() {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="h-7 text-[11px] px-3 bg-transparent shadow-none border-border text-text-secondary"
+                                className="h-7 text-xs px-3 bg-transparent shadow-none border-border text-text-secondary"
                                 onClick={() => handleSyncHistory(form)}
                                 disabled={isSyncingHistory === form.id}
                               >
@@ -1610,7 +1610,7 @@ export function FacebookDashboard() {
                       <p className="text-xs font-bold text-info flex items-center gap-2">
                         <Info className="h-3 w-3" /> Meta Data Rights & Compliance
                       </p>
-                      <p className="text-[11px] text-info leading-relaxed max-w-4xl">
+                      <p className="text-xs text-info leading-relaxed max-w-4xl">
                         Once a deletion request is processed, all your Meta-related data (Leads, Forms, and Tokens) will be permanently purged from our infrastructure after manual verification.
                         Purge target completion is typically 30 days in accordance with the Meta Platform Terms.
                       </p>
@@ -1632,9 +1632,9 @@ export function FacebookDashboard() {
                     <div className="min-w-0">
                       <h3 className="text-base font-bold tracking-tight flex items-center gap-3">
                         <span className="truncate">{selectedAdAccount ? selectedAdAccount.name : "Portfolio Overview"}</span>
-                        {selectedAdAccount && <Badge className="bg-success-bg text-success hover:bg-success-bg text-[10px] h-5 px-2 border-0 shrink-0">ACTIVE</Badge>}
+                        {selectedAdAccount && <Badge className="bg-success-bg text-success hover:bg-success-bg text-xs h-5 px-2 border-0 shrink-0">ACTIVE</Badge>}
                       </h3>
-                      <p className="text-[10px] text-text-secondary font-bold uppercase tracking-[0.2em] opacity-60 truncate">
+                      <p className="text-xs text-text-secondary font-bold uppercase tracking-[0.2em] opacity-60 truncate">
                         {selectedAdAccount ? (selectedAdAccount.business?.name || 'Personal Account') : 'Meta Ads Network'}
                       </p>
                     </div>
@@ -1760,11 +1760,11 @@ export function FacebookDashboard() {
                                       <div className="flex items-center justify-between mb-0.5">
                                         <span className="font-bold text-sm truncate uppercase tracking-tight">{acc.name}</span>
                                         <div className="flex items-center gap-1.5 shrink-0">
-                                          <Badge className={`text-[9px] px-1.5 h-4 leading-none border-0 ${accStatus.color}`}>{accStatus.text}</Badge>
+                                          <Badge className={`text-xs px-1.5 h-4 leading-none border-0 ${accStatus.color}`}>{accStatus.text}</Badge>
                                           {selectedAdAccount?.id === acc.id && <Check className="h-3.5 w-3.5 text-primary" />}
                                         </div>
                                       </div>
-                                      <div className="flex items-center gap-2 text-[10px] text-text-secondary font-bold uppercase tracking-widest opacity-70">
+                                      <div className="flex items-center gap-2 text-xs text-text-secondary font-bold uppercase tracking-widest opacity-70">
                                         <span>{acc.business?.name || 'Personal'}</span>
                                         <span>•</span>
                                         <span className="font-mono">{acc.id}</span>
@@ -1789,31 +1789,31 @@ export function FacebookDashboard() {
                     {/* Insights Summary Cards */}
                     <div className="p-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar bg-card border-b border-border ">
                       <div className="min-w-[140px] flex-1 bg-primary p-2.5 rounded-xl text-white shadow-sm transition-all hover:bg-brand-hover">
-                        <p className="text-[9px] opacity-80 uppercase font-bold tracking-widest leading-none mb-1">Spend (30d)</p>
+                        <p className="text-xs opacity-80 uppercase font-bold tracking-widest leading-none mb-1">Spend (30d)</p>
                         <h3 className="text-sm font-bold truncate">
                           {selectedAdAccount.currency} {insights.reduce((sum, i) => sum + parseFloat(i.spend || '0'), 0).toFixed(2)}
                         </h3>
                       </div>
                       <div className="min-w-[140px] flex-1 bg-muted p-2.5 rounded-xl border border-border shadow-sm transition-all hover:bg-muted ">
-                        <p className="text-[9px] text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Impressions</p>
+                        <p className="text-xs text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Impressions</p>
                         <h3 className="text-sm font-bold text-foreground truncate">
                           {insights.reduce((sum, i) => sum + parseInt(i.impressions || '0'), 0).toLocaleString()}
                         </h3>
                       </div>
                       <div className="min-w-[140px] flex-1 bg-muted p-2.5 rounded-xl border border-border shadow-sm transition-all hover:bg-muted ">
-                        <p className="text-[9px] text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Link Clicks</p>
+                        <p className="text-xs text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Link Clicks</p>
                         <h3 className="text-sm font-bold text-foreground truncate">
                           {insights.reduce((sum, i) => sum + parseInt(i.inline_link_clicks || '0'), 0).toLocaleString()}
                         </h3>
                       </div>
                       <div className="min-w-[140px] flex-1 bg-muted p-2.5 rounded-xl border border-border shadow-sm transition-all hover:bg-muted ">
-                        <p className="text-[9px] text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Avg. CTR</p>
+                        <p className="text-xs text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Avg. CTR</p>
                         <h3 className="text-sm font-bold text-foreground truncate">
                           {(insights.reduce((sum, i) => sum + parseFloat(i.ctr || '0'), 0) / Math.max(insights.length, 1)).toFixed(2)}%
                         </h3>
                       </div>
                       <div className="min-w-[140px] flex-1 bg-muted p-2.5 rounded-xl border border-border shadow-sm transition-all hover:bg-muted ">
-                        <p className="text-[9px] text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Avg. CPC</p>
+                        <p className="text-xs text-text-secondary uppercase font-bold tracking-widest leading-none mb-1">Avg. CPC</p>
                         <h3 className="text-sm font-bold text-foreground truncate">
                           {selectedAdAccount.currency} {(insights.reduce((sum, i) => sum + parseFloat(i.cpc || '0'), 0) / Math.max(insights.length, 1)).toFixed(2)}
                         </h3>
@@ -1828,7 +1828,7 @@ export function FacebookDashboard() {
                         </span>
                         <div className="h-4 w-[1px] bg-secondary mx-1" />
                         <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-card border border-border shadow-sm hover:bg-success-bg cursor-pointer transition-colors group">
-                          <div className="h-5 w-5 bg-info-bg rounded flex items-center justify-center text-primary font-bold text-[10px]">
+                          <div className="h-5 w-5 bg-info-bg rounded flex items-center justify-center text-primary font-bold text-xs">
                             {selectedAdAccount.name.charAt(0)}
                           </div>
                           <span className="text-xs font-medium text-text-secondary group-hover:text-foreground ">
@@ -1838,7 +1838,7 @@ export function FacebookDashboard() {
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-1.5 text-[10px] text-text-secondary font-medium">
+                        <div className="flex items-center gap-1.5 text-xs text-text-secondary font-medium">
                           <span>Updated just now</span>
                           <Button variant="ghost" size="icon" onClick={() => loadCampaigns(selectedAdAccount.id)} className="h-auto w-auto p-1 bg-card border border-border shadow-sm hover:bg-info-bg rounded transition-colors" title="Reload Basic Data">
                             <RefreshCw className={`h-3 w-3 ${isLoadingAds ? 'animate-spin' : ''}`} />
@@ -1990,7 +1990,7 @@ export function FacebookDashboard() {
                         </DropdownMenu>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="flex items-center gap-2 px-3 py-1.5 border border-border rounded-md bg-muted text-[10px] uppercase tracking-wider font-extrabold text-text-secondary">
+                        <div className="flex items-center gap-2 px-3 py-1.5 border border-border rounded-md bg-muted text-xs uppercase tracking-wider font-extrabold text-text-secondary">
                           <Calendar className="h-3 w-3" /> Last 30 days
                         </div>
                         <Button variant="outline" size="sm" className="h-8 font-bold text-xs gap-1.5 px-3">
@@ -2006,14 +2006,14 @@ export function FacebookDashboard() {
                           <TableHeader className="bg-muted sticky top-0 z-10 border-b border-border ">
                             <TableRow className="hover:bg-transparent">
                               <TableHead className="w-10 px-4"><Checkbox /></TableHead>
-                              <TableHead className="w-12 text-center text-[11px] font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
-                              <TableHead className="min-w-[200px] text-[11px] font-bold uppercase text-text-secondary">Campaign Name</TableHead>
-                              <TableHead className="text-[11px] font-bold uppercase text-text-secondary">Delivery</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Results</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Budget</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Amount Spent</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">CTR</TableHead>
-                              <TableHead className="text-center text-[11px] font-bold uppercase text-text-secondary">Actions</TableHead>
+                              <TableHead className="w-12 text-center text-xs font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
+                              <TableHead className="min-w-[200px] text-xs font-bold uppercase text-text-secondary">Campaign Name</TableHead>
+                              <TableHead className="text-xs font-bold uppercase text-text-secondary">Delivery</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Results</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Budget</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Amount Spent</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">CTR</TableHead>
+                              <TableHead className="text-center text-xs font-bold uppercase text-text-secondary">Actions</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
@@ -2049,8 +2049,8 @@ export function FacebookDashboard() {
                                         >
                                           {camp.name}
                                         </div>
-                                        <div className="flex items-center gap-1.5 mt-1 text-[9px] text-text-tertiary font-bold tracking-tight uppercase">
-                                          <span className="bg-muted px-1.5 py-0.5 rounded text-[8px]">{camp.objective?.replace('OUTCOME_', '')}</span>
+                                        <div className="flex items-center gap-1.5 mt-1 text-xs text-text-tertiary font-bold tracking-tight uppercase">
+                                          <span className="bg-muted px-1.5 py-0.5 rounded text-xs">{camp.objective?.replace('OUTCOME_', '')}</span>
                                           <span>•</span>
                                           <span className="font-mono">ID: {camp.id}</span>
                                         </div>
@@ -2058,16 +2058,16 @@ export function FacebookDashboard() {
                                       <TableCell>
                                         <div className="flex items-center gap-2">
                                           <div className={`h-2.5 w-2.5 rounded-full ${camp.status === 'ACTIVE' ? 'bg-success shadow-[0_0_8px_rgba(34,197,94,0.3)]' : 'bg-text-secondary'}`} />
-                                          <span className="text-[11px] font-bold text-foreground capitalize">{camp.status.toLowerCase()}</span>
+                                          <span className="text-xs font-bold text-foreground capitalize">{camp.status.toLowerCase()}</span>
                                         </div>
                                       </TableCell>
                                       <TableCell className="text-right">
                                         <div className="text-xs font-bold">{campInsight?.results || '-'}</div>
-                                        <div className="text-[10px] text-text-tertiary">Leads</div>
+                                        <div className="text-xs text-text-tertiary">Leads</div>
                                       </TableCell>
                                       <TableCell className="text-right">
                                         <div className="text-xs font-bold">{selectedAdAccount.currency} {camp.daily_budget ? (camp.daily_budget / 100).toFixed(2) : '-'}</div>
-                                        <div className="text-[10px] text-text-tertiary">Daily Average</div>
+                                        <div className="text-xs text-text-tertiary">Daily Average</div>
                                       </TableCell>
                                       <TableCell className="text-right">
                                         <div className="text-xs font-bold">{selectedAdAccount.currency} {parseFloat(campInsight?.spend || '0').toFixed(2)}</div>
@@ -2142,13 +2142,13 @@ export function FacebookDashboard() {
                           <TableHeader className="bg-muted sticky top-0 z-10 border-b border-border ">
                             <TableRow className="hover:bg-transparent">
                               <TableHead className="w-10 px-4"><Checkbox /></TableHead>
-                              <TableHead className="w-12 text-center text-[11px] font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
-                              <TableHead className="min-w-[200px] text-[11px] font-bold uppercase text-text-secondary">Ad Set Name</TableHead>
-                              <TableHead className="text-[11px] font-bold uppercase text-text-secondary">Delivery</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Results</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Budget</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Amount Spent</TableHead>
-                              <TableHead className="text-center text-[11px] font-bold uppercase text-text-secondary">Actions</TableHead>
+                              <TableHead className="w-12 text-center text-xs font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
+                              <TableHead className="min-w-[200px] text-xs font-bold uppercase text-text-secondary">Ad Set Name</TableHead>
+                              <TableHead className="text-xs font-bold uppercase text-text-secondary">Delivery</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Results</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Budget</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Amount Spent</TableHead>
+                              <TableHead className="text-center text-xs font-bold uppercase text-text-secondary">Actions</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
@@ -2182,21 +2182,21 @@ export function FacebookDashboard() {
                                       >
                                         {set.name}
                                       </div>
-                                      <div className="text-[9px] text-text-tertiary mt-0.5 uppercase tracking-widest font-mono">ID: {set.id}</div>
+                                      <div className="text-xs text-text-tertiary mt-0.5 uppercase tracking-widest font-mono">ID: {set.id}</div>
                                     </TableCell>
                                     <TableCell>
                                       <div className="flex items-center gap-2">
                                         <div className={`h-2.5 w-2.5 rounded-full ${set.status === 'ACTIVE' ? 'bg-success' : 'bg-text-secondary'}`} />
-                                        <span className="text-[11px] font-bold text-foreground capitalize">{set.status.toLowerCase()}</span>
+                                        <span className="text-xs font-bold text-foreground capitalize">{set.status.toLowerCase()}</span>
                                       </div>
                                     </TableCell>
                                     <TableCell className="text-right">
                                       <div className="text-xs font-bold">-</div>
-                                      <div className="text-[10px] text-text-tertiary">Leads</div>
+                                      <div className="text-xs text-text-tertiary">Leads</div>
                                     </TableCell>
                                     <TableCell className="text-right">
                                       <div className="text-xs font-bold">{selectedAdAccount.currency} {set.daily_budget ? (set.daily_budget / 100).toFixed(2) : '-'}</div>
-                                      <div className="text-[10px] text-text-tertiary">Daily Average</div>
+                                      <div className="text-xs text-text-tertiary">Daily Average</div>
                                     </TableCell>
                                     <TableCell className="text-right font-bold text-xs">
                                       {selectedAdAccount.currency} 0.00
@@ -2263,14 +2263,14 @@ export function FacebookDashboard() {
                           <TableHeader className="bg-muted sticky top-0 z-10 border-b border-border ">
                             <TableRow className="hover:bg-transparent">
                               <TableHead className="w-10 px-4"><Checkbox /></TableHead>
-                              <TableHead className="w-12 text-center text-[11px] font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
-                              <TableHead className="min-w-[200px] text-[11px] font-bold uppercase text-text-secondary">Ad Name</TableHead>
-                              <TableHead className="text-[11px] font-bold uppercase text-text-secondary">Delivery</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Results</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Reach</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Frequency</TableHead>
-                              <TableHead className="text-right text-[11px] font-bold uppercase text-text-secondary">Amount Spent</TableHead>
-                              <TableHead className="text-center text-[11px] font-bold uppercase text-text-secondary">Actions</TableHead>
+                              <TableHead className="w-12 text-center text-xs font-bold uppercase text-text-secondary py-4">Off/On</TableHead>
+                              <TableHead className="min-w-[200px] text-xs font-bold uppercase text-text-secondary">Ad Name</TableHead>
+                              <TableHead className="text-xs font-bold uppercase text-text-secondary">Delivery</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Results</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Reach</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Frequency</TableHead>
+                              <TableHead className="text-right text-xs font-bold uppercase text-text-secondary">Amount Spent</TableHead>
+                              <TableHead className="text-center text-xs font-bold uppercase text-text-secondary">Actions</TableHead>
                             </TableRow>
                           </TableHeader>
                           <TableBody>
@@ -2296,12 +2296,12 @@ export function FacebookDashboard() {
                                     </TableCell>
                                     <TableCell>
                                       <div className="font-bold text-foreground truncate max-w-[250px]">{ad.name}</div>
-                                      <div className="text-[9px] text-text-tertiary mt-0.5 uppercase tracking-widest font-mono">ID: {ad.id}</div>
+                                      <div className="text-xs text-text-tertiary mt-0.5 uppercase tracking-widest font-mono">ID: {ad.id}</div>
                                     </TableCell>
                                     <TableCell>
                                       <div className="flex items-center gap-2">
                                         <div className={`h-2.5 w-2.5 rounded-full ${ad.status === 'ACTIVE' ? 'bg-success shadow-[0_0_8px_rgba(34,197,94,0.3)]' : 'bg-text-secondary'}`} />
-                                        <span className="text-[11px] font-bold text-foreground capitalize">{ad.status.toLowerCase()}</span>
+                                        <span className="text-xs font-bold text-foreground capitalize">{ad.status.toLowerCase()}</span>
                                       </div>
                                     </TableCell>
                                     <TableCell className="text-right font-bold text-xs">-</TableCell>
@@ -2358,7 +2358,7 @@ export function FacebookDashboard() {
                     </div>
 
                     {/* Bottom Global Status Bar */}
-                    <div className="px-4 py-2 bg-muted border-t border-border flex items-center justify-between text-[10px] text-text-secondary font-bold uppercase tracking-widest">
+                    <div className="px-4 py-2 bg-muted border-t border-border flex items-center justify-between text-xs text-text-secondary font-bold uppercase tracking-widest">
                       <div className="flex items-center gap-6">
                         <span>1 Ad account selected</span>
                         {activeInnerTab === 'campaigns' && <span>Results for {campaigns.length} Campaign{campaigns.length !== 1 ? 's' : ''}</span>}
@@ -2406,14 +2406,14 @@ export function FacebookDashboard() {
                             <div className="flex items-center space-x-2 p-3 bg-warning-bg rounded-lg border border-warning-border ">
                               <Checkbox id="special-cat" checked={isSpecialCategory} onCheckedChange={(c) => setIsSpecialCategory(!!c)} />
                               <div className="grid gap-1.5 leading-none">
-                                <label htmlFor="special-cat" className="text-[11px] font-bold uppercase leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                                <label htmlFor="special-cat" className="text-xs font-bold uppercase leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                                   Special Ad Category
                                 </label>
-                                <p className="text-[10px] text-warning ">Required for Housing, Employment, Credit, or Politics.</p>
+                                <p className="text-xs text-warning ">Required for Housing, Employment, Credit, or Politics.</p>
                               </div>
                             </div>
                           </div>
-                          <div className="p-3 bg-info-bg rounded-lg text-[11px] text-primary font-medium">
+                          <div className="p-3 bg-info-bg rounded-lg text-xs text-primary font-medium">
                             Note: This campaign will be created as "PAUSED". All ads must manually be set to ACTIVE after review.
                           </div>
                         </div>
@@ -2443,7 +2443,7 @@ export function FacebookDashboard() {
                           </div>
                           <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <Label className="text-[11px] font-bold uppercase text-text-secondary text-text-tertiary">Budget (Daily)</Label>
+                              <Label className="text-xs font-bold uppercase text-text-secondary text-text-tertiary">Budget (Daily)</Label>
                               <div className="flex items-center gap-2 px-3 py-1 bg-muted rounded-md border border-border ">
                                 <span className="text-xs font-bold text-text-secondary">{selectedAdAccount?.currency}</span>
                                 <Input
@@ -2455,8 +2455,8 @@ export function FacebookDashboard() {
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label className="text-[11px] font-bold uppercase text-text-secondary text-text-tertiary">Targeting</Label>
-                              <div className="text-[10px] font-bold text-text-secondary truncate bg-muted px-3 py-2.5 rounded-md border border-border ">India (Default)</div>
+                              <Label className="text-xs font-bold uppercase text-text-secondary text-text-tertiary">Targeting</Label>
+                              <div className="text-xs font-bold text-text-secondary truncate bg-muted px-3 py-2.5 rounded-md border border-border ">India (Default)</div>
                             </div>
                           </div>
                         </div>
@@ -2581,8 +2581,8 @@ export function FacebookDashboard() {
                               <div className="p-3 border-b flex items-center gap-2">
                                 <div className="h-8 w-8 bg-muted rounded-full shrink-0" />
                                 <div>
-                                  <div className="text-[11px] font-bold">{pages.find(p => p.id === selectedAdPageId)?.name || 'Page Name'}</div>
-                                  <div className="text-[10px] text-text-tertiary">Sponsored</div>
+                                  <div className="text-xs font-bold">{pages.find(p => p.id === selectedAdPageId)?.name || 'Page Name'}</div>
+                                  <div className="text-xs text-text-tertiary">Sponsored</div>
                                 </div>
                               </div>
                               <div className="p-3 text-xs leading-relaxed whitespace-pre-wrap">{newAdPrimaryText}</div>
@@ -2595,7 +2595,7 @@ export function FacebookDashboard() {
                               </div>
                               <div className="p-3 bg-muted flex items-center justify-between border-t">
                                 <div className="min-w-0 pr-4">
-                                  <p className="text-[10px] text-text-secondary uppercase tracking-widest font-bold">Facebook</p>
+                                  <p className="text-xs text-text-secondary uppercase tracking-widest font-bold">Facebook</p>
                                   <p className="text-sm font-bold truncate">{newAdHeadline || 'Headline'}</p>
                                 </div>
                                 <Button size="sm" className="bg-secondary hover:bg-secondary text-foreground border-none h-8 px-4 font-bold text-xs uppercase tracking-tight shrink-0">
@@ -2648,7 +2648,7 @@ export function FacebookDashboard() {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-2 text-[10px] uppercase font-bold text-text-tertiary">
+                      <div className="grid grid-cols-2 gap-2 text-xs uppercase font-bold text-text-tertiary">
                         <div>Objective</div>
                         <div className="text-right">Budget Type</div>
                         <div className="text-foreground ">{tpl.objective?.replace('OUTCOME_', '')}</div>
@@ -2685,9 +2685,9 @@ export function FacebookDashboard() {
                     <div className="min-w-0">
                       <h3 className="text-base font-bold tracking-tight flex items-center gap-3">
                         <span className="truncate">Creatives Library</span>
-                        {selectedAdAccount && <Badge className="bg-purple-bg text-purple hover:bg-purple-bg text-[10px] h-5 px-2 border-0 uppercase tracking-widest shrink-0">{selectedAdAccount.currency}</Badge>}
+                        {selectedAdAccount && <Badge className="bg-purple-bg text-purple hover:bg-purple-bg text-xs h-5 px-2 border-0 uppercase tracking-widest shrink-0">{selectedAdAccount.currency}</Badge>}
                       </h3>
-                      <p className="text-[10px] text-text-secondary font-bold uppercase tracking-[0.2em] opacity-60 truncate">
+                      <p className="text-xs text-text-secondary font-bold uppercase tracking-[0.2em] opacity-60 truncate">
                         Visual Assets & Copy
                       </p>
                     </div>
@@ -2753,11 +2753,11 @@ export function FacebookDashboard() {
                                     <div className="flex items-center justify-between mb-0.5">
                                       <span className="font-bold text-sm truncate uppercase tracking-tight">{acc.name}</span>
                                       <div className="flex items-center gap-1.5 shrink-0">
-                                        <Badge className={`text-[9px] px-1.5 h-4 leading-none border-0 ${accStatus.color}`}>{accStatus.text}</Badge>
+                                        <Badge className={`text-xs px-1.5 h-4 leading-none border-0 ${accStatus.color}`}>{accStatus.text}</Badge>
                                         {selectedAdAccount?.id === acc.id && <Check className="h-3.5 w-3.5 text-purple" />}
                                       </div>
                                     </div>
-                                    <div className="flex items-center gap-2 text-[10px] text-text-secondary font-bold uppercase tracking-widest opacity-70">
+                                    <div className="flex items-center gap-2 text-xs text-text-secondary font-bold uppercase tracking-widest opacity-70">
                                       <span>{acc.business?.name || 'Personal'}</span>
                                       <span>•</span>
                                       <span className="font-mono">{acc.id}</span>
@@ -2882,7 +2882,7 @@ export function FacebookDashboard() {
                                 <div className="h-full w-full flex items-center justify-center text-text-tertiary"><FileText className="h-10 w-10" /></div>
                               )}
                               <div className="absolute top-2 right-2">
-                                <Badge variant={c.status === 'ACTIVE' ? 'default' : 'secondary'} className="text-[9px] h-5 bg-card backdrop-blur-sm text-black border-0">
+                                <Badge variant={c.status === 'ACTIVE' ? 'default' : 'secondary'} className="text-xs h-5 bg-card backdrop-blur-sm text-black border-0">
                                   {c.status || 'ACTIVE'}
                                 </Badge>
                               </div>
@@ -2903,11 +2903,11 @@ export function FacebookDashboard() {
                             <div className="space-y-1">
                               <p className="font-bold text-sm truncate" title={c.name}>{c.name}</p>
                               <div className="flex items-center justify-between">
-                                <p className="text-[9px] text-text-tertiary font-mono tracking-tighter uppercase tracking-widest">ID: {c.id}</p>
+                                <p className="text-xs text-text-tertiary font-mono tracking-tighter uppercase tracking-widest">ID: {c.id}</p>
                               </div>
                             </div>
                             <div className="flex items-center space-x-2 pt-2 border-t border-border ">
-                              <Button size="sm" variant="ghost" className="h-7 text-[10px] w-full" disabled>
+                              <Button size="sm" variant="ghost" className="h-7 text-xs w-full" disabled>
                                 <Eye className="h-3 w-3 mr-2" /> Preview
                               </Button>
                             </div>
@@ -3114,7 +3114,7 @@ export function FacebookDashboard() {
               />
             </div>
             <div className="p-4 bg-muted rounded-xl border border-dashed border-border ">
-              <p className="text-[11px] font-bold text-text-secondary uppercase mb-2">Audience Details</p>
+              <p className="text-xs font-bold text-text-secondary uppercase mb-2">Audience Details</p>
               <ul className="space-y-2 text-xs">
                 <li className="flex items-center gap-2 text-text-secondary ">
                   <CheckCircle2 className="h-3.5 w-3.5 text-success" /> Source: Lead Forms Activity
@@ -3127,7 +3127,7 @@ export function FacebookDashboard() {
                 </li>
               </ul>
             </div>
-            <p className="text-[10px] text-text-secondary bg-warning-bg p-2.5 rounded-lg border border-warning-border text-warning ">
+            <p className="text-xs text-text-secondary bg-warning-bg p-2.5 rounded-lg border border-warning-border text-warning ">
               <strong>Note:</strong> Custom audiences can take up to 24 hours to populate fully in Meta Ads Manager.
             </p>
           </div>
@@ -3218,27 +3218,27 @@ export function FacebookDashboard() {
               <ShieldCheck className="h-7 w-7" />
             </div>
             <DialogTitle className="text-lg font-bold text-foreground ">Active Deletion Request</DialogTitle>
-            <p className="text-[11px] font-bold text-warning uppercase tracking-widest mt-1">Status: Registered & Verified</p>
+            <p className="text-xs font-bold text-warning uppercase tracking-widest mt-1">Status: Registered & Verified</p>
           </div>
 
           <div className="p-6 space-y-5 bg-card ">
             <div className="bg-muted border border-border p-4 rounded-2xl flex flex-col items-center gap-1 shadow-inner">
-              <p className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Confirmation Code</p>
+              <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest">Confirmation Code</p>
               <p className="font-mono font-bold text-xl text-primary tracking-wider">
                 {statusData?.deletion_details?.code || 'LBJ-DEL-XXXXXX'}
               </p>
             </div>
 
             <div className="space-y-3 px-1">
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-xs">
                 <span className="text-text-secondary font-bold uppercase tracking-wide">Registry Date</span>
                 <span className="text-foreground font-bold">
                   {statusData?.deletion_details?.requested_at ? new Date(statusData.deletion_details.requested_at).toLocaleDateString() : 'N/A'}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-xs">
                 <span className="text-text-secondary font-bold uppercase tracking-wide">Queue Status</span>
-                <Badge className="bg-success-bg text-success border-none px-2 h-5 font-bold uppercase text-[8px] tracking-widest">Awaiting Admin</Badge>
+                <Badge className="bg-success-bg text-success border-none px-2 h-5 font-bold uppercase text-xs tracking-widest">Awaiting Admin</Badge>
               </div>
             </div>
           </div>

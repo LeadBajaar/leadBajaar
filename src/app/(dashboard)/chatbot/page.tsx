@@ -114,7 +114,7 @@ export default function ChatbotPage() {
               <Button 
                 variant="default"
                 onClick={() => setIsTemplateModalOpen(true)}
-                className="w-full sm:w-auto bg-brand hover:bg-brand-hover text-white text-[12.5px] font-extrabold rounded-full shadow-sm transition-all h-10 px-5 flex items-center justify-center gap-2 shrink-0 h-auto w-auto"
+                className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white text-[12.5px] font-extrabold rounded-full shadow-sm transition-all h-10 px-5 flex items-center justify-center gap-2 shrink-0 h-auto w-auto"
               >
                 <PlusCircle className="w-4 h-4" /> 
                 Create Flow
@@ -185,10 +185,10 @@ export default function ChatbotPage() {
                         </div>
 
                         <div className="flex flex-wrap gap-2 mb-5">
-                           <Badge className="bg-muted border-none text-foreground font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
+                           <Badge className="bg-muted border-none text-foreground font-extrabold text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm">
                              {flow.trigger}
                            </Badge>
-                           <Badge className="bg-muted border-none text-foreground font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1">
+                           <Badge className="bg-muted border-none text-foreground font-extrabold text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm flex items-center gap-1">
                              <GitFork className="h-3 w-3" /> {flow.nodes?.length || 0} Nodes
                            </Badge>
                         </div>
@@ -201,7 +201,7 @@ export default function ChatbotPage() {
                               : <div className="h-2.5 w-2.5 rounded-full bg-secondary " />
                             }
                             <span className={cn(
- 'font-extrabold text-[11px] uppercase tracking-wider',
+ 'font-extrabold text-xs uppercase tracking-wider',
                               flow.is_active ? 'text-success ' : 'text-text-tertiary '
                             )}>
                               {flow.is_active ? 'Active' : 'Inactive'}

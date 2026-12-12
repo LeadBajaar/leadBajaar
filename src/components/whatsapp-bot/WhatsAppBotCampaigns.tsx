@@ -354,12 +354,12 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                     ) : mediaUploading ? (
                       <div className="flex flex-col items-center justify-center py-6 border-2 border-dashed border-brand-soft rounded-2xl bg-brand-soft ">
                         <Loader2 className="h-6 w-6 text-primary animate-spin mb-2" />
-                        <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Uploading...</p>
+                        <p className="text-xs font-bold text-primary uppercase tracking-widest">Uploading...</p>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center justify-center py-6 border-2 border-dashed border-border rounded-2xl bg-muted ">
                         <Upload className="h-6 w-6 text-text-tertiary mb-2" />
-                        <p className="text-[10px] font-bold text-text-secondary mb-2 uppercase tracking-tighter">Max 10MB (Img/Vid/PDF)</p>
+                        <p className="text-xs font-bold text-text-secondary mb-2 uppercase tracking-tighter">Max 10MB (Img/Vid/PDF)</p>
                         <Input 
                           type="file" 
                           className="hidden" 
@@ -390,7 +390,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                             }
                           }}
                         />
-                        <Button size="sm" variant="outline" className="rounded-xl font-bold h-8 text-[10px]" onClick={() => document.getElementById('media-upload')?.click()}>
+                        <Button size="sm" variant="outline" className="rounded-xl font-bold h-8 text-xs" onClick={() => document.getElementById('media-upload')?.click()}>
                           Choose File
                         </Button>
                       </div>
@@ -400,32 +400,32 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                 <div className="p-3 bg-muted border border-border rounded-xl space-y-2">
                   <div className="flex items-center gap-2 mb-1">
                     <Rocket className="h-3.5 w-3.5 text-primary animate-pulse" />
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Anti-Ban Safety Advisor</p>
+                    <p className="text-xs font-bold text-primary uppercase tracking-widest">Anti-Ban Safety Advisor</p>
                   </div>
                   
                   {message && /https?:\/\//i.test(message) && mediaUrl ? (
                     <div className="flex items-start gap-1.5 p-2 bg-destructive-bg border border-destructive-border rounded-lg">
                       <AlertCircle className="h-3.5 w-3.5 text-destructive shrink-0 mt-0.5" />
-                      <p className="text-[9px] text-destructive font-bold leading-normal">
+                      <p className="text-xs text-destructive font-bold leading-normal">
                         ⚠️ DANGER: Media + Link combination detected. Outbox safety workers will automatically block cold campaigns using this combination to protect your sender number. Please remove either the link or the media attachment.
                       </p>
                     </div>
                   ) : message && !(/\{([^\}]+?)\}/.test(message) || /\[([^\]]+?)\]/.test(message)) ? (
                     <div className="flex items-start gap-1.5 p-2 bg-warning-bg border border-warning-border rounded-lg">
                       <AlertCircle className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
-                      <p className="text-[9px] text-warning font-medium leading-normal">
+                      <p className="text-xs text-warning font-medium leading-normal">
                         💡 RECOMMENDATION: Write message variations using Spintax format, e.g. <code className="bg-warning-bg px-1 rounded">{"{Hi|Hello|Hey}"}</code>. This prevents Meta's fingerprinting algorithms from blocking your identical outbound layouts.
                       </p>
                     </div>
                   ) : (
                     <div className="flex items-start gap-1.5 p-2 bg-success-bg border border-success-border rounded-lg">
                       <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0 mt-0.5" />
-                      <p className="text-[9px] text-success font-medium leading-normal">
+                      <p className="text-xs text-success font-medium leading-normal">
                         🛡️ AI PROTECTIONS ACTIVE: Safe human typing delays, random delay jitter, sleep cycles, and daily contact limits are active.
                       </p>
                     </div>
                   )}
-                  <p className="text-[8px] text-text-tertiary font-bold uppercase tracking-wider text-right">
+                  <p className="text-xs text-text-tertiary font-bold uppercase tracking-wider text-right">
                     Pacing Engine v2.0 Live
                   </p>
                 </div>
@@ -434,7 +434,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                 <div className="space-y-2 h-full flex flex-col">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-bold uppercase tracking-widest text-text-secondary">Broadcast Message</Label>
-                    <Badge variant="outline" className="text-[10px] bg-brand-soft text-primary border-none px-2 font-bold">SPINTAX SUPPORTED</Badge>
+                    <Badge variant="outline" className="text-xs bg-brand-soft text-primary border-none px-2 font-bold">SPINTAX SUPPORTED</Badge>
                   </div>
                   <textarea 
                     value={message} 
@@ -442,7 +442,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                     placeholder="Hello {name}, check out our new offer! {Good luck|Cheers}"
                     className="flex-1 bg-muted border border-border rounded-xl p-4 text-sm font-medium   outline-none min-h-[180px]"
                   />
-                  <p className="text-[10px] text-text-tertiary mt-2 font-medium ">Use {'{opt1|opt2}'} for dynamic variations.</p>
+                  <p className="text-xs text-text-tertiary mt-2 font-medium ">Use {'{opt1|opt2}'} for dynamic variations.</p>
                 </div>
               </div>
             </div>
@@ -508,7 +508,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="rounded-lg h-9 font-bold text-[10px] uppercase tracking-wider border-border shrink-0"
+                        className="rounded-lg h-9 font-bold text-xs uppercase tracking-wider border-border shrink-0"
                         onClick={() => {
                           setSelectedCampaign(campaign);
                           fetchRecipients(campaign.id);
@@ -543,7 +543,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                   
                   <div className="md:w-72 bg-muted border-l border-border p-6 flex flex-col justify-center gap-4">
                     <div className="space-y-2">
-                      <div className="flex justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-text-tertiary">
+                      <div className="flex justify-between text-xs font-bold uppercase tracking-[0.2em] text-text-tertiary">
                         <span>Progress</span>
                         <span>{Math.round((campaign.sent_count / (campaign.total_contacts || 1)) * 100)}%</span>
                       </div>
@@ -552,11 +552,11 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                     <div className="grid grid-cols-2 gap-4 text-center">
                       <div className="p-2 bg-card rounded-xl shadow-inner ring-1 ">
                         <p className="text-xl font-bold text-primary">{campaign.sent_count}</p>
-                        <p className="text-[8px] font-bold uppercase tracking-widest text-text-tertiary">Sent</p>
+                        <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary">Sent</p>
                       </div>
                       <div className="p-2 bg-card rounded-xl shadow-inner ring-1 ">
                         <p className="text-xl font-bold text-destructive">{campaign.failed_count}</p>
-                        <p className="text-[8px] font-bold uppercase tracking-widest text-text-tertiary">Failed</p>
+                        <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary">Failed</p>
                       </div>
                     </div>
                   </div>
@@ -581,7 +581,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                   <Rocket className="h-5 w-5 text-primary" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-[0.2em] leading-none mb-1">Campaign Report</span>
+                  <span className="text-xs font-bold text-text-tertiary uppercase tracking-[0.2em] leading-none mb-1">Campaign Report</span>
                   <DialogHeader className="p-0">
                     <DialogTitle className="font-bold text-xl text-foreground ">{selectedCampaign?.name}</DialogTitle>
                   </DialogHeader>
@@ -609,7 +609,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
             </div>
 
             <div className="flex items-center justify-between gap-4 mb-4">
-               <Badge variant="outline" className="bg-muted border-border font-bold text-[10px] py-1 px-3">
+               <Badge variant="outline" className="bg-muted border-border font-bold text-xs py-1 px-3">
                   {recipients.length} TOTAL RECIPIENTS
                 </Badge>
                 <div className="flex flex-1 items-center gap-3">
@@ -674,7 +674,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
                 <div className="px-3 flex flex-col items-center">
-                  <span className="text-[10px] font-bold text-text-tertiary uppercase leading-none mb-0.5">Page</span>
+                  <span className="text-xs font-bold text-text-tertiary uppercase leading-none mb-0.5">Page</span>
                   <span className="text-xs font-bold text-foreground ">
                     {currentPage} <span className="text-text-tertiary">/</span> {totalPages || 1}
                   </span>
@@ -698,7 +698,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                 {recipientsLoading ? (
                   <div className="flex flex-col items-center justify-center py-32 space-y-4">
                     <Loader2 className="h-10 w-10 text-primary animate-spin" />
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest animate-pulse">Analyzing Broadcast Data...</p>
+                    <p className="text-xs font-bold text-primary uppercase tracking-widest animate-pulse">Analyzing Broadcast Data...</p>
                   </div>
                 ) : paginatedRecipients.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -712,7 +712,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                       <div key={i} className="flex items-center justify-between p-3 bg-card rounded-xl border border-border shadow-sm hover:border-brand-soft transition-colors">
                         <div className="flex items-center gap-3">
                           <div className={cn(
- "h-8 w-8 rounded-lg flex items-center justify-center font-bold text-[10px]",
+ "h-8 w-8 rounded-lg flex items-center justify-center font-bold text-xs",
                             r.status === 'sent' ? 'bg-success-bg text-success ' : 
                             r.status === 'failed' ? 'bg-destructive-bg text-destructive ' : 'bg-muted text-text-secondary '
                           )}>
@@ -721,7 +721,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                           <div className="flex flex-col">
                             <p className="text-sm font-bold text-foreground ">+{r.phone}</p>
                             {r.error_message && (
-                              <p className="text-[9px] font-bold text-destructive truncate max-w-[200px] sm:max-w-[400px]">
+                              <p className="text-xs font-bold text-destructive truncate max-w-[200px] sm:max-w-[400px]">
                                 {r.error_message}
                               </p>
                             )}
@@ -729,13 +729,13 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                         </div>
                         <div className="text-right flex items-center gap-4">
                           <div className="hidden sm:flex flex-col items-end">
-                             <span className="text-[9px] font-bold text-text-tertiary uppercase tracking-widest">Sent At</span>
-                             <span className="text-[10px] font-bold text-text-secondary ">
+                             <span className="text-xs font-bold text-text-tertiary uppercase tracking-widest">Sent At</span>
+                             <span className="text-xs font-bold text-text-secondary ">
                                {r.sent_at ? format(new Date(r.sent_at), 'HH:mm:ss') : '--:--:--'}
                              </span>
                           </div>
                           <Badge className={cn(
- "text-[9px] font-bold tracking-widest px-3 min-w-[80px] justify-center",
+ "text-xs font-bold tracking-widest px-3 min-w-[80px] justify-center",
                             r.status === 'sent' ? 'bg-success-bg text-success border-success-border' : 
                             r.status === 'failed' ? 'bg-destructive-bg text-destructive border-destructive-border' : 'bg-muted text-text-secondary border-border'
                           )}>
@@ -766,7 +766,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
             <div className="space-y-6 py-4">
               {/* Campaign Info */}
               <div className="p-3 bg-muted rounded-xl">
-                <p className="text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Campaign Name</p>
+                <p className="text-xs font-bold text-text-tertiary uppercase tracking-widest">Campaign Name</p>
                 <p className="text-sm font-bold text-foreground ">{resumeCampaignTarget.name}</p>
               </div>
 
@@ -829,7 +829,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                     {previewMediaMissing && (
                       <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-destructive-border rounded-2xl bg-destructive-bg ">
                         <Upload className="h-6 w-6 text-destructive mb-2" />
-                        <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mb-3">Re-upload media to replace the missing file</p>
+                        <p className="text-xs font-bold text-destructive uppercase tracking-widest mb-3">Re-upload media to replace the missing file</p>
                         <Input 
                           type="file" 
                           className="hidden" 
@@ -861,7 +861,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                         />
                         <Button 
                           size="sm" 
-                          className="rounded-xl font-bold bg-destructive hover:bg-destructive text-white h-8 text-[10px]" 
+                          className="rounded-xl font-bold bg-destructive hover:bg-destructive text-white h-8 text-xs" 
                           disabled={previewMediaUploading}
                           onClick={() => document.getElementById('preview-media-upload')?.click()}
                         >
@@ -875,12 +875,12 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                 ) : previewMediaUploading ? (
                   <div className="flex flex-col items-center justify-center py-6 border-2 border-dashed border-brand-soft rounded-2xl bg-brand-soft ">
                     <Loader2 className="h-6 w-6 text-primary animate-spin mb-2" />
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-widest animate-pulse">Uploading...</p>
+                    <p className="text-xs font-bold text-primary uppercase tracking-widest animate-pulse">Uploading...</p>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center py-6 border-2 border-dashed border-border rounded-2xl bg-muted ">
                     <Upload className="h-6 w-6 text-text-tertiary mb-2" />
-                    <p className="text-[10px] font-bold text-text-secondary mb-2 uppercase tracking-tighter">Max 10MB (Img/Vid/PDF)</p>
+                    <p className="text-xs font-bold text-text-secondary mb-2 uppercase tracking-tighter">Max 10MB (Img/Vid/PDF)</p>
                     <Input 
                       type="file" 
                       className="hidden" 
@@ -913,7 +913,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                     <Button 
                       size="sm" 
                       variant="outline" 
-                      className="rounded-xl font-bold h-8 text-[10px]" 
+                      className="rounded-xl font-bold h-8 text-xs" 
                       onClick={() => document.getElementById('preview-media-upload-new')?.click()}
                     >
                       Attach Media File
@@ -926,7 +926,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
               {previewMediaMissing && (
                 <div className="p-3 bg-destructive-bg border border-destructive-border rounded-2xl flex items-start gap-2.5">
                   <AlertCircle className="h-4.5 w-4.5 text-destructive shrink-0 mt-0.5" />
-                  <p className="text-[11px] text-destructive font-bold leading-relaxed">
+                  <p className="text-xs text-destructive font-bold leading-relaxed">
                     CRITICAL: The attached media is missing. Sending will fail. You must re-upload a media file or remove the attachment before you can resume.
                   </p>
                 </div>
@@ -935,27 +935,27 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
               <div className="p-3 bg-muted border border-border rounded-2xl space-y-2">
                 <div className="flex items-center gap-2">
                   <Rocket className="h-3.5 w-3.5 text-primary animate-pulse" />
-                  <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Anti-Ban Safety Advisor</p>
+                  <p className="text-xs font-bold text-primary uppercase tracking-widest">Anti-Ban Safety Advisor</p>
                 </div>
                 
                 {previewMessage && /https?:\/\//i.test(previewMessage) && previewMediaUrl ? (
                   <div className="flex items-start gap-1.5 p-2 bg-destructive-bg border border-destructive-border rounded-lg">
                     <AlertCircle className="h-3.5 w-3.5 text-destructive shrink-0 mt-0.5" />
-                    <p className="text-[9px] text-destructive font-bold leading-normal">
+                    <p className="text-xs text-destructive font-bold leading-normal">
                       ⚠️ DANGER: Media + Link combination detected. Outbox safety workers will automatically block cold campaigns using this combination to protect your sender number. Please remove either the link or the media attachment.
                     </p>
                   </div>
                 ) : previewMessage && !(/\{([^\}]+?)\}/.test(previewMessage) || /\[([^\]]+?)\]/.test(previewMessage)) ? (
                   <div className="flex items-start gap-1.5 p-2 bg-warning-bg border border-warning-border rounded-lg">
                     <AlertCircle className="h-3.5 w-3.5 text-warning shrink-0 mt-0.5" />
-                    <p className="text-[9px] text-warning font-medium leading-normal">
+                    <p className="text-xs text-warning font-medium leading-normal">
                       💡 RECOMMENDATION: Write message variations using Spintax format, e.g. <code className="bg-warning-bg px-1 rounded">{"{Hi|Hello|Hey}"}</code>. This prevents Meta's fingerprinting algorithms from blocking your identical outbound layouts.
                     </p>
                   </div>
                 ) : (
                   <div className="flex items-start gap-1.5 p-2 bg-success-bg border border-success-border rounded-lg">
                     <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0 mt-0.5" />
-                    <p className="text-[9px] text-success font-medium leading-normal">
+                    <p className="text-xs text-success font-medium leading-normal">
                       🛡️ AI PROTECTIONS ACTIVE: Safe human typing delays, random delay jitter, sleep cycles, and daily contact limits are active.
                     </p>
                   </div>

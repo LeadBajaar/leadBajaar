@@ -15,11 +15,11 @@ function MessageNode({ data, selected }: { data: MessageNodeData; selected?: boo
             )}
             <div className="text-xs text-text-tertiary leading-relaxed whitespace-pre-wrap">{data.ctaUrl?.body}</div>
             {data.ctaUrl?.footer && (
-              <div className="text-[10px] text-text-tertiary ">{data.ctaUrl.footer}</div>
+              <div className="text-xs text-text-tertiary ">{data.ctaUrl.footer}</div>
             )}
             {data.ctaUrl?.button && (
               <div className="relative mt-2">
-                <div className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-success-bg text-success border border-success-border text-[11px] font-semibold">
+                <div className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-success-bg text-success border border-success-border text-xs font-semibold">
                   <span>{data.ctaUrl.button.display_text}</span>
                   <ExternalLink className="h-3 w-3" />
                 </div>
@@ -45,7 +45,7 @@ function MessageNode({ data, selected }: { data: MessageNodeData; selected?: boo
               <div className="flex flex-col gap-1.5 mt-2">
                 {data.buttons.map((button) => (
                   <div key={button.id} className="relative">
-                    <div className="w-full text-center py-1 px-2.5 rounded-lg bg-muted border border-border text-[11px] font-medium text-foreground ">
+                    <div className="w-full text-center py-1 px-2.5 rounded-lg bg-muted border border-border text-xs font-medium text-foreground ">
                       {button.text}
                     </div>
                     <Handle
@@ -87,7 +87,7 @@ function MessageNode({ data, selected }: { data: MessageNodeData; selected?: boo
               <div className="flex flex-col gap-1.5 mt-2">
                 {data.buttons.map((button) => (
                   <div key={button.id} className="relative">
-                    <div className="w-full text-center py-1 px-2.5 rounded-lg bg-muted border border-border text-[11px] font-medium text-foreground ">
+                    <div className="w-full text-center py-1 px-2.5 rounded-lg bg-muted border border-border text-xs font-medium text-foreground ">
                       {button.text}
                     </div>
                     <Handle
@@ -132,7 +132,7 @@ function MessageNode({ data, selected }: { data: MessageNodeData; selected?: boo
             {data.label || 'Message'}
           </span>
         </div>
-        <span className="text-[10px] font-semibold text-text-secondary bg-secondary px-2 py-0.5 rounded-full uppercase tracking-wider">
+        <span className="text-xs font-semibold text-text-secondary bg-secondary px-2 py-0.5 rounded-full uppercase tracking-wider">
           {data.messageType || 'Text'}
         </span>
       </div>

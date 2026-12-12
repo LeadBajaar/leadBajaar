@@ -159,31 +159,31 @@ export default function WhatsAppBotPage() {
                 <TabsList className="bg-transparent h-12 p-0 gap-6 sm:gap-8 justify-start overflow-x-auto no-scrollbar">
                   <TabsTrigger 
                     value="active" 
-                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-[11px] uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
+                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-xs uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
                   >
                     Flows
                   </TabsTrigger>
                   <TabsTrigger 
                     value="chat" 
-                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-[11px] uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
+                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-xs uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
                   >
                     Live Chat
                   </TabsTrigger>
                   <TabsTrigger 
                     value="groups" 
-                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-[11px] uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
+                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-xs uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
                   >
                     Contacts
                   </TabsTrigger>
                   <TabsTrigger 
                     value="campaigns" 
-                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-[11px] uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
+                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-xs uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
                   >
                     Broadcast
                   </TabsTrigger>
                   <TabsTrigger 
                     value="profile" 
-                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-[11px] uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
+                    className="h-full rounded-none border-b-2 border-transparent bg-transparent px-1 pb-4 pt-4 font-bold text-xs uppercase tracking-widest text-text-tertiary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-none transition-all hover:text-foreground "
                   >
                     Profile
                   </TabsTrigger>
@@ -202,7 +202,7 @@ export default function WhatsAppBotPage() {
                         )}
                       >
                         <div className="h-1.5 w-1.5 rounded-full bg-success animate-pulse shrink-0" />
-                        <span className="text-[10px] font-bold text-foreground uppercase tracking-tighter">
+                        <span className="text-xs font-bold text-foreground uppercase tracking-tighter">
                           {id.includes('_') ? id.split('_')[1] : id}
                         </span>
                         <Button 
@@ -241,7 +241,7 @@ export default function WhatsAppBotPage() {
                         )}
                       >
                         <div className="h-1.5 w-1.5 rounded-full bg-text-secondary shrink-0" />
-                        <span className="text-[10px] font-bold text-text-secondary uppercase tracking-tighter">
+                        <span className="text-xs font-bold text-text-secondary uppercase tracking-tighter">
                           {id.includes('_') ? id.split('_')[1] : id}
                         </span>
                         <Button 
@@ -284,7 +284,7 @@ export default function WhatsAppBotPage() {
                         )}
                       >
                         <div className="h-1.5 w-1.5 rounded-full bg-secondary shrink-0" />
-                        <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-tighter line-through">
+                        <span className="text-xs font-bold text-text-tertiary uppercase tracking-tighter line-through">
                           {id.includes('_') ? id.split('_')[1] : id}
                         </span>
                         <Button 
@@ -307,7 +307,7 @@ export default function WhatsAppBotPage() {
                       variant="outline" 
                       size="sm"
                       onClick={() => setIsConnectModalOpen(true)}
-                      className="h-9 px-4 rounded-xl border-brand-soft text-primary hover:bg-brand-hover dark:hover:bg-brand-hover transition-all font-bold text-[10px] uppercase tracking-widest"
+                      className="h-9 px-4 rounded-xl border-brand-soft text-primary hover:bg-brand-hover dark:hover:bg-brand-hover transition-all font-bold text-xs uppercase tracking-widest"
                     >
                       <QrCode className="mr-2 h-3.5 w-3.5" /> Connect
                     </Button>
@@ -353,7 +353,7 @@ export default function WhatsAppBotPage() {
                                 <div className="flex items-center justify-between gap-3">
                                   <div className="flex items-center gap-2 min-w-0">
                                     <h4 className="text-sm font-bold text-foreground truncate">{flow.name}</h4>
-                                    <Badge variant="outline" className="text-[8px] font-bold tracking-widest px-1.5 py-0 bg-muted border-none shrink-0">
+                                    <Badge variant="outline" className="text-xs font-bold tracking-widest px-1.5 py-0 bg-muted border-none shrink-0">
                                       {flow.nodes.length} {flow.nodes.length === 1 ? 'STEP' : 'STEPS'}
                                     </Badge>
                                   </div>
@@ -374,7 +374,7 @@ export default function WhatsAppBotPage() {
 
                                 <div className="flex flex-col space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <Badge className="bg-brand-soft text-primary hover:bg-brand-hover border-none text-[9px] font-bold px-2 py-0.5 shrink-0">
+                                    <Badge className="bg-brand-soft text-primary hover:bg-brand-hover border-none text-xs font-bold px-2 py-0.5 shrink-0">
                                       WHEN: {flow.trigger === '*' ? 'ANYTHING' : flow.trigger.toUpperCase()}
                                     </Badge>
                                     <div className="h-px flex-1 bg-muted " />

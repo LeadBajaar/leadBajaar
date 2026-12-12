@@ -490,7 +490,7 @@ export default function LiveChatPage() {
                           )}>
                             {chat.user.name}
                           </p>
-                          <span className="text-[10px] font-normal text-text-tertiary whitespace-nowrap shrink-0">
+                          <span className="text-xs font-normal text-text-tertiary whitespace-nowrap shrink-0">
                             {chat.lastActive}
                           </span>
                         </div>
@@ -516,7 +516,7 @@ export default function LiveChatPage() {
                       </div>
 
                       {(chat.user.unread_count ?? 0) > 0 && (
-                        <div className="h-5 min-w-[20px] px-1.5 flex items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white shadow-sm shrink-0">
+                        <div className="h-5 min-w-[20px] px-1.5 flex items-center justify-center rounded-full bg-primary text-xs font-bold text-white shadow-sm shrink-0">
                           {chat.user.unread_count ?? 0}
                         </div>
                       )}
@@ -560,7 +560,7 @@ export default function LiveChatPage() {
                     <div className="flex-1 min-w-0">
                       <h2 className="font-bold text-foreground flex items-center gap-2 truncate">
                         <span className="truncate">{activeChat.user.name}</span>
-                        {activeChat.priority === 'high' && <Badge className="bg-destructive-bg text-destructive border-destructive-border text-[10px] font-bold px-1.5 py-0 shrink-0">URGENT</Badge>}
+                        {activeChat.priority === 'high' && <Badge className="bg-destructive-bg text-destructive border-destructive-border text-xs font-bold px-1.5 py-0 shrink-0">URGENT</Badge>}
                       </h2>
                       <p className="text-xs text-text-secondary font-medium flex items-center gap-1.5 mt-0.5 truncate">
                         <span className="flex items-center gap-1"><Zap className="h-3 w-3 text-warning fill-warning" /> <span className="hidden sm:inline">{activeChat.user.company}</span></span>
@@ -639,7 +639,7 @@ export default function LiveChatPage() {
                               <div className="absolute inset-0 flex items-center" aria-hidden="true">
                                 <div className="w-full border-t border-border" />
                               </div>
-                              <span className="relative px-3 py-1 bg-card text-[10px] font-bold text-text-secondary uppercase tracking-widest leading-none rounded-[var(--r-full)] border border-border">
+                              <span className="relative px-3 py-1 bg-card text-xs font-bold text-text-secondary uppercase tracking-widest leading-none rounded-[var(--r-full)] border border-border">
                                 {date}
                               </span>
                             </div>
@@ -763,7 +763,7 @@ export default function LiveChatPage() {
                                               {buttons.map((label, i) => (
                                                 <Button variant="ghost"
                                                   key={i}
-                                                  className="px-3 py-1.5 rounded-[var(--r-lg)] bg-brand text-white hover:opacity-90 active:scale-95 transition-all text-[11px] font-bold uppercase tracking-wider shadow-sm h-auto w-auto"
+                                                  className="px-3 py-1.5 rounded-[var(--r-lg)] bg-primary text-white hover:opacity-90 active:scale-95 transition-all text-xs font-bold uppercase tracking-wider shadow-sm h-auto w-auto"
                                                 >
                                                   {typeof label === 'string' ? label : 'Action'}
                                                 </Button>
@@ -803,7 +803,7 @@ export default function LiveChatPage() {
  "mt-1.5 flex items-center justify-end gap-1.5",
                                         isAgent ? "text-brand" : "text-text-tertiary"
                                       )}>
-                                        <span className="text-[10px] font-bold uppercase tracking-tight">{msg.time}</span>
+                                        <span className="text-xs font-bold uppercase tracking-tight">{msg.time}</span>
                                         {isAgent && (
                                           <div className="flex items-center">
                                             {msg.status === 'pending' && (
@@ -895,23 +895,23 @@ export default function LiveChatPage() {
                     </div>
                     <div className="text-center">
                       <h3 className="font-bold text-[15px] text-foreground mt-2">{activeChat.user.name}</h3>
-                      <p className="text-[11px] text-text-secondary font-medium">{activeChat.user.company}</p>
+                      <p className="text-xs text-text-secondary font-medium">{activeChat.user.company}</p>
                     </div>
 
                     <div className="space-y-3">
                       <div className="space-y-0.5">
-                        <Label className="text-[10px] uppercase tracking-widest text-text-tertiary">Email Address</Label>
+                        <Label className="text-xs uppercase tracking-widest text-text-tertiary">Email Address</Label>
                         <p className="text-[13px] font-medium text-foreground truncate">{activeChat.user.email || 'N/A'}</p>
                       </div>
                       <div className="space-y-0.5">
-                        <Label className="text-[10px] uppercase tracking-widest text-text-tertiary">Location</Label>
+                        <Label className="text-xs uppercase tracking-widest text-text-tertiary">Location</Label>
                         <p className="text-[13px] font-medium text-foreground">{activeChat.user.location || 'Unknown'}</p>
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-[10px] uppercase tracking-widest text-text-tertiary">Status</Label>
+                        <Label className="text-xs uppercase tracking-widest text-text-tertiary">Status</Label>
                         <div className="flex flex-wrap gap-1.5">
-                          <Badge className="bg-success-bg text-success border-success-border flex items-center gap-1 text-[9px] px-1.5 py-0"><ShieldCheck className="h-2.5 w-2.5" /> VERIFIED</Badge>
-                          <Badge className="bg-brand-soft text-brand border-[var(--crm-accent-border)] text-[9px] px-1.5 py-0">PREMIUM</Badge>
+                          <Badge className="bg-success-bg text-success border-success-border flex items-center gap-1 text-xs px-1.5 py-0"><ShieldCheck className="h-2.5 w-2.5" /> VERIFIED</Badge>
+                          <Badge className="bg-brand-soft text-brand border-[var(--crm-accent-border)] text-xs px-1.5 py-0">PREMIUM</Badge>
                         </div>
                       </div>
                     </div>
@@ -919,17 +919,17 @@ export default function LiveChatPage() {
                     <Separator className="bg-[var(--crm-border)]" />
 
                     <div className="space-y-2">
-                      <h4 className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Common Tags</h4>
+                      <h4 className="text-xs font-bold text-text-secondary uppercase tracking-wider">Common Tags</h4>
                       <div className="flex flex-wrap gap-1.5">
                         {['New Lead', 'Enterprise', 'Support', 'Urgent'].map(t => (
-                          <span key={t} className="text-[9px] font-semibold bg-card border border-border text-text-secondary px-2 py-0.5 rounded-[var(--r-md)]">{t}</span>
+                          <span key={t} className="text-xs font-semibold bg-card border border-border text-text-secondary px-2 py-0.5 rounded-[var(--r-md)]">{t}</span>
                         ))}
                       </div>
                     </div>
 
                     <div className="mt-auto pt-2 flex flex-col gap-2">
                       <Button variant="outline" className="w-full h-8 rounded-[var(--r-md)] text-xs font-semibold border-border hover:bg-card text-foreground">Block Customer</Button>
-                      <Button className="w-full h-8 rounded-[var(--r-md)] text-xs font-semibold bg-brand hover:opacity-90 text-white">Mark as Resolved</Button>
+                      <Button className="w-full h-8 rounded-[var(--r-md)] text-xs font-semibold bg-primary hover:opacity-90 text-white">Mark as Resolved</Button>
                     </div>
                   </div>
                 )}

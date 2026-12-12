@@ -118,7 +118,7 @@ lbTrack('Lead', {
                                         </div>
                                         <div className="flex flex-col items-center">
                                             <ArrowRight className="w-8 h-8 text-text-tertiary mb-2" />
-                                            <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-tighter">Matched via Lead ID</Badge>
+                                            <Badge variant="outline" className="text-xs font-bold uppercase tracking-tighter">Matched via Lead ID</Badge>
                                         </div>
                                         <div className="space-y-4">
                                             <div className="mx-auto w-16 h-16 rounded-2xl bg-brand-soft flex items-center justify-center border border-brand-soft shadow-sm ">
@@ -235,7 +235,7 @@ lbTrack('Lead', {
                                         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
                                             <CheckCircle2 className="w-3 h-3" /> Mandatory Parameters
                                         </div>
-                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-[11px] font-mono">
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
                                             <div className="p-2 bg-muted rounded border border-border ">action_source: "system_generated"</div>
                                             <div className="p-2 bg-muted rounded border border-border ">event_source: "crm"</div>
                                             <div className="p-2 bg-muted rounded border border-border ">lead_id: [15-17 digits]</div>
@@ -259,7 +259,7 @@ lbTrack('Lead', {
                         <TabsContent value="api" className="mt-8 space-y-6">
                             <div className="relative rounded-2xl overflow-hidden border border-border bg-shell-bg p-6 shadow-2xl">
                                 <div className="flex items-center justify-between mb-4 border-b border-white/5 pb-2">
-                                    <Badge className="bg-success-bg text-success border-none uppercase font-bold text-[10px] tracking-widest px-2 py-0.5">CAPI JSON PAYLOAD</Badge>
+                                    <Badge className="bg-success-bg text-success border-none uppercase font-bold text-xs tracking-widest px-2 py-0.5">CAPI JSON PAYLOAD</Badge>
                                     <span className="text-xs font-mono text-text-secondary">endpoint: /v25.0/{"{pixel_id}"}/events</span>
                                 </div>
                                 <pre className="text-xs text-white/80 leading-relaxed font-mono overflow-x-auto selection:bg-brand-soft">{payloadSpec}</pre>
@@ -270,15 +270,15 @@ lbTrack('Lead', {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <Card className="p-4 border-border bg-card shadow-sm">
                                     <h5 className="font-bold text-xs mb-2">Hashing Required</h5>
-                                    <p className="text-[10px] text-text-secondary leading-relaxed">Email (`em`) and Phone (`ph`) MUST be SHA-256 hashed before transmission.</p>
+                                    <p className="text-xs text-text-secondary leading-relaxed">Email (`em`) and Phone (`ph`) MUST be SHA-256 hashed before transmission.</p>
                                 </Card>
                                 <Card className="p-4 border-border bg-card shadow-sm">
                                     <h5 className="font-bold text-xs mb-2">Batch Limit</h5>
-                                    <p className="text-[10px] text-text-secondary leading-relaxed">Up to 1,000 events per request. If one fails, the whole batch fails.</p>
+                                    <p className="text-xs text-text-secondary leading-relaxed">Up to 1,000 events per request. If one fails, the whole batch fails.</p>
                                 </Card>
                                 <Card className="p-4 border-border bg-card shadow-sm">
                                     <h5 className="font-bold text-xs mb-2">Backfill Limit</h5>
-                                    <p className="text-[10px] text-text-secondary leading-relaxed">You can send events up to 7 days old. Offline store events allow 62 days.</p>
+                                    <p className="text-xs text-text-secondary leading-relaxed">You can send events up to 7 days old. Offline store events allow 62 days.</p>
                                 </Card>
                             </div>
                         </TabsContent>
@@ -314,7 +314,7 @@ lbTrack('Lead', {
                         <h3 className="text-xl font-bold text-foreground mb-2 tracking-tight uppercase">Health Monitor</h3>
                         <div className="space-y-5 mt-6">
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Lead Match Rate</span>
                                     <span className="text-success font-mono">92%</span>
                                 </div>
@@ -323,7 +323,7 @@ lbTrack('Lead', {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-text-tertiary ">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-text-tertiary ">
                                     <span>Funnel Analysis</span>
                                     <span className="text-primary font-mono">ENABLED</span>
                                 </div>
@@ -332,7 +332,7 @@ lbTrack('Lead', {
                                 </div>
                             </div>
                         </div>
-                        <p className="text-[10px] text-text-tertiary mt-4 font-medium ">Learning Phase: Graduation in 12 days.</p>
+                        <p className="text-xs text-text-tertiary mt-4 font-medium ">Learning Phase: Graduation in 12 days.</p>
                     </Card>
                 </div>
             </div>

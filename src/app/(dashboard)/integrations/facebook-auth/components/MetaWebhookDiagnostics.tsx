@@ -59,7 +59,7 @@ export function MetaWebhookDiagnostics({
             <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight">
               Webhook &amp; Delivery Diagnostics
             </h3>
-            <span className="inline-flex items-center rounded-full bg-success-bg text-success text-[11px] font-semibold px-2.5 py-0.5">
+            <span className="inline-flex items-center rounded-full bg-success-bg text-success text-xs font-semibold px-2.5 py-0.5">
               HMAC-SHA256 Enforced
             </span>
           </div>

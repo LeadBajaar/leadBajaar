@@ -103,13 +103,13 @@ const MessageNode = ({ data }: { data: FlowNodeData }) => {
             <div className={`p-1.5 rounded-lg ${isRoot ? 'bg-success-bg' : 'bg-brand-soft'}`}>
               {isRoot ? <Zap className="w-4 h-4 text-success" /> : <MessageCircle className="w-4 h-4 text-brand" />}
             </div>
-            <span className={`text-[10px] uppercase font-bold tracking-widest ${isRoot ? 'text-success' : 'text-text-secondary'}`}>
+            <span className={`text-xs uppercase font-bold tracking-widest ${isRoot ? 'text-success' : 'text-text-secondary'}`}>
               {isRoot ? 'Entry Trigger' : 'Sequence Step'}
             </span>
           </div>
           <div className="flex items-center space-x-1">
             {getMediaIcon(data.media_type)}
-            <Badge variant="outline" className={`text-[9px] bg-shell-bg border-border ${isRoot ? 'text-white/80' : 'text-white/80'}`}>
+            <Badge variant="outline" className={`text-xs bg-shell-bg border-border ${isRoot ? 'text-white/80' : 'text-white/80'}`}>
               {data.name || 'No Name'}
             </Badge>
           </div>
@@ -122,18 +122,18 @@ const MessageNode = ({ data }: { data: FlowNodeData }) => {
           </div>
           
           <div className="bg-shell-bg p-2 rounded-lg border border-border">
-            <p className="text-[10px] leading-relaxed text-text-tertiary line-clamp-3">
+            <p className="text-xs leading-relaxed text-text-tertiary line-clamp-3">
  "{data.reply_message}"
             </p>
           </div>
           
           <div className="flex items-center space-x-1 pt-1 justify-between">
              <div className="flex items-center space-x-1">
-               <div className={`text-[8px] px-1.5 py-0.5 rounded border ${isRoot ? 'bg-success-bg text-white/80 border-success' : 'bg-brand-soft text-white/80 border-brand-soft'}`}>
+               <div className={`text-xs px-1.5 py-0.5 rounded border ${isRoot ? 'bg-success-bg text-white/80 border-success' : 'bg-brand-soft text-white/80 border-brand-soft'}`}>
                  {data.required_state}
                </div>
                <ChevronRight className="w-2 h-2 text-text-secondary" />
-               <div className="text-[8px] px-1.5 py-0.5 bg-purple-bg text-white/80 rounded border border-purple">
+               <div className="text-xs px-1.5 py-0.5 bg-purple-bg text-white/80 rounded border border-purple">
                  {data.next_state || 'END'}
                </div>
              </div>
@@ -390,7 +390,7 @@ export default function FlowBuilderPage() {
             <h1 className="text-lg font-bold text-white flex items-center tracking-tight">
               Visual Flow Builder <Badge className="ml-2 bg-brand-soft text-brand border-none px-2 py-0">PRO</Badge>
             </h1>
-            <p className="text-[10px] text-text-tertiary font-bold uppercase tracking-widest opacity-80">WhatsApp Instance: {userId}</p>
+            <p className="text-xs text-text-tertiary font-bold uppercase tracking-widest opacity-80">WhatsApp Instance: {userId}</p>
           </div>
         </div>
 
@@ -443,7 +443,7 @@ export default function FlowBuilderPage() {
                   onClick={() => onAddNode('root')}
                 >
                   <Zap className="w-6 h-6 mb-2" />
-                  <span className="text-[10px] uppercase tracking-tighter">New Entry</span>
+                  <span className="text-xs uppercase tracking-tighter">New Entry</span>
                 </Button>
                 <Button 
                   variant="outline" 
@@ -451,14 +451,14 @@ export default function FlowBuilderPage() {
                   onClick={() => onAddNode('step')}
                 >
                   <MessageCircle className="w-6 h-6 mb-2" />
-                  <span className="text-[10px] uppercase tracking-tighter">Message</span>
+                  <span className="text-xs uppercase tracking-tighter">Message</span>
                 </Button>
               </div>
             </Card>
             
             <Card className="p-4 bg-shell-bg border-border backdrop-blur-xl w-64 shadow-2xl">
               <h3 className="text-xs font-bold text-brand mb-3 uppercase tracking-widest">Guide</h3>
-              <ul className="text-[11px] space-y-2 text-text-tertiary font-medium">
+              <ul className="text-xs space-y-2 text-text-tertiary font-medium">
                 <li className="flex items-center">
                   <div className="w-1.5 h-1.5 bg-brand-soft rounded-full mr-2 shadow-[0_0_8px_rgba(99,102,241,0.5)]" /> Drag to position
                 </li>
@@ -524,7 +524,7 @@ export default function FlowBuilderPage() {
                   placeholder={formData.required_state === 'START' ? 'e.g. hello' : 'e.g. 1 or * (Any)'}
                 />
                 {formData.required_state !== 'START' && (
-                  <p className="text-[10px] text-text-secondary">Leave empty or use * to trigger on any message in this state.</p>
+                  <p className="text-xs text-text-secondary">Leave empty or use * to trigger on any message in this state.</p>
                 )}
               </div>
               <div className="grid gap-2">

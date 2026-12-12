@@ -148,7 +148,7 @@ export default function ExpensesPage() {
                       style={{ width: `${Math.min((cat.total / cat.budget) * 100, 100)}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-text-secondary mt-0.5">of {fmt(cat.budget)} budget</p>
+                  <p className="text-xs text-text-secondary mt-0.5">of {fmt(cat.budget)} budget</p>
                 </div>
               )}
             </CardContent>
@@ -228,7 +228,7 @@ export default function ExpensesPage() {
                         <td className="p-3 text-text-secondary text-xs whitespace-nowrap">{exp.expense_date}</td>
                         <td className="p-3 max-w-48">
                           <p className="font-medium truncate">{exp.description}</p>
-                          {exp.is_recurring && <Badge variant="outline" className="text-[10px] mt-0.5 text-warning border-warning-border">Recurring</Badge>}
+                          {exp.is_recurring && <Badge variant="outline" className="text-xs mt-0.5 text-warning border-warning-border">Recurring</Badge>}
                         </td>
                         <td className="p-3">
                           <div className="flex items-center gap-2">
@@ -239,7 +239,7 @@ export default function ExpensesPage() {
                         <td className="p-3 text-xs text-text-secondary">{exp.vendor_name ?? '—'}</td>
                         <td className="p-3 text-right font-semibold text-destructive">{fmt(exp.amount)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className="text-[10px] capitalize">{exp.paid_by?.replace('_',' ') ?? '—'}</Badge>
+                          <Badge variant="outline" className="text-xs capitalize">{exp.paid_by?.replace('_',' ') ?? '—'}</Badge>
                         </td>
                         <td className="p-3">
                           <div className="flex items-center justify-end gap-1">
@@ -289,7 +289,7 @@ export default function ExpensesPage() {
                 ) : recurring.map((exp: any) => (
                   <tr key={exp.id} className="border-b hover:bg-muted">
                     <td className="p-3 font-medium">{exp.description}</td>
-                    <td className="p-3"><Badge variant="outline" className="capitalize text-[10px]">{exp.recurring_cycle}</Badge></td>
+                    <td className="p-3"><Badge variant="outline" className="capitalize text-xs">{exp.recurring_cycle}</Badge></td>
                     <td className="p-3">
                       <div className="flex items-center gap-2">
                         <span className={`text-xs ${exp.is_due_soon ? 'text-destructive font-semibold' : 'text-text-secondary'}`}>{exp.next_due_date}</span>

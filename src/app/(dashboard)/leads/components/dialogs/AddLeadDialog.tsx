@@ -95,7 +95,7 @@ export const AddLeadDialog: React.FC<AddLeadDialogProps> = ({
                 )}
               />
               {formErrors.name && (
-                <p className="text-[10px] font-bold text-destructive uppercase tracking-tighter">{formErrors.name}</p>
+                <p className="text-xs font-bold text-destructive uppercase tracking-tighter">{formErrors.name}</p>
               )}
             </div>
 
@@ -120,7 +120,7 @@ export const AddLeadDialog: React.FC<AddLeadDialogProps> = ({
                 )}
               />
               {formErrors.email && (
-                <p className="text-[10px] font-bold text-destructive uppercase tracking-tighter">{formErrors.email}</p>
+                <p className="text-xs font-bold text-destructive uppercase tracking-tighter">{formErrors.email}</p>
               )}
             </div>
 
@@ -144,7 +144,7 @@ export const AddLeadDialog: React.FC<AddLeadDialogProps> = ({
                 )}
               />
               {formErrors.phone && (
-                 <p className="text-[10px] font-bold text-destructive uppercase tracking-tighter">{formErrors.phone}</p>
+                 <p className="text-xs font-bold text-destructive uppercase tracking-tighter">{formErrors.phone}</p>
               )}
             </div>
 

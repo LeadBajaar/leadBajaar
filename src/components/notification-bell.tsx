@@ -51,7 +51,7 @@ export function NotificationBell() {
             )}
             {unreadCount > 0 && (
               <Badge
-                className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] flex items-center justify-center p-0.5 text-[8px] font-bold bg-primary hover:bg-primary text-white border-2 border-white shadow-sm"
+                className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] flex items-center justify-center p-0.5 text-xs font-bold bg-primary hover:bg-primary text-white border-2 border-white shadow-sm"
               >
                 {unreadCount > 99 ? '99+' : unreadCount}
               </Badge>

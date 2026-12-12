@@ -322,7 +322,7 @@ export default function CampaignManagerPage() {
                       </td>
                       <td className="px-5 py-4 text-center">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${
                             campaign.status === "ACTIVE"
                               ? "bg-success-bg text-success"
                               : campaign.status === "PAUSED"

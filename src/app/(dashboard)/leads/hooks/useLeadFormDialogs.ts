@@ -127,6 +127,8 @@ export function useLeadFormDialogs({
           ? updatedLead.status
           : 'Cold',
         source: updatedLead.source,
+        deal_value: updatedLead.deal_value,
+        paid_amount: updatedLead.paid_amount,
         city: updatedLead.city || '',
         profession: updatedLead.profession || '',
         notes: updatedLead.notes || '',

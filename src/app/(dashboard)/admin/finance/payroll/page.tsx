@@ -213,12 +213,12 @@ export default function PayrollPage() {
                       <tr key={payout.id} className="border-b hover:bg-muted transition-colors">
                         <td className="p-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
+                            <div className="h-7 w-7 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold">
                               {payout.employee?.name?.charAt(0)}
                             </div>
                             <div>
                               <p className="font-medium text-sm">{payout.employee?.name}</p>
-                              <p className="text-[10px] text-text-secondary capitalize">{payout.employee?.department}</p>
+                              <p className="text-xs text-text-secondary capitalize">{payout.employee?.department}</p>
                             </div>
                           </div>
                         </td>
@@ -227,7 +227,7 @@ export default function PayrollPage() {
                         <td className="p-3 text-right text-success">{payout.bonus > 0 ? fmt(payout.bonus) : '—'}</td>
                         <td className="p-3 text-right font-bold">{fmt(payout.net_salary)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className={`text-[10px] capitalize ${
+                          <Badge variant="outline" className={`text-xs capitalize ${
                             payout.status === 'paid' ? 'text-success border-success-border bg-success-bg'
                             : payout.status === 'hold' ? 'text-destructive border-destructive-border bg-destructive-bg'
                             : 'text-warning border-warning-border bg-warning-bg'
@@ -235,7 +235,7 @@ export default function PayrollPage() {
                             {payout.status === 'paid' ? '✓ Paid' : payout.status === 'hold' ? '⏸ Hold' : '⏳ Pending'}
                           </Badge>
                           {payout.status === 'paid' && payout.paid_at && (
-                            <p className="text-[10px] text-text-secondary mt-0.5">{payout.paid_at?.split('T')[0]}</p>
+                            <p className="text-xs text-text-secondary mt-0.5">{payout.paid_at?.split('T')[0]}</p>
                           )}
                         </td>
                         <td className="p-3">

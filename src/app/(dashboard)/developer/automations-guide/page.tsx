@@ -181,7 +181,7 @@ export default function AutomationsGuidePage() {
                      </div>
                      <h4 className="font-bold text-lg mb-2">The "Hot Lead" Express</h4>
                      <p className="text-sm text-text-secondary mb-4 line-clamp-2 ">Drip sequence designed for immediate 5-minute outreach after form submission.</p>
-                     <div className="flex items-center gap-3 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">
+                     <div className="flex items-center gap-3 text-xs font-bold text-text-tertiary uppercase tracking-widest">
                        3 EMAILS <ArrowRight className="w-3 h-3" /> 1 WHATSAPP <ArrowRight className="w-3 h-3" /> 48H DELAY
                      </div>
                   </div>
@@ -193,7 +193,7 @@ export default function AutomationsGuidePage() {
                      </div>
                      <h4 className="font-bold text-lg mb-2">Demo Nurture Flow</h4>
                      <p className="text-sm text-text-secondary mb-4 line-clamp-2 ">Follow-up series for leads that booked a meeting but haven't signed yet.</p>
-                     <div className="flex items-center gap-3 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">
+                     <div className="flex items-center gap-3 text-xs font-bold text-text-tertiary uppercase tracking-widest">
                        2 EMAILS <ArrowRight className="w-3 h-3" /> STAGE UPDATE <ArrowRight className="w-3 h-3" /> 72H DELAY
                      </div>
                   </div>

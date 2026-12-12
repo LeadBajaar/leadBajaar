@@ -200,7 +200,7 @@ export const EditLeadDialog: React.FC<EditLeadDialogProps> = ({
               </h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
-                  <Label className="text-[10px] font-bold text-text-tertiary">Total Deal Value</Label>
+                  <Label className="text-xs font-bold text-text-tertiary">Total Deal Value</Label>
                   <div className="relative">
                     <IndianRupee className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-text-tertiary" />
                     <Input
@@ -213,7 +213,7 @@ export const EditLeadDialog: React.FC<EditLeadDialogProps> = ({
                   </div>
                 </div>
                 <div className="grid gap-2">
-                  <Label className="text-[10px] font-bold text-text-tertiary">Paid Amount</Label>
+                  <Label className="text-xs font-bold text-text-tertiary">Paid Amount</Label>
                   <div className="relative">
                     <IndianRupee className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-text-tertiary" />
                     <Input
@@ -254,14 +254,14 @@ export const EditLeadDialog: React.FC<EditLeadDialogProps> = ({
                   </div>
                 )}
                 <div className="grid gap-2">
-                  <Label className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Add New Note</Label>
+                  <Label className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Add New Note</Label>
                   <Textarea
                     placeholder="Type new note here..."
                     className="min-h-[80px] bg-muted border-border text-sm rounded-xl focus:bg-card transition-all no-scrollbar"
                     value={newNote}
                     onChange={(e) => setNewNote(e.target.value)}
                   />
-                  <p className="text-[10px] text-text-tertiary ">
+                  <p className="text-xs text-text-tertiary ">
                     New notes are automatically timestamped and appended to history.
                   </p>
                 </div>

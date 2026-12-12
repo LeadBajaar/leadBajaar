@@ -94,10 +94,10 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
                   <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-card flex items-center justify-center shadow-sm">
                     <Briefcase className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-text-tertiary" />
                   </div>
-                  <span className="text-text-secondary font-bold uppercase tracking-widest text-[8px] sm:text-[9px]">Status</span>
+                  <span className="text-text-secondary font-bold uppercase tracking-widest text-xs sm:text-xs">Status</span>
                 </div>
                 <Badge variant="outline" className={cn(
- "font-bold text-[8px] sm:text-[9px] uppercase px-1.5 sm:px-2 h-4.5 sm:h-5 border-0 shadow-sm",
+ "font-bold text-xs sm:text-xs uppercase px-1.5 sm:px-2 h-4.5 sm:h-5 border-0 shadow-sm",
                   isSuspended ? "bg-warning-bg text-warning" : "bg-destructive-bg text-destructive"
                 )}>
                   {isSuspended ? 'Suspended' : 'Expired'}
@@ -109,9 +109,9 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
                   <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-card flex items-center justify-center shadow-sm">
                     <CreditCard className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-text-tertiary" />
                   </div>
-                  <span className="text-text-secondary font-bold uppercase tracking-widest text-[8px] sm:text-[9px]">Plan</span>
+                  <span className="text-text-secondary font-bold uppercase tracking-widest text-xs sm:text-xs">Plan</span>
                 </div>
-                <span className="text-foreground font-bold text-[11px] sm:text-xs capitalize">{user?.company?.plan || 'Free'} Plan</span>
+                <span className="text-foreground font-bold text-xs sm:text-xs capitalize">{user?.company?.plan || 'Free'} Plan</span>
               </div>
 
               <div className="flex items-center justify-between">
@@ -119,10 +119,10 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
                   <div className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-card flex items-center justify-center shadow-sm">
                     <CalendarCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-text-tertiary" />
                   </div>
-                  <span className="text-text-secondary font-bold uppercase tracking-widest text-[8px] sm:text-[9px]">Expiry</span>
+                  <span className="text-text-secondary font-bold uppercase tracking-widest text-xs sm:text-xs">Expiry</span>
                 </div>
                 <span className={cn(
- "font-bold text-[11px] sm:text-xs",
+ "font-bold text-xs sm:text-xs",
                   isExpired ? "text-destructive" : "text-foreground "
                 )}>
                   {expiresAt ? expiresAt.toLocaleDateString('en-GB') : 'N/A'}
@@ -136,7 +136,7 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
                 <div className="mt-0.5 text-primary shrink-0">
                   <Info className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <p className="text-[10px] sm:text-xs text-primary font-medium leading-relaxed">
+                <p className="text-xs sm:text-xs text-primary font-medium leading-relaxed">
                   Your data is safe, but active lead sync and automations are currently paused.
                 </p>
               </div>
@@ -155,7 +155,7 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
             <div className="flex items-center gap-2 w-full pt-0.5">
               <Button 
                 variant="ghost" 
-                className="flex-1 h-9 sm:h-10 text-text-secondary font-bold rounded-lg sm:rounded-xl hover:bg-muted text-[8px] sm:text-[10px] uppercase tracking-widest px-1"
+                className="flex-1 h-9 sm:h-10 text-text-secondary font-bold rounded-lg sm:rounded-xl hover:bg-muted text-xs sm:text-xs uppercase tracking-widest px-1"
                 onClick={() => window.location.href = 'mailto:support@leadbajaar.com'}
               >
                 <Mail className="h-3.5 w-3.5 mr-1.5 sm:mr-2" /> Support
@@ -163,14 +163,14 @@ export function SubscriptionGuard({ children }: SubscriptionGuardProps) {
               <div className="h-4 w-px bg-secondary shrink-0" />
               <Button 
                 variant="ghost" 
-                className="flex-1 h-9 sm:h-10 text-text-secondary font-bold rounded-lg sm:rounded-xl hover:bg-muted text-[8px] sm:text-[10px] uppercase tracking-widest px-1"
+                className="flex-1 h-9 sm:h-10 text-text-secondary font-bold rounded-lg sm:rounded-xl hover:bg-muted text-xs sm:text-xs uppercase tracking-widest px-1"
                 onClick={() => window.location.href = 'https://wa.me/916376148776'}
               >
                 <Phone className="h-3.5 w-3.5 mr-1.5 sm:mr-2" /> WhatsApp
               </Button>
             </div>
             
-            <p className="text-center text-[9px] sm:text-[10px] text-text-tertiary font-medium mt-3 sm:mt-4 tracking-tighter">
+            <p className="text-center text-xs sm:text-xs text-text-tertiary font-medium mt-3 sm:mt-4 tracking-tighter">
               &copy; {new Date().getFullYear()} LeadBajaar. All rights reserved.
             </p>
           </CardFooter>

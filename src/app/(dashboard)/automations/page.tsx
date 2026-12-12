@@ -194,7 +194,7 @@ export default function AutomationsPage() {
           {/* Hero Left Content */}
           <div className="flex-1 flex flex-col justify-center relative z-10 w-full md:max-w-[62%]">
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border shadow-2xs">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border shadow-2xs">
                 Omnichannel Automation Engine
               </span>
               <span className="text-text-tertiary text-xs">•</span>
@@ -231,8 +231,8 @@ export default function AutomationsPage() {
           {/* Hero Right Card: Automation Telemetry */}
           <div className="mt-6 md:mt-0 relative z-10 w-full md:w-auto md:min-w-[270px] bg-card rounded-2xl p-5 border border-border shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-text-tertiary uppercase tracking-wider">Engine Stats</span>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold border uppercase tracking-wider bg-success-bg text-success border-success-border">
+              <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Engine Stats</span>
+              <span className="px-2 py-0.5 rounded-md text-xs font-extrabold border uppercase tracking-wider bg-success-bg text-success border-success-border">
                 Operational
               </span>
             </div>
@@ -273,7 +273,7 @@ export default function AutomationsPage() {
                 >
                   <Zap className="h-3.5 w-3.5 text-brand" />
                   <span>Drip Sequences</span>
-                  <Badge className="ml-1 text-[10px] font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
+                  <Badge className="ml-1 text-xs font-extrabold px-1.5 py-0 rounded-full bg-secondary text-foreground border-none">
                     {sequences.length}
                   </Badge>
                 </TabsTrigger>
@@ -328,7 +328,7 @@ export default function AutomationsPage() {
                   </div>
                   <Button 
                     onClick={handleCreateNew} 
-                    className="bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl h-10 px-6"
+                    className="bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-xl h-10 px-6"
                   >
                     Create Sequence
                   </Button>
@@ -347,7 +347,7 @@ export default function AutomationsPage() {
                               {sequence.name}
                             </h3>
                             <Badge className={cn(
- "border-none text-[10px] font-extrabold px-2.5 py-0.5 rounded-full capitalize", 
+ "border-none text-xs font-extrabold px-2.5 py-0.5 rounded-full capitalize", 
                               sequence.is_active ? "bg-success-bg text-success border-success-border" : "bg-muted text-text-secondary"
                             )}>
                               {sequence.is_active ? 'Active' : 'Paused'}
@@ -405,7 +405,7 @@ export default function AutomationsPage() {
                       <div className="bg-muted px-5 py-3.5 border-t border-border flex items-center justify-between text-xs">
                         <div className="flex items-center gap-6">
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Trigger</span>
+                            <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Trigger</span>
                             <div className="flex items-center gap-1.5 mt-0.5">
                               <Filter className="h-3 w-3 text-info" />
                               <span className="text-xs font-semibold text-foreground capitalize">
@@ -415,14 +415,14 @@ export default function AutomationsPage() {
                           </div>
 
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Enrollments</span>
+                            <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Enrollments</span>
                             <span className="text-xs font-bold text-foreground mt-0.5 tabular-nums">
                               {sequence.enrollments_count || 0}
                             </span>
                           </div>
 
                           <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Step Pipeline</span>
+                            <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Step Pipeline</span>
                             <div className="flex items-center gap-1.5 mt-1">
                               {sequence.steps?.slice(0, 4).map((step, idx) => (
                                 <div key={idx} className="h-6 w-6 rounded-lg border border-border bg-card flex items-center justify-center shadow-2xs" title={step.action_type}>
@@ -436,7 +436,7 @@ export default function AutomationsPage() {
                                 </div>
                               ))}
                               {(sequence.steps?.length || 0) > 4 && (
-                                <span className="text-[10px] font-bold text-text-tertiary">
+                                <span className="text-xs font-bold text-text-tertiary">
                                   +{(sequence.steps?.length || 0) - 4} more
                                 </span>
                               )}
@@ -549,11 +549,11 @@ export default function AutomationsPage() {
                   <div>
                     <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                       Sequence Execution Steps
-                      <Badge className="bg-muted text-foreground border-none text-[10px]">
+                      <Badge className="bg-muted text-foreground border-none text-xs">
                         {newSteps.length} step(s)
                       </Badge>
                     </h4>
-                    <p className="text-[11px] text-text-secondary font-medium">Steps execute in order with specified delays.</p>
+                    <p className="text-xs text-text-secondary font-medium">Steps execute in order with specified delays.</p>
                   </div>
 
                   <Button 
@@ -579,7 +579,7 @@ export default function AutomationsPage() {
                       <div className="flex-1 bg-card border border-border rounded-2xl p-4 shadow-2xs space-y-3">
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                           <div className="sm:col-span-3 space-y-1">
-                            <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Delay (Hours)</Label>
+                            <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">Delay (Hours)</Label>
                             <div className="relative">
                               <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-tertiary" />
                               <Input 
@@ -592,7 +592,7 @@ export default function AutomationsPage() {
                           </div>
 
                           <div className="sm:col-span-4 space-y-1">
-                            <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Action Type</Label>
+                            <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">Action Type</Label>
                             <Select value={step.action_type} onValueChange={(v: any) => updateStep(idx, 'action_type', v)}>
                               <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                                 <SelectValue />
@@ -610,7 +610,7 @@ export default function AutomationsPage() {
                           <div className="sm:col-span-4 space-y-1">
                             {step.action_type === 'send_email' && (
                               <>
-                                <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Email Template</Label>
+                                <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">Email Template</Label>
                                 <Select value={step.template_id?.toString()} onValueChange={(v) => updateStep(idx, 'template_id', parseInt(v))}>
                                   <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                                     <SelectValue placeholder="Choose Template" />
@@ -624,7 +624,7 @@ export default function AutomationsPage() {
 
                             {step.action_type === 'update_stage' && (
                               <>
-                                <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Target Stage</Label>
+                                <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">Target Stage</Label>
                                 <Select value={step.action_value} onValueChange={(v) => updateStep(idx, 'action_value', v)}>
                                   <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                                     <SelectValue placeholder="Choose Stage" />
@@ -640,7 +640,7 @@ export default function AutomationsPage() {
 
                             {step.action_type === 'send_whatsapp' && (
                               <div className="space-y-1">
-                                <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">WA Provider</Label>
+                                <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">WA Provider</Label>
                                 <Select
                                   value={step.whatsapp_provider || 'personal'}
                                   onValueChange={(v: any) => updateStep(idx, 'whatsapp_provider', v)}
@@ -675,7 +675,7 @@ export default function AutomationsPage() {
                           <div className="pt-2 border-t border-border ">
                             {(step.whatsapp_provider === 'personal' || step.whatsapp_provider === 'cloud_api' || !step.whatsapp_provider) && (
                               <div className="space-y-1">
-                                <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">Template Name</Label>
+                                <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">Template Name</Label>
                                 <Input
                                   placeholder="e.g., welcome_message"
                                   className="h-9 rounded-xl bg-muted border-border text-xs font-semibold"
@@ -686,7 +686,7 @@ export default function AutomationsPage() {
                             )}
                             {step.whatsapp_provider === 'evolution' && (
                               <div className="space-y-1">
-                                <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">
+                                <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">
                                   Message <span className="normal-case text-info">(sent via linked Evolution device)</span>
                                 </Label>
                                 <textarea
@@ -704,7 +704,7 @@ export default function AutomationsPage() {
                         {/* PayPerWA specific row */}
                         {step.action_type === 'send_payperwa' && (
                           <div className="pt-2 border-t border-border space-y-1">
-                            <Label className="text-[10px] font-bold text-text-secondary uppercase tracking-wider">PayPerWA Template Name</Label>
+                            <Label className="text-xs font-bold text-text-secondary uppercase tracking-wider">PayPerWA Template Name</Label>
                             <Input
                               placeholder="e.g., promotional_offer"
                               className="h-9 rounded-xl bg-muted border-border text-xs font-semibold"

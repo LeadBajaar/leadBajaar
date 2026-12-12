@@ -63,7 +63,7 @@ export const MobileActionsBottomSheet: React.FC<MobileActionsBottomSheetProps> =
                 {lead.name}
               </h3>
               <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                <Badge variant="outline" className={cn("px-2 py-0.5 h-5 text-[10px] font-bold uppercase tracking-wider border-none", stageConfig.color)}>
+                <Badge variant="outline" className={cn("px-2 py-0.5 h-5 text-xs font-bold uppercase tracking-wider border-none", stageConfig.color)}>
                   {lead.stage}
                 </Badge>
                 {lead.phone && (
