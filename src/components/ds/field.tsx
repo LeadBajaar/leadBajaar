@@ -42,6 +42,10 @@ export const TextInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttri
 )
 TextInput.displayName = 'TextInput'
 
+export function TextArea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea className={cn(control, 'h-auto py-2 sm:h-auto', props['aria-invalid'] && 'border-[var(--crm-red)]', className)} {...props} />
+}
+
 export function SearchInput({ className, label = 'Search', ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) {
   return (
     <span className={cn('relative block', className)}>

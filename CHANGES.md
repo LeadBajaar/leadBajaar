@@ -116,7 +116,7 @@ Pages still on `PageHeader` (paths under `src/app/(dashboard)/`, each `page.tsx`
 Branch `workflows` in both repos. Not pushed or deployed.
 
 - [x] Step 1, backend: tables, engine, triggers (new lead, stage changed, meeting booked, manual), steps (WhatsApp, email, change stage, wait), API under `/workflows`, tests. Needs `php artisan migrate`.
-- [ ] Step 2, web app at `/automations`: workflow list with templates, builder, publish, test run, run logs.
+- [x] Step 2, web app at `/automations`: workflow list with templates, builder, publish, test run, add a lead, run logs. The old switches are under "Instant messages" until step 3. Code in `src/app/(dashboard)/automations/`.
 - [ ] Step 3: remove the old automation sequences, and the welcome and meeting confirmation switches (they become templates). Email Marketing page reads `/automations` and needs updating. No user data to convert (old automations are unused).
 - [ ] Later: if/else, wait for reply, quiet hours, more steps, AI helper.
-- To decide in step 2: a "new lead" workflow also fires for every imported or synced lead.
+- "New lead" workflows skip file imports and form history unless "Include imported leads" is on. Automatic lead sync counts as new.

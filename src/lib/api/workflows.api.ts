@@ -1,0 +1,50 @@
+import api from './client'
+
+export type TriggerType = 'lead_created' | 'stage_changed' | 'meeting_booked' | 'manual'
+export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
+export type Config = Record<string, any>
+
+export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null }
+
+export interface WorkflowDefinition {
+  trigger: { type: TriggerType; config: Config }
+  start: string | null
+  nodes: WorkflowNode[]
+}
+
+export interface Workflow {
+  id: number
+  name: string
+  status: 'draft' | 'published' | 'off'
+  trigger_type: TriggerType | null
+  draft_definition: WorkflowDefinition | null
+  published_version?: { definition: WorkflowDefinition } | null
+  runs_count?: number
+  active_runs_count?: number
+  updated_at: string
+}
+
+export interface WorkflowRun {
+  id: number
+  status: 'waiting' | 'running' | 'completed' | 'failed' | 'cancelled'
+  wake_at: string | null
+  created_at: string
+  context: { test?: boolean } | null
+  lead: { id: number; name: string; phone: string | null } | null
+  logs?: { id: number; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
+}
+
+export const workflowsApi = {
+  list: async () => (await api.get<Workflow[]>('/workflows')).data,
+  get: async (id: number) => (await api.get<Workflow>(`/workflows/${id}`)).data,
+  create: async (name: string, definition?: WorkflowDefinition) => (await api.post<Workflow>('/workflows', { name, definition })).data,
+  save: async (id: number, data: { name?: string; definition?: WorkflowDefinition }) => (await api.put<Workflow>(`/workflows/${id}`, data)).data,
+  remove: async (id: number) => { await api.delete(`/workflows/${id}`) },
+  publish: async (id: number) => (await api.post<Workflow>(`/workflows/${id}/publish`)).data,
+  turnOff: async (id: number) => (await api.post<Workflow>(`/workflows/${id}/off`)).data,
+  enroll: async (id: number, leadIds: number[]) => (await api.post<{ added: number }>(`/workflows/${id}/enroll`, { lead_ids: leadIds })).data,
+  test: async (id: number, leadId: number) => (await api.post<{ run_id: number }>(`/workflows/${id}/test`, { lead_id: leadId })).data,
+  runs: async (id: number, page = 1) =>
+    (await api.get<{ data: WorkflowRun[]; current_page: number; last_page: number }>(`/workflows/${id}/runs`, { params: { page } })).data,
+  run: async (id: number, runId: number) => (await api.get<WorkflowRun>(`/workflows/${id}/runs/${runId}`)).data,
+}

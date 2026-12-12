@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react'
 import { Briefcase, UserPlus2 } from 'lucide-react'
 import { agencyApi } from '@/lib/api'
 import { setSession } from '@/lib/auth'
-import { Button, ConfirmDialog, FilterChip, PageBar, Panel, ScreenState, SearchInput } from '@/components/ds'
+import { Button, ConfirmDialog, FilterChip, PageBar, PageSurface, Panel, ScreenState, SearchInput } from '@/components/ds'
 import { RoleGuard } from '@/components/RoleGuard'
 import { ConfirmationModal } from '@/components/shared/ConfirmationModal'
 import { useToast } from '@/components/ui/use-toast'
@@ -274,8 +274,7 @@ export default function AgencyPortalPage() {
 
   return (
     <RoleGuard allowedTypes={['agency', 'super_admin']} allowedFeatures={['agency_management']}>
-      {/* Cancels the layout's padding so the grey page colour reaches the edges. */}
-      <div className="-m-2 flex flex-1 flex-col gap-3 bg-background p-3 sm:-m-3 sm:p-4 lg:-mx-10 lg:-my-4">
+      <PageSurface>
         <PageBar icon={Briefcase} title="Clients" action={addButton}>
           {summary && <p className="pb-2 text-sm text-text-secondary md:pb-3 md:text-center">{summary}</p>}
         </PageBar>
@@ -326,7 +325,7 @@ export default function AgencyPortalPage() {
           clientName={historyModal.clientName}
           logs={historyModal.logs}
         />
-      </div>
+      </PageSurface>
     </RoleGuard>
   )
 }

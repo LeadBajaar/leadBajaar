@@ -69,6 +69,11 @@ export function PageBar({ icon: Icon, title, action, children }: { icon: React.E
   )
 }
 
+/** The grey page behind header and panels. Cancels the layout's padding so it reaches the edges. */
+export function PageSurface({ children }: { children: React.ReactNode }) {
+  return <div className="-m-2 flex flex-1 flex-col gap-3 bg-background p-3 sm:-m-3 sm:p-4 lg:-mx-10 lg:-my-4">{children}</div>
+}
+
 /** A white titled section. Do not put one inside another. */
 export function Panel({ title, note, className, children, ...props }: Omit<React.HTMLAttributes<HTMLElement>, 'title'> & { title?: string; note?: string }) {
   return (
