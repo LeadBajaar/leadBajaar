@@ -4,7 +4,9 @@ import { parseError } from '@/utils/errorParser';
 import { logger } from '@/utils/logger';
 
 // const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
-export const API_BASE_URL = 'https://api.leadbajaar.com/api'
+// `next dev` uses .env.local; production builds always use the live API.
+export const API_BASE_URL =
+  (process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_API_URL) || 'https://api.leadbajaar.com/api'
 // export const API_BASE_URL = 'http://localhost:8000/api'
 // export const WHATSAPP_BASE_URL = 'http://localhost:3000/api'
 export const WHATSAPP_BASE_URL = 'https://wp.leadbajaar.com/api'
