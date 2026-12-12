@@ -32,7 +32,7 @@ export function MultiSelectFilter({ label, allLabel, options, selected, onChange
             variant="subtle"
             className={cn(
  "h-9 w-full justify-between font-normal",
-              active && "border-[var(--crm-accent-border)] bg-brand-soft text-brand hover:bg-brand-soft"
+              active && "border-selected bg-selected text-selected-foreground hover:bg-selected hover:text-selected-foreground"
             )}
           >
             <span className="truncate">{active ? `${selected.length} selected` : allLabel}</span>
@@ -42,7 +42,7 @@ export function MultiSelectFilter({ label, allLabel, options, selected, onChange
                   role="button"
                   tabIndex={0}
                   aria-label={`Clear ${label}`}
-                  className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-brand/15"
+                  className="flex h-4 w-4 items-center justify-center rounded-full hover:bg-white/20"
                   onClick={(e) => {
                     e.preventDefault()
                     e.stopPropagation()

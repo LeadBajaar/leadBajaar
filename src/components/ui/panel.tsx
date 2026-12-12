@@ -17,7 +17,7 @@ export const toneStyles: Record<Tone, { solid: string; soft: string; text: strin
   danger: { solid: "bg-destructive text-white", soft: "bg-destructive-bg text-destructive", text: "text-destructive", dot: "bg-destructive" },
   purple: { solid: "bg-purple text-white", soft: "bg-purple-bg text-purple", text: "text-purple", dot: "bg-purple" },
   cyan: { solid: "bg-cyan text-white", soft: "bg-cyan-bg text-cyan", text: "text-cyan", dot: "bg-cyan" },
-  brand: { solid: "bg-brand text-white", soft: "bg-brand-soft text-brand", text: "text-brand", dot: "bg-brand" },
+  brand: { solid: "bg-primary text-white", soft: "bg-brand-soft text-brand", text: "text-brand", dot: "bg-brand" },
   neutral: { solid: "bg-secondary text-foreground", soft: "bg-muted text-text-secondary", text: "text-text-secondary", dot: "bg-text-tertiary" },
 }
 

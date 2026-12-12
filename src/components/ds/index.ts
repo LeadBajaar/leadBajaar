@@ -1,0 +1,10 @@
+/* One shared version of each component (DESIGN.md). Import from '@/components/ds'. */
+export * from './button'
+export * from './chat'
+export * from './controls'
+export * from './data-table'
+export * from './display'
+export * from './feedback'
+export * from './icons'
+export * from './field'
+export * from './overlays'

@@ -251,7 +251,7 @@ export function CustomCalendar({
         {weekDays.map(day => (
           <div
             key={day}
-            className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lb-t3)] text-center py-1.5"
+            className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--lb-t3)] text-center py-1.5"
           >
             {day.substring(0, 3)}
           </div>
@@ -264,7 +264,7 @@ export function CustomCalendar({
       </div>
 
       {/* Legend */}
-      <div className="flex justify-center gap-4 pt-3 mt-2 border-t-[0.5px] border-[var(--lb-border)] text-[11px] text-[var(--lb-t2)]">
+      <div className="flex justify-center gap-4 pt-3 mt-2 border-t-[0.5px] border-[var(--lb-border)] text-xs text-[var(--lb-t2)]">
         <div className="flex items-center gap-1.5">
           <div className="h-2 w-2 rounded-full bg-[var(--lb-navy-soft)] border-[0.5px] border-[var(--lb-navy-border)]" />
           Available

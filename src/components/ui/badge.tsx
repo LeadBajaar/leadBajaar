@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
- "inline-flex items-center rounded-[var(--r-pill)] border px-2.5 py-0.5 text-[11px] font-medium transition-colors focus:outline-none ",
+ "inline-flex items-center rounded-[var(--r-pill)] border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none ",
   {
     variants: {
       variant: {
@@ -26,7 +26,7 @@ const badgeVariants = cva(
       size: {
         default: "",
         // Compact, squarer tag — plan badges, delta chips
-        sm: "rounded-[var(--r-xs)] px-1.5 py-0.5 text-[10px] font-semibold leading-none tabular-nums",
+        sm: "rounded-[var(--r-xs)] px-1.5 py-0.5 text-xs font-semibold leading-none tabular-nums",
       },
     },
     defaultVariants: {

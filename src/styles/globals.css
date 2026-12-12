@@ -1,13 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:ital,wght@0,300..900;1,300..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
  
 @layer base {
   :root {
-    --background: var(--crm-surface-1);
+    --background: var(--crm-bg);
     --foreground: var(--crm-text-primary);
  
     --card: var(--crm-surface-1);
@@ -16,8 +13,9 @@
     --popover: var(--crm-surface-1);
     --popover-foreground: var(--crm-text-primary);
  
-    --primary: var(--crm-accent);
-    --primary-foreground: #ffffff;
+    --primary: var(--crm-btn-primary-bg);
+    --primary-hover: var(--crm-btn-primary-hover);
+    --primary-foreground: var(--crm-btn-primary-text);
  
     --secondary: var(--crm-surface-3);
     --secondary-foreground: var(--crm-text-primary);
@@ -29,17 +27,17 @@
     --accent-foreground: var(--crm-text-primary);
  
     --destructive: var(--crm-red);
-    --destructive-foreground: #ffffff;
+    --destructive-foreground: var(--crm-danger-foreground);
 
     --border: var(--crm-border);
     --input: var(--crm-border);
-    --ring: var(--crm-accent);
+    --ring: var(--crm-focus);
  
     --radius: var(--r-md);
   }
  
   .dark {
-    --background: var(--crm-surface-1);
+    --background: var(--crm-bg);
     --foreground: var(--crm-text-primary);
  
     --card: var(--crm-surface-1);
@@ -48,8 +46,9 @@
     --popover: var(--crm-surface-1);
     --popover-foreground: var(--crm-text-primary);
  
-    --primary: var(--crm-accent);
-    --primary-foreground: #ffffff;
+    --primary: var(--crm-btn-primary-bg);
+    --primary-hover: var(--crm-btn-primary-hover);
+    --primary-foreground: var(--crm-btn-primary-text);
  
     --secondary: var(--crm-surface-3);
     --secondary-foreground: var(--crm-text-primary);
@@ -61,11 +60,11 @@
     --accent-foreground: var(--crm-text-primary);
  
     --destructive: var(--crm-red);
-    --destructive-foreground: #ffffff;
+    --destructive-foreground: var(--crm-danger-foreground);
  
     --border: var(--crm-border);
     --input: var(--crm-border);
-    --ring: var(--crm-accent);
+    --ring: var(--crm-focus);
   }
 }
  
@@ -75,13 +74,13 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-app);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: var(--font-app);
     letter-spacing: -0.015em;
   }
 }
@@ -132,51 +131,60 @@
    truth). Surfaces, text, and semantic colors below are defined once and
    just re-expressed per theme, not independently re-invented per theme. */
 :root {
-  --crm-bg: #10182D;
-  --crm-surface-1: #ffffff;
-  --crm-surface-2: #f8fafc;
-  --crm-surface-3: #f1f2f4;
-  --crm-surface-4: #e5e7eb;
+  /* Coral scale (DESIGN.md). 500 is the brand, 600 the main button. */
+  --crm-coral-50: #FFF1F1;
+  --crm-coral-100: #FFE0E0;
+  --crm-coral-500: #FE4548;
+  --crm-coral-600: #D42A2F;
+  --crm-coral-700: #B01F28;
 
-  --crm-sidebar-bg: linear-gradient(180deg, var(--crm-shell-bg) 0%, #0f1115 100%);
+  --font-app: var(--font-plex), var(--font-plex-devanagari), system-ui, sans-serif;
+
+  --crm-bg: #F6F7F9;
+  --crm-surface-1: #FFFFFF;
+  --crm-surface-2: #F6F7F9;
+  --crm-surface-3: #EDEFF2;
+  --crm-surface-4: #DCE0E6;
+
+  --crm-sidebar-bg: var(--crm-shell-bg);
   --crm-sidebar-hover: rgba(255, 255, 255, 0.05);
   --crm-sidebar-active: var(--crm-accent);
 
 
-  --crm-border: #e2e8f0;
-  --crm-border-hover: rgba(15, 23, 42, 0.18);
+  --crm-border: #DCE0E6;
+  --crm-border-hover: #C3C9D2;
   --crm-border-press: rgba(30, 45, 107, 0.20);
 
-  --crm-text-primary: #1e293b;
-  --crm-text-secondary: #475569;
-  --crm-text-tertiary: #94a3b8;
+  --crm-text-primary: #17202A;
+  --crm-text-secondary: #56616E;
+  --crm-text-tertiary: #56616E;
 
   /* Brand accent: LeadBajaar Coral / Vibrant Red-Orange (#FE4548 / #FE4548) */
-  --crm-accent: #FE4548;
-  --crm-accent-soft: #ffeaea;
-  --crm-accent-border: #ffb8b9;
-  --crm-primary: #FE4548;
-  --crm-primary-hover: #E63A3D;
+  --crm-accent: var(--crm-coral-500);
+  --crm-accent-soft: #FFF1F1;
+  --crm-accent-border: #FFE0E0;
+  --crm-primary: var(--crm-coral-500);
+  --crm-primary-hover: var(--crm-coral-600);
 
   /* Brand Primary: LeadBajaar Deep Navy (#1A237E / #10182D / #1E2D6B) */
   --crm-navy: #1A237E;
 
-  --crm-btn-primary-bg: var(--crm-primary);
+  --crm-btn-primary-bg: var(--crm-coral-600);
   --crm-btn-primary-text: #ffffff;
   --crm-nav-active-icon: var(--crm-primary);
 
   /* Semantic — success/warning/danger, distinct from the coral brand accent. */
-  --crm-green: #15803D;
-  --crm-green-soft: #ECFDF3;
-  --crm-green-border: #A7F3D0;
+  --crm-green: #17703F;
+  --crm-green-soft: #EAF6EF;
+  --crm-green-border: #BFE0CC;
 
-  --crm-amber: #d97706;
-  --crm-amber-soft: #fffbeb;
-  --crm-amber-border: #fde68a;
+  --crm-amber: #8A5A00;
+  --crm-amber-soft: #FDF5E3;
+  --crm-amber-border: #F0DCAA;
 
-  --crm-red: #DC2626;
-  --crm-red-soft: #fef2f2;
-  --crm-red-border: #fecaca;
+  --crm-red: #9F1239;
+  --crm-red-soft: #FDF0F3;
+  --crm-red-border: #F5C6D2;
 
   /* Semantic Aliases */
   --crm-warning: var(--crm-amber);
@@ -199,9 +207,9 @@
 
   --r-xs: 4px;
   --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-xl: 16px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-xl: 10px;
   --r-pill: 9999px;
 
   /* ── BOOKING FLOW REDESIGN TOKENS (Deprecated aliases, use --crm-* instead) ── */
@@ -231,32 +239,33 @@
      here and the header, sidebar, search and pills all follow. */
   /* Dark shell: deep ink-navy frame around the white page body.
      Flip these values to re-theme the sidebar + topbar. */
-  --crm-shell-bg: #15181f;
+  --crm-shell-bg: #1C1830;
   /* One gradient painted on the whole app frame (behind the topbar AND the
      sidebar): deep plum top-left fading to graphite. Swap stops to re-theme. */
-  --crm-shell-gradient: linear-gradient(135deg, #2b1743 0%, #1c1932 38%, #15181f 100%);
+  --crm-shell-gradient: none;
   --r-shell: 24px;
   /* The one focus ring used by every text field */
-  --crm-focus-ring: color-mix(in srgb, var(--crm-accent) 22%, transparent);
+  --crm-focus-ring: var(--crm-focus);
   /* AI accent (Copilot): brand coral into warm amber */
-  --crm-ai-from: var(--crm-primary);
-  --crm-ai-to: #ff8a3d;
-  --font-nav: "DM Sans", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --crm-shell-text: #f8fafc;
-  --crm-shell-text-dim: rgba(248, 250, 252, 0.74);
-  --crm-shell-text-muted: rgba(248, 250, 252, 0.6);
-  --crm-shell-text-faint: rgba(248, 250, 252, 0.42);
-  --crm-shell-hover: rgba(255, 255, 255, 0.07);
-  --crm-shell-active: rgba(255, 255, 255, 0.14);
-  --crm-shell-border: rgba(255, 255, 255, 0.09);
-  --crm-shell-input: rgba(255, 255, 255, 0.06);
-  --crm-shell-input-focus: rgba(255, 255, 255, 0.1);
-  --crm-shell-pill-bg: #ffffff;
-  --crm-shell-pill-text: #15181f;
+  /* Both stops equal = flat. Banners and "brand" buttons read these. */
+  --crm-ai-from: var(--crm-btn-primary-bg);
+  --crm-ai-to: var(--crm-btn-primary-bg);
+  --font-nav: var(--font-app);
+  --crm-shell-text: #FFFFFF;
+  --crm-shell-text-dim: #C9C6D6;
+  --crm-shell-text-muted: #C9C6D6;
+  --crm-shell-text-faint: #9D99B0;
+  --crm-shell-hover: #26213D;
+  --crm-shell-active: #2E2948;
+  --crm-shell-border: #2E2948;
+  --crm-shell-input: #2A2542;
+  --crm-shell-input-focus: #2E2948;
+  --crm-shell-pill-bg: #FFFFFF;
+  --crm-shell-pill-text: #1C1830;
   --crm-nav-indicator: var(--crm-primary);
 
   /* Links inside content (e.g. "View all →") */
-  --crm-link: var(--crm-btn-primary-bg);
+  --crm-link: var(--crm-accent-text);
   --crm-facebook: #1877F2; /* third-party brand colour (Facebook) */
   --crm-green-on-dark: #4ade80; /* success text on dark shell surfaces */
 
@@ -276,48 +285,55 @@
   --crm-promo-from: #ebf3ff;
   --crm-promo-via: #eae9fc;
   --crm-promo-to: #f1f3fe;
+  --crm-btn-primary-hover: var(--crm-coral-700);
+  --crm-accent-text: var(--crm-coral-600);
+  --crm-selected: #1C1830;
+  --crm-selected-foreground: #FFFFFF;
+  --crm-focus: #5B4BD6;
+  --crm-danger-foreground: #FFFFFF;
+  --crm-whatsapp: #17703F;
+  --crm-shell-focus: #A99CFF;
 }
 
 .dark {
-  --crm-bg: #0A0A0B;
-  --crm-surface-1: #131316;
-  --crm-surface-2: #1B1B1F;
-  --crm-surface-3: #232327;
-  --crm-surface-4: #2C2C31;
+  --crm-bg: #12161C;
+  --crm-surface-1: #1A1F27;
+  --crm-surface-2: #212731;
+  --crm-surface-3: #272E39;
+  --crm-surface-4: #2E3642;
 
-  --crm-sidebar-bg: var(--crm-shell-bg);
   --crm-sidebar-hover: var(--crm-surface-2);
   --crm-sidebar-active: var(--crm-surface-2);
 
   /* Premium Redesign Tokens */
-  --crm-primary: #FE4548;
-  --crm-primary-hover: #E63A3D;
+  --crm-primary: var(--crm-coral-500);
+  --crm-primary-hover: var(--crm-coral-600);
   --crm-navy: #10182D;
-  --crm-canvas: #0A0A0B;
+  --crm-canvas: #12161C;
 
-  --crm-border: #1F1F23;
-  --crm-border-hover: rgba(255, 255, 255, 0.18);
+  --crm-border: #2E3642;
+  --crm-border-hover: #3D4756;
   --crm-border-press: rgba(255, 255, 255, 0.24);
 
-  --crm-text-primary: #F5F5F5;
-  --crm-text-secondary: #8A8A93;
-  --crm-text-tertiary: #6E6E76;
+  --crm-text-primary: #E8EBEF;
+  --crm-text-secondary: #A3ADBA;
+  --crm-text-tertiary: #A3ADBA;
 
   /* Brand accent for dark mode (same as light) */
-  --crm-accent: #FE4548;
+  --crm-accent: var(--crm-coral-500);
   --crm-accent-soft: rgba(254, 69, 72, 0.15);
   --crm-accent-border: transparent;
 
-  --crm-green: #16A34A;
-  --crm-green-soft: rgba(22, 163, 74, 0.15);
+  --crm-green: #5CC98B;
+  --crm-green-soft: rgba(92, 201, 139, 0.14);
   --crm-green-border: transparent;
 
-  --crm-amber: #f59e0b;
-  --crm-amber-soft: rgba(245, 158, 11, 0.15);
+  --crm-amber: #E5B454;
+  --crm-amber-soft: rgba(229, 180, 84, 0.14);
   --crm-amber-border: transparent;
 
-  --crm-red: #DC2626;
-  --crm-red-soft: rgba(220, 38, 38, 0.15);
+  --crm-red: #FB7185;
+  --crm-red-soft: rgba(251, 113, 133, 0.14);
   --crm-red-border: transparent;
 
   /* Semantic Aliases */
@@ -338,7 +354,7 @@
   --crm-purple-soft: rgba(139, 92, 246, 0.15);
   --crm-purple-border: transparent;
 
-  --crm-btn-primary-bg: var(--crm-primary);
+  --crm-btn-primary-bg: var(--crm-coral-600);
   --crm-btn-primary-text: #ffffff;
 
   --crm-nav-active-icon: var(--crm-primary);
@@ -357,19 +373,6 @@
   --lb-navy-soft: var(--crm-accent-soft);
   --lb-navy-border: var(--crm-accent-border);
 
-  --crm-shell-bg: var(--crm-bg);
-  --crm-shell-gradient: linear-gradient(135deg, #1d1030 0%, #12101f 40%, var(--crm-bg) 100%);
-  --crm-shell-text: #f5f5f5;
-  --crm-shell-text-dim: rgba(255, 255, 255, 0.72);
-  --crm-shell-text-muted: rgba(255, 255, 255, 0.6);
-  --crm-shell-text-faint: rgba(255, 255, 255, 0.45);
-  --crm-shell-hover: rgba(255, 255, 255, 0.07);
-  --crm-shell-active: var(--crm-surface-3);
-  --crm-shell-border: rgba(255, 255, 255, 0.1);
-  --crm-shell-input: rgba(255, 255, 255, 0.06);
-  --crm-shell-input-focus: rgba(255, 255, 255, 0.1);
-  --crm-shell-pill-bg: var(--crm-btn-primary-bg);
-  --crm-shell-pill-text: var(--crm-btn-primary-text);
 
   --crm-cyan: #22d3ee;
   --crm-cyan-soft: rgba(34, 211, 238, 0.15);
@@ -384,6 +387,13 @@
   --crm-promo-from: var(--crm-surface-2);
   --crm-promo-via: var(--crm-surface-3);
   --crm-promo-to: var(--crm-surface-2);
+  --crm-btn-primary-hover: var(--crm-coral-700);
+  --crm-accent-text: var(--crm-coral-500);
+  --crm-selected: #A99CFF;
+  --crm-selected-foreground: #1C1830;
+  --crm-focus: #A99CFF;
+  --crm-danger-foreground: #1C1830;
+  --crm-whatsapp: #17703F;
 }
 
   
@@ -392,8 +402,8 @@
 body {
   background: var(--crm-bg);
   color: var(--crm-text-primary);
-  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 13px;
+  font-family: var(--font-app);
+  font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -401,7 +411,7 @@ body {
 
 /* --- Buttons --- */
 /* DEPRECATED: Do not use these hand-rolled classes. Use <Button> from src/components/ui/button.tsx instead. */
-.btn { font-family: "Roboto", sans-serif; 
+.btn { font-family: inherit;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -418,7 +428,7 @@ body {
 .btn-secondary { background: var(--crm-surface-3); color: var(--crm-text-primary); border: 0.5px solid var(--crm-border-hover); }
 .btn-ghost    { background: transparent; color: var(--crm-text-secondary); border: 0.5px solid var(--crm-border); }
 .btn-danger   { background: var(--crm-red-soft); color: var(--crm-red); border: 0.5px solid rgba(239,68,68,0.25); }
-.btn-xs       { padding: 4px 9px; font-size: 11px; border-radius: var(--r-sm); }
+.btn-xs       { padding: 4px 9px; font-size: 12px; border-radius: var(--r-sm); }
 .btn-icon {
   width: 28px; height: 28px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -439,7 +449,7 @@ body {
   gap: 4px;
   padding: 3px 8px;
   border-radius: var(--r-pill);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -511,7 +521,7 @@ body {
 
 /* --- Section Label --- */
 .section-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--crm-text-tertiary);
   margin-bottom: 8px;
@@ -556,7 +566,7 @@ body {
   width: 28px; height: 28px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 600;
+  font-size: 12px; font-weight: 600;
   flex-shrink: 0;
 }
 .avatar-lg { width: 36px; height: 36px; font-size: 12px; }
@@ -571,6 +581,7 @@ body {
   flex-shrink: 0;
 }
 @media (min-width: 1024px) { .sidebar { background: transparent; } }
+.sidebar { --ring: var(--crm-shell-focus); }
 .nav-item {
   display: flex;
   align-items: center;
@@ -612,7 +623,7 @@ body {
   padding: 12px 14px;
 }
 .metric-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -620,8 +631,8 @@ body {
   margin-bottom: 6px;
 }
 .metric-value { font-size: 20px; font-weight: 500; color: var(--crm-text-primary); }
-.metric-up    { font-size: 10px; color: var(--crm-green); margin-top: 3px; }
-.metric-down  { font-size: 10px; color: var(--crm-red);   margin-top: 3px; }
+.metric-up    { font-size: 12px; color: var(--crm-green); margin-top: 3px; }
+.metric-down  { font-size: 12px; color: var(--crm-red);   margin-top: 3px; }
 
 /* --- Tooltips --- */
 .tooltip-wrap {
@@ -637,7 +648,7 @@ body {
   border: 0.5px solid var(--crm-border-hover);
   border-radius: var(--r-sm);
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--crm-text-secondary);
   white-space: nowrap;
   pointer-events: none;
@@ -706,7 +717,7 @@ body {
   color: var(--crm-text-primary);
 }
 .timeline-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--crm-text-tertiary);
   margin-top: 2px;
 }
@@ -777,7 +788,7 @@ body {
 .kanban-col-name { font-size: 12px; font-weight: 500; color: var(--crm-text-secondary); }
 .kanban-col-count {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 12px;
   background: var(--crm-surface-3);
   border: 0.5px solid var(--crm-border);
   border-radius: var(--r-pill);
@@ -796,15 +807,15 @@ body {
 .kanban-card:active { cursor: grabbing; }
 .kanban-card.dragging { opacity: 0.4; }
 .kanban-card-name { font-size: 12px; font-weight: 500; color: var(--crm-text-primary); margin-bottom: 3px; }
-.kanban-card-phone { font-size: 10px; color: var(--crm-text-tertiary); font-family: monospace; }
-.kanban-card-date  { font-size: 10px; color: var(--crm-text-tertiary); margin-top: 4px; }
+.kanban-card-phone { font-size: 12px; color: var(--crm-text-tertiary); font-family: monospace; }
+.kanban-card-date  { font-size: 12px; color: var(--crm-text-tertiary); margin-top: 4px; }
 .kanban-add-btn {
   width: 100%;
   background: transparent;
   border: 0.5px dashed var(--crm-border);
   border-radius: var(--r-md);
   padding: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--crm-text-tertiary);
   cursor: pointer;
   transition: border-color 0.12s, color 0.12s;
@@ -849,7 +860,7 @@ body {
 .toast-warning .toast-icon { color: var(--crm-amber); }
 .toast-info    .toast-icon { color: var(--crm-text-secondary); }
 .toast-title   { font-size: 13px; font-weight: 500; color: var(--crm-text-primary); }
-.toast-body    { font-size: 11px; color: var(--crm-text-secondary); }
+.toast-body    { font-size: 12px; color: var(--crm-text-secondary); }
 .toast-dismiss { width: 22px; height: 22px; margin-left: auto; flex-shrink: 0; }
 
 @keyframes toast-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -908,7 +919,7 @@ body {
   gap: 12px;
 }
 .toggle-label-wrap .toggle-label { font-size: 13px; color: var(--crm-text-primary); }
-.toggle-label-wrap .toggle-desc  { font-size: 11px; color: var(--crm-text-tertiary); margin-top: 1px; }
+.toggle-label-wrap .toggle-desc  { font-size: 12px; color: var(--crm-text-tertiary); margin-top: 1px; }
 
 .toggle {
   width: 40px;
@@ -971,7 +982,7 @@ body {
 .radio.checked   { background: var(--crm-accent); border: 0.5px solid var(--crm-accent); }
 
 h1, h2, h3, h4, h5, h6, .satoshi-heading {
-  font-family: 'Satoshi', 'Roboto', sans-serif;
+  font-family: var(--font-app);
 }
 
 
@@ -983,18 +994,22 @@ h1, h2, h3, h4, h5, h6, .satoshi-heading {
   /* Keyboard focus ring shared by every interactive shell element */
   /* Brand gradient — ONE definition (coral → amber via --crm-ai-from/--crm-ai-to).
      Used by: the Copilot button/badges and every "brand" Button. */
-  .crm-gradient-brand,
-  .crm-ai-button,
-  .crm-ai-badge {
-    background-image: linear-gradient(120deg, var(--crm-ai-from) 0%, var(--crm-ai-to) 100%);
+  .crm-gradient-brand {
+    background-image: linear-gradient(var(--crm-ai-from), var(--crm-ai-to));
     color: #fff !important;
   }
+  /* AI Copilot is a neutral control: header button on the shell, badges in the panel. */
   .crm-ai-button {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 4px 14px -2px color-mix(in srgb, var(--crm-ai-from) 55%, transparent);
-    transition: transform 0.15s ease, filter 0.15s ease;
+    background-color: var(--crm-shell-input);
+    border: 1px solid var(--crm-shell-border);
+    color: var(--crm-shell-text);
   }
-  .crm-ai-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
-  .crm-ai-button:active { transform: translateY(0) scale(0.98); }
+  .crm-ai-button:hover { background-color: var(--crm-shell-active); }
+  .crm-ai-badge {
+    background-color: var(--crm-shell-bg);
+    border: 1px solid var(--crm-shell-border);
+    color: var(--crm-shell-text);
+  }
   .crm-shell-topbar {
     background-image: var(--crm-shell-gradient);
     background-color: var(--crm-shell-bg);
@@ -1006,7 +1021,7 @@ h1, h2, h3, h4, h5, h6, .satoshi-heading {
 
 
 /* ── ONE focus state for every text field ───────────────────────
-   Border turns brand-accent and a soft ring appears — nothing else.
+   Border and a 2px ring in the focus colour — nothing else.
    !important so stray page-level ring/border utilities (ring-blue-500,
    focus:border-indigo-500 …) and browser outlines can't add a second state.
    Opt out with data-bare (or border-0 / border-none) for borderless inputs
@@ -1018,8 +1033,8 @@ select:not([data-bare]):not(.border-0):not(.border-none):focus-visible,
 button[role=combobox]:not([data-bare]):focus-visible,
 button[role=combobox][data-state=open] {
   outline: none !important;
-  border-color: var(--crm-accent) !important;
-  box-shadow: 0 0 0 3px var(--crm-focus-ring) !important;
+  border-color: var(--crm-focus-ring) !important;
+  box-shadow: 0 0 0 1px var(--crm-focus-ring) !important;
 }
 /* Controls inside a .crm-field wrapper never draw their own state */
 .crm-field :is(input, textarea, select):focus,

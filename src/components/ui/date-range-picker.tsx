@@ -171,7 +171,7 @@ export function DateRangePicker({
               !isSameMonth(day, monthStart) && "text-muted-foreground opacity-50",
               isSameMonth(day, monthStart) && "hover:bg-accent hover:text-accent-foreground",
               // Selected range styling (pending application)
-              isDateSelected(day) && "bg-primary/80 text-primary-foreground font-semibold border-2 border-primary",
+              isDateSelected(day) && "bg-selected text-selected-foreground font-semibold border-2 border-selected",
               isStartDate(day) && "rounded-l-md",
               isEndDate(day) && "rounded-r-md",
               isDateInRange(day) && !isStartDate(day) && !isEndDate(day) && "bg-accent/80 text-accent-foreground border border-accent",
@@ -274,7 +274,7 @@ export function DateRangePicker({
             id="date"
             variant="outline"
             className={cn(
- "px-0 flex items-center justify-start rounded-xl bg-card border-border font-bold text-[10px] uppercase transition-all duration-300 overflow-hidden group/picker",
+ "px-0 flex items-center justify-start rounded-xl bg-card border-border font-bold text-xs uppercase transition-all duration-300 overflow-hidden group/picker",
               !className?.includes('h-') && "h-10",
               isIconTriggerOnly && "w-10 [&:has(.icon-trigger:hover)]:w-auto [&:has(.icon-trigger:hover)]:px-4 hover:w-auto hover:px-4 delay-75 [&:has(.icon-trigger:hover)]:delay-0",
               isHoverExpand && !isIconTriggerOnly && "w-10 hover:w-auto hover:px-4",
@@ -307,13 +307,13 @@ export function DateRangePicker({
         <PopoverContent className="w-auto p-0 flex flex-col md:flex-row" align="start" side="bottom">
           {/* Presets Sidebar */}
           <div className="border-r p-2 flex flex-col gap-1 min-w-[140px] bg-muted ">
-            <p className="text-[10px] font-bold uppercase text-text-tertiary p-2">Quick Presets</p>
+            <p className="text-xs font-bold uppercase text-text-tertiary p-2">Quick Presets</p>
             {presets.map((p) => (
               <Button
                 key={p.label}
                 variant="ghost"
                 size="sm"
-                className="justify-start text-[10px] font-bold h-8 px-2 hover:bg-primary/10 hover:text-primary "
+                className="justify-start text-xs font-bold h-8 px-2 hover:bg-primary/10 hover:text-primary "
                 onClick={() => {
                   setSelectedRange(p.range)
                   onChange?.(p.range)

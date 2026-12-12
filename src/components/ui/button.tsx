@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
- "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+ "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
- "crm-gradient-brand text-white border-transparent shadow-sm hover:brightness-105",
+ "bg-primary text-primary-foreground border-transparent hover:bg-primary-hover",
         destructive:
  "bg-[var(--crm-red-soft)] text-[var(--crm-red)] border border-[var(--crm-red-border)] hover:opacity-90",
         outline:
@@ -24,10 +24,10 @@ const buttonVariants = cva(
  "bg-[var(--crm-surface-1)] text-[var(--crm-text-primary)] border border-[var(--crm-border)] shadow-sm hover:bg-[var(--crm-surface-2)] hover:border-[var(--crm-border-hover)]",
         // Solid destructive (e.g. "Renew now" on an expired plan)
         danger:
- "bg-[var(--crm-red)] text-white hover:opacity-90 border-transparent",
+ "bg-destructive text-destructive-foreground hover:opacity-90 border-transparent",
         // Brand CTA — coral → amber gradient (--crm-ai-from / --crm-ai-to), same as the Copilot button
         brand:
- "crm-gradient-brand text-white border-transparent shadow-sm hover:brightness-105 hover:shadow-md",
+ "bg-primary text-primary-foreground border-transparent hover:bg-primary-hover",
         // Light pill that sits on the dark shell (topbar / sidebar)
         shell:
  "rounded-full bg-[var(--crm-shell-pill-bg)] text-[var(--crm-shell-pill-text)] hover:opacity-90 border-transparent shadow-sm",
@@ -37,7 +37,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-4 py-2",
-        xs: "h-7 rounded-md px-2.5 text-[11px]",
+        xs: "h-7 rounded-md px-2.5 text-xs",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",

@@ -106,6 +106,20 @@ export default {
 					"pill-text": "var(--crm-shell-pill-text)",
 					bg: "var(--crm-shell-bg)",
 				},
+				// Selected controls: checkbox, toggle, page number, date, filter chip
+				selected: {
+					DEFAULT: "var(--crm-selected)",
+					foreground: "var(--crm-selected-foreground)",
+				},
+				// WhatsApp actions only
+				whatsapp: "var(--crm-whatsapp)",
+				coral: {
+					50: "var(--crm-coral-50)",
+					100: "var(--crm-coral-100)",
+					500: "var(--crm-coral-500)",
+					600: "var(--crm-coral-600)",
+					700: "var(--crm-coral-700)",
+				},
 				brand: {
 					DEFAULT: "var(--crm-primary)",
 					hover: "var(--crm-primary-hover)",
@@ -154,6 +168,12 @@ export default {
 
 			},
 
+			// Red as *text* needs its own shade to stay readable in both themes.
+			textColor: {
+				primary: { DEFAULT: "var(--crm-accent-text)", foreground: "var(--primary-foreground)" },
+				brand: { DEFAULT: "var(--crm-accent-text)" },
+			},
+
 			// ── Border width ──────────────────────────────────
 			borderWidth: {
 				'thin': '0.5px',
@@ -161,31 +181,29 @@ export default {
 
 			// ── Font sizes ────────────────────────────────────
 			fontSize: {
-				'label': ['10px', { fontWeight: '600', letterSpacing: '0.10em' }],
-				'body-sm': ['11px', '1.5'],
+				// Scale: 24, 20, 16, 14, 12. Nothing below 12px.
+				'label': ['12px', { fontWeight: '600', letterSpacing: '0.04em' }],
+				'body-sm': ['12px', '1.5'],
 				'body-md': ['12px', '1.5'],
-				'body-lg': ['13px', '1.5'],
+				'body-lg': ['14px', '1.5'],
 				'heading-sm': ['14px', { fontWeight: '500' }],
 				'heading-lg': ['16px', { fontWeight: '500' }],
-				'display': ['22px', { fontWeight: '500', letterSpacing: '-0.02em' }],
-				// For stat-card figures, which need to outrank their own label
-				// without competing with `display`. Mirrors .text-stat-value in
-				// styles/globals.css (kept in both places: this one is a Tailwind
-				// utility class `text-stat-value`, the CSS class is for non-Tailwind
-				// call sites like the plain `.metric-value` pattern already in use).
-				'stat-value': ['28px', { fontWeight: '600', letterSpacing: '-0.01em' }],
-				'page-title': ['26px', { lineHeight: '1.2', fontWeight: '700', letterSpacing: '-0.02em' }],
-				'caption': ['11px', { lineHeight: '1.4' }],
-				'micro': ['10px', { lineHeight: '1.3' }],
+				'display': ['20px', { fontWeight: '600', letterSpacing: '-0.01em' }],
+				// For stat-card figures; mirrors .text-stat-value in styles/globals.css.
+				'stat-value': ['24px', { fontWeight: '600', letterSpacing: '-0.01em' }],
+				'page-title': ['24px', { lineHeight: '1.2', fontWeight: '600', letterSpacing: '-0.01em' }],
+				'caption': ['12px', { lineHeight: '1.4' }],
+				'micro': ['12px', { lineHeight: '1.3' }],
 			},
 
 			// ── Border radius ─────────────────────────────────
 			borderRadius: {
-				lg: "var(--radius)",
-				md: "calc(var(--radius) - 2px)",
-				sm: "calc(var(--radius) - 4px)",
-				xl: "calc(var(--radius) + 4px)",
-				"2xl": "calc(var(--radius) + 8px)",
+				// 6px controls, 10px panels
+				sm: "var(--r-xs)",
+				md: "var(--r-sm)",
+				lg: "var(--r-md)",
+				xl: "var(--r-lg)",
+				"2xl": "var(--r-xl)",
 				'crm-xs': '3px',
 				'crm-sm': '5px',
 				'crm-md': '7px',
@@ -195,15 +213,17 @@ export default {
 
 			// ── Typography ────────────────────────────────────
 			fontFamily: {
-				sans: ["Plus Jakarta Sans", "Inter", "Figtree", "system-ui", "-apple-system", "sans-serif"],
-				nav: ["var(--font-nav)"],
-				heading: ["Plus Jakarta Sans", "Inter", "sans-serif"],
-				display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
-				jakarta: ["Plus Jakarta Sans", "sans-serif"],
-				inter: ["Inter", "sans-serif"],
-				poppins: ["Poppins", "sans-serif"],
-				figtree: ["Figtree", "sans-serif"],
-				satoshi: ["Satoshi", "Roboto", "sans-serif"],
+				// One family (IBM Plex Sans, loaded in app/layout.tsx). The other
+				// names are kept so existing classes keep working.
+				sans: ["var(--font-app)"],
+				nav: ["var(--font-app)"],
+				heading: ["var(--font-app)"],
+				display: ["var(--font-app)"],
+				jakarta: ["var(--font-app)"],
+				inter: ["var(--font-app)"],
+				poppins: ["var(--font-app)"],
+				figtree: ["var(--font-app)"],
+				satoshi: ["var(--font-app)"],
 			},
 
 			// ── Box shadows ───────────────────────────────────
