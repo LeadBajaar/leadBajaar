@@ -33,7 +33,7 @@ interface Props {
   onCancel: () => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
 const inputBase = "text-sm bg-muted  border-border  focus:bg-card focus:border-brand  transition-all rounded-lg outline-none text-foreground "
 const inputStyle = cn(inputBase, "h-10")
 
@@ -126,7 +126,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                 <span className="text-xs font-semibold text-foreground">{option || `Option ${i + 1}`}</span>
               </div>
             )) : (
-              <p className="text-[10px] text-text-secondary font-bold uppercase tracking-widest text-center py-4 border-2 border-dashed border-border rounded-lg">No options defined</p>
+              <p className="text-xs text-text-secondary font-bold uppercase tracking-widest text-center py-4 border-2 border-dashed border-border rounded-lg">No options defined</p>
             )}
           </div>
         )
@@ -177,7 +177,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
         {/* Editor (Left Column) */}
         <div className="flex-1 p-5 sm:p-6 space-y-6">
           <div className="flex items-center justify-between gap-4">
-            <h4 className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">Question Configuration</h4>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-text-secondary">Question Configuration</h4>
             <div className="flex items-center gap-2">
               <Switch
                 id="required-editor"
@@ -193,7 +193,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                 className="scale-75 data-[state=checked]:bg-brand"
               />
               <Label htmlFor="required-editor" className={cn(
- "text-[10px] font-bold text-text-secondary uppercase tracking-widest cursor-pointer select-none",
+ "text-xs font-bold text-text-secondary uppercase tracking-widest cursor-pointer select-none",
                 (question.isLocked && question.id !== 'invitee_email') && "opacity-50 cursor-default"
               )}>Required</Label>
             </div>
@@ -261,7 +261,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                     variant="ghost" 
                     size="sm" 
                     onClick={handleAddOption}
-                    className="h-6 px-2 text-brand hover:opacity-90 hover:bg-brand-soft font-bold text-[9px] uppercase tracking-widest gap-1 rounded-md transition-all"
+                    className="h-6 px-2 text-brand hover:opacity-90 hover:bg-brand-soft font-bold text-xs uppercase tracking-widest gap-1 rounded-md transition-all"
                   >
                     <Plus className="h-3 w-3" />
                     Add Option
@@ -288,7 +288,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                         </button>
                       </div>
                       {optionErrors.includes(idx) && (
-                        <p className="text-[10px] text-destructive font-bold ml-1">Option cannot be empty</p>
+                        <p className="text-xs text-destructive font-bold ml-1">Option cannot be empty</p>
                       )}
                     </div>
                   ))}
@@ -299,7 +299,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                       className="group cursor-pointer py-4 border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center bg-muted hover:bg-card hover:border-brand-soft transition-all"
                     >
                       <Plus className="h-4 w-4 text-text-secondary group-hover:text-primary mb-1" />
-                      <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest group-hover:text-primary">Add first option</span>
+                      <span className="text-xs font-bold text-text-secondary uppercase tracking-widest group-hover:text-primary">Add first option</span>
                     </div>
                   )}
                 </div>
@@ -312,13 +312,13 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
               variant="ghost"
               size="sm"
               onClick={onCancel}
-              className="h-9 px-4 text-text-secondary hover:text-foreground font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2"
+              className="h-9 px-4 text-text-secondary hover:text-foreground font-bold text-xs uppercase tracking-widest rounded-lg gap-2"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSaveClick}
-              className="h-9 px-5 bg-brand hover:opacity-90 text-white font-bold text-[10px] uppercase tracking-widest rounded-lg gap-2 shadow-sm transition-all"
+              className="h-9 px-5 bg-primary hover:opacity-90 text-white font-bold text-xs uppercase tracking-widest rounded-lg gap-2 shadow-sm transition-all"
               disabled={!question.question.trim() || isSaving}
             >
               {isSaving ? (
@@ -338,7 +338,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
 
         {/* Live Preview (Right Column) */}
         <div className="hidden md:flex w-[320px] shrink-0 p-6 bg-muted flex-col">
-          <h4 className="text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-4">Live Preview</h4>
+          <h4 className="text-xs font-bold uppercase tracking-widest text-text-secondary mb-4">Live Preview</h4>
 
           <div className="bg-card border border-border shadow-sm rounded-xl p-5">
             <div className="space-y-4">
@@ -348,7 +348,7 @@ export const QuestionEditor = ({ question, updateQuestion, onSave, onCancel }: P
                   {question.required && <span className="text-destructive ml-1 font-bold">*</span>}
                 </Label>
                 {question.description && (
-                  <p className="text-[11px] text-text-secondary font-medium leading-relaxed mt-1">{question.description}</p>
+                  <p className="text-xs text-text-secondary font-medium leading-relaxed mt-1">{question.description}</p>
                 )}
               </div>
               

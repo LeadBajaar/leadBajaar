@@ -4,7 +4,7 @@ export interface CopilotMessage {
   id?: string;
   role: 'user' | 'assistant';
   content: string;
-  action_card?: 'lead_created' | 'leads_found' | 'stats_fetched' | 'stage_updated' | 'booking_created' | null;
+  action_card?: 'lead_created' | 'leads_found' | 'stats_fetched' | 'stage_updated' | 'booking_form' | 'booking_created' | 'error' | null;
   data?: any;
   tool_called?: string | null;
   timestamp?: string;
@@ -13,7 +13,7 @@ export interface CopilotMessage {
 export interface CopilotChatResponse {
   status: string;
   reply: string;
-  action_card?: 'lead_created' | 'leads_found' | 'stats_fetched' | 'stage_updated' | 'booking_created' | null;
+  action_card?: 'lead_created' | 'leads_found' | 'stats_fetched' | 'stage_updated' | 'booking_form' | 'booking_created' | 'error' | null;
   data?: any;
   tool_called?: string | null;
 }

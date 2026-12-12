@@ -91,7 +91,7 @@ const SECTIONS: { id: SectionId; label: string; icon: any }[] = [
 
 // Note: uppercase removed intentionally — labels on this page use sentence case per design spec.
 // Other pages that use their own label styles are unaffected.
-const labelStyle = "text-[11px] font-semibold tracking-wide text-text-secondary mb-1.5 block"
+const labelStyle = "text-xs font-semibold tracking-wide text-text-secondary mb-1.5 block"
 const inputStyle = "h-10 text-sm bg-muted border-border focus:bg-card transition-all rounded-lg"
 
 const COLOR_OPTIONS = [
@@ -427,7 +427,7 @@ export default function EventTypeForm() {
               <ArrowLeft className="h-3.5 w-3.5 text-text-secondary" />
             </Button>
             <div className="min-w-0">
-              <div className="hidden sm:flex items-center gap-1.5 text-[9px] font-semibold text-text-secondary tracking-wide mb-0.5">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-text-secondary tracking-wide mb-0.5">
                 <span>Meetings</span> <span className="h-0.5 w-0.5 rounded-full bg-[var(--crm-border)]" /> <span>Booking Links</span>
               </div>
               <div className="flex items-center gap-2 min-w-0">
@@ -518,7 +518,7 @@ export default function EventTypeForm() {
                         placeholder="e.g., Product Demo Call"
                         className={cn(inputStyle, formErrors.title && "border-destructive")}
                       />
-                      {formErrors.title && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.title}</p>}
+                      {formErrors.title && <p className="text-xs font-semibold text-destructive mt-1">{formErrors.title}</p>}
                     </div>
 
                     <div>
@@ -530,7 +530,7 @@ export default function EventTypeForm() {
                         placeholder="Add a description for your event"
                         className={cn(inputStyle, "min-h-[90px] py-2 resize-none", formErrors.description && "border-destructive")}
                       />
-                      {formErrors.description && <p className="text-[10px] font-semibold text-destructive mt-1">{Array.isArray(formErrors.description) ? formErrors.description[0] : formErrors.description}</p>}
+                      {formErrors.description && <p className="text-xs font-semibold text-destructive mt-1">{Array.isArray(formErrors.description) ? formErrors.description[0] : formErrors.description}</p>}
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -542,7 +542,7 @@ export default function EventTypeForm() {
                             {[15, 30, 45, 60, 90, 120].map(d => <SelectItem key={d} value={d.toString()}>{d} minutes</SelectItem>)}
                           </SelectContent>
                         </Select>
-                        {formErrors.duration && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.duration}</p>}
+                        {formErrors.duration && <p className="text-xs font-semibold text-destructive mt-1">{formErrors.duration}</p>}
                       </div>
                       <div>
                         <Label className={labelStyle}>Meeting type</Label>
@@ -571,7 +571,7 @@ export default function EventTypeForm() {
                           className={cn(inputStyle, "w-32", formErrors.max_invitees && "border-destructive")}
                         />
                         <p className="text-xs text-text-secondary mt-1.5">Maximum number of people that can book the exact same time slot.</p>
-                        {formErrors.max_invitees && <p className="text-[10px] font-semibold text-destructive mt-1">{formErrors.max_invitees}</p>}
+                        {formErrors.max_invitees && <p className="text-xs font-semibold text-destructive mt-1">{formErrors.max_invitees}</p>}
                       </div>
                     )}
 
@@ -887,7 +887,7 @@ export default function EventTypeForm() {
           <div className="absolute top-0 left-0 right-0 h-12 border-b border-border bg-card flex items-center px-6 z-10">
             <div className="flex items-center gap-2">
               <Eye className="h-4 w-4 text-text-tertiary" />
-              <span className="text-[11px] font-bold text-text-secondary tracking-wider uppercase">Live Preview</span>
+              <span className="text-xs font-bold text-text-secondary tracking-wider uppercase">Live Preview</span>
             </div>
           </div>
           <div className="flex-1 mt-12 p-6 flex flex-col items-center justify-center relative">
@@ -898,7 +898,7 @@ export default function EventTypeForm() {
                 </div>
                 <h3 className="text-base font-bold text-foreground">Preview not available yet</h3>
                 <p className="text-sm text-text-secondary mt-1 mb-6">Save your event type configuration first to generate a live preview of your booking page.</p>
-                <Button onClick={() => handleSave(true)} disabled={isSaving} className="bg-brand hover:opacity-90 text-white rounded-lg font-bold text-xs px-6">
+                <Button onClick={() => handleSave(true)} disabled={isSaving} className="bg-primary hover:opacity-90 text-white rounded-lg font-bold text-xs px-6">
                   {isSaving ? 'Saving...' : 'Save & Preview'}
                 </Button>
               </div>
@@ -936,7 +936,7 @@ export default function EventTypeForm() {
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={() => setShowErrorDialog(false)} className="w-full bg-shell-bg text-white font-bold text-[10px] uppercase tracking-widest h-11 rounded-xl shadow-lg hover:opacity-90 transition-all">
+              <Button onClick={() => setShowErrorDialog(false)} className="w-full bg-shell-bg text-white font-bold text-xs uppercase tracking-widest h-11 rounded-xl shadow-lg hover:opacity-90 transition-all">
                 Review Fields
               </Button>
             </DialogFooter>

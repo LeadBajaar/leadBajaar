@@ -3,16 +3,7 @@
 import * as React from 'react'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Skeleton } from '@/components/ui/skeleton'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { ActionMenu, Button, Panel, ScreenState, SearchInput, Toggle } from '@/components/ds'
 import {
   Dialog,
   DialogContent,
@@ -27,15 +18,15 @@ import {
   TabsContent,
 } from '@/components/ui/tabs'
 import {
-  Search, Plus, MoreHorizontal, Link as LinkIcon, Trash2, Eye,
-  Video, Phone, MapPin, Users, User, CalendarCheck, Sparkles,
-  Share2, ExternalLink, X, Copy, Check, Pencil,
+  Plus, Link as LinkIcon, Trash2, Eye, Video, Phone, MapPin,
+  Share2, ExternalLink, Copy, Check, Pencil,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { eventTypeService } from '@/services/event-types'
 import { EventType } from '@/types/events'
 import { useUser } from '@/contexts/UserContext'
 import { cn } from '@/lib/utils'
+import { bookingUrl } from '../bookingUrl'
 import { DeleteConfirmationModal } from '@/components/shared/DeleteConfirmationModal'
 import { EventTemplateSelectionModal } from '@/components/meetings/EventTemplateSelectionModal'
 import { EVENT_TEMPLATES } from '@/constants/event-templates'
@@ -65,6 +56,7 @@ export const EventTypesTab = () => {
   const { user } = useUser()
   const [eventTypes, setEventTypes] = useState<EventType[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [search, setSearch] = useState('')
   const [togglingId, setTogglingId] = useState<string | number | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<EventType | null>(null)
@@ -78,11 +70,13 @@ export const EventTypesTab = () => {
   const load = async () => {
     try {
       setLoading(true)
+      setFailed(false)
       const data = await eventTypeService.getAll()
       setEventTypes(data || [])
     } catch (error) {
       toast.error('Failed to load events')
       setEventTypes([])
+      setFailed(true)
     } finally {
       setLoading(false)
     }
@@ -90,13 +84,7 @@ export const EventTypesTab = () => {
 
   useEffect(() => { load() }, [])
 
-  const getBookingUrl = (eventType: EventType) => {
-    // @ts-ignore - owner may not be strongly typed here
-    const username = eventType.owner?.name?.toLowerCase().replace(/\s+/g, '-') || user?.name?.toLowerCase().replace(/\s+/g, '-')
-    if (!username || typeof window === 'undefined') return '#'
-    const identifier = eventType.slug || eventType.id
-    return `${window.location.origin}/${username}/${identifier}`
-  }
+  const getBookingUrl = (eventType: EventType) => bookingUrl(eventType, user?.name)
 
   const copyLink = (eventType: EventType, e?: React.MouseEvent) => {
     e?.stopPropagation()
@@ -156,152 +144,80 @@ export const EventTypesTab = () => {
 
   const filtered = eventTypes.filter(et => et.title.toLowerCase().includes(search.toLowerCase()))
 
+  const openTemplates = () => {
+    if (!user?.name) { toast.error('User profile name is required to create an event.'); return }
+    setIsTemplateModalOpen(true)
+  }
+
+  const list = () => {
+    if (loading) return <ScreenState bare kind="loading" />
+    if (failed) return <ScreenState bare kind="error" title="Could not load your booking links" onAction={load} />
+    if (filtered.length === 0) {
+      return (
+        <>
+          {eventTypes.length === 0
+            ? <ScreenState bare kind="empty" title="No booking links yet" text="Create your first link so people can book a meeting with you." actionLabel="Choose a template" onAction={openTemplates} />
+            : <ScreenState bare kind="empty" title="No matches" text="Try a different search." actionLabel="Clear search" onAction={() => setSearch('')} />}
+        </>
+      )
+    }
+    return (
+      <ul className="divide-y divide-border">
+        {filtered.map(eventType => {
+          const locInfo = locationIcons[eventType.location] || locationIcons.video
+          const LocIcon = locInfo.icon
+          const isActive = eventType.active !== false
+          const copied = copiedId === eventType.id
+          const edit = () => router.push(`/meetings/event-types/${eventType.id}`)
+          return (
+            <li key={eventType.id} className="flex flex-col gap-2 px-4 py-3 hover:bg-muted md:flex-row md:items-center">
+              <button type="button" onClick={edit} className="min-w-0 flex-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="block truncate text-sm font-semibold text-foreground">{eventType.title}</span>
+                <span className="flex flex-wrap items-center gap-x-2 text-xs text-text-secondary">
+                  <span>{eventType.duration} min</span>
+                  <span>{eventType.type === 'group' ? 'Group' : 'One-on-one'}</span>
+                  <span className="flex items-center gap-1"><LocIcon className="h-3.5 w-3.5" aria-hidden="true" />{locInfo.label}</span>
+                </span>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="mr-auto w-24">
+                  <Toggle label={isActive ? 'Active' : 'Paused'} checked={isActive} disabled={togglingId === eventType.id} onCheckedChange={() => toggleActive(eventType)} />
+                </span>
+                <Button variant="outline" size="sm" onClick={() => copyLink(eventType)}>
+                  {copied ? <Check aria-hidden="true" className="text-success" /> : <Copy aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy link'}
+                </Button>
+                <Button variant="outline" size="icon" aria-label={`Share or embed ${eventType.title}`} title="Share or embed" onClick={() => openShareDialog(eventType)}>
+                  <Share2 aria-hidden="true" />
+                </Button>
+                <Button variant="outline" size="icon" aria-label={`Preview ${eventType.title}`} title="Preview booking page" onClick={() => viewLandingPage(eventType)}>
+                  <Eye aria-hidden="true" />
+                </Button>
+                <ActionMenu
+                  label={`More actions for ${eventType.title}`}
+                  items={[
+                    { label: 'Edit event', icon: Pencil, onSelect: edit },
+                    { label: 'Delete event', icon: Trash2, danger: true, onSelect: () => setDeleteTarget(eventType) },
+                  ]}
+                />
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    )
+  }
+
   return (
-    <div className="flex-1 flex min-h-0 overflow-hidden">
-      <div className="flex-1 min-w-0 flex flex-col min-h-0">
-        <div className="flex items-center gap-2 p-3 sm:p-4 border-b border-border shrink-0">
-          <div className="relative w-full sm:w-[280px] md:w-[320px]">
-            <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-text-tertiary" />
-            <input
-              placeholder="Search events"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-9 h-8 text-[12.5px] bg-card border border-border rounded-full focus:border-brand  text-foreground placeholder:text-text-tertiary outline-none transition-all shadow-sm"
-            />
-          </div>
-          <Button variant="ghost"
-            onClick={() => {
-              if (!user?.name) { toast.error('User profile name is required to create an event.'); return }
-              setIsTemplateModalOpen(true)
-            }}
-            className="h-8 px-3.5 flex items-center justify-center gap-1.5 crm-gradient-brand hover:brightness-105 text-[12px] font-extrabold rounded-full shadow-sm border border-transparent hover:scale-[1.05] active:scale-[0.95] transition-all whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>New event</span>
-          </Button>
+    <>
+      <Panel title="Booking links" note={loading || failed ? undefined : `${filtered.length} of ${eventTypes.length}`} className="shrink-0 xl:min-h-0 xl:shrink">
+        <div className="flex flex-col gap-2 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
+          <SearchInput label="Search booking links" placeholder="Search booking links" className="sm:w-72" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Button onClick={openTemplates}><Plus aria-hidden="true" />New booking link</Button>
         </div>
-
-            <div className="flex-1 overflow-y-auto p-3 sm:p-4 scrollbar-thin scrollbar-thumb-border">
-              {loading ? (
-                <div className="space-y-2">
-                  {[1, 2, 3].map(i => <Skeleton key={i} className="h-16 w-full rounded-xl bg-secondary" />)}
-                </div>
-              ) : filtered.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-24 text-center">
-                  <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-6 shadow-inner">
-                    <CalendarCheck className="h-8 w-8 text-text-tertiary" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground ">
-                    {eventTypes.length === 0 ? 'No events yet' : 'No matches'}
-                  </h3>
-                  <p className="text-sm text-text-secondary mt-2 max-w-xs mx-auto">
-                    {eventTypes.length === 0 ? 'Create your first booking link to start scheduling meetings.' : 'Try a different search.'}
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  {filtered.map(eventType => {
-                    const locInfo = locationIcons[eventType.location] || locationIcons.video
-                    const LocIcon = locInfo.icon
-                    const isActive = eventType.active !== false
-                    const isToggling = togglingId === eventType.id
-                    return (
-                      <div
-                        key={eventType.id}
-                        onClick={() => router.push(`/meetings/event-types/${eventType.id}`)}
-                        className={cn(
- 'group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-all duration-300 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-md',
- 'bg-card border-border hover:border-border '
-                        )}
-                      >
-                        <div className={cn("flex items-center gap-3 w-full min-w-0", !isActive && "opacity-60")}>
-                          <span
-                            className={cn('h-2 w-2 rounded-full shrink-0', isActive ? 'bg-success' : 'bg-text-secondary')}
-                            title={isActive ? 'Active' : 'Paused'}
-                          />
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold font-heading text-foreground truncate">{eventType.title}</p>
-                            <p className="text-xs text-text-secondary mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-normal">
-                              <span>{eventType.duration} min</span>
-                              <span>·</span>
-                              <span>{eventType.type === 'group' ? 'Group' : 'One-on-one'}</span>
-                              <span className="hidden sm:inline">·</span>
-                              <span className="hidden sm:flex items-center gap-1"><LocIcon className="h-3 w-3" />{locInfo.label}</span>
-                              {!isActive && <span className="text-text-tertiary font-normal">· Paused</span>}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div
-                          className="flex flex-wrap items-center gap-1.5 shrink-0 pl-5 sm:pl-0"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <Button variant="ghost"
-                            disabled={isToggling}
-                            onClick={() => toggleActive(eventType)}
-                            className={cn(
- 'h-7 text-[11px] px-2.5 border rounded-lg transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer shadow-xs font-semibold',
-                              isActive 
-                                ? 'bg-card border-border text-foreground hover:bg-muted ' 
-                                : 'bg-brand hover:bg-brand-hover text-white border-transparent'
-                            )}
-                          >
-                            {isActive ? 'Turn off' : 'Turn on'}
-                          </Button>
-                          <Button variant="ghost"
-                            onClick={(e) => copyLink(eventType, e)}
-                            title="Copy booking link"
-                            className={cn(
- "h-7 w-7 flex items-center justify-center rounded-[6px] border transition-all hover:scale-[1.05] active:scale-[0.95] cursor-pointer shadow-sm p-0",
-                              copiedId === eventType.id
-                                ? "bg-success border-success text-white hover:bg-success"
-                                : "bg-card border-border text-foreground hover:bg-muted "
-                            )}
-                          >
-                            {copiedId === eventType.id ? <Check className="h-3.5 w-3.5 text-white" /> : <Copy className="h-3.5 w-3.5" />}
-                          </Button>
-                          <Button variant="ghost"
-                            onClick={() => openShareDialog(eventType)}
-                            title="Share / Embed"
-                            className="h-7 w-7 flex items-center justify-center rounded-[6px] border border-border bg-card hover:bg-muted transition-all hover:scale-[1.05] active:scale-[0.95] cursor-pointer shadow-sm p-0"
-                          >
-                            <Share2 className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button variant="ghost"
-                            onClick={() => viewLandingPage(eventType)}
-                            title="Preview booking page"
-                            className="h-7 w-7 flex items-center justify-center rounded-[6px] border border-border bg-card hover:bg-muted transition-all hover:scale-[1.05] active:scale-[0.95] cursor-pointer shadow-sm p-0"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                          </Button>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" className="h-7 w-7 flex items-center justify-center rounded-[6px] border border-border bg-card hover:bg-muted transition-all hover:scale-[1.05] active:scale-[0.95] cursor-pointer shadow-sm p-0">
-                                <MoreHorizontal className="h-3.5 w-3.5" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-48 bg-card border border-border shadow-md rounded-xl p-1.5">
-                              <DropdownMenuItem onClick={() => router.push(`/meetings/event-types/${eventType.id}`)} className="cursor-pointer gap-2 rounded-lg py-2">
-                                <Pencil className="h-3.5 w-3.5" /> Edit event
-                              </DropdownMenuItem>
-                              <DropdownMenuItem onClick={(e) => copyLink(eventType, e as any)} className="cursor-pointer gap-2 rounded-lg py-2">
-                                {copiedId === eventType.id ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />} 
-                                {copiedId === eventType.id ? <span className="text-success font-bold">Copied!</span> : "Copy link"}
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator className="bg-muted my-1" />
-                              <DropdownMenuItem onClick={() => setDeleteTarget(eventType)} className="cursor-pointer gap-2 text-destructive focus:text-destructive rounded-lg py-2 hover:bg-destructive-bg ">
-                                <Trash2 className="h-3.5 w-3.5" /> Delete event
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-      </div>
+        <div className="custom-scrollbar min-h-0 overflow-y-auto">{list()}</div>
+      </Panel>
 
       <DeleteConfirmationModal
         isOpen={deleteTarget !== null}
@@ -339,39 +255,26 @@ export const EventTypesTab = () => {
                       {getBookingUrl(selectedEventType)}
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => copyLink(selectedEventType)}
-                    className={cn(
- "h-9 px-4 shrink-0 rounded-lg text-xs transition-colors",
-                      copiedId === selectedEventType.id
-                        ? "bg-success hover:bg-success text-white"
-                        : "bg-[var(--lb-navy)] hover:opacity-90 text-white"
-                    )}
-                  >
-                    {copiedId === selectedEventType.id ? <Check className="h-3.5 w-3.5 mr-1.5" /> : <Copy className="h-3.5 w-3.5 mr-1.5" />}
+                  <Button size="sm" className="shrink-0" onClick={() => copyLink(selectedEventType)}>
+                    {copiedId === selectedEventType.id ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
                     {copiedId === selectedEventType.id ? "Copied!" : "Copy"}
                   </Button>
                 </div>
 
                 <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    className="flex-1 border-border bg-card hover:bg-muted rounded-lg h-9 text-xs font-medium"
-                    onClick={() => setActiveShareTab('preview')}
-                  >
-                    <Eye className="mr-2 h-3.5 w-3.5" />
+                  <Button variant="outline" className="flex-1" onClick={() => setActiveShareTab('preview')}>
+                    <Eye aria-hidden="true" />
                     Preview
                   </Button>
                   <Button
                     variant="outline"
-                    className="flex-1 border-border bg-card hover:bg-muted rounded-lg h-9 text-xs font-medium"
+                    className="flex-1"
                     onClick={() => {
                       const url = getBookingUrl(selectedEventType)
                       window.open(url.replace(window.location.origin, ''), '_blank')
                     }}
                   >
-                    <ExternalLink className="mr-2 h-3.5 w-3.5" />
+                    <ExternalLink aria-hidden="true" />
                     Open in Tab
                   </Button>
                 </div>
@@ -387,7 +290,7 @@ export const EventTypesTab = () => {
 
               <TabsContent value="embed" className="space-y-4 mt-0">
                 <div className="relative group rounded-lg overflow-hidden border border-border bg-muted">
-                  <div className="w-full p-4 text-foreground font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed break-words h-[140px] overflow-y-auto">
+                  <div className="w-full p-4 text-foreground font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed break-words h-[140px] overflow-y-auto">
                     {`<div style="width: 100%; display: flex; justify-content: center;">\n  <iframe \n    src="${getBookingUrl(selectedEventType)}?embed=true"\n    width="100%"\n    height="600"\n    style="max-width: 820px; min-height: 600px; border: none; background: transparent;"\n    loading="lazy"\n    title="LeadBajaar Booking Calendar"\n  ></iframe>\n</div>`}
                   </div>
                   <div className="absolute top-2 right-2">
@@ -400,14 +303,8 @@ export const EventTypesTab = () => {
                         setCopiedId('embed')
                         setTimeout(() => setCopiedId(null), 2000)
                       }}
-                      className={cn(
- "shadow-sm border-border text-xs h-7 px-2 transition-colors",
-                        copiedId === 'embed'
-                          ? "bg-success-bg text-success border-success-border hover:bg-success-bg hover:text-success"
-                          : "bg-card hover:bg-secondary"
-                      )}
                     >
-                      {copiedId === 'embed' ? <Check className="h-3 w-3 mr-1" /> : <Copy className="h-3 w-3 mr-1" />} 
+                      {copiedId === 'embed' ? <Check aria-hidden="true" className="text-success" /> : <Copy aria-hidden="true" />}
                       {copiedId === 'embed' ? "Copied" : "Copy"}
                     </Button>
                   </div>
@@ -454,6 +351,6 @@ export const EventTypesTab = () => {
           }
         }}
       />
-    </div>
+    </>
   )
 }

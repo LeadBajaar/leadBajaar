@@ -19,7 +19,7 @@ interface Props {
   errors?: Record<string, string>
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
 const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar"
 const COLORS = [
  '#4f46e5', // indigo
@@ -41,7 +41,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
       <div className="space-y-4">
         <div>
           <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Basic Settings</h3>
-          <p className="text-[11px] text-text-secondary font-medium tracking-tight">General information about your event type.</p>
+          <p className="text-xs text-text-secondary font-medium tracking-tight">General information about your event type.</p>
         </div>
 
         <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
@@ -56,7 +56,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                   placeholder="e.g., Product Demo Call"
                   className={cn(inputStyle, errors?.title && "border-destructive bg-destructive-bg focus:bg-card")}
                 />
-                {errors?.title && <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.title}</p>}
+                {errors?.title && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.title}</p>}
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
@@ -68,7 +68,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                   placeholder="Add a description for your event"
                   className={cn(inputStyle, "min-h-[70px] py-2 no-scrollbar resize-none", errors?.description && "border-destructive bg-destructive-bg focus:bg-card")}
                 />
-                {errors?.description && <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{Array.isArray(errors.description) ? errors.description[0] : errors.description}</p>}
+                {errors?.description && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{Array.isArray(errors.description) ? errors.description[0] : errors.description}</p>}
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
@@ -99,10 +99,10 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     placeholder="e.g., 10"
                     className={cn(inputStyle, errors?.max_invitees && "border-destructive bg-destructive-bg focus:bg-card")}
                   />
-                  <p className="text-[9px] text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
+                  <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                     Maximum number of people that can book the exact same time slot.
                   </p>
-                  {errors?.max_invitees && <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.max_invitees}</p>}
+                  {errors?.max_invitees && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.max_invitees}</p>}
                 </div>
               )}
 
@@ -124,7 +124,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     <SelectItem value="120">120 minutes</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors?.duration && <p className="text-[10px] font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.duration}</p>}
+                {errors?.duration && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.duration}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -145,7 +145,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     <SelectItem value="120">120 minutes</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-[9px] text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                   Start times grid (e.g., 30 mins means slots start at 11:00, 11:30, etc.). 
                   Breaks are calculated dynamically after each booking.
                 </p>
@@ -209,7 +209,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                   placeholder="e.g., https://yourwebsite.com/thank-you"
                   className={inputStyle}
                 />
-                <p className="text-[9px] text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">Redirect users to this URL after they successfully book a meeting.</p>
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">Redirect users to this URL after they successfully book a meeting.</p>
               </div>
 
               <div className="space-y-2 sm:col-span-2 mt-2">
@@ -242,7 +242,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     )
                   })}
                 </div>
-                <p className="text-[10px] text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                   This color helps you visually identify this event type on your meetings dashboard.
                 </p>
               </div>

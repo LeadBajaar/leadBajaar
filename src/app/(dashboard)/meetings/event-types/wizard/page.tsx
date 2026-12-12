@@ -262,7 +262,7 @@ export default function EventTypeWizardPage() {
                   className={cn(
  'h-11 rounded-xl border text-sm font-semibold transition-all w-auto p-0',
                     selected
-                      ? 'bg-brand border-brand text-white hover:bg-brand hover:text-white'
+                      ? 'bg-primary border-brand text-white hover:bg-primary hover:text-white'
                       : 'border-border text-text-secondary hover:border-brand-soft hover:bg-transparent'
                   )}
                 >

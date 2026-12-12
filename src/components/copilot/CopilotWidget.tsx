@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { copilotApi, CopilotMessage } from '@/lib/api/copilot.api';
 import { CopilotActionCard } from './CopilotActionCard';
+import { BookingForm, type BookedMeeting } from '@/components/booking/BookingForm';
 import { cn } from '@/lib/utils';
 
 /** Minimal inline markdown: **bold** only (the assistant's replies use it). */
@@ -119,6 +120,13 @@ export function CopilotWidget() {
     }
   };
 
+  // Turn the form into the "scheduled" card, so it cannot be sent twice.
+  const handleBooked = (id: string | undefined, meeting: BookedMeeting) => {
+    setMessages((prev) => prev.map((m) => m.id === id
+      ? { ...m, content: `Meeting booked with ${meeting.attendee_name} on ${meeting.start_time}.`, action_card: 'booking_created', data: meeting }
+      : m));
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -203,13 +211,13 @@ export function CopilotWidget() {
           </div>
         ) : (
           messages.map((msg) => (
-            <div key={msg.id} className={cn("flex max-w-[90%] gap-2", msg.role === 'user' ? "ml-auto flex-row-reverse" : "mr-auto")}>
+            <div key={msg.id} className={cn("flex max-w-[90%] gap-2", msg.role === 'user' ? "ml-auto flex-row-reverse" : "mr-auto", msg.action_card === 'booking_form' && "w-full max-w-full")}>
               {msg.role === 'assistant' && (
                 <span className="crm-ai-badge mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
                   <WandSparkles className="h-3 w-3" aria-hidden="true" />
                 </span>
               )}
-              <div className="min-w-0 space-y-1">
+              <div className={cn("min-w-0 space-y-1", msg.action_card === 'booking_form' && "flex-1")}>
                 <div
                   className={cn(
  "whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-body-lg leading-relaxed",
@@ -219,7 +227,9 @@ export function CopilotWidget() {
                   )}
                 >
                   {renderInline(msg.content)}
-                  {msg.action_card && (
+                  {msg.action_card === 'booking_form' ? (
+                    <BookingForm prefill={msg.data ?? {}} onBooked={(meeting) => handleBooked(msg.id, meeting)} />
+                  ) : msg.action_card && (
                     <CopilotActionCard type={msg.action_card} data={msg.data} onActionClick={() => setIsOpen(false)} />
                   )}
                 </div>

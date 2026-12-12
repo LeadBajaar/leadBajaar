@@ -34,7 +34,7 @@ interface Props {
   removeQuestion: (index: number) => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1 block"
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1 block"
 const inputStyle = "h-10 text-sm bg-muted border-border focus:bg-card transition-all rounded-lg no-scrollbar"
 
 export const SortableQuestion = ({ question, index, updateQuestion, removeQuestion }: Props) => {
@@ -221,7 +221,7 @@ export const SortableQuestion = ({ question, index, updateQuestion, removeQuesti
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-4">
                 <Label className={labelStyle}>Options</Label>
-                <span className="text-[9px] font-bold text-text-secondary uppercase tracking-widest bg-muted px-1.5 py-0.5 rounded-full border border-border">
+                <span className="text-xs font-bold text-text-secondary uppercase tracking-widest bg-muted px-1.5 py-0.5 rounded-full border border-border">
                   New line for each
                 </span>
               </div>
@@ -250,14 +250,14 @@ export const SortableQuestion = ({ question, index, updateQuestion, removeQuesti
                 disabled={question.isLocked && question.id !== 'invitee_email'}
                 className="scale-90 data-[state=checked]:bg-brand"
               />
-              <Label htmlFor={`required-${question.id}`} className={cn("text-[10px] font-bold text-text-secondary uppercase tracking-wider cursor-pointer select-none", (question.isLocked && question.id !== 'invitee_email') && "opacity-50 cursor-default")}>Required</Label>
+              <Label htmlFor={`required-${question.id}`} className={cn("text-xs font-bold text-text-secondary uppercase tracking-wider cursor-pointer select-none", (question.isLocked && question.id !== 'invitee_email') && "opacity-50 cursor-default")}>Required</Label>
             </div>
             
             <Button
               variant="ghost"
               size="sm"
               onClick={() => removeQuestion(index)}
-              className="h-8 text-destructive hover:text-destructive hover:bg-destructive-bg font-bold text-[10px] uppercase tracking-widest gap-1.5 rounded-lg transition-all"
+              className="h-8 text-destructive hover:text-destructive hover:bg-destructive-bg font-bold text-xs uppercase tracking-widest gap-1.5 rounded-lg transition-all"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Remove
@@ -285,7 +285,7 @@ export const SortableQuestion = ({ question, index, updateQuestion, removeQuesti
           <div className="mt-4 pt-4 border-t border-border">
             <div className="flex items-center gap-2 mb-2">
               <div className="h-1 w-1 rounded-full bg-brand-soft0" />
-              <Label className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand">Preview</Label>
+              <Label className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Preview</Label>
             </div>
             <div className="p-4 bg-muted rounded-xl border border-border">
               <p className="text-[13px] font-bold text-foreground mb-0.5">
@@ -293,7 +293,7 @@ export const SortableQuestion = ({ question, index, updateQuestion, removeQuesti
                 {question.required && <span className="text-destructive ml-1 font-bold">*</span>}
               </p>
               {question.description && (
-                <p className="text-[11px] text-text-secondary font-medium mb-3 leading-tight font-sans tracking-tight">{question.description}</p>
+                <p className="text-xs text-text-secondary font-medium mb-3 leading-tight font-sans tracking-tight">{question.description}</p>
               )}
               <div className="relative">
                 {renderPreview()}

@@ -126,7 +126,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
   return (
     <div>
       {/* Date-range + minimum notice — compact summary, click a value to edit inline */}
-      <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5">Date-range</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5">Date-range</p>
       <p className="text-sm text-foreground leading-relaxed mb-2">
         Invitees can schedule{' '}
         <Button variant="link" type="button" onClick={() => setEditingRange(v => !v)} className="inline-flex items-center gap-0.5 font-semibold text-brand underline decoration-dotted underline-offset-2 p-0 h-auto">
@@ -230,7 +230,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                   <div key={day} className="flex items-center gap-3">
                     <div className={cn(
  'h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0',
-                      ranges.length > 0 ? 'bg-brand text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
+                      ranges.length > 0 ? 'bg-primary text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
                     )}>
                       {DAY_LETTERS[day]}
                     </div>
@@ -301,8 +301,8 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               return (
                 <div key={day} className="flex items-start gap-2">
                   <div className={cn(
- 'h-7 w-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5',
-                    ranges.length > 0 ? 'bg-brand text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
+ 'h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5',
+                    ranges.length > 0 ? 'bg-primary text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
                   )}>
                     {DAY_LETTERS[day]}
                   </div>
@@ -445,7 +445,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
 
             <div className="grid grid-cols-7 mb-2">
               {WEEKDAY_LABELS.map(w => (
-                <div key={w} className="text-center text-[10px] font-semibold text-text-tertiary">{w}</div>
+                <div key={w} className="text-center text-xs font-semibold text-text-tertiary">{w}</div>
               ))}
             </div>
 
@@ -462,7 +462,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                       onClick={() => toggleCalendarDate(key)}
                       className={cn(
  'h-9 w-9 rounded-full flex items-center justify-center text-sm font-medium transition-colors',
-                        selected ? 'bg-brand text-white font-bold shadow-sm' : 'bg-brand-soft text-brand hover:bg-brand-soft'
+                        selected ? 'bg-primary text-white font-bold shadow-sm' : 'bg-brand-soft text-brand hover:bg-brand-soft'
                       )}
                     >
                       {day}
@@ -512,7 +512,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               size="sm"
               disabled={selectedCalendarDates.length === 0}
               onClick={applyOverrides}
-              className="bg-brand hover:bg-brand-hover text-white disabled:opacity-40 font-extrabold rounded-full shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer px-4 h-8"
+              className="bg-primary hover:bg-primary-hover text-white disabled:opacity-40 font-extrabold rounded-full shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer px-4 h-8"
             >
               Apply
             </Button>

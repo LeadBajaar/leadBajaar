@@ -39,7 +39,7 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
 
   const navigateToMeetings = () => {
     if (onActionClick) onActionClick();
-    router.push('/meetings/bookings');
+    router.push('/meetings');
   };
 
   // Lead Created Card
@@ -52,7 +52,7 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
             <span>{data.is_existing ? 'Lead Updated' : 'Lead Created Successfully'}</span>
           </div>
           {data.stage && (
-            <Badge variant="outline" className="bg-success-bg text-success border-success-border text-[10px] px-2 py-0 font-medium">
+            <Badge variant="outline" className="bg-success-bg text-success border-success-border text-xs px-2 py-0 font-medium">
               {data.stage}
             </Badge>
           )}
@@ -105,7 +105,7 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
             <Search className="w-4 h-4 text-[var(--crm-primary)]" />
             <span>Matching Leads ({list.length})</span>
           </div>
-          <span className="text-[10px] text-text-tertiary font-normal">Click to open</span>
+          <span className="text-xs text-text-tertiary font-normal">Click to open</span>
         </div>
 
         <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -117,14 +117,14 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
             >
               <div>
                 <p className="font-semibold text-foreground group-hover:text-[var(--crm-primary)] transition-colors">{lead.name}</p>
-                <p className="text-[11px] text-text-secondary">
+                <p className="text-xs text-text-secondary">
                   {lead.phone ? `+${lead.phone}` : lead.email || 'No contact'}
                   {lead.company ? ` • ${lead.company}` : ''}
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
                 {lead.stage && (
-                  <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-muted border-border text-foreground">
+                  <Badge variant="outline" className="text-xs px-1.5 py-0 bg-muted border-border text-foreground">
                     {lead.stage}
                   </Badge>
                 )}
@@ -146,22 +146,22 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
             <BarChart3 className="w-4 h-4 text-[var(--crm-primary)]" />
             <span className="font-bold">CRM Performance</span>
           </div>
-          <Badge variant="outline" className="text-[9.5px] bg-shell-bg text-shell-text border-0 uppercase px-2 py-0 font-medium tracking-wide">
+          <Badge variant="outline" className="text-xs bg-shell-bg text-shell-text border-0 uppercase px-2 py-0 font-medium tracking-wide">
             {data.period || 'Today'}
           </Badge>
         </div>
 
         <div className="grid grid-cols-3 gap-2">
           <div className="bg-muted p-2 rounded-lg border border-border text-center">
-            <span className="text-[9.5px] text-text-tertiary uppercase block font-medium">Total</span>
+            <span className="text-xs text-text-tertiary uppercase block font-medium">Total</span>
             <span className="text-base font-extrabold text-foreground">{data.total_leads ?? 0}</span>
           </div>
           <div className="bg-success-bg p-2 rounded-lg border border-success-border text-center">
-            <span className="text-[9.5px] text-success uppercase block font-medium">New</span>
+            <span className="text-xs text-success uppercase block font-medium">New</span>
             <span className="text-base font-extrabold text-success">+{data.leads_today ?? 0}</span>
           </div>
           <div className="bg-[var(--crm-primary)]/5 p-2 rounded-lg border border-[var(--crm-primary)]/20 text-center">
-            <span className="text-[9.5px] text-[var(--crm-primary)] uppercase block font-medium">Won</span>
+            <span className="text-xs text-[var(--crm-primary)] uppercase block font-medium">Won</span>
             <span className="text-base font-extrabold text-[var(--crm-primary)]">{data.converted_leads ?? 0}</span>
           </div>
         </div>
@@ -187,7 +187,7 @@ export function CopilotActionCard({ type, data, onActionClick }: CopilotActionCa
         </div>
         <p className="text-foreground">
           Moved <strong>{data.name}</strong> to stage{' '}
-          <Badge className="bg-[var(--crm-primary)] text-white text-[10px] ml-1 font-semibold">{data.new_stage}</Badge>
+          <Badge className="bg-primary text-white text-xs ml-1 font-semibold">{data.new_stage}</Badge>
         </p>
         <Button
           size="sm"

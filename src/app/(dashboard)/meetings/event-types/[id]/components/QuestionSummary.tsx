@@ -68,15 +68,15 @@ export const QuestionSummary = ({ question, index, onEdit, onRemove }: Props) =>
           <span className="text-xs font-bold text-foreground truncate max-w-[300px]">
             {question.question || 'Untitled Question'}
           </span>
-          {question.required && <span className="text-destructive text-[10px] font-bold">*</span>}
+          {question.required && <span className="text-destructive text-xs font-bold">*</span>}
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 text-[10px] font-bold text-text-secondary uppercase tracking-widest">
+          <div className="flex items-center gap-1 text-xs font-bold text-text-secondary uppercase tracking-widest">
             {getTypeIcon(question.type)}
             {question.type}
           </div>
           {question.description && (
-            <span className="text-[10px] text-text-secondary font-medium truncate">• {question.description}</span>
+            <span className="text-xs text-text-secondary font-medium truncate">• {question.description}</span>
           )}
         </div>
       </div>

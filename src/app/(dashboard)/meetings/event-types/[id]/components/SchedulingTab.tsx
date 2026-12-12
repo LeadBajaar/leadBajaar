@@ -21,7 +21,7 @@ interface Props {
   updateEventField?: (field: string, value: any) => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
 const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar"
 
 export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }: Props) => {
@@ -32,14 +32,14 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
         <div className="space-y-3">
           <div>
             <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Availability Protocol</h3>
-            <p className="text-[11px] text-text-secondary font-medium tracking-tight">Define when you are available for bookings.</p>
+            <p className="text-xs text-text-secondary font-medium tracking-tight">Define when you are available for bookings.</p>
           </div>
 
           <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
             <CardContent className="p-4 space-y-6">
               <div>
                 <Label className={labelStyle}>Weekly Hours</Label>
-                <p className="text-[11px] text-text-secondary font-medium tracking-tight -mt-1 mb-2">
+                <p className="text-xs text-text-secondary font-medium tracking-tight -mt-1 mb-2">
                   Bookable every week on these days/hours.
                 </p>
                 <TimeSlotManager
@@ -50,7 +50,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
 
               <div className="pt-3.5 border-t border-border">
                 <Label className={labelStyle}>Date Overrides</Label>
-                <p className="text-[11px] text-text-secondary font-medium tracking-tight -mt-1 mb-2">
+                <p className="text-xs text-text-secondary font-medium tracking-tight -mt-1 mb-2">
                   Give specific dates their own hours — these replace the weekly hours above for that date only.
                 </p>
                 <SpecificDateManager
@@ -63,7 +63,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                 <div className="flex items-center justify-between gap-4 mb-3.5">
                   <div>
                     <Label className="text-sm font-bold text-foreground mb-0.5">Recurring Availability</Label>
-                    <p className="text-[11px] text-text-secondary font-medium tracking-tight">Set this schedule to repeat automatically.</p>
+                    <p className="text-xs text-text-secondary font-medium tracking-tight">Set this schedule to repeat automatically.</p>
                   </div>
                   <Switch
                     checked={!!eventType.scheduling.recurring}
@@ -113,7 +113,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                           })}
                           className={cn(inputStyle, "w-16 text-center font-bold")}
                         />
-                        <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">
+                        <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">
                           {eventType.scheduling.recurring.frequency === 'daily' ? 'Days' : 
                            eventType.scheduling.recurring.frequency === 'weekly' ? 'Weeks' : 'Months'}
                         </span>
@@ -130,7 +130,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
         <div className="space-y-3">
           <div>
             <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Booking Limits</h3>
-            <p className="text-[11px] text-text-secondary font-medium tracking-tight">Control the frequency and timing of meetings.</p>
+            <p className="text-xs text-text-secondary font-medium tracking-tight">Control the frequency and timing of meetings.</p>
           </div>
 
           <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
@@ -176,7 +176,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       <SelectItem value="60">60 minutes</SelectItem>
                     </SelectContent>
                   </Select>
-                  <p className="text-[9px] text-brand font-bold mt-2 uppercase tracking-tight">
+                  <p className="text-xs text-brand font-bold mt-2 uppercase tracking-tight">
                     Tip: Set a 30 min buffer here to ensure a gap after every meeting. 
                     The next available slot will automatically jump forward.
                   </p>
@@ -192,7 +192,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       onChange={(e) => updateScheduling('minimumNotice', parseInt(e.target.value))}
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                     />
-                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Hours</span>
+                    <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">Hours</span>
                   </div>
                 </div>
 
@@ -206,7 +206,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       onChange={(e) => updateScheduling('dateRange', parseInt(e.target.value))}
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                     />
-                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Days</span>
+                    <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">Days</span>
                   </div>
                 </div>
 
@@ -221,7 +221,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
+                    <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 
@@ -236,7 +236,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
+                    <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 
@@ -251,7 +251,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                     </SelectTrigger>
                     <SelectContent className="rounded-xl max-h-[250px]">
                       {Array.from(new Set([...Intl.supportedValuesOf('timeZone'), eventType.scheduling.timezone || 'Asia/Kolkata'])).map((tz) => (
-                        <SelectItem key={tz} value={tz} className="text-[10px] font-medium">
+                        <SelectItem key={tz} value={tz} className="text-xs font-medium">
                           {tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'Calcutta' : tz.split('/').pop()?.replace(/_/g, ' ')}
                         </SelectItem>
                       ))}
@@ -270,7 +270,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       className={cn(inputStyle, "w-16 text-center font-bold")}
                       placeholder="∞"
                     />
-                    <span className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Count</span>
+                    <span className="text-xs font-bold text-text-secondary uppercase tracking-widest">Count</span>
                   </div>
                 </div>
 
@@ -284,10 +284,10 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
-                      <SelectItem value="ACTIVE" className="text-[10px] font-medium">Active (At a time)</SelectItem>
-                      <SelectItem value="PER_DAY" className="text-[10px] font-medium">Per Day</SelectItem>
-                      <SelectItem value="PER_WEEK" className="text-[10px] font-medium">Per Week</SelectItem>
-                      <SelectItem value="PER_MONTH" className="text-[10px] font-medium">Per Month</SelectItem>
+                      <SelectItem value="ACTIVE" className="text-xs font-medium">Active (At a time)</SelectItem>
+                      <SelectItem value="PER_DAY" className="text-xs font-medium">Per Day</SelectItem>
+                      <SelectItem value="PER_WEEK" className="text-xs font-medium">Per Week</SelectItem>
+                      <SelectItem value="PER_MONTH" className="text-xs font-medium">Per Month</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

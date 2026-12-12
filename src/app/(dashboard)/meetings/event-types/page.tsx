@@ -284,11 +284,11 @@ export default function EventTypesPage() {
                       </p>
 
                       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <div className="flex items-center text-[11px] font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
+                        <div className="flex items-center text-xs font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
                           <Clock className="h-3 w-3 text-text-tertiary" />
                           {eventType.duration} Min
                         </div>
-                        <div className="flex items-center text-[11px] font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
+                        <div className="flex items-center text-xs font-bold text-text-tertiary gap-1 px-2.5 py-0.5 rounded-full bg-muted shadow-sm">
                           <Users className="h-3 w-3 text-text-tertiary" />
                           {eventType.type === 'group' ? 'Group Event' : '1-on-1'}
                         </div>
@@ -323,7 +323,7 @@ export default function EventTypesPage() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <div className="group h-full border-2 border-dashed border-border rounded-2xl p-4 flex flex-col items-center justify-center gap-3 hover:border-transparent hover:bg-muted transition-all duration-300 cursor-pointer min-h-[160px] bg-card shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md">
-                  <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center group-hover:scale-110 group-hover:bg-brand group-hover:text-white transition-all duration-300">
+                  <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                     <Plus className="h-5 w-5 text-text-secondary group-hover:text-white" />
                   </div>
                   <div className="text-center">
@@ -426,7 +426,7 @@ export default function EventTypesPage() {
 
               <TabsContent value="embed" className="space-y-6 mt-0">
                 <div className="relative group rounded-2xl overflow-hidden border border-border ">
-                  <div className="w-full bg-muted p-5 text-foreground font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
+                  <div className="w-full bg-muted p-5 text-foreground font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed break-words">
                     {`<div style="width: 100%; display: flex; justify-content: center;">
   <iframe 
     src="${getBookingUrl(selectedEventType)}?embed=true"

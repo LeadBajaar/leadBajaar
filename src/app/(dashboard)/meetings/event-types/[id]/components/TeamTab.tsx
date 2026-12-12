@@ -59,7 +59,7 @@ export const TeamTab = ({ eventType, toggleTeamMember, availableMembers }: Props
                 <Badge
                   variant="secondary"
                   className={cn(
- "rounded-md px-2 py-0.5 text-[10px] font-semibold shrink-0",
+ "rounded-md px-2 py-0.5 text-xs font-semibold shrink-0",
                     isSelected ? "bg-brand-soft text-brand" : "bg-secondary text-text-secondary"
                   )}
                 >
