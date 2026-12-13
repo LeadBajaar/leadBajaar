@@ -54,6 +54,15 @@ function HowLong({ label, config, onChange }: { label: string; config: Config; o
   )
 }
 
+/** What can be written into a message and is filled in when it is sent. */
+function Placeholders() {
+  return (
+    <p className="text-xs text-text-secondary">
+      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}.
+    </p>
+  )
+}
+
 const stageOptions = (stages: string[], current?: string) =>
   [...new Set(current ? [...stages, current] : stages)].map((s) => ({ value: s, label: s }))
 
@@ -161,9 +170,33 @@ export function StepFields({ step, onChange, options }: {
       case 'change_stage':
         return <Choose label="New stage" placeholder="Choose a stage" value={config.stage} onChange={(stage) => set({ stage })}
           options={stageOptions(options.stages, config.stage)} empty="You have no stages yet." />
-      case 'send_email':
-        return <Choose label="Email template" placeholder="Choose a template" value={config.template_id} onChange={(v) => set({ template_id: Number(v) })}
-          options={options.emailTemplates} empty="Create an email template in Email Marketing first." />
+      case 'send_email': {
+        const useTemplate = 'template_id' in config
+        const { attach_invite } = config
+        return (
+          <>
+            <Choose label="Email" placeholder="Email" value={useTemplate ? 'template' : 'write'}
+              options={[{ value: 'write', label: 'Write it here' }, { value: 'template', label: 'Use an email template' }]}
+              onChange={(v) => onChange({ ...step, config: { ...(v === 'template' ? { template_id: '' } : { subject: '', body: '' }), attach_invite } })} />
+            {useTemplate ? (
+              <Choose label="Email template" placeholder="Choose a template" value={config.template_id} onChange={(v) => set({ template_id: Number(v) })}
+                options={options.emailTemplates} empty="Create an email template in Email Marketing first." />
+            ) : (
+              <>
+                <Field label="Subject">
+                  {(ids) => <TextInput {...ids} maxLength={200} value={config.subject ?? ''} onChange={(e) => set({ subject: e.target.value })} />}
+                </Field>
+                <Field label="Message">
+                  {(ids) => <TextArea {...ids} rows={8} maxLength={10000} value={config.body ?? ''} onChange={(e) => set({ body: e.target.value })} />}
+                </Field>
+              </>
+            )}
+            <Placeholders />
+            <Toggle label="Attach the meeting's calendar invite" checked={!!attach_invite} onCheckedChange={(v) => set({ attach_invite: v })} />
+            <p className="text-xs text-text-secondary">The invite is added only when a meeting started the workflow.</p>
+          </>
+        )
+      }
       case 'send_whatsapp':
         return (
           <>
@@ -182,7 +215,7 @@ export function StepFields({ step, onChange, options }: {
                 <Field label="Message">
                   {(ids) => <TextArea {...ids} rows={6} maxLength={4000} value={config.message ?? ''} onChange={(e) => set({ message: e.target.value })} />}
                 </Field>
-                <p className="text-xs text-text-secondary">You can use {'{{name}}, {{first_name}}, {{stage}}'} and, after a booking, {'{{meeting_time}}'}.</p>
+                <Placeholders />
               </>
             )}
           </>

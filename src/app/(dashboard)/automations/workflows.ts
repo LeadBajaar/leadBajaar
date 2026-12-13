@@ -93,7 +93,7 @@ export const missingFilter = (t: Trigger) => TRIGGERS[t.type].filters.find((f) =
 
 export const STEPS: Record<StepType, { label: string; icon: React.ElementType; initial: Config }> = {
   send_whatsapp: { label: 'Send WhatsApp', icon: WhatsAppIcon, initial: { provider: 'evolution', message: '' } },
-  send_email: { label: 'Send email', icon: Mail, initial: { template_id: '' } },
+  send_email: { label: 'Send email', icon: Mail, initial: { subject: '', body: '' } },
   change_stage: { label: 'Change stage', icon: ArrowRightLeft, initial: { stage: '' } },
   wait: { label: 'Wait', icon: Clock, initial: { amount: 1, unit: 'days' } },
   assign_lead: { label: 'Assign lead', icon: UserCheck, initial: { user_ids: [] } },
@@ -188,7 +188,10 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   const find = (list: Options['emailTemplates'], value: unknown) => list.find((o) => o.value === String(value))?.label
   if (type === 'wait') return `${config.amount || '?'} ${config.unit}`
   if (type === 'change_stage') return config.stage ? `To ${config.stage}` : 'Choose a stage'
-  if (type === 'send_email') return find(options.emailTemplates, config.template_id) ?? 'Choose a template'
+  if (type === 'send_email') {
+    if (!('template_id' in config)) return config.subject || 'Write the email'
+    return find(options.emailTemplates, config.template_id) ?? 'Choose a template'
+  }
   const people = () => (config.user_ids ?? []).map((id: number) => find(options.team, id) ?? 'Someone').join(', ')
   if (type === 'assign_lead') return people() || 'Choose a person'
   if (type === 'notify_team') return config.message ? `${config.to === 'owner' ? 'Lead owner' : people() || 'Choose a person'}: ${config.message}` : 'Write a message'
