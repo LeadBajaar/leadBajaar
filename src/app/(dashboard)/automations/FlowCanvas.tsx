@@ -55,7 +55,7 @@ const remember = (type: TriggerType) => {
 
 const STEP_GROUPS = [
   { title: 'Communication', items: (['send_whatsapp', 'send_email'] as const).map(stepItem) },
-  { title: 'Contact', items: (['change_stage', 'assign_lead', 'update_tag', 'add_note'] as const).map(stepItem) },
+  { title: 'Contact', items: (['change_stage', 'assign_lead', 'update_tag', 'update_field', 'add_note'] as const).map(stepItem) },
   { title: 'Team', items: (['create_task', 'notify_team'] as const).map(stepItem) },
   { title: 'Connect', items: (['call_webhook'] as const).map(stepItem) },
   { title: 'Timing', items: (['wait'] as const).map(stepItem) },

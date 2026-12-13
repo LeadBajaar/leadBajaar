@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { PROVIDERS, TRIGGERS, type Filter, type Options, type Step } from './workflows'
+import { type Filter, LEAD_FIELDS, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder: string; empty?: string
@@ -215,6 +215,23 @@ export function StepFields({ step, onChange, options }: {
             </Field>
           </>
         )
+      case 'update_field': {
+        const field = LEAD_FIELDS.find((f) => f.value === config.field)
+        return (
+          <>
+            {/* A value of one field rarely suits another, so changing the field clears it. */}
+            <Choose label="Field" placeholder="Choose a field" value={config.field} onChange={(next) => set({ field: next, value: '' })} options={LEAD_FIELDS} />
+            {field?.choices ? (
+              <Choose label="Set to" placeholder="Choose a value" value={config.value} onChange={(value) => set({ value })}
+                options={field.choices.map((c) => ({ value: c, label: c }))} />
+            ) : (
+              <Field label="Set to">
+                {(ids) => <TextInput {...ids} type={field?.type ?? 'text'} min={0} maxLength={255} value={config.value ?? ''} onChange={(e) => set({ value: e.target.value })} />}
+              </Field>
+            )}
+          </>
+        )
+      }
       case 'add_note':
         return (
           <>

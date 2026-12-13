@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -94,7 +94,17 @@ export const STEPS: Record<StepType, { label: string; icon: React.ElementType; i
   update_tag: { label: 'Add or remove tag', icon: Tag, initial: { mode: 'add', name: '' } },
   call_webhook: { label: 'Call webhook', icon: Webhook, initial: { url: '' } },
   add_note: { label: 'Add note', icon: StickyNote, initial: { body: '' } },
+  update_field: { label: 'Update lead field', icon: PenLine, initial: { field: 'status', value: '' } },
 }
+
+/** The lead fields a step may change; the server refuses any other. */
+export const LEAD_FIELDS: { value: string; label: string; type?: 'number'; choices?: string[] }[] = [
+  { value: 'status', label: 'Temperature', choices: ['Hot', 'Warm', 'Cold'] },
+  { value: 'deal_value', label: 'Deal value', type: 'number' },
+  { value: 'city', label: 'City' },
+  { value: 'profession', label: 'Profession' },
+  { value: 'company', label: 'Company' },
+]
 
 export const PROVIDERS = [
   { value: 'evolution', label: 'WhatsApp device (free text)' },
@@ -174,6 +184,10 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   if (type === 'notify_team') return config.message ? `${config.to === 'owner' ? 'Lead owner' : people() || 'Choose a person'}: ${config.message}` : 'Write a message'
   if (type === 'create_task') return config.title || 'Name the task'
   if (type === 'update_tag') return config.name ? `${config.mode === 'remove' ? 'Remove' : 'Add'} ${config.name}` : 'Name the tag'
+  if (type === 'update_field') {
+    const field = LEAD_FIELDS.find((f) => f.value === config.field)
+    return field && config.value !== '' ? `${field.label}: ${config.value}` : 'Choose what to set'
+  }
   if (type === 'add_note') return config.body || 'Write the note'
   if (type === 'call_webhook') return config.url || 'Enter the address'
   if (config.provider === 'cloud') return find(options.cloudTemplates, config.template_id) ?? 'Choose a template'
