@@ -72,16 +72,20 @@ export function DockPanel({ title, description, icon: Icon, onBack, onClose, foo
 }
 
 /** `keywords` are searched but not shown. */
-export interface PickerItem { key: string; label: string; icon: React.ElementType; keywords?: string }
+/** `disabled` says why it cannot be picked now. */
+export interface PickerItem { key: string; label: string; icon: React.ElementType; keywords?: string; disabled?: string }
 
 export interface PickerApp { key: string; label: string; icon: React.ElementType; tone: string; items: PickerItem[] }
 
 function Item({ item, onPick }: { item: PickerItem; onPick: (key: string) => void }) {
   return (
     <li>
-      <button type="button" onClick={() => onPick(item.key)} className="flex min-h-12 w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-secondary crm-focus-ring">
+      <button type="button" onClick={() => onPick(item.key)} disabled={!!item.disabled} className="flex min-h-12 w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-secondary crm-focus-ring disabled:cursor-not-allowed disabled:hover:bg-transparent">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-info"><item.icon className="h-4 w-4" aria-hidden="true" /></span>
-        <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{item.label}</span>
+        <span className="min-w-0 flex-1">
+          <span className={cn('block text-sm font-medium', item.disabled ? 'text-text-secondary' : 'text-foreground')}>{item.label}</span>
+          {item.disabled && <span className="block text-xs text-text-secondary">{item.disabled}</span>}
+        </span>
         <ChevronRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
       </button>
     </li>

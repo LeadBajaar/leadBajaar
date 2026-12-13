@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import api, { getStages, integrationApi } from '@/lib/api'
+import api, { getStages } from '@/lib/api'
+import { loadCloudTemplates, loadPayperwaTemplates } from '@/lib/whatsapp-templates'
 import { workflowsApi } from '@/lib/api/workflows.api'
 import type { Options } from './workflows'
 
@@ -26,8 +27,8 @@ export function useOptions() {
     load('stages', async () => (await getStages()).map((s: any) => s.name))
     load('emailTemplates', async () => (await api.get('/email/templates')).data.map(toOption))
     load('eventTypes', async () => (await api.get('/event-types')).data.data.map(toOption))
-    load('cloudTemplates', async () => ((await integrationApi.getWhatsAppAccounts()).accounts ?? []).flatMap((a: any) => a.templates ?? []).map(toOption))
-    load('payperwaTemplates', async () => ((await integrationApi.getPayperwaAccounts()).accounts?.[0]?.templates ?? []).map(toOption))
+    load('cloudTemplates', loadCloudTemplates)
+    load('payperwaTemplates', loadPayperwaTemplates)
   }, [])
 
   return options

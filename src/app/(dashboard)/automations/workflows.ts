@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { type ChoiceNote, WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -47,11 +47,11 @@ const SOURCE: Filter = { key: 'source', label: 'Lead source', choices: (o) => o.
 const STAGE: Filter = { key: 'stage', label: 'Lead stage', choices: (o) => o.stages.map((s) => ({ value: s, label: s })) }
 /* What can happen to a meeting, saved as the status an appointment trigger listens for. */
 export const MEETING_WHEN = [
-  { value: 'booked', label: 'Meeting is booked' },
-  { value: 'rescheduled', label: 'Meeting is rescheduled' },
-  { value: 'cancelled', label: 'Meeting is cancelled' },
-  { value: 'completed', label: 'Meeting is marked completed' },
-  { value: 'no_show', label: 'Lead is marked as a no-show' },
+  { value: 'booked', label: 'Meeting is booked', title: 'Meeting booked' },
+  { value: 'rescheduled', label: 'Meeting is rescheduled', title: 'Meeting rescheduled' },
+  { value: 'cancelled', label: 'Meeting is cancelled', title: 'Meeting cancelled' },
+  { value: 'completed', label: 'Meeting is marked completed', title: 'Meeting completed' },
+  { value: 'no_show', label: 'Lead is marked as a no-show', title: 'Meeting no-show' },
 ]
 
 /* A wait is a length of time unless it is counted from the meeting that started the run. */
@@ -104,7 +104,7 @@ export const TRIGGERS: Record<TriggerType, {
 }> = {
   lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
-  appointment_status: { label: 'Meeting booked or changed', hint: 'Fires when a meeting is booked, rescheduled, cancelled, completed or missed', group: 'Appointments', icon: CalendarCheck, meeting: true, initial: { status: 'booked' }, filters: [SOURCE, STAGE] },
+  appointment_status: { label: 'Meeting', hint: 'Fires when a meeting is booked, rescheduled, cancelled, completed or missed', group: 'Appointments', icon: CalendarCheck, meeting: true, initial: { status: 'booked' }, filters: [SOURCE, STAGE] },
   no_reply: { label: 'No reply from lead', hint: 'Fires when a lead stays silent after your WhatsApp message', group: 'Contact', app: 'whatsapp', icon: MessageCircleOff, timed: { title: 'Silent for', suffix: 'without a reply' }, initial: { amount: 3, unit: 'days' }, filters: [STAGE, SOURCE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
@@ -116,9 +116,23 @@ export const TRIGGERS: Record<TriggerType, {
   email_unsubscribed: { label: 'Email unsubscribed', hint: 'Fires when a lead unsubscribes', app: 'email', icon: MailX, filters: [STAGE] },
 }
 
-export const newTrigger = (type: TriggerType): Trigger => ({ type, config: { ...TRIGGERS[type].initial } })
+/** `key` is a trigger type, or for a meeting "type:status", as the picker lists them. */
+export function newTrigger(key: string): Trigger {
+  const [type, status] = key.split(':') as [TriggerType, string?]
+  return { type, config: { ...TRIGGERS[type].initial, ...(status && { status }) } }
+}
 
-export const triggerName = (t: Trigger) => t.name || TRIGGERS[t.type].label
+/** The keys a trigger is picked by: each thing that can happen to a meeting is listed on its own. */
+export const triggerKeys = (type: TriggerType) => (TRIGGERS[type].meeting ? MEETING_WHEN.map((m) => `${type}:${m.value}`) : [type])
+
+const meetingTitle = (status: unknown) => MEETING_WHEN.find((m) => m.value === status)?.title
+
+export const triggerLabel = (key: string) => {
+  const [type, status] = key.split(':') as [TriggerType, string?]
+  return meetingTitle(status) ?? TRIGGERS[type].label
+}
+
+export const triggerName = (t: Trigger) => t.name || (TRIGGERS[t.type].meeting && meetingTitle(t.config.status)) || TRIGGERS[t.type].label
 
 /** The first required filter still empty, if any. */
 export const missingFilter = (t: Trigger) => TRIGGERS[t.type].filters.find((f) => f.required && !t.config[f.key])
@@ -268,9 +282,9 @@ export function triggerSummary(trigger: Trigger, options: Options): string {
     return [`${f.label}: ${f.choices?.(options).find((c) => c.value === String(value))?.label ?? value}`]
   })
   if (timed) parts.unshift(config.amount ? `${duration(config as Time)} ${timed.suffix}` : 'Choose how long')
-  if (meeting) parts.unshift(MEETING_WHEN.find((m) => m.value === config.status)?.label ?? 'Choose when')
-  if (meeting && config.event_type_id) {
-    parts.unshift(options.eventTypes.find((o) => o.value === String(config.event_type_id))?.label ?? 'One booking event')
+  // The card's title says what happened to the meeting; here is which booking event.
+  if (meeting) {
+    parts.unshift(config.event_type_id ? options.eventTypes.find((o) => o.value === String(config.event_type_id))?.label ?? 'One booking event' : 'Any booking event')
   }
   if (config.include_imported) parts.push('including imports')
   return parts.join(', ') || TRIGGERS[type].hint
@@ -329,6 +343,34 @@ const booked = meeting('booked')
 
 const email = (subject: string, body: string, config: Config = {}): [StepType, Config] => ['send_email', { subject, body, ...config }]
 
+/* Listed among the actions; each puts a wait timed around the meeting and a message on the canvas. */
+export const MEETING_ACTIONS = {
+  meeting_reminder: {
+    label: 'Meeting reminder', icon: CalendarClock, mode: 'before_start',
+    steps: [wait(1, 'days', 'before_start'), say('Hi {{first_name}}, your meeting starts in {{time_left}}, at {{meeting_time}}.')],
+  },
+  meeting_followup: {
+    label: 'Meeting follow-up', icon: CalendarCheck, mode: 'after_end',
+    steps: [wait(2, 'hours', 'after_end'), say('Hi {{first_name}}, thank you for your time today.')],
+  },
+}
+
+/** Messages a workflow sends at once that the standard meeting messages already send. */
+export function standardOverlap({ triggers, steps }: Flow, messages: { events: Partial<Record<string, { email: boolean; whatsapp: boolean }>> }) {
+  // Only what goes before the first wait is sent at the same moment.
+  const atOnce = (list: Step[]): Step[] => {
+    const end = list.findIndex((s) => s.type === 'wait')
+    const first = end < 0 ? list : list.slice(0, end)
+    return first.flatMap((s) => [s, ...atOnce(s.yes ?? []), ...atOnce(s.no ?? [])])
+  }
+  const types = new Set(atOnce(steps).map((s) => s.type))
+  return triggers.filter((t) => t.type === 'appointment_status').flatMap((t) => {
+    const standard = messages.events[t.config.status]
+    const same = [standard?.email && types.has('send_email') && 'email', standard?.whatsapp && types.has('send_whatsapp') && 'WhatsApp'].filter(Boolean)
+    return same.length ? [`${meetingTitle(t.config.status)}: the lead already gets this ${same.join(' and ')} from Settings, so they would get it twice.`] : []
+  })
+}
+
 /* Where a template does both, the email comes first: a WhatsApp that cannot be sent stops the run. */
 export const TEMPLATES = [
   { name: 'Start from scratch', hint: 'An empty workflow', build: () => toDefinition({ triggers: [], steps: [] }) },
@@ -343,12 +385,6 @@ export const TEMPLATES = [
   ], true),
   template('Chase a quiet lead', 'A task for the owner after 3 days without a reply', { type: 'no_reply', config: { amount: 3, unit: 'days' } }, [
     ['create_task', { title: 'Call {{first_name}}: no reply on WhatsApp', due_in_days: 0 }],
-  ]),
-  template('Meeting confirmation', 'Email with a calendar invite, then WhatsApp, after a booking', booked, [
-    email('Meeting confirmed: {{meeting_title}} on {{meeting_time}}',
-      'Hello {{name}},\n\nYour meeting is confirmed.\n\nMeeting: {{meeting_title}}\nTime: {{meeting_time}}\nWhere: {{meeting_location}}\n\nReply to this email if you need to change it.',
-      { attach_invite: true }),
-    say('Hi {{first_name}}, your meeting is confirmed for {{meeting_time}}.'),
   ]),
   template('Meeting reminder', 'Email and WhatsApp 1 day and 30 minutes before', booked, [1, 30].flatMap((amount, i): [StepType, Config][] => [
     wait(amount, i ? 'minutes' : 'days', 'before_start'),

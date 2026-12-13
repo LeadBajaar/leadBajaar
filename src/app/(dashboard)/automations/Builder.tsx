@@ -8,11 +8,12 @@ import { Button, ConfirmDialog, Field, InlineError, Panel, ScreenState, Tabs, Te
 import { Switch } from '@/components/ui/switch'
 import { workflowsApi, type Workflow } from '@/lib/api/workflows.api'
 import { FlowCanvas } from './FlowCanvas'
+import { type MeetingMessages, meetingMessagesApi } from '@/lib/api/meetingMessages.api'
 import { LeadPicker } from './LeadPicker'
 import { EnrollmentHistory, ExecutionLogs } from './RunsTab'
 import { TestBar, useTestRun } from './TestRun'
 import { useOptions } from './useOptions'
-import { fingerprint, hasUnpublishedChanges, toDefinition, toFlow, type Flow } from './workflows'
+import { fingerprint, hasUnpublishedChanges, toDefinition, toFlow, type Flow, standardOverlap } from './workflows'
 
 type Tab = 'builder' | 'settings' | 'enrollment' | 'logs'
 const TABS: { value: Tab; label: string }[] = [
@@ -58,6 +59,8 @@ function EditorFrame({ children }: { children: React.ReactNode }) {
 
 export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
   const options = useOptions()
+  const [standard, setStandard] = useState<MeetingMessages | null>(null)
+  useEffect(() => { meetingMessagesApi.get().then(setStandard).catch(() => {}) }, [])
   const { flow, reset, change, undo, redo, canUndo, canRedo } = useHistory()
   const [workflow, setWorkflow] = useState<Workflow | null>(null)
   const [name, setName] = useState('')
@@ -226,6 +229,9 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
       </div>
 
       {problems.length > 0 && <div className="p-2"><InlineError>{problems.join(' ')}</InlineError></div>}
+      {standard && standardOverlap(flow, standard).map((warning) => (
+        <p key={warning} role="status" className="border-b border-border bg-warning-bg px-4 py-2 text-sm text-warning">{warning}</p>
+      ))}
 
       {tab === 'builder' && testRun.view && <TestBar test={testRun.view} onHistory={showRuns} onClose={testRun.clear} />}
 
@@ -248,8 +254,8 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
                       <p className="text-sm text-text-secondary">A WhatsApp reply after a message from this workflow ends it for that lead. Publish to apply.</p>
                     </div>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
-                      <li>A lead cannot be in this workflow twice at the same time.</li>
-                      <li>If a message cannot be sent, that lead stops there and the log says why.</li>
+                      <li>A lead cannot be in this workflow twice at the same time, except once for each of their meetings.</li>
+                      <li>If a message cannot be sent, the log says why and the next steps still run.</li>
                       <li>Editing does not change the path of leads already inside.</li>
                       <li>Turning it off removes the leads waiting in it.</li>
                     </ul>

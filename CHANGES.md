@@ -140,6 +140,7 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 14: meeting triggers are set up by booking event and "When": booked, rescheduled, cancelled, marked completed, marked no-show. Completed and no-show are marked in the meeting window, once it has started, by those who manage the meeting (Agents: their own). Each starts a workflow once per meeting. Undo stops what has not been sent; it cannot recall a sent message.
 - [x] Step 16: "Wait" can run until before the meeting starts or after it ends (every trigger must be a meeting trigger). A passed time, or a run woken more than 60 minutes late, skips the messages up to the next wait and the run goes on; `{{time_left}}` says how long is left. A rescheduled meeting is reminded again in the same run, without repeating stage, tag, task, note or webhook steps. A cancelled meeting's reminder runs stop; a no-show gets no "after the meeting" message. A lead's meetings each have their own run. Run history lists every skipped message with its reason.
 - [x] Step 15: "Notify team" can also send email and WhatsApp (Evolution), both optional. WhatsApp goes to the phone number in each person's profile (with country code), from the owner's connected number. A message to or from a teammate's number no longer creates a lead.
+- [x] Step 17: the standard meeting messages need no workflow. Settings → Notifications has "Meeting messages to your leads" (admins): booked, rescheduled and cancelled, each by email (on) and WhatsApp (off), with editable text or an approved template. Hosts hear of changes if "Meeting Notifications" email is on, and can switch off their 30-minute reminder. The builder lists each meeting trigger on its own and has "Meeting reminder" and "Meeting follow-up" actions; it warns when a workflow would repeat a standard message. "Notify team" can use an approved template on the official API. A message that cannot be sent no longer stops the rest of a run. The "Meeting confirmation" template is removed.
 - [ ] After release: quiet hours, send a form link, AI helper.
 
 **Automatic messages replaced by workflows (step 10)**
@@ -148,7 +149,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 
 | Was automatic | Ready-made workflow |
 |---|---|
-| Meeting confirmation email and meeting WhatsApp | Meeting confirmation |
+| Meeting confirmation email and meeting WhatsApp | Settings → Notifications (no workflow) |
 | Reminder email to the lead, 30 minutes before | Meeting reminder (1 day and 30 minutes) |
 | Follow-up email, 2 hours after | Meeting follow-up (2 hours after the meeting is marked completed) |
 | Welcome WhatsApp | Welcome new leads |
@@ -158,6 +159,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 - No follow-up is sent unless someone marks the meeting completed.
 - A reminder run that has already finished is not restarted by a later reschedule.
 - Bookings made before 16 June 2026 are read at their real time; nothing stored is changed. The meetings list's Upcoming/History split still compares the stored value.
+- Lead emails for rescheduled and cancelled meetings are new, and on by default. They count toward the plan's monthly email limit and skip unsubscribed leads.
 - Still automatic: the host's confirmation email (if they opted in) and reminder, team alerts, account emails, and the chatbot's lead form welcome.
 - The chatbot welcome no longer has a fallback. With both the chatbot welcome and "Welcome new leads" on, a lead gets two messages.
 - Workflow emails count toward the plan's monthly email limit and carry an unsubscribe link; the old meeting emails did neither.
@@ -178,7 +180,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 
 **Decisions**
 
-- Messages to leads are sent only by workflows (and the chatbot). No existing customers used the old automatic messages, so none were converted.
+- Messages to leads are sent by workflows, the chatbot and the three standard meeting messages in Settings. No existing customers used the old automatic messages, so none were converted.
 - No data conversion: the old automations were not in use.
 - "New lead" workflows skip file imports and form history unless "Include imported leads" is on. Automatic lead sync counts as new.
 
@@ -216,7 +218,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 241 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 249 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions, triggers, templates, email step and If / else were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.

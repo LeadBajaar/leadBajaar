@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { MeetingMessages } from './MeetingMessages'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from "@/components/ui/textarea"
@@ -665,7 +666,7 @@ export default function SettingsPage() {
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="space-y-1 pr-4">
                         <p className="font-bold text-foreground">Meeting Notifications</p>
-                        <p className="text-xs text-text-secondary leading-relaxed">Alerts for new bookings and confirmed appointments.</p>
+                        <p className="text-xs text-text-secondary leading-relaxed">Alerts to you. Email covers new, rescheduled and cancelled meetings.</p>
                       </div>
                       <div className="flex items-center gap-6 shrink-0">
                         <div className="flex flex-col items-center gap-1.5">
@@ -687,6 +688,21 @@ export default function SettingsPage() {
                       </div>
                     </div>
                   </div>
+
+                  <div className="p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-muted transition-colors">
+                    <div className="space-y-1 pr-4">
+                      <p className="font-bold text-foreground">Meeting Reminder to You</p>
+                      <p className="text-xs text-text-secondary leading-relaxed">An email 30 minutes before a meeting you host.</p>
+                    </div>
+                    <Switch
+                      aria-label="Email me 30 minutes before a meeting"
+                      checked={localNotificationSettings?.email_notifications?.meeting_reminder !== false}
+                      onCheckedChange={(checked) => handleToggleSetting('email_notifications', 'meeting_reminder', checked)}
+                      className="data-[state=checked]:bg-[var(--crm-blue)]"
+                    />
+                  </div>
+
+                  {(user?.role === 'Admin' || user?.role === 'Super Admin') && <MeetingMessages />}
 
                   {/* Daily Digest */}
                   <div className="p-5 lg:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-muted transition-colors">

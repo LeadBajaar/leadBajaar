@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
-import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path } from './workflows'
+import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path, MEETING_ACTIONS, triggerKeys, triggerLabel, waitModes } from './workflows'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -27,27 +27,44 @@ const DOT = 32
 
 /* ---- what can be added ---- */
 
-const triggerItem = (key: TriggerType): PickerItem => ({ key, label: TRIGGERS[key].label, icon: TRIGGERS[key].icon, keywords: TRIGGERS[key].hint })
+const triggerItem = (key: string): PickerItem => {
+  const { icon, hint } = TRIGGERS[key.split(':')[0] as TriggerType]
+  return { key, label: triggerLabel(key), icon, keywords: hint }
+}
 const stepItem = (key: StepType): PickerItem => ({ key, label: STEPS[key].label, icon: STEPS[key].icon })
 
 const TRIGGER_TYPES = Object.keys(TRIGGERS) as TriggerType[]
 const TRIGGER_GROUPS = [...new Set(TRIGGER_TYPES.flatMap((t) => TRIGGERS[t].group ?? []))]
-  .map((title) => ({ title, items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].group === title).map(triggerItem) }))
+  .map((title) => ({ title, items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].group === title).flatMap(triggerKeys).map(triggerItem) }))
 const TRIGGER_APPS = (Object.keys(APPS) as AppKey[])
   .map((key) => ({ key, ...APPS[key], items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].app === key).map(triggerItem) }))
+
+/** A reminder or follow-up needs a meeting to count from, so says so when there is none. */
+const meetingActions = (triggers: Trigger[]) => {
+  const allowed = waitModes(triggers).map((m) => m.value)
+  return {
+    title: 'Meetings',
+    items: Object.entries(MEETING_ACTIONS).map(([key, a]): PickerItem => ({
+      key, label: a.label, icon: a.icon,
+      keywords: 'wait before after meeting appointment',
+      ...(!allowed.includes(a.mode) && { disabled: a.mode === 'before_start' ? 'Needs a Meeting booked or rescheduled trigger' : 'Needs a meeting trigger' }),
+    })),
+  }
+}
 
 /* The last few triggers this browser added, offered first. */
 /* How far the middle of each path of an If / else sits from the line it came from. */
 const BRANCH = CARD / 2 + 24
 const RECENT = 'workflow.recentTriggers'
-const recentTriggers = (): TriggerType[] => {
+const recentTriggers = (): string[] => {
   try {
-    return (JSON.parse(localStorage.getItem(RECENT) ?? '[]') as TriggerType[]).filter((t) => t in TRIGGERS)
+    const known = new Set((Object.keys(TRIGGERS) as TriggerType[]).flatMap(triggerKeys))
+    return (JSON.parse(localStorage.getItem(RECENT) ?? '[]') as string[]).filter((t) => known.has(t))
   } catch {
     return []
   }
 }
-const remember = (type: TriggerType) => {
+const remember = (type: string) => {
   try {
     localStorage.setItem(RECENT, JSON.stringify([type, ...recentTriggers().filter((t) => t !== type)].slice(0, 3)))
   } catch {
@@ -311,7 +328,7 @@ function Canvas({ flow, onChange, options, test }: Props) {
   const saveTrigger = (index: number | null, draft: Trigger) => {
     const missing = missingFilter(draft)
     if (missing) return setProblem(`Choose the ${missing.label.toLowerCase()} first.`)
-    if (index === null) remember(draft.type)
+    if (index === null) remember(TRIGGERS[draft.type].meeting ? `${draft.type}:${draft.config.status}` : draft.type)
     onChange({ steps, triggers: index === null ? [...triggers, draft] : triggers.map((t, i) => (i === index ? draft : t)) })
     close()
   }
@@ -320,6 +337,12 @@ function Canvas({ flow, onChange, options, test }: Props) {
     const next = isNew ? insertStep(list, at, draft) : list.map((s) => (s.id === draft.id ? draft : s))
     onChange({ triggers, steps: withListAt(steps, path, next) })
     close()
+  }
+  /* Both steps go on the canvas at once; the message opens, ready to be written. */
+  const addMeetingAction = (path: Path, at: number, key: keyof typeof MEETING_ACTIONS) => {
+    const [timer, send] = MEETING_ACTIONS[key].steps.map(([type, config]) => newStep(type, config))
+    onChange({ triggers, steps: withListAt(steps, path, insertStep(insertStep(listAt(steps, path), at, send), at, timer)) })
+    open({ kind: 'step', path, at: at + 1, isNew: false, draft: send })
   }
   /* The end of the main line, or of the Yes path once the line has split. */
   const addAtEnd = () => {
@@ -341,7 +364,7 @@ function Canvas({ flow, onChange, options, test }: Props) {
         <DockPanel title="Add trigger" onClose={close}>
           <Picker search="Search triggers" apps={TRIGGER_APPS}
             groups={recent.length ? [{ title: 'Recent triggers', items: recent.map(triggerItem) }, ...TRIGGER_GROUPS] : TRIGGER_GROUPS}
-            onPick={(key) => open({ kind: 'trigger', index: null, draft: newTrigger(key as TriggerType) })} />
+            onPick={(key) => open({ kind: 'trigger', index: null, draft: newTrigger(key) })} />
         </DockPanel>
       )
     }
@@ -349,8 +372,10 @@ function Canvas({ flow, onChange, options, test }: Props) {
       return (
         <DockPanel title="Add action step" onClose={close}>
           <Picker search="Search action steps"
-            groups={editing.path === 'main' && !splitOf(steps.slice(editing.at)) ? STEP_GROUPS : PLAIN_STEP_GROUPS}
-            onPick={(key) => open({ kind: 'step', path: editing.path, at: editing.at, isNew: true, draft: newStep(key as StepType) })} />
+            groups={[meetingActions(triggers), ...(editing.path === 'main' && !splitOf(steps.slice(editing.at)) ? STEP_GROUPS : PLAIN_STEP_GROUPS)]}
+            onPick={(key) => (key in MEETING_ACTIONS
+              ? addMeetingAction(editing.path, editing.at, key as keyof typeof MEETING_ACTIONS)
+              : open({ kind: 'step', path: editing.path, at: editing.at, isNew: true, draft: newStep(key as StepType) }))} />
         </DockPanel>
       )
     }
@@ -358,7 +383,8 @@ function Canvas({ flow, onChange, options, test }: Props) {
       const { index, draft } = editing
       // Undo can remove what was open; then nothing is shown.
       if (index !== null && !triggers[index]) return null
-      const { icon, label, hint } = TRIGGERS[draft.type]
+      const { icon, hint } = TRIGGERS[draft.type]
+      const label = triggerName(draft)
       return (
         <DockPanel title={label} description={`${hint}.`} icon={icon} onClose={close}
           onBack={index === null ? () => open({ kind: 'pickTrigger' }) : undefined}

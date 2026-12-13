@@ -100,6 +100,26 @@ function HowLong({ label, config, onChange }: { label: string; config: Config; o
   )
 }
 
+/** Which WhatsApp tells the team: a connected device, or an approved template on the official API. */
+function TeamWhatsApp({ config, onChange, options }: { config: Config; onChange: (patch: Config) => void; options: Options }) {
+  const provider: string = config.whatsapp_provider ?? 'evolution'
+
+  return (
+    <>
+      <Choose label="Send WhatsApp through" placeholder="Channel" value={provider}
+        options={providerChoices(options.channels).filter((p) => p.value !== 'payperwa')}
+        onChange={(next) => onChange({ whatsapp_provider: next, whatsapp_template_id: undefined })} />
+      {provider === 'cloud' && (
+        <>
+          <Choose label="Template" placeholder="Choose a template" value={config.whatsapp_template_id} options={options.cloudTemplates}
+            onChange={(whatsapp_template_id) => onChange({ whatsapp_template_id })} empty="No approved templates yet." />
+          <p className="text-xs text-text-secondary">In the template, {'{{1}}'} is your message, {'{{2}}'} the lead&apos;s name and {'{{3}}'} their phone.</p>
+        </>
+      )}
+    </>
+  )
+}
+
 /** What can be written into a message and is filled in when it is sent. */
 function Placeholders() {
   return (
@@ -310,13 +330,11 @@ export function StepFields({ step, onChange, options, triggers }: {
               <legend className="text-sm font-medium text-foreground">Also send by (optional)</legend>
               <div className="flex flex-col items-start">
                 <Checkbox label="Email" checked={!!config.email} onCheckedChange={(on) => set({ email: on === true })} />
-                <Checkbox label="WhatsApp (Evolution)" checked={!!config.whatsapp} onCheckedChange={(on) => set({ whatsapp: on === true })} />
+                <Checkbox label="WhatsApp" checked={!!config.whatsapp} onCheckedChange={(on) => set({ whatsapp: on === true })} />
               </div>
-              <p className="text-xs text-text-secondary">
-                They always get it in the app. WhatsApp goes to the phone number in their profile
-                {options.channels.evolution === 'none' && ', once an Evolution number is connected'}.
-              </p>
+              <p className="text-xs text-text-secondary">They always get it in the app. WhatsApp goes to the phone number in their profile.</p>
             </fieldset>
+            {config.whatsapp && <TeamWhatsApp config={config} onChange={set} options={options} />}
           </>
         )
       case 'create_task':
