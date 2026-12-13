@@ -201,7 +201,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     })
 
     let y = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
-    add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
+    add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first action step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
     ;(triggers.length ? triggers.map((_, i) => `t${i}`) : ['add']).forEach((id) => link(id, 'p0'))
 
     let previous = 'p0'
@@ -216,7 +216,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
       link(previous, step.id)
       y += CARD_HEIGHT + 36
       const plus = `p${i + 1}`
-      add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add step after step ${i + 1}`, active: addingAt(i + 1), onAdd: () => open({ kind: 'pickStep', at: i + 1 }) })
+      add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add action step after step ${i + 1}`, active: addingAt(i + 1), onAdd: () => open({ kind: 'pickStep', at: i + 1 }) })
       link(step.id, plus)
       previous = plus
     })
@@ -262,8 +262,8 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     }
     if (editing?.kind === 'pickStep') {
       return (
-        <DockPanel title="Add step" onClose={close}>
-          <Picker search="Search steps" groups={STEP_GROUPS}
+        <DockPanel title="Add action step" onClose={close}>
+          <Picker search="Search action steps" groups={STEP_GROUPS}
             onPick={(key) => open({ kind: 'step', at: editing.at, isNew: true, draft: newStep(key as StepType) })} />
         </DockPanel>
       )
@@ -287,7 +287,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
       return (
         <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
           onBack={isNew ? () => open({ kind: 'pickStep', at }) : undefined}
-          footer={footer('Save step', () => saveStep(at, isNew, draft))}>
+          footer={footer('Save action step', () => saveStep(at, isNew, draft))}>
           <StepFields step={draft} options={options} onChange={(next) => open({ kind: 'step', at, isNew, draft: next })} />
         </DockPanel>
       )
@@ -327,7 +327,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-40">
                 <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickTrigger' })}>Add trigger</DropdownMenuItem>
-                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickStep', at: steps.length })}>Add step</DropdownMenuItem>
+                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickStep', at: steps.length })}>Add action step</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FlowPanel>
