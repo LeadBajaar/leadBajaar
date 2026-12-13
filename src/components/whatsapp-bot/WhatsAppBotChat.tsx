@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
 import { Send, User, Search, Loader2, Phone, Calendar, Check, CheckCheck, MessageSquare, RefreshCw, Trash2, ArrowLeft, Image, Video, FileText, Music, Paperclip, Smile, Download, AlertCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
@@ -85,7 +84,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
 
   const fetchConversations = async () => {
     try {
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/chat/conversations/${userId}`);
+      const res = await whatsappBotApi.conversations(userId);
       setConversations(res.data || []);
     } catch (err) {
       console.error('Failed to fetch conversations', err);
@@ -95,7 +94,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
   const fetchMessages = async (phone: string, isPolling = false) => {
     if (!isPolling) setMessagesLoading(true);
     try {
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/chat/history/${userId}/${phone}`);
+      const res = await whatsappBotApi.history(userId, phone);
       setMessages(res.data || []);
     } catch (err) {
       console.error('Failed to fetch history', err);
@@ -116,16 +115,11 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     setAttachedMediaUrl('');
 
     try {
-      await axios.post(`${WHATSAPP_BASE_URL}/messages/send-message`, {
-        userId,
+      await whatsappBotApi.sendMessage(userId, {
         phone: selectedContact,
         message: messageText,
         mediaUrl,
         mediaType
-      }, {
-        headers: {
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_WHATSAPP_SECRET}`
-        }
       });
       fetchMessages(selectedContact, true); // Refresh messages
     } catch (err) {
@@ -139,7 +133,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
     e.stopPropagation();
     if (confirm(`Delete entire conversation history for +${phone}? This cannot be undone.`)) {
       try {
-        await axios.delete(`${WHATSAPP_BASE_URL}/chat/history/${userId}/${phone}`);
+        await whatsappBotApi.deleteHistory(userId, phone);
         toast.success('Conversation deleted');
         fetchConversations();
         if (selectedContact === phone) {
@@ -409,10 +403,7 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                   onClick={async () => {
                     if (confirm('Force reset this conversation state to START?')) {
                       try {
-                        await axios.post(`${WHATSAPP_BASE_URL}/chatbot/sessions/reset`, {
-                          user_id: userId,
-                          phone: selectedContact
-                        });
+                        await whatsappBotApi.resetChatbot(userId, selectedContact!);
                         toast.success('Chatbot session reset to START');
                       } catch (err) {
                         toast.error('Failed to reset session');
@@ -521,10 +512,8 @@ export function WhatsAppBotChat({ userId }: WhatsAppBotChatProps) {
                       setIsUploadingMedia(true);
                       const formData = new FormData();
                       formData.append('file', file);
-                      const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/upload`, formData);
-                      
-                      const rootUrl = WHATSAPP_BASE_URL.replace(/\/api$/, '');
-                      setAttachedMediaUrl(`${rootUrl}${res.data.url}`);
+                      const res = await whatsappBotApi.upload(formData);
+                      setAttachedMediaUrl(res.data.url);
                       setAttachedMediaType(res.data.type === 'application' ? 'document' : res.data.type);
                       toast.success('File attached successfully');
                     } catch (err) {

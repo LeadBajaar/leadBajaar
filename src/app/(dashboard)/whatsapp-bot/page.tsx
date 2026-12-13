@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import axios from 'axios';
 import { Plus, MessageSquare, Bot, ArrowRight, Activity, Trash2, Edit3, Settings, Settings2, Zap, MessageCircle, Users, Rocket, RefreshCw, QrCode, Loader2, ArrowLeft, Play } from 'lucide-react';
 import { WhatsAppBotChat } from '@/components/whatsapp-bot/WhatsAppBotChat';
 import { WhatsAppBotGroups } from '@/components/whatsapp-bot/WhatsAppBotGroups';
@@ -14,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { useUser } from '@/contexts/UserContext';
 import {
   Dialog,
@@ -212,11 +211,7 @@ export default function WhatsAppBotPage() {
                             e.stopPropagation();
                             if(confirm('Disconnect this node?')) {
                               try {
-                                await axios.post(`${WHATSAPP_BASE_URL}/messages/logout`, { userId: id }, {
-                                  headers: {
-                                    Authorization: `Bearer ${process.env.NEXT_PUBLIC_WHATSAPP_SECRET}`
-                                  }
-                                });
+                                await whatsappBotApi.logout(id);
                                 toast.success('Disconnected');
                                 fetchSessions();
                               } catch (err) {
@@ -250,7 +245,7 @@ export default function WhatsAppBotPage() {
                           onClick={async (e) => {
                             e.stopPropagation();
                             try {
-                              await axios.post(`${WHATSAPP_BASE_URL}/messages/connect`, { userId: id });
+                              await whatsappBotApi.connect(id);
                               toast.success('Reconnection initiated...');
                               setTimeout(fetchSessions, 3000);
                             } catch (err) {

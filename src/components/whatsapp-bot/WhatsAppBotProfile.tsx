@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { User, Phone, Fingerprint, Trash2, QrCode, RefreshCw, AlertTriangle } from 'lucide-react';
 import { useWhatsApp } from '@/contexts/WhatsAppContext';
-import axios from 'axios';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { toast } from 'sonner';
 
 interface WhatsAppBotProfileProps {
@@ -23,7 +22,7 @@ export function WhatsAppBotProfile({ userId }: WhatsAppBotProfileProps) {
 
   const handleReconnectGhost = async () => {
     try {
-      await axios.post(`${WHATSAPP_BASE_URL}/messages/connect`, { userId });
+      await whatsappBotApi.connect(userId);
       toast.success('Reconnection initiated...');
       setTimeout(fetchSessions, 3000);
     } catch (err) {
@@ -34,11 +33,7 @@ export function WhatsAppBotProfile({ userId }: WhatsAppBotProfileProps) {
   const handleDisconnect = async () => {
     if(confirm('Disconnect this WhatsApp account? It will require scanning QR code to reconnect.')) {
       try {
-        await axios.post(`${WHATSAPP_BASE_URL}/messages/logout`, { userId }, {
-          headers: {
-            Authorization: `Bearer ${process.env.NEXT_PUBLIC_WHATSAPP_SECRET}`
-          }
-        });
+        await whatsappBotApi.logout(userId);
         toast.success('Disconnected');
         fetchSessions();
       } catch (err) {

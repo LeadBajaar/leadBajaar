@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -99,7 +99,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
   const fetchCampaigns = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${userId}`);
+      const res = await whatsappBotApi.campaigns(userId);
       setCampaigns(res.data || []);
     } catch (err) {
       toast.error('Failed to load campaigns');
@@ -110,7 +110,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
 
   const fetchGroups = async () => {
     try {
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/campaigns/groups/${userId}`);
+      const res = await whatsappBotApi.groups(userId);
       setGroups(res.data || []);
     } catch (err) {}
   };
@@ -118,7 +118,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
   const fetchRecipients = async (campaignId: number) => {
     try {
       setRecipientsLoading(true);
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${campaignId}/recipients`);
+      const res = await whatsappBotApi.recipients(userId, campaignId);
       setRecipients(res.data || []);
     } catch (err) {
       toast.error('Failed to fetch recipients');
@@ -134,8 +134,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
     }
     try {
       setIsLaunching(true);
-      await axios.post(`${WHATSAPP_BASE_URL}/campaigns/campaigns`, {
-        userId,
+      await whatsappBotApi.createCampaign(userId, {
         name,
         message,
         groupId: parseInt(groupId),
@@ -164,7 +163,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
   const deleteCampaign = async (campaignId: number) => {
     if (!confirm('Are you sure you want to delete this campaign? All history and recipient logs will be lost.')) return;
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${campaignId}`);
+      await whatsappBotApi.deleteCampaign(userId, campaignId);
       toast.success('Campaign deleted successfully');
       setIsViewDetailsOpen(false);
       fetchCampaigns();
@@ -177,7 +176,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
     if (e) e.stopPropagation();
     try {
       setIsProcessingAction(true);
-      await axios.post(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${campaignId}/stop`);
+      await whatsappBotApi.stopCampaign(userId, campaignId);
       toast.success('Campaign paused');
       fetchCampaigns();
       if (selectedCampaign?.id === campaignId) {
@@ -194,9 +193,7 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
     if (e) e.stopPropagation();
     try {
       setIsProcessingAction(true);
-      const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${campaignId}/resume`, {
-        limit: resumeLimit ? parseInt(resumeLimit) : undefined
-      });
+      const res = await whatsappBotApi.resumeCampaign(userId, campaignId, resumeLimit ? parseInt(resumeLimit) : undefined);
       toast.success(res.data.message || 'Campaign resumed');
       fetchCampaigns();
       if (selectedCampaign?.id === campaignId) {
@@ -252,16 +249,14 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
       setIsProcessingAction(true);
       
       // 1. Update the campaign message & media in backend
-      await axios.put(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${resumeCampaignTarget.id}`, {
+      await whatsappBotApi.updateCampaign(userId, resumeCampaignTarget.id, {
         message: previewMessage,
         mediaUrl: previewMediaUrl,
         mediaType: previewMediaType
       });
       
       // 2. Call the resume endpoint
-      const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/campaigns/${resumeCampaignTarget.id}/resume`, {
-        limit: resumeLimit ? parseInt(resumeLimit) : undefined
-      });
+      const res = await whatsappBotApi.resumeCampaign(userId, resumeCampaignTarget.id, resumeLimit ? parseInt(resumeLimit) : undefined);
       
       toast.success(res.data.message || 'Campaign updated & resumed');
       setIsResumePreviewOpen(false);
@@ -375,11 +370,8 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                               setMediaUploading(true);
                               const formData = new FormData();
                               formData.append('file', file);
-                              const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/upload`, formData);
-                              
-                              // Fix: Remove /api from the end of the URL to get the root for static files
-                              const rootUrl = WHATSAPP_BASE_URL.replace(/\/api$/, '');
-                              setMediaUrl(`${rootUrl}${res.data.url}`);
+                              const res = await whatsappBotApi.upload(formData);
+                              setMediaUrl(res.data.url);
                               
                               setMediaType(res.data.type === 'application' ? 'document' : res.data.type);
                               toast.success('Media uploaded successfully');
@@ -845,10 +837,8 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                               setPreviewMediaUploading(true);
                               const formData = new FormData();
                               formData.append('file', file);
-                              const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/upload`, formData);
-                              
-                              const rootUrl = WHATSAPP_BASE_URL.replace(/\/api$/, '');
-                              setPreviewMediaUrl(`${rootUrl}${res.data.url}`);
+                              const res = await whatsappBotApi.upload(formData);
+                              setPreviewMediaUrl(res.data.url);
                               setPreviewMediaType(res.data.type === 'application' ? 'document' : res.data.type);
                               setPreviewMediaMissing(false);
                               toast.success('Media re-uploaded successfully');
@@ -896,10 +886,8 @@ export function WhatsAppBotCampaigns({ userId }: WhatsAppBotCampaignsProps) {
                           setPreviewMediaUploading(true);
                           const formData = new FormData();
                           formData.append('file', file);
-                          const res = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/upload`, formData);
-                          
-                          const rootUrl = WHATSAPP_BASE_URL.replace(/\/api$/, '');
-                          setPreviewMediaUrl(`${rootUrl}${res.data.url}`);
+                          const res = await whatsappBotApi.upload(formData);
+                          setPreviewMediaUrl(res.data.url);
                           setPreviewMediaType(res.data.type === 'application' ? 'document' : res.data.type);
                           setPreviewMediaMissing(false);
                           toast.success('Media attached successfully');

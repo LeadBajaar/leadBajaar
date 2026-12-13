@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { Plus, Users, Trash2, UserPlus, Upload, FileText, Loader2, Search, Check, ChevronRight, ArrowLeft, X, AlertCircle, XCircle, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from '@/components/ui/dialog';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { toast } from 'sonner';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -105,7 +104,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
   const fetchGroups = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/campaigns/groups/${userId}`);
+      const res = await whatsappBotApi.groups(userId);
       setGroups(res.data || []);
     } catch (err) {
       toast.error('Failed to load groups');
@@ -116,7 +115,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
 
   const fetchContacts = async (groupId: number) => {
     try {
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/campaigns/contacts/${userId}/${groupId}`);
+      const res = await whatsappBotApi.contacts(userId, groupId);
       setGroupContacts(res.data || []);
     } catch (err) {
       toast.error('Failed to fetch contacts');
@@ -126,7 +125,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
   const handleDeleteGroup = async (groupId: number) => {
     if (!confirm('Are you sure you want to delete this group? All contacts within it will be removed.')) return;
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/campaigns/groups/${groupId}`);
+      await whatsappBotApi.deleteGroup(userId, groupId);
       toast.success('Group deleted');
       fetchGroups();
     } catch (err) {
@@ -136,7 +135,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
 
   const handleDeleteContact = async (contactId: number) => {
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/campaigns/contacts/${contactId}`);
+      await whatsappBotApi.deleteContact(userId, selectedGroup!.id, contactId);
       setGroupContacts(prev => prev.filter(c => c.id !== contactId));
       fetchGroups(); // Refresh count
     } catch (err) {
@@ -148,8 +147,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
     if (!groupName || isCreatingGroup) return;
     try {
       setIsCreatingGroup(true);
-      await axios.post(`${WHATSAPP_BASE_URL}/campaigns/groups`, {
-        userId,
+      await whatsappBotApi.createGroup(userId, {
         name: groupName,
         description: groupDesc
       });
@@ -251,11 +249,7 @@ export function WhatsAppBotGroups({ userId }: WhatsAppBotGroupsProps) {
         return;
       }
 
-      const response = await axios.post(`${WHATSAPP_BASE_URL}/campaigns/contacts/import`, {
-        userId,
-        groupId: selectedGroup.id,
-        contacts
-      });
+      const response = await whatsappBotApi.importContacts(userId, selectedGroup.id, contacts);
 
       setImportStats({
         totalRows: contacts.length,

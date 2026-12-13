@@ -20,3 +20,4 @@ export * from './tutorial.api';
 
 import api from './client';
 export default api;
+export * from './whatsapp-bot.api';

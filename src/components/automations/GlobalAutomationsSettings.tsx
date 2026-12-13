@@ -22,7 +22,8 @@ export default function GlobalAutomationsSettings() {
     whatsapp_meeting_enabled: false,
     whatsapp_meeting_message: '',
     whatsapp_meeting_mode: 'cloud',
-    whatsapp_meeting_template_id: ''
+    whatsapp_meeting_template_id: '',
+    stage_email_enabled: false
   })
   const [isSavingSettings, setIsSavingSettings] = useState(false)
   const [templates, setTemplates] = useState<any[]>([])
@@ -77,7 +78,8 @@ export default function GlobalAutomationsSettings() {
         whatsapp_meeting_enabled: settings.whatsapp_meeting_enabled || false,
         whatsapp_meeting_message: settings.whatsapp_meeting_message || '',
         whatsapp_meeting_mode: settings.whatsapp_meeting_mode || 'cloud',
-        whatsapp_meeting_template_id: settings.whatsapp_meeting_template_id || ''
+        whatsapp_meeting_template_id: settings.whatsapp_meeting_template_id || '',
+        stage_email_enabled: settings.stage_email_enabled || false
       })
     } catch (error) {
       console.error('Failed to fetch welcome settings', error)
@@ -399,6 +401,24 @@ export default function GlobalAutomationsSettings() {
           </div>
         </div>
       )}
+
+      {/* Stage change email */}
+      <div className="flex items-center justify-between p-6 bg-muted rounded-2xl border border-border transition-all hover:shadow-md hover:group mt-8">
+        <div className="space-y-1">
+          <Label htmlFor="stage-email" className="text-base font-bold text-foreground group-hover:text-primary transition-colors">Stage Change Email</Label>
+          <p className="text-sm text-text-secondary leading-relaxed max-w-md">Email the lead every time their stage changes. Leads who unsubscribed are skipped.</p>
+        </div>
+        <Switch
+          id="stage-email"
+          checked={welcomeSettings.stage_email_enabled}
+          onCheckedChange={(checked) => {
+            const newSettings = { ...welcomeSettings, stage_email_enabled: checked };
+            setWelcomeSettings(newSettings);
+            saveWelcomeSettings(newSettings);
+          }}
+          className="data-[state=checked]:bg-primary shadow-sm"
+        />
+      </div>
     </div>
   )
 }

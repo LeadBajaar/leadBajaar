@@ -19,9 +19,8 @@ import {
   Position,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import axios from 'axios';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { toast } from 'sonner';
 import { 
   Plus, 
@@ -185,9 +184,10 @@ export default function FlowBuilderPage() {
   }, [userId]);
 
   const fetchData = async () => {
+    if (!userId) return;
     try {
       setLoading(true);
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/chatbot/flows/${userId}`);
+      const res = await whatsappBotApi.flows(userId);
       const flows = res.data.flows || [];
       
       const newNodes: Node[] = [];
@@ -247,18 +247,10 @@ export default function FlowBuilderPage() {
 
         try {
           // Update Source's next_state to match target's required_state
-          await axios.put(`${WHATSAPP_BASE_URL}/chatbot/flows/${sourceNode.id}`, {
-            ...sourceData,
-            next_state: sharedState,
-            user_id: userId
-          });
+          await whatsappBotApi.updateFlow(userId!, sourceNode.id, { ...sourceData, next_state: sharedState });
 
           // Update Target's required_state
-          await axios.put(`${WHATSAPP_BASE_URL}/chatbot/flows/${targetNode.id}`, {
-            ...targetData,
-            required_state: sharedState,
-            user_id: userId
-          });
+          await whatsappBotApi.updateFlow(userId!, targetNode.id, { ...targetData, required_state: sharedState });
 
           toast.success('Nodes connected and states synced');
           setEdges((eds) => addEdge({ ...params, animated: true, style: { stroke: '#6366f1', strokeWidth: 2 } }, eds));
@@ -309,9 +301,7 @@ export default function FlowBuilderPage() {
     if (!editingFlow || !userId) return;
     
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/chatbot/flows/${editingFlow.id}`, {
-        params: { user_id: userId }
-      });
+      await whatsappBotApi.deleteFlow(userId, editingFlow.id);
       toast.success('Flow deleted');
       setIsDeleteConfirmOpen(false);
       setIsDialogOpen(false);
@@ -354,17 +344,11 @@ export default function FlowBuilderPage() {
     try {
       if (editingFlow) {
         // Update existing
-        await axios.put(`${WHATSAPP_BASE_URL}/chatbot/flows/${editingFlow.id}`, {
-          ...formData,
-          user_id: userId
-        });
+        await whatsappBotApi.updateFlow(userId, editingFlow.id, formData);
         toast.success('Flow updated');
       } else {
         // Create new
-        await axios.post(`${WHATSAPP_BASE_URL}/chatbot/flows`, {
-          ...formData,
-          user_id: userId
-        });
+        await whatsappBotApi.createFlow(userId, formData);
         toast.success('Flow created');
       }
       setIsDialogOpen(false);
