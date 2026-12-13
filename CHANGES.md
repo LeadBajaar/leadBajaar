@@ -120,6 +120,8 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 3: old automation sequences removed (code, routes, schedule; database tables left in place). The Email Marketing "Drip Automations" tab is now "Email Workflows".
 - [x] Step 4: five more actions (table below).
 - [x] Step 5: "Stop when the lead replies" switch in a workflow's Settings tab. A WhatsApp message (own number or Cloud API) ends that lead's run, but only after the workflow has sent them something. Off by default; on in the "Follow up after no reply" template. Numbers match on the last ten digits. Email, PayPerWA and personal bot replies are not detected.
+- [x] Step 6: two more actions, "Add note" (author shown as the workflow's maker) and "Update lead field" (temperature, deal value, city, profession, company only; name, phone and email cannot be changed, stage and owner have their own steps).
+- [x] Loops: workflows that set each other off stop after three in a chain. "Call webhook" also refuses the CRM's own host (`APP_URL`), because a call coming back in would not be counted. A second domain pointing at the same server, or a relay through another service, is not caught.
 - [x] Fixed: a message on the company's own WhatsApp number made a second lead when the saved number was written differently (`+91 …`, spaces, brackets) or the lead belonged to a teammate, so "New lead" workflows could welcome them again. It now searches the whole company by the last ten digits; a teammate's lead stays theirs. Duplicates already in the database are not merged.
 - [ ] Later: if/else, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
 
@@ -131,7 +133,7 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 | Notify team | In-app alert to the lead owner or chosen people | Push follows each person's new-lead push setting |
 | Create task | Task for the lead owner, due in N days or no date | Title accepts `{{name}}`, `{{first_name}}` and the other placeholders |
 | Add or remove tag | Changes one tag on the lead | |
-| Call webhook | Sends the lead to another system | `https` public addresses only, no redirects, 10 seconds, no retry. With a secret, header `X-LeadBajaar-Signature` is the HMAC SHA-256 of the body |
+| Call webhook | Sends the lead to another system | `https` public addresses only, not the CRM itself, no redirects, 10 seconds, no retry. With a secret, header `X-LeadBajaar-Signature` is the HMAC SHA-256 of the body |
 
 **Decisions**
 
@@ -167,13 +169,14 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 1. In the production backend `.env`, set `WHATSAPP_BOT_SECRET_KEY` to the service's current secret, and `WHATSAPP_BOT_URL`. Set `WHATSAPP_BOT_PUBLIC_URL` only if browsers reach the service at a different address.
 2. Deploy the backend, then the web app, from `main`.
-3. Backend: `php artisan migrate` (one new file, the workflow tables), `php artisan config:clear`, `php artisan queue:restart`.
-4. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
-5. Change the bot secret and switch on the service's check at the same time.
-6. Delete `NEXT_PUBLIC_WHATSAPP_SECRET` from the web host and `.env.local`.
+3. Check `APP_URL` is the backend's public address: the webhook loop check uses it.
+4. Backend: `php artisan migrate` (one new file, the workflow tables), `php artisan config:clear`, `php artisan queue:restart`.
+5. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
+6. Change the bot secret and switch on the service's check at the same time.
+7. Delete `NEXT_PUBLIC_WHATSAPP_SECRET` from the web host and `.env.local`.
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 203 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 208 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.

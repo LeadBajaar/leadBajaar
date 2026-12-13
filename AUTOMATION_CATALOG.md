@@ -6,7 +6,7 @@ Every trigger and action found by reading the code. Nothing was changed, no migr
 
 The tables below show the code as audited, before these changes. Details are in [CHANGES.md](CHANGES.md). All are on the `workflows` branch, not yet released.
 
-- Now offered in Workflows: assign a lead (including round robin), notify a team member, create a task, add or remove a tag, call a webhook.
+- Now offered in Workflows: assign a lead (including round robin), notify a team member, create a task, add or remove a tag, call a webhook, add a note, update a lead field (temperature, deal value, city, profession, company).
 - Old sequences (SEQ) are removed.
 - Problems 1 to 6 under "Problems found along the way" are fixed. The WhatsApp bot service itself still needs to check the secret.
 - The stage change email now has a switch, off by default.
