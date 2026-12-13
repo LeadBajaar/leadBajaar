@@ -1,8 +1,8 @@
 'use client'
 
 /*
- * The panel for picking a trigger or step and setting it up. It sits beside the canvas,
- * or, when expanded, fills the middle of the screen.
+ * The box for picking a trigger or step and then setting it up. It opens large in the middle
+ * of the screen and can be shrunk to sit beside the canvas.
  */
 import { useState } from 'react'
 import { ArrowLeft, ChevronDown, ChevronRight, LayoutGrid, Maximize2, Minimize2, ShoppingBag, Wrench, X } from 'lucide-react'
@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 export function DockPanel({ title, description, icon: Icon, onBack, onClose, footer, children }: {
   title: string; description?: string; icon?: React.ElementType; onBack?: () => void; onClose: () => void; footer?: React.ReactNode; children: React.ReactNode
 }) {
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(true)
   const Title = expanded ? DialogTitle : 'h2'
 
   const buttons = (
