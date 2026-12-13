@@ -9,6 +9,7 @@ import { CheckCircle2, Loader2, X, XCircle } from 'lucide-react'
 import { Button } from '@/components/ds'
 import { workflowsApi, type WorkflowRun } from '@/lib/api/workflows.api'
 import { cn } from '@/lib/utils'
+import { splitOf, type Step } from './workflows'
 
 const PACE = 900
 const POLL = 1000
@@ -31,7 +32,7 @@ export interface TestView {
 interface Test {
   key: number
   lead: string
-  order: string[]
+  steps: Step[]
   runId: number | null
   run: WorkflowRun | null
   /** Results revealed so far; -1 while the triggers are still lit. */
@@ -88,7 +89,11 @@ export function useTestRun(workflowId: number) {
     const ended = !!test.run && FINISHED.includes(test.run.status) && test.shown >= logs.length
     const nodes: TestView['nodes'] = {}
     revealed.forEach((l) => { nodes[l.node_id] = { state: l.status, message: l.type === 'wait' ? `${l.message} (skipped in test)` : l.message } })
-    const next = test.order[revealed.length]
+    // The steps being followed: the main line, then the path an If / else turned down.
+    const split = splitOf(test.steps)
+    const answer = split && nodes[split.id]?.message
+    const order = [...test.steps, ...(answer ? (answer.startsWith('Yes') ? split.yes : split.no) ?? [] : [])]
+    const next = order[revealed.length]?.id
     if (!ended && test.shown >= 0 && next) nodes[next] = { state: 'running' }
 
     view = {
@@ -96,17 +101,16 @@ export function useTestRun(workflowId: number) {
       lead: test.lead,
       status: ended ? (test.run!.status as TestView['status']) : test.shown < 0 ? 'starting' : test.stalled ? 'stalled' : 'running',
       done: revealed.length,
-      total: test.order.length,
+      total: order.length,
       nodes,
     }
   }
 
   return {
     view,
-    /** `order` is the ids of the action steps being tested. */
-    begin: (lead: string, order: string[]) => {
+    begin: (lead: string, steps: Step[]) => {
       const next = Date.now()
-      setTest({ key: next, lead, order, runId: null, run: null, shown: -1, stalled: false })
+      setTest({ key: next, lead, steps, runId: null, run: null, shown: -1, stalled: false })
       return next
     },
     follow: (of: number, id: number) => patch(of, { runId: id }),

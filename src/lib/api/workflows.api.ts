@@ -4,10 +4,11 @@ export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
   | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
-  | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook' | 'add_note' | 'update_field'
+  | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook' | 'add_note' | 'update_field' | 'if_else'
 export type Config = Record<string, any>
 
-export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null }
+/** On an if_else, `else` is where the run goes when the lead does not match. */
+export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null; else?: string | null }
 
 export interface Trigger { type: TriggerType; name?: string; config: Config }
 

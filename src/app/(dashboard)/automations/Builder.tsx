@@ -157,7 +157,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
 
   const test = async (lead: { id: number; name: string }) => {
     setTab('builder')
-    const key = testRun.begin(lead.name, flow.steps.map((s) => s.id))
+    const key = testRun.begin(lead.name, flow.steps)
     const ok = await attempt(async () => {
       await save()
       const { run_id } = await workflowsApi.test(id, lead.id)

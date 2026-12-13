@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { type Filter, LEAD_FIELDS, newTrigger, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, newTrigger, operatorsFor, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder: string; empty?: string
@@ -165,6 +165,26 @@ export function StepFields({ step, onChange, options }: {
 
   const fields = () => {
     switch (step.type) {
+      case 'if_else': {
+        const field = CONDITION_FIELDS.find((f) => f.value === config.field)
+        const choices = config.field === 'stage' ? stageOptions(options.stages, config.value) : field?.choices?.map((c) => ({ value: c, label: c }))
+        return (
+          <>
+            <Choose label="If the lead's" placeholder="Choose a field" value={config.field} options={CONDITION_FIELDS}
+              onChange={(next) => set({ field: next, operator: operatorsFor(next)[0].value, value: '' })} />
+            <Choose label="Comparison" placeholder="Comparison" value={config.operator} options={operatorsFor(config.field)}
+              onChange={(operator) => set({ operator })} />
+            {choices ? (
+              <Choose label="Value" placeholder="Choose a value" value={config.value} onChange={(value) => set({ value })} options={choices} empty="Nothing to choose yet." />
+            ) : (
+              <Field label="Value">
+                {(ids) => <TextInput {...ids} type={field?.type ?? 'text'} min={0} maxLength={255} value={config.value ?? ''} onChange={(e) => set({ value: e.target.value })} />}
+              </Field>
+            )}
+            <p className="text-xs text-text-secondary">Checked when the workflow reaches this step. Steps after it go under Yes or No.</p>
+          </>
+        )
+      }
       case 'wait':
         return <HowLong label="How long" config={config} onChange={set} />
       case 'change_stage':

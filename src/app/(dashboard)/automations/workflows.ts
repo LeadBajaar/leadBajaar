@@ -1,11 +1,13 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
 
-export interface Step { id: string; type: StepType; config: Config }
+/** An if_else holds its two paths; it is always the last step of the main list. */
+export interface Step { id: string; type: StepType; config: Config; yes?: Step[]; no?: Step[] }
+export type Path = 'main' | 'yes' | 'no'
 export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean }
 
 export interface Options {
@@ -104,6 +106,7 @@ export const STEPS: Record<StepType, { label: string; icon: React.ElementType; i
   call_webhook: { label: 'Call webhook', icon: Webhook, initial: { url: '' } },
   add_note: { label: 'Add note', icon: StickyNote, initial: { body: '' } },
   update_field: { label: 'Update lead field', icon: PenLine, initial: { field: 'status', value: '' } },
+  if_else: { label: 'If / else', icon: Split, initial: { field: 'status', operator: 'is', value: '' } },
 }
 
 /** The lead fields a step may change; the server refuses any other. */
@@ -114,6 +117,22 @@ export const LEAD_FIELDS: { value: string; label: string; type?: 'number'; choic
   { value: 'profession', label: 'Profession' },
   { value: 'company', label: 'Company' },
 ]
+
+/** What an If / else can ask about the lead. */
+export const CONDITION_FIELDS: { value: string; label: string; type?: 'number'; choices?: string[] }[] = [
+  { value: 'status', label: 'Temperature', choices: ['Hot', 'Warm', 'Cold'] },
+  { value: 'stage', label: 'Stage' },
+  { value: 'source', label: 'Source' },
+  { value: 'city', label: 'City' },
+  { value: 'deal_value', label: 'Deal value', type: 'number' },
+  { value: 'tag', label: 'Tag' },
+]
+
+export const operatorsFor = (field: string) => field === 'deal_value'
+  ? [{ value: 'at_least', label: 'is at least' }, { value: 'less_than', label: 'is less than' }]
+  : field === 'tag'
+    ? [{ value: 'is', label: 'is on the lead' }, { value: 'is_not', label: 'is not on the lead' }]
+    : [{ value: 'is', label: 'is' }, { value: 'is_not', label: 'is not' }]
 
 export const PROVIDERS = [
   { value: 'evolution', label: 'WhatsApp device (free text)' },
@@ -151,21 +170,50 @@ const readTrigger = ({ type, name, config }: Trigger): Trigger => {
 
 export function toFlow(definition: WorkflowDefinition | null | undefined): Flow {
   const nodes = new Map((definition?.nodes ?? []).map((n) => [n.id, n]))
-  const steps: Step[] = []
-  for (let id = definition?.start; id && nodes.has(id) && steps.length < nodes.size; id = nodes.get(id)!.next) {
-    const node = nodes.get(id)!
-    steps.push({ id: node.id, type: node.type, config: asObject(node.config) })
+  const seen = new Set<string>()
+  const walk = (from: string | null | undefined): Step[] => {
+    const steps: Step[] = []
+    for (let id = from; id && nodes.has(id) && !seen.has(id); id = nodes.get(id)!.next) {
+      seen.add(id)
+      const node = nodes.get(id)!
+      const step: Step = { id: node.id, type: node.type, config: asObject(node.config) }
+      if (node.type === 'if_else') return [...steps, { ...step, yes: walk(node.next), no: walk(node.else) }]
+      steps.push(step)
+    }
+    return steps
   }
+  const steps = walk(definition?.start)
   const triggers = definition?.triggers ?? (definition?.trigger ? [definition.trigger] : [])
   return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }) }
 }
 
+const toNodes = (steps: Step[]): WorkflowDefinition['nodes'] => steps.flatMap(({ yes, no, ...step }, i) =>
+  step.type === 'if_else'
+    ? [{ ...step, next: yes?.[0]?.id ?? null, else: no?.[0]?.id ?? null }, ...toNodes(yes ?? []), ...toNodes(no ?? [])]
+    : [{ ...step, next: steps[i + 1]?.id ?? null }])
+
 export const toDefinition = (flow: Flow): WorkflowDefinition => ({
   triggers: flow.triggers,
   start: flow.steps[0]?.id ?? null,
-  nodes: flow.steps.map((s, i) => ({ ...s, next: flow.steps[i + 1]?.id ?? null })),
+  nodes: toNodes(flow.steps),
   ...(flow.stopOnReply && { stop_on_reply: true }),
 })
+
+/** The If / else a list of steps ends in, if it has one. */
+export const splitOf = (steps: Step[]) => (steps[steps.length - 1]?.type === 'if_else' ? steps[steps.length - 1] : undefined)
+
+export const listAt = (steps: Step[], path: Path): Step[] => (path === 'main' ? steps : splitOf(steps)?.[path] ?? [])
+
+export const withListAt = (steps: Step[], path: Path, list: Step[]): Step[] =>
+  path === 'main' ? list : steps.map((s) => (s === splitOf(steps) ? { ...s, [path]: list } : s))
+
+/** A new If / else takes the steps after it into its Yes path. */
+export const insertStep = (list: Step[], at: number, step: Step): Step[] => step.type === 'if_else'
+  ? [...list.slice(0, at), { ...step, yes: list.slice(at), no: [] }]
+  : [...list.slice(0, at), step, ...list.slice(at)]
+
+/** Removing an If / else keeps its Yes path in its place; the No path goes with it. */
+export const removeStep = (list: Step[], id: string): Step[] => list.flatMap((s) => (s.id !== id ? [s] : s.yes ?? []))
 
 /** A stable string for "has anything changed?" comparisons. */
 export const fingerprint = (definition: WorkflowDefinition | null | undefined) => JSON.stringify(toDefinition(toFlow(definition)))
@@ -187,6 +235,11 @@ export function triggerSummary({ type, config }: Trigger, options: Options): str
 
 export function stepSummary({ type, config }: Step, options: Options): string {
   const find = (list: Options['emailTemplates'], value: unknown) => list.find((o) => o.value === String(value))?.label
+  if (type === 'if_else') {
+    const field = CONDITION_FIELDS.find((f) => f.value === config.field)
+    const operator = operatorsFor(config.field).find((o) => o.value === config.operator)
+    return field && operator && config.value !== '' ? `${field.label} ${field.value === 'tag' ? `${config.value} ${operator.label}` : `${operator.label} ${config.value}`}` : 'Choose the condition'
+  }
   if (type === 'wait') return `${config.amount || '?'} ${config.unit}`
   if (type === 'change_stage') return config.stage ? `To ${config.stage}` : 'Choose a stage'
   if (type === 'send_email') {

@@ -11,14 +11,14 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { Check, Maximize, Minus, Plus, SkipForward, Trash2, X } from 'lucide-react'
-import { Button } from '@/components/ds'
+import { Button, ConfirmDialog } from '@/components/ds'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { StepType, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
-import { APPS, STEPS, TRIGGERS, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step } from './workflows'
+import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path } from './workflows'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -37,6 +37,8 @@ const TRIGGER_APPS = (Object.keys(APPS) as AppKey[])
   .map((key) => ({ key, ...APPS[key], items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].app === key).map(triggerItem) }))
 
 /* The last few triggers this browser added, offered first. */
+/* How far the middle of each path of an If / else sits from the line it came from. */
+const BRANCH = CARD / 2 + 24
 const RECENT = 'workflow.recentTriggers'
 const recentTriggers = (): TriggerType[] => {
   try {
@@ -59,7 +61,10 @@ const STEP_GROUPS = [
   { title: 'Team', items: (['create_task', 'notify_team'] as const).map(stepItem) },
   { title: 'Connect', items: (['call_webhook'] as const).map(stepItem) },
   { title: 'Timing', items: (['wait'] as const).map(stepItem) },
+  { title: 'Conditions', items: (['if_else'] as const).map(stepItem) },
 ]
+/* Where an If / else is not allowed: inside one of its paths, or above another. */
+const PLAIN_STEP_GROUPS = STEP_GROUPS.filter((g) => g.title !== 'Conditions')
 
 /* ---- nodes ---- */
 
@@ -163,9 +168,9 @@ function ZoomControls() {
 /** What the panel is showing. A trigger or step is edited as a copy until it is saved. */
 type Editing =
   | { kind: 'pickTrigger' }
-  | { kind: 'pickStep'; at: number }
+  | { kind: 'pickStep'; path: Path; at: number }
   | { kind: 'trigger'; index: number | null; draft: Trigger }
-  | { kind: 'step'; at: number; isNew: boolean; draft: Step }
+  | { kind: 'step'; path: Path; at: number; isNew: boolean; draft: Step }
   | null
 
 type Props = { flow: Flow; onChange: (f: Flow) => void; options: Options; test?: TestView | null }
@@ -194,24 +199,29 @@ function Canvas({ flow, onChange, options, test }: Props) {
   }, [])
 
   const [problem, setProblem] = useState('')
+  /* An If / else waiting for a yes before it takes its No path with it. */
+  const [losing, setLosing] = useState<Step | null>(null)
   const open = (next: Editing) => { setProblem(''); setEditing(next) }
   const close = () => open(null)
+
+  const remove = (path: Path, id: string) => { close(); onChange({ triggers, steps: withListAt(steps, path, removeStep(listAt(steps, path), id)) }) }
 
   const layout = useMemo(() => {
     const nodes: Node[] = []
     const edges: Edge[] = []
     const add = (id: string, type: keyof typeof nodeTypes, x: number, y: number, width: number, height: number, data: Record<string, unknown>) =>
       nodes.push({ id, type, position: { x, y }, width, height, data, style: { width, height, pointerEvents: 'all' } })
-    /* The state of the action step a line leads to; past the last one it is the end. */
-    const reached = (i: number): NodeState | undefined =>
-      i < steps.length ? test?.nodes[steps[i].id]?.state : test?.status === 'completed' ? 'ok' : undefined
-    const link = (source: string, target: string, state?: NodeState) =>
+    const link = (source: string, target: string, state?: NodeState, label?: string) =>
       edges.push({
-        id: `${source}-${target}`, source, target, type: 'smoothstep', animated: state === 'running',
+        id: `${source}-${target}`, source, target, type: 'smoothstep', animated: state === 'running', label,
+        labelStyle: { fill: 'var(--foreground)', fontSize: 12, fontWeight: 600 }, labelBgStyle: { fill: 'var(--card)' }, labelBgPadding: [8, 4], labelBgBorderRadius: 6,
         style: { stroke: state === 'running' ? 'var(--crm-blue)' : state === 'ok' || state === 'skipped' ? 'var(--crm-green)' : 'var(--border)', strokeWidth: 2 },
       })
 
-    const addingAt = (at: number) => editing?.kind === 'pickStep' ? editing.at === at : editing?.kind === 'step' && editing.isNew && editing.at === at
+    const addingAt = (path: Path, at: number) => {
+      const adding = editing?.kind === 'pickStep' || (editing?.kind === 'step' && editing.isNew)
+      return adding && editing.path === path && editing.at === at
+    }
 
     // Triggers sit side by side, or stacked on a phone, with "Add new trigger" last.
     const count = triggers.length + 1
@@ -229,29 +239,51 @@ function Canvas({ flow, onChange, options, test }: Props) {
       onAdd: () => open({ kind: 'pickTrigger' }),
     })
 
-    let y = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
-    add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first action step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
-    ;[...triggers.map((_, i) => `t${i}`), 'add'].forEach((id) => link(id, 'p0', id === 'add' ? undefined : reached(0)))
+    const top = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
 
-    let previous = 'p0'
-    steps.forEach((step, i) => {
-      y += DOT + 36
-      add(step.id, 'card', -CARD / 2, y, CARD, CARD_HEIGHT, {
-        active: editing?.kind === 'step' && !editing.isNew && editing.draft.id === step.id,
-        icon: STEPS[step.type].icon, title: STEPS[step.type].label, summary: test?.nodes[step.id]?.message ?? stepSummary(step, options), tone: 'bg-info-bg text-info', top: true,
-        state: test?.nodes[step.id]?.state,
-        onOpen: () => open({ kind: 'step', at: i, isNew: false, draft: step }),
-        onRemove: () => { close(); onChange({ triggers, steps: steps.filter((s) => s.id !== step.id) }) },
+    /* One straight line of steps under its first "+", down to END or to the two paths of an If / else. */
+    const column = (path: Path, x: number, start: number, from: string[], label?: string) => {
+      const list = listAt(steps, path)
+      const under = path === 'main' ? '' : ` under ${path === 'yes' ? 'Yes' : 'No'}`
+      // A path the test did not take stays unlit.
+      const taken = path === 'main' || !!test?.nodes[splitOf(steps)!.id]?.message?.startsWith(path === 'yes' ? 'Yes' : 'No')
+      const reached = (i: number): NodeState | undefined =>
+        !taken ? undefined : i < list.length ? test?.nodes[list[i].id]?.state : test?.status === 'completed' ? 'ok' : undefined
+
+      let y = start
+      let previous = `p-${path}-0`
+      add(previous, 'plus', x - DOT / 2, y, DOT, DOT, {
+        label: path === 'main' ? 'Add first action step' : `Add first action step${under}`,
+        active: addingAt(path, 0), onAdd: () => open({ kind: 'pickStep', path, at: 0 }),
       })
-      link(previous, step.id, reached(i))
-      y += CARD_HEIGHT + 36
-      const plus = `p${i + 1}`
-      add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add action step after step ${i + 1}`, active: addingAt(i + 1), onAdd: () => open({ kind: 'pickStep', at: i + 1 }) })
-      link(step.id, plus, reached(i + 1))
-      previous = plus
-    })
-    add('end', 'end', -40, y + DOT + 36, 80, 28, {})
-    link(previous, 'end', reached(steps.length))
+      from.forEach((id) => link(id, previous, id === 'add' ? undefined : reached(0), label))
+
+      for (const [i, step] of list.entries()) {
+        y += DOT + 36
+        add(step.id, 'card', x - CARD / 2, y, CARD, CARD_HEIGHT, {
+          active: editing?.kind === 'step' && !editing.isNew && editing.draft.id === step.id,
+          icon: STEPS[step.type].icon, title: STEPS[step.type].label, summary: test?.nodes[step.id]?.message ?? stepSummary(step, options), tone: 'bg-info-bg text-info', top: true,
+          state: test?.nodes[step.id]?.state,
+          onOpen: () => open({ kind: 'step', path, at: i, isNew: false, draft: step }),
+          onRemove: () => (step.no?.length ? setLosing(step) : remove(path, step.id)),
+        })
+        link(previous, step.id, reached(i))
+        y += CARD_HEIGHT + 36
+        if (step.type === 'if_else') {
+          column('yes', x - BRANCH, y + 24, [step.id], 'Yes')
+          column('no', x + BRANCH, y + 24, [step.id], 'No')
+          return
+        }
+        previous = `p-${path}-${i + 1}`
+        add(previous, 'plus', x - DOT / 2, y, DOT, DOT, {
+          label: `Add action step after step ${i + 1}${under}`, active: addingAt(path, i + 1), onAdd: () => open({ kind: 'pickStep', path, at: i + 1 }),
+        })
+        link(step.id, previous, reached(i + 1))
+      }
+      add(`end-${path}`, 'end', x - 40, y + DOT + 36, 80, 28, {})
+      link(previous, `end-${path}`, reached(list.length))
+    }
+    column('main', 0, top, [...triggers.map((_, i) => `t${i}`), 'add'])
 
     return { nodes, edges }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -283,9 +315,16 @@ function Canvas({ flow, onChange, options, test }: Props) {
     onChange({ steps, triggers: index === null ? [...triggers, draft] : triggers.map((t, i) => (i === index ? draft : t)) })
     close()
   }
-  const saveStep = (at: number, isNew: boolean, draft: Step) => {
-    onChange({ triggers, steps: isNew ? [...steps.slice(0, at), draft, ...steps.slice(at)] : steps.map((s) => (s.id === draft.id ? draft : s)) })
+  const saveStep = (path: Path, at: number, isNew: boolean, draft: Step) => {
+    const list = listAt(steps, path)
+    const next = isNew ? insertStep(list, at, draft) : list.map((s) => (s.id === draft.id ? draft : s))
+    onChange({ triggers, steps: withListAt(steps, path, next) })
     close()
+  }
+  /* The end of the main line, or of the Yes path once the line has split. */
+  const addAtEnd = () => {
+    const path: Path = splitOf(steps) ? 'yes' : 'main'
+    open({ kind: 'pickStep', path, at: listAt(steps, path).length })
   }
   const footer = (save: string, onSave: () => void) => (
     <>
@@ -309,8 +348,9 @@ function Canvas({ flow, onChange, options, test }: Props) {
     if (editing?.kind === 'pickStep') {
       return (
         <DockPanel title="Add action step" onClose={close}>
-          <Picker search="Search action steps" groups={STEP_GROUPS}
-            onPick={(key) => open({ kind: 'step', at: editing.at, isNew: true, draft: newStep(key as StepType) })} />
+          <Picker search="Search action steps"
+            groups={editing.path === 'main' && !splitOf(steps.slice(editing.at)) ? STEP_GROUPS : PLAIN_STEP_GROUPS}
+            onPick={(key) => open({ kind: 'step', path: editing.path, at: editing.at, isNew: true, draft: newStep(key as StepType) })} />
         </DockPanel>
       )
     }
@@ -328,13 +368,13 @@ function Canvas({ flow, onChange, options, test }: Props) {
       )
     }
     if (editing?.kind === 'step') {
-      const { at, isNew, draft } = editing
-      if (!isNew && !steps.some((s) => s.id === draft.id)) return null
+      const { path, at, isNew, draft } = editing
+      if (!isNew && !listAt(steps, path).some((s) => s.id === draft.id)) return null
       return (
         <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
-          onBack={isNew ? () => open({ kind: 'pickStep', at }) : undefined}
-          footer={footer('Save action step', () => saveStep(at, isNew, draft))}>
-          <StepFields step={draft} options={options} onChange={(next) => open({ kind: 'step', at, isNew, draft: next })} />
+          onBack={isNew ? () => open({ kind: 'pickStep', path, at }) : undefined}
+          footer={footer('Save action step', () => saveStep(path, at, isNew, draft))}>
+          <StepFields step={draft} options={options} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
         </DockPanel>
       )
     }
@@ -373,13 +413,16 @@ function Canvas({ flow, onChange, options, test }: Props) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-40">
                 <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickTrigger' })}>Add trigger</DropdownMenuItem>
-                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickStep', at: steps.length })}>Add action step</DropdownMenuItem>
+                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={addAtEnd}>Add action step</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FlowPanel>
         </ReactFlow>
       </div>
       {panel()}
+      <ConfirmDialog open={!!losing} onOpenChange={() => setLosing(null)} title="Remove this If / else?"
+        description="The steps under Yes stay. The steps under No are removed." confirmLabel="Remove"
+        onConfirm={() => { remove('main', losing!.id); setLosing(null) }} />
     </div>
   )
 }
