@@ -3,7 +3,7 @@ import api, { getStages, integrationApi } from '@/lib/api'
 import { workflowsApi } from '@/lib/api/workflows.api'
 import type { Options } from './workflows'
 
-const EMPTY: Options = { stages: [], sources: [], emailTemplates: [], eventTypes: [], cloudTemplates: [], payperwaTemplates: [], facebookForms: [], websiteForms: [], webhooks: [], team: [] }
+const EMPTY: Options = { stages: [], sources: [], channels: {}, emailTemplates: [], eventTypes: [], cloudTemplates: [], payperwaTemplates: [], facebookForms: [], websiteForms: [], webhooks: [], team: [] }
 
 /** Choices for the step forms. A missing integration just leaves its list empty. */
 export function useOptions() {
@@ -21,7 +21,7 @@ export function useOptions() {
     const toOption = (t: any) => ({ value: String(t.id), label: t.name ?? t.title })
 
     workflowsApi.options()
-      .then((r) => setOptions((o) => ({ ...o, sources: r.sources, facebookForms: r.facebook_forms, websiteForms: r.website_forms, webhooks: r.webhooks, team: r.team })))
+      .then((r) => setOptions((o) => ({ ...o, sources: r.sources, channels: r.channels, facebookForms: r.facebook_forms, websiteForms: r.website_forms, webhooks: r.webhooks, team: r.team })))
       .catch(() => {})
     load('stages', async () => (await getStages()).map((s: any) => s.name))
     load('emailTemplates', async () => (await api.get('/email/templates')).data.map(toOption))

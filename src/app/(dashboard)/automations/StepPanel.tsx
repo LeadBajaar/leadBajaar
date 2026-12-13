@@ -2,12 +2,12 @@
 
 /* The settings forms for a trigger and for a step, shown in the docked panel. */
 import { Plus, Trash2 } from 'lucide-react'
-import { Button, Checkbox, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
+import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, newTrigger, operatorsFor, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
-  label: string; value: unknown; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder: string; empty?: string
+  label: string; value: unknown; onChange: (v: string) => void; options: DropdownOption[]; placeholder: string; empty?: string
 }) {
   return (
     <Field label={label}>
@@ -222,7 +222,7 @@ export function StepFields({ step, onChange, options }: {
       case 'send_whatsapp':
         return (
           <>
-            <Choose label="Send from" placeholder="Send from" value={config.provider} options={PROVIDERS}
+            <Choose label="Send from" placeholder="Send from" value={config.provider} options={providerChoices(options.channels)}
               onChange={(provider) => onChange({ ...step, config: { provider } })} />
             {config.provider === 'cloud' && (
               <Choose label="Template" placeholder="Choose a template" value={config.template_id} onChange={(v) => set({ template_id: Number(v) })}
@@ -232,7 +232,7 @@ export function StepFields({ step, onChange, options }: {
               <Choose label="Template" placeholder="Choose a template" value={config.template_name} onChange={(template_name) => set({ template_name })}
                 options={options.payperwaTemplates} empty="No templates. Connect PayPerWA first." />
             )}
-            {(config.provider === 'evolution' || config.provider === 'personal') && (
+            {config.provider === 'evolution' && (
               <>
                 <Field label="Message">
                   {(ids) => <TextArea {...ids} rows={6} maxLength={4000} value={config.message ?? ''} onChange={(e) => set({ message: e.target.value })} />}

@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import { AlertCircle, CalendarDays, Search } from 'lucide-react'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Badge } from './display'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 
@@ -55,12 +56,16 @@ export function SearchInput({ className, label = 'Search', ...props }: React.Inp
   )
 }
 
+/** A short remark shown beside an option, such as whether it is connected. */
+export interface ChoiceNote { text: string; tone: React.ComponentProps<typeof Badge>['tone'] }
+export interface DropdownOption { value: string; label: string; note?: ChoiceNote }
+
 export function Dropdown({
   value, onChange, options, placeholder, disabled, id, className,
 }: {
   value?: string
   onChange?: (v: string) => void
-  options: { value: string; label: string }[]
+  options: DropdownOption[]
   placeholder: string
   disabled?: boolean
   id?: string
@@ -72,7 +77,11 @@ export function Dropdown({
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
-        {options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+        {options.map((o) => (
+          <SelectItem key={o.value} value={o.value}>
+            {o.note ? <span className="inline-flex flex-wrap items-center gap-2">{o.label}<Badge tone={o.note.tone}>{o.note.text}</Badge></span> : o.label}
+          </SelectItem>
+        ))}
       </SelectContent>
     </Select>
   )

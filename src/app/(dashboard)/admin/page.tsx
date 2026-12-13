@@ -191,7 +191,6 @@ const AVAILABLE_PLATFORM_FEATURES = [
   
   // Automation
   { id: 'automations', label: 'Automations' },
-  { id: 'whatsapp_bot', label: 'WhatsApp Bot' },
   { id: 'whatsapp_cloud_api', label: 'WhatsApp Cloud API' },
   
   // Platform Control

@@ -35,7 +35,6 @@ export const sidebarSections: NavSection[] = [
       { name: 'Chatbot', href: '/chatbot', icon: Bot, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'chatbot' },
       { name: 'Evolution Chatbot', href: '/evolution/chatbot', icon: BotMessageSquare, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'chatbot' },
       { name: 'Automations', href: '/automations', icon: Workflow, roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin', 'individual'], feature: 'automations' },
-      { name: 'WhatsApp Bot', href: '/whatsapp-bot', icon: Zap, roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin', 'individual'], feature: 'whatsapp_bot' },
     ],
   },
   {

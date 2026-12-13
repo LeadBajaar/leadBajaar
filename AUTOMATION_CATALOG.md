@@ -8,7 +8,7 @@ The tables below show the code as audited, before these changes. Details are in 
 
 - Now offered in Workflows: assign a lead (including round robin), notify a team member, create a task, add or remove a tag, call a webhook, add a note, update a lead field (temperature, deal value, city, profession, company).
 - Old sequences (SEQ) are removed.
-- Problems 1 to 6 under "Problems found along the way" are fixed. The WhatsApp bot service itself still needs to check the secret.
+- Problems 1 to 6 under "Problems found along the way" are fixed. The WhatsApp Bot has since been removed from the CRM; its service still has to be switched off.
 - Also in Workflows: before and after a meeting triggers, and emails written in the step.
 - The automatic messages to leads (meeting confirmation, reminder, follow-up, stage change email, welcome and meeting WhatsApp) are removed; ready-made workflows replace them.
 

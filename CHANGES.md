@@ -119,7 +119,7 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 2, web app at `/automations`: list with templates, builder (zoomable canvas, several triggers, undo/redo), publish, test run played on the canvas, add a lead, run logs. Apps grid for triggers: Facebook Lead Ads, WhatsApp, website forms, webhooks, email. Sidebar and topbar unchanged.
 - [x] Step 3: old automation sequences removed (code, routes, schedule; database tables left in place). The Email Marketing "Drip Automations" tab is now "Email Workflows".
 - [x] Step 4: five more actions (table below).
-- [x] Step 5: "Stop when the lead replies" switch in a workflow's Settings tab. A WhatsApp message (own number or Cloud API) ends that lead's run, but only after the workflow has sent them something. Off by default; on in the "Follow up after no reply" template. Numbers match on the last ten digits. Email, PayPerWA and personal bot replies are not detected.
+- [x] Step 5: "Stop when the lead replies" switch in a workflow's Settings tab. A WhatsApp message (own number or Cloud API) ends that lead's run, but only after the workflow has sent them something. Off by default; on in the "Follow up after no reply" template. Numbers match on the last ten digits. Email and PayPerWA replies are not detected.
 - [x] Step 6: two more actions, "Add note" (author shown as the workflow's maker) and "Update lead field" (temperature, deal value, city, profession, company only; name, phone and email cannot be changed, stage and owner have their own steps).
 - [x] Loops: workflows that set each other off stop after three in a chain. "Call webhook" also refuses the CRM's own host (`APP_URL`), because a call coming back in would not be counted. A second domain pointing at the same server, or a relay through another service, is not caught.
 - [x] Fixed: a message on the company's own WhatsApp number made a second lead when the saved number was written differently (`+91 …`, spaces, brackets) or the lead belonged to a teammate, so "New lead" workflows could welcome them again. It now searches the whole company by the last ten digits; a teammate's lead stays theirs. Duplicates already in the database are not merged.
@@ -134,8 +134,9 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 8: "Before a meeting" and "After a meeting" triggers (minutes, hours or days; checked every minute). Each meeting time starts a workflow once. Moving or cancelling a meeting stops what was timed before it. A meeting booked after the moment has passed gets no late message.
 - [x] Step 9: "Send email" can carry its own subject and message, with `{{meeting_title}}`, `{{meeting_time}}`, `{{meeting_location}}` and the calendar invite. Email templates take the same placeholders. Official and PayPerWA WhatsApp templates get the meeting time as their second value.
 - [x] Step 10: ready-made workflows (table below) and removal of the automatic messages to leads.
-- [x] Step 11: "No reply from lead" trigger. Counts from the last WhatsApp message sent to the lead (device inbox or official API; personal bot and PayPerWA are not seen). Fires once until the lead writes again. A silence more than an hour past its time is left alone, so publishing does not message old leads. Template "Chase a quiet lead" creates a task.
+- [x] Step 11: "No reply from lead" trigger. Counts from the last WhatsApp message sent to the lead (Evolution inbox or official API; PayPerWA is not seen). Fires once until the lead writes again. A silence more than an hour past its time is left alone, so publishing does not message old leads. Template "Chase a quiet lead" creates a task.
 - [x] Step 12: "If / else" step on temperature, stage, source, city, deal value or a tag. The Yes and No paths do not meet again and cannot hold another If / else. Removing it keeps the Yes steps; on a phone, which has no Undo, it asks first when No has steps.
+- [x] Step 13: the WhatsApp Bot is removed from the web app and backend (pages, menu, API, sending, tests); it was not working. "Send WhatsApp" now offers Evolution, the official API and PayPerWA, each marked Connected or Not connected. Evolution shows "Some team members" when the owner's number is not connected. Old mockups and `ai-context/` notes still mention the bot.
 - [ ] After release: quiet hours, send a form link, AI helper.
 
 **Automatic messages replaced by workflows (step 10)**
@@ -187,31 +188,28 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 | Problem | Now | Effect to expect after release |
 |---|---|---|
-| WhatsApp bot secret was in browser code | All web calls go through `/api/whatsapp-bot`, checking role and session owner | Managers and Agents get "not allowed"; the "test" session no longer works from the web |
+| WhatsApp bot secret was in browser code | The bot is removed from the CRM (step 13) | No WhatsApp Bot page. The bot service itself must be switched off |
 | Switched-off Cloud chatbot still replied | Off means no replies, including chats in progress and the lead form welcome | Check flows marked Inactive that should be replying |
 | Automation emails ignored unsubscribes | Unsubscribed leads are skipped; emails carry an unsubscribe link | A template containing the word "unsubscribe" without a link gets none |
 | Every stage change emailed the lead | Only a workflow sends it now | These emails stop for every company |
 | Bookings saved an example meeting link | No example link saved or shown | No field yet for the host's own video link. The app's Share uses `leadbajaar.com/m/<id>` (not checked) |
 
-**Still to do: the WhatsApp bot service (separate code, not in these repos)**
+**Still to do: switch off the WhatsApp bot service (separate code, not in these repos)**
 
-- It must reject any `/api` request without `Authorization: Bearer <secret>` (middleware comparing with `timingSafeEqual`, or a proxy rule). Keep `/uploads` public.
-- Check today, with your own test session only: request `chat/conversations` and `chatbot/flows` with no header and with a wrong one, and read only the status code. Do not call `dashboard/status`.
-- Also check its access log for other callers (its own pages or scheduler, n8n, outside scripts). The Laravel personal bot send already sends the secret. The mobile app does not call it.
+- Removing the bot from the CRM does not stop the service. Until it is shut down, anyone who knows its address can still use it.
+- Its old secret was public in the browser code, so do not reuse it anywhere.
 
 ## Release checklist (Workflows and security fixes together)
 
-1. In the production backend `.env`, set `WHATSAPP_BOT_SECRET_KEY` to the service's current secret, and `WHATSAPP_BOT_URL`. Set `WHATSAPP_BOT_PUBLIC_URL` only if browsers reach the service at a different address.
-2. Deploy the backend, then the web app, from `main`.
-3. Check `APP_URL` is the backend's public address: the webhook loop check uses it.
-4. Backend: `php artisan migrate` (two new files: the workflow tables, and `dedupe_key` on workflow runs), `php artisan config:clear`, `php artisan queue:restart`.
-5. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
-6. Change the bot secret and switch on the service's check at the same time.
-7. Delete `NEXT_PUBLIC_WHATSAPP_SECRET` from the web host and `.env.local`.
+1. Deploy the backend, then the web app, from `main`.
+2. Check `APP_URL` is the backend's public address: the webhook loop check uses it.
+3. Backend: `php artisan migrate` (two new files: the workflow tables, and `dedupe_key` on workflow runs), `php artisan config:clear`, `php artisan queue:restart`.
+4. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
+5. Shut down the WhatsApp bot service, and remove the `WHATSAPP_BOT_*` and `NEXT_PUBLIC_WHATSAPP_SECRET` settings from the servers.
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 236 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 228 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions, triggers, templates, email step and If / else were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.

@@ -2,7 +2,7 @@
 import {
   ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
-import { WhatsAppIcon } from '@/components/ds'
+import { type ChoiceNote, WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
 
 /** An if_else holds its two paths; it is always the last step of the main list. */
@@ -13,6 +13,7 @@ export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolea
 export interface Options {
   stages: string[]
   sources: { value: string; label: string }[]
+  channels: Partial<Record<string, Connection>>
   emailTemplates: { value: string; label: string }[]
   eventTypes: { value: string; label: string }[]
   cloudTemplates: { value: string; label: string }[]
@@ -21,6 +22,14 @@ export interface Options {
   websiteForms: { value: string; label: string }[]
   webhooks: { value: string; label: string }[]
   team: { value: string; label: string }[]
+}
+
+export type Connection = 'connected' | 'partly' | 'none'
+
+const CONNECTION: Record<Connection, ChoiceNote> = {
+  connected: { text: 'Connected', tone: 'success' },
+  partly: { text: 'Some team members', tone: 'warning' },
+  none: { text: 'Not connected', tone: 'danger' },
 }
 
 export interface Choice { value: string; label: string }
@@ -48,7 +57,7 @@ const WEBHOOK: Filter = { key: 'integration_id', label: 'Webhook', choices: (o) 
 const KEYWORD: Filter = { key: 'keyword', label: 'Message contains', required: true, placeholder: 'A word or phrase, such as price' }
 const CHANNEL: Filter = {
   key: 'channel', label: 'Received on',
-  choices: () => [{ value: 'device', label: 'WhatsApp device' }, { value: 'cloud', label: 'Official WhatsApp API' }],
+  choices: () => [{ value: 'device', label: 'Evolution' }, { value: 'cloud', label: 'Official WhatsApp API' }],
 }
 const LINK: Filter = { key: 'url', label: 'Link contains', placeholder: 'Any link' }
 
@@ -136,11 +145,16 @@ export const operatorsFor = (field: string) => field === 'deal_value'
     : [{ value: 'is', label: 'is' }, { value: 'is_not', label: 'is not' }]
 
 export const PROVIDERS = [
-  { value: 'evolution', label: 'WhatsApp device (free text)' },
-  { value: 'personal', label: 'Personal WhatsApp bot (free text)' },
+  { value: 'evolution', label: 'Evolution (free text)' },
   { value: 'cloud', label: 'Official WhatsApp API (template)' },
   { value: 'payperwa', label: 'PayPerWA (template)' },
 ]
+
+/** The ways of sending, each marked with whether it is set up (once that is known). */
+export const providerChoices = (channels: Options['channels']) => PROVIDERS.map((p) => {
+  const state = channels[p.value]
+  return state ? { ...p, note: CONNECTION[state] } : p
+})
 
 export const STATUS = {
   draft: { label: 'Draft', tone: 'neutral' },

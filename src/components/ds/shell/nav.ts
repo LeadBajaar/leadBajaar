@@ -51,7 +51,6 @@ export const navGroups: NavGroup[] = [
   { label: 'Automation', icon: Zap, area: 'main', links: [
     { label: 'Chatbot', href: '/chatbot', roles: MANAGERS, types: TENANTS, feature: 'chatbot' },
     { label: 'Evolution Chatbot', href: '/evolution/chatbot', roles: MANAGERS, types: TENANTS, feature: 'chatbot', requires: 'evolution' },
-    { label: 'WhatsApp Bot', href: '/whatsapp-bot', roles: ADMINS, types: TENANTS, feature: 'whatsapp_bot' },
     { label: 'Rules', href: '/automations', roles: ADMINS, types: TENANTS, feature: 'automations' },
   ] },
   { label: 'Reports', icon: BarChart3, area: 'main', links: [{ label: 'Analytics', href: '/analytics', roles: MANAGERS, types: TENANTS, feature: 'analytics' }] },
