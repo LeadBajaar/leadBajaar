@@ -113,10 +113,65 @@ Pages still on `PageHeader` (paths under `src/app/(dashboard)/`, each `page.tsx`
 
 ## Workflows (replacing Automations)
 
-Branch `workflows` in both repos. Not pushed or deployed.
+Branch `workflows` in both repos. Not pushed or deployed. What existed before this work: [AUTOMATION_CATALOG.md](AUTOMATION_CATALOG.md).
 
-- [x] Step 1, backend: tables, engine, triggers (new lead, stage changed, appointment status, manual), steps (WhatsApp, email, change stage, wait), API under `/workflows`, tests. Needs `php artisan migrate`.
-- [x] Step 2, web app at `/automations`: workflow list with templates, builder, publish, test run, add a lead, run logs. Editor has a zoomable canvas with minimap, several triggers per workflow, undo/redo, and Builder, Settings, Enrollment history and Execution logs tabs; sidebar and topbar unchanged. Triggers and steps are picked and set up in a large centred box (list first, then settings), which can be shrunk to dock beside the canvas. Triggers have a name, filters and Save or Cancel; "Appointment status" (booked, rescheduled, cancelled) replaced "Meeting booked". To add a trigger: one entry in `workflows.ts`, its name in the backend `Definition`, and a `fire()` call. The old switches are under "Instant messages" until step 3. The trigger box has an Apps grid: Facebook Lead Ads, WhatsApp, website forms, webhooks and email, each with its own triggers (`APPS` and `TRIGGERS` in `workflows.ts`). Test workflow plays the run on the canvas, one action step at a time, from the server's real results (needs `queue:work`). Code in `src/app/(dashboard)/automations/`.
-- [ ] Step 3: remove the old automation sequences, and the welcome and meeting confirmation switches (they become templates). Email Marketing page reads `/automations` and needs updating. No user data to convert (old automations are unused).
-- [ ] Later: if/else, wait for reply, quiet hours, more steps, AI helper.
+- [x] Step 1, backend: tables, engine, triggers (new lead, stage changed, appointment status, manual), steps (WhatsApp, email, change stage, wait), API under `/workflows`, tests.
+- [x] Step 2, web app at `/automations`: list with templates, builder (zoomable canvas, several triggers, undo/redo), publish, test run played on the canvas, add a lead, run logs. Apps grid for triggers: Facebook Lead Ads, WhatsApp, website forms, webhooks, email. Sidebar and topbar unchanged.
+- [x] Step 3: old automation sequences removed (code, routes, schedule; database tables left in place). The Email Marketing "Drip Automations" tab is now "Email Workflows".
+- [x] Step 4: five more actions (table below).
+- [ ] Later: if/else, stop when the lead replies, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
+
+**Actions added in step 4**
+
+| Action | What it does | Good to know |
+|---|---|---|
+| Assign lead | Gives the lead to a chosen person | Several people take turns |
+| Notify team | In-app alert to the lead owner or chosen people | Push follows each person's new-lead push setting |
+| Create task | Task for the lead owner, due in N days or no date | Title accepts `{{name}}`, `{{first_name}}` and the other placeholders |
+| Add or remove tag | Changes one tag on the lead | |
+| Call webhook | Sends the lead to another system | `https` public addresses only, no redirects, 10 seconds, no retry. With a secret, header `X-LeadBajaar-Signature` is the HMAC SHA-256 of the body |
+
+**Decisions**
+
+- The welcome and meeting confirmation switches ("Instant messages") stay for this release. Turning them into workflows would change who gets messages and could repeat the chatbot welcome.
+- No data conversion: the old automations were not in use.
 - "New lead" workflows skip file imports and form history unless "Include imported leads" is on. Automatic lead sync counts as new.
+
+**Where to add things**
+
+- Trigger: one entry in `src/app/(dashboard)/automations/workflows.ts` (`APPS`, `TRIGGERS`), its name in the backend `app/Services/Workflows/Definition.php`, and a `fire()` call.
+- Action: backend class in `app/Services/Workflows/Steps/` and `Definition::STEPS`; web `StepType` in `src/lib/api/workflows.api.ts`, `STEPS` in `workflows.ts`, its form in `StepPanel.tsx`, its group in `FlowCanvas.tsx`.
+- Message placeholders: `app/Services/Workflows/Placeholders.php`.
+
+## Security fixes
+
+Branch `security-fixes` (from `main`), already merged into `workflows`. **The live site still has all five problems until release.**
+
+| Problem | Now | Effect to expect after release |
+|---|---|---|
+| WhatsApp bot secret was in browser code | All web calls go through `/api/whatsapp-bot`, checking role and session owner | Managers and Agents get "not allowed"; the "test" session no longer works from the web |
+| Switched-off Cloud chatbot still replied | Off means no replies, including chats in progress and the lead form welcome | Check flows marked Inactive that should be replying |
+| Automation emails ignored unsubscribes | Unsubscribed leads are skipped; emails carry an unsubscribe link | Meeting emails are not covered; a template containing the word "unsubscribe" without a link gets none |
+| Every stage change emailed the lead | "Stage Change Email" switch on Automations, off by default | These emails stop for every company until switched on. They have no unsubscribe link of their own |
+| Bookings saved an example meeting link | No example link saved or shown | No field yet for the host's own video link. The app's Share uses `leadbajaar.com/m/<id>` (not checked) |
+
+**Still to do: the WhatsApp bot service (separate code, not in these repos)**
+
+- It must reject any `/api` request without `Authorization: Bearer <secret>` (middleware comparing with `timingSafeEqual`, or a proxy rule). Keep `/uploads` public.
+- Check today, with your own test session only: request `chat/conversations` and `chatbot/flows` with no header and with a wrong one, and read only the status code. Do not call `dashboard/status`.
+- Also check its access log for other callers (its own pages or scheduler, n8n, outside scripts). The Laravel personal bot send already sends the secret. The mobile app does not call it.
+
+## Release checklist (Workflows and security fixes together)
+
+1. In the production backend `.env`, set `WHATSAPP_BOT_SECRET_KEY` to the service's current secret, and `WHATSAPP_BOT_URL`. Set `WHATSAPP_BOT_PUBLIC_URL` only if browsers reach the service at a different address.
+2. Deploy the backend, then the web app, from `main`.
+3. Backend: `php artisan migrate` (one new file, the workflow tables), `php artisan config:clear`, `php artisan queue:restart`.
+4. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
+5. Change the bot secret and switch on the service's check at the same time.
+6. Delete `NEXT_PUBLIC_WHATSAPP_SECRET` from the web host and `.env.local`.
+
+## Checks before release
+
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 197 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
+- The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
