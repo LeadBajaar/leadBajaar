@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
 
 export interface Step { id: string; type: StepType; config: Config }
-export interface Flow { triggers: Trigger[]; steps: Step[] }
+export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean }
 
 export interface Options {
   stages: string[]
@@ -137,13 +137,14 @@ export function toFlow(definition: WorkflowDefinition | null | undefined): Flow 
     steps.push({ id: node.id, type: node.type, config: asObject(node.config) })
   }
   const triggers = definition?.triggers ?? (definition?.trigger ? [definition.trigger] : [])
-  return { triggers: triggers.map(readTrigger), steps }
+  return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }) }
 }
 
 export const toDefinition = (flow: Flow): WorkflowDefinition => ({
   triggers: flow.triggers,
   start: flow.steps[0]?.id ?? null,
   nodes: flow.steps.map((s, i) => ({ ...s, next: flow.steps[i + 1]?.id ?? null })),
+  ...(flow.stopOnReply && { stop_on_reply: true }),
 })
 
 /** A stable string for "has anything changed?" comparisons. */
@@ -178,10 +179,10 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   return config.message || 'Write a message'
 }
 
-const template = (name: string, hint: string, trigger: Trigger, steps: [StepType, Config][]) => ({
+const template = (name: string, hint: string, trigger: Trigger, steps: [StepType, Config][], stopOnReply = false) => ({
   name,
   hint,
-  build: () => toDefinition({ triggers: [trigger], steps: steps.map(([type, config]) => newStep(type, config)) }),
+  build: () => toDefinition({ triggers: [trigger], steps: steps.map(([type, config]) => newStep(type, config)), stopOnReply }),
 })
 
 const say = (message: string): [StepType, Config] => ['send_whatsapp', { provider: 'evolution', message }]
@@ -199,7 +200,7 @@ export const TEMPLATES = [
     say('Hi {{first_name}}, just checking in. Do you have any questions for us?'),
     wait(3, 'days'),
     say('Hi {{first_name}}, we are here whenever you are ready.'),
-  ]),
+  ], true),
   template('Meeting confirmation', 'WhatsApp with the time after a booking', { type: 'appointment_status', config: { status: 'booked' } }, [
     say('Hi {{first_name}}, your meeting is confirmed for {{meeting_time}}.'),
   ]),

@@ -119,7 +119,8 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 2, web app at `/automations`: list with templates, builder (zoomable canvas, several triggers, undo/redo), publish, test run played on the canvas, add a lead, run logs. Apps grid for triggers: Facebook Lead Ads, WhatsApp, website forms, webhooks, email. Sidebar and topbar unchanged.
 - [x] Step 3: old automation sequences removed (code, routes, schedule; database tables left in place). The Email Marketing "Drip Automations" tab is now "Email Workflows".
 - [x] Step 4: five more actions (table below).
-- [ ] Later: if/else, stop when the lead replies, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
+- [x] Step 5: "Stop when the lead replies" switch in a workflow's Settings tab. A WhatsApp message (own number or Cloud API) ends that lead's run, but only after the workflow has sent them something. Off by default; on in the "Follow up after no reply" template. Numbers match on the last ten digits. Email, PayPerWA and personal bot replies are not detected.
+- [ ] Later: if/else, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
 
 **Actions added in step 4**
 
@@ -172,6 +173,6 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 197 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 201 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.

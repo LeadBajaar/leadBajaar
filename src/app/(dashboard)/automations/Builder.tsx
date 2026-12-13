@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, FlaskConical, Pencil, Redo2, Trash2, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
-import { Button, ConfirmDialog, Field, InlineError, Panel, ScreenState, Tabs, TextInput } from '@/components/ds'
+import { Button, ConfirmDialog, Field, InlineError, Panel, ScreenState, Tabs, TextInput, Toggle } from '@/components/ds'
 import { Switch } from '@/components/ui/switch'
 import { workflowsApi, type Workflow } from '@/lib/api/workflows.api'
 import { FlowCanvas } from './FlowCanvas'
@@ -231,7 +231,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
 
       <div className="min-h-0 flex-1">
         {tab === 'builder' ? (
-          <FlowCanvas flow={flow} onChange={(next) => { setProblems([]); testRun.clear(); change(next) }} options={options} test={testRun.view} />
+          <FlowCanvas flow={flow} onChange={(next) => { setProblems([]); testRun.clear(); change({ ...flow, ...next }) }} options={options} test={testRun.view} />
         ) : (
           <div className="custom-scrollbar h-full overflow-y-auto p-3 sm:p-6">
             <div className="mx-auto max-w-3xl space-y-3">
@@ -243,6 +243,10 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
                     <Field label="Workflow name">
                       {(ids) => <TextInput {...ids} value={name} maxLength={255} onChange={(e) => setName(e.target.value)} />}
                     </Field>
+                    <div>
+                      <Toggle label="Stop when the lead replies" checked={!!flow.stopOnReply} onCheckedChange={(on) => change({ ...flow, stopOnReply: on })} />
+                      <p className="text-sm text-text-secondary">A WhatsApp reply after a message from this workflow ends it for that lead. Publish to apply.</p>
+                    </div>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
                       <li>A lead cannot be in this workflow twice at the same time.</li>
                       <li>If a message cannot be sent, that lead stops there and the log says why.</li>

@@ -18,6 +18,8 @@ export interface WorkflowDefinition {
   trigger?: Trigger
   start: string | null
   nodes: WorkflowNode[]
+  /** A WhatsApp reply from the lead ends their run. */
+  stop_on_reply?: boolean
 }
 
 export interface Workflow {
