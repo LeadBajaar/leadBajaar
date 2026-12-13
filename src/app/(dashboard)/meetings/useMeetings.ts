@@ -209,6 +209,15 @@ export function useMeetings(activeTab: MeetingsTab) {
     }
   }
 
+  const handleMeetingMark = async (id: number, status: string) => {
+    try {
+      const response = await updateBooking(id, { status })
+      setSelectedMeeting(applyBooking(response.data.booking))
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to mark the meeting')
+    }
+  }
+
   const handleMeetingDelete = async (id: number) => {
     try {
       // Cancelling marks the booking's status rather than deleting the row, so it
@@ -249,6 +258,6 @@ export function useMeetings(activeTab: MeetingsTab) {
     searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     historyMonthFilter, setHistoryMonthFilter,
     loadMoreUpcoming, loadMoreHistory,
-    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule,
+    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule, handleMeetingMark,
   }
 }

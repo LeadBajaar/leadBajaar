@@ -9,6 +9,7 @@ import { Calendar } from '@/components/ui/calendar'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
+import { Attendance } from './Attendance'
 import { placeOf, startsAt, statusOf, type Meeting, type QuestionnaireItem, type TeamMember } from './meetings'
 
 const TIME_SLOTS = Array.from({ length: 96 }, (_, i) => {
@@ -66,7 +67,7 @@ function Person({ name, sub, email, phone }: { name: string; sub?: string; email
 }
 
 export function MeetingDetailDialog({
-  meeting, open, onOpenChange, onUpdate, onDelete, onReschedule, team = []
+  meeting, open, onOpenChange, onUpdate, onDelete, onReschedule, onMark, team = []
 }: {
   meeting: Meeting | null
   open: boolean
@@ -74,6 +75,7 @@ export function MeetingDetailDialog({
   onUpdate?: (m: Meeting) => void | Promise<void>
   onDelete?: (id: number) => void | Promise<void>
   onReschedule?: (id: number, date: string, time: string) => Promise<boolean>
+  onMark: (id: number, status: 'completed' | 'no_show' | 'confirmed') => Promise<void>
   team: TeamMember[]
 }) {
   // ── Per-field edit state ──
@@ -145,6 +147,12 @@ export function MeetingDetailDialog({
   // Group events and meetings that have ended cannot be moved or cancelled.
   const locked = isMeetingPast || attendees.length > 0
   const hasHost = !!assignedTo && assignedTo.id !== 0
+  const started = !!meeting.start_time && startsAt(meeting).getTime() <= Date.now()
+  // Each booking of a group event is marked for its own attendee.
+  const attendance = (b: { id: number; status: string; canMarkOutcome?: boolean }) =>
+    started && b.canMarkOutcome && b.status !== 'cancelled'
+      ? <Attendance status={b.status} onMark={(next) => onMark(b.id, next)} />
+      : null
 
   // ── Per-field helpers ──
   const startEdit = (field: EditableField) => {
@@ -274,6 +282,7 @@ export function MeetingDetailDialog({
                     <li key={i} className="space-y-2">
                       <Person name={a.lead.name} email={a.lead.email} phone={a.lead.phone} />
                       <Answers items={a.questionnaire} />
+                      {attendance(a)}
                     </li>
                   ))}
                 </ul>
@@ -284,6 +293,7 @@ export function MeetingDetailDialog({
                 </>
               )}
             </Section>
+            {!attendees.length && attendance(meeting) && <Section title="Attendance">{attendance(meeting)}</Section>}
             {textSection('notes', 'Meeting notes', notes, draftNotes, setDraftNotes, 'No notes yet.')}
             {textSection('outcome', 'Outcome', outcome, draftOutcome, setDraftOutcome, 'No outcome recorded yet.')}
           </div>

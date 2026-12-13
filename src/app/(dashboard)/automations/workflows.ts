@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { type ChoiceNote, WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -45,20 +45,30 @@ export interface Filter {
 
 const SOURCE: Filter = { key: 'source', label: 'Lead source', choices: (o) => o.sources }
 const STAGE: Filter = { key: 'stage', label: 'Lead stage', choices: (o) => o.stages.map((s) => ({ value: s, label: s })) }
-/* What can happen to a meeting, and the trigger (with its settings) that each one is saved as. */
-export const MEETING_WHEN: { value: string; label: string; type: TriggerType; status?: string }[] = [
-  { value: 'booked', label: 'Meeting is booked', type: 'appointment_status', status: 'booked' },
-  { value: 'rescheduled', label: 'Meeting is rescheduled', type: 'appointment_status', status: 'rescheduled' },
-  { value: 'cancelled', label: 'Meeting is cancelled', type: 'appointment_status', status: 'cancelled' },
-  { value: 'before', label: 'Before it starts', type: 'meeting_before' },
-  { value: 'after', label: 'After it ends', type: 'meeting_after' },
+/* What can happen to a meeting, saved as the status an appointment trigger listens for. */
+export const MEETING_WHEN = [
+  { value: 'booked', label: 'Meeting is booked' },
+  { value: 'rescheduled', label: 'Meeting is rescheduled' },
+  { value: 'cancelled', label: 'Meeting is cancelled' },
+  { value: 'completed', label: 'Meeting is marked completed' },
+  { value: 'no_show', label: 'Lead is marked as a no-show' },
 ]
 
-export const meetingWhen = ({ type, config }: Trigger) =>
-  MEETING_WHEN.find((m) => m.type === type && (!m.status || m.status === config.status))
+/* A wait is a length of time unless it is counted from the meeting that started the run. */
+export const WAIT_MODES = [
+  { value: 'duration', label: 'For a length of time' },
+  { value: 'before_start', label: 'Until before the meeting starts' },
+  { value: 'after_end', label: 'Until after the meeting ends' },
+]
 
-/** A meeting trigger has a list of times; other timed triggers have one. */
-export interface Time { amount: number | ''; unit: string }
+/** The kinds of wait these triggers allow; the server refuses any other when publishing. */
+export function waitModes(triggers: Trigger[]) {
+  const meetings = triggers.length > 0 && triggers.every((t) => t.type === 'appointment_status')
+  const upcoming = meetings && triggers.every((t) => t.config.status === 'booked' || t.config.status === 'rescheduled')
+  return WAIT_MODES.filter((m) => m.value === 'duration' || (m.value === 'before_start' ? upcoming : meetings))
+}
+
+interface Time { amount: number | ''; unit: string }
 
 const FACEBOOK_FORM: Filter = { key: 'form_id', label: 'Lead form', choices: (o) => o.facebookForms }
 const WEBSITE_FORM: Filter = { key: 'form_id', label: 'Website form', choices: (o) => o.websiteForms }
@@ -89,14 +99,12 @@ export const TRIGGERS: Record<TriggerType, {
   label: string; hint: string; group?: string; app?: AppKey; icon: React.ElementType; filters: Filter[]
   /** Fired after a length of time, held in `initial`: the form's heading and how it reads after "3 days". */
   timed?: { title: string; suffix: string }; initial?: Config
-  /** About a booked meeting: set up by booking event and what happens to it. */
+  /** About a meeting: set up by booking event and what happens to it. */
   meeting?: boolean
 }> = {
   lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
-  appointment_status: { label: 'Meeting booked or changed', hint: 'Fires when a meeting is booked, rescheduled or cancelled', group: 'Appointments', icon: CalendarCheck, meeting: true, initial: { status: 'booked' }, filters: [SOURCE, STAGE] },
-  meeting_before: { label: 'Before a meeting', hint: 'Fires before a booked meeting starts, such as for reminders', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'How long before the meeting', suffix: 'before' }, initial: { times: [{ amount: 30, unit: 'minutes' }] }, filters: [SOURCE, STAGE] },
-  meeting_after: { label: 'After a meeting', hint: 'Fires after a booked meeting ends, such as for a follow-up', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'How long after it ends', suffix: 'after' }, initial: { times: [{ amount: 2, unit: 'hours' }] }, filters: [SOURCE, STAGE] },
+  appointment_status: { label: 'Meeting booked or changed', hint: 'Fires when a meeting is booked, rescheduled, cancelled, completed or missed', group: 'Appointments', icon: CalendarCheck, meeting: true, initial: { status: 'booked' }, filters: [SOURCE, STAGE] },
   no_reply: { label: 'No reply from lead', hint: 'Fires when a lead stays silent after your WhatsApp message', group: 'Contact', app: 'whatsapp', icon: MessageCircleOff, timed: { title: 'Silent for', suffix: 'without a reply' }, initial: { amount: 3, unit: 'days' }, filters: [STAGE, SOURCE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
@@ -192,11 +200,6 @@ const asObject = (config: Config | undefined): Config => (Array.isArray(config) 
 const readTrigger = ({ type, name, config }: Trigger): Trigger => {
   const old = (type as string) === 'meeting_booked'
   const read = { type: old ? 'appointment_status' as const : type, ...(name && { name }), config: old ? { ...asObject(config), status: 'booked' } : asObject(config) }
-  // A meeting trigger saved with a single time.
-  if (TRIGGERS[read.type]?.meeting && read.config.amount && !read.config.times) {
-    const { amount, unit, ...rest } = read.config
-    read.config = { ...rest, times: [{ amount, unit }] }
-  }
   return read
 }
 
@@ -264,13 +267,8 @@ export function triggerSummary(trigger: Trigger, options: Options): string {
     if (!value) return f.required ? [`Choose: ${f.label.toLowerCase()}`] : []
     return [`${f.label}: ${f.choices?.(options).find((c) => c.value === String(value))?.label ?? value}`]
   })
-  if (timed) {
-    const times: Time[] = meeting ? config.times ?? [] : [config as Time]
-    const each = times.filter((t) => t.amount).map(duration)
-    parts.unshift(each.length ? `${each.join(', ')} ${timed.suffix}` : 'Choose how long')
-  } else if (meeting) {
-    parts.unshift(meetingWhen(trigger)?.label ?? 'Choose when')
-  }
+  if (timed) parts.unshift(config.amount ? `${duration(config as Time)} ${timed.suffix}` : 'Choose how long')
+  if (meeting) parts.unshift(MEETING_WHEN.find((m) => m.value === config.status)?.label ?? 'Choose when')
   if (meeting && config.event_type_id) {
     parts.unshift(options.eventTypes.find((o) => o.value === String(config.event_type_id))?.label ?? 'One booking event')
   }
@@ -286,7 +284,11 @@ export function stepSummary({ type, config }: Step, options: Options): string {
     const value = (field?.value === 'source' && find(options.sources, config.value)) || config.value
     return field && operator && config.value !== '' ? `${field.label} ${field.value === 'tag' ? `${value} ${operator.label}` : `${operator.label} ${value}`}` : 'Choose the condition'
   }
-  if (type === 'wait') return `${config.amount || '?'} ${config.unit}`
+  if (type === 'wait') {
+    const length = config.amount ? duration(config as Time) : `? ${config.unit}`
+    if (config.mode === 'before_start') return `Until ${length} before the meeting`
+    return config.mode === 'after_end' ? `Until ${length} after the meeting` : length
+  }
   if (type === 'change_stage') return config.stage ? `To ${config.stage}` : 'Choose a stage'
   if (type === 'send_email') {
     if (!('template_id' in config)) return config.subject || 'Write the email'
@@ -319,10 +321,11 @@ const template = (name: string, hint: string, trigger: Trigger, steps: [StepType
 })
 
 const say = (message: string): [StepType, Config] => ['send_whatsapp', { provider: 'evolution', message }]
-const wait = (amount: number, unit: string): [StepType, Config] => ['wait', { amount, unit }]
+const wait = (amount: number, unit: string, mode?: string): [StepType, Config] => ['wait', { amount, unit, ...(mode && { mode }) }]
 
 const newLead: Trigger = { type: 'lead_created', config: {} }
-const booked: Trigger = { type: 'appointment_status', config: { status: 'booked' } }
+const meeting = (status: string): Trigger => ({ type: 'appointment_status', config: { status } })
+const booked = meeting('booked')
 
 const email = (subject: string, body: string, config: Config = {}): [StepType, Config] => ['send_email', { subject, body, ...config }]
 
@@ -347,12 +350,14 @@ export const TEMPLATES = [
       { attach_invite: true }),
     say('Hi {{first_name}}, your meeting is confirmed for {{meeting_time}}.'),
   ]),
-  template('Meeting reminder', 'Email and WhatsApp 1 day and 30 minutes before', { type: 'meeting_before', config: { times: [{ amount: 1, unit: 'days' }, { amount: 30, unit: 'minutes' }] } }, [
+  template('Meeting reminder', 'Email and WhatsApp 1 day and 30 minutes before', booked, [1, 30].flatMap((amount, i): [StepType, Config][] => [
+    wait(amount, i ? 'minutes' : 'days', 'before_start'),
     email('Reminder: {{meeting_title}} at {{meeting_time}}',
       'Hello {{name}},\n\nYour meeting starts in {{time_left}}.\n\nMeeting: {{meeting_title}}\nTime: {{meeting_time}}\nWhere: {{meeting_location}}\n\nWe look forward to speaking with you.'),
     say('Hi {{first_name}}, your meeting starts in {{time_left}}, at {{meeting_time}}.'),
-  ]),
-  template('Meeting follow-up', 'A thank-you email 2 hours after the meeting', { type: 'meeting_after', config: { times: [{ amount: 2, unit: 'hours' }] } }, [
+  ])),
+  template('Meeting follow-up', 'A thank-you email 2 hours after you mark a meeting completed', meeting('completed'), [
+    wait(2, 'hours'),
     email('Thank you for meeting with us',
       'Hi {{name}},\n\nThank you for your time today. We hope it was helpful.\n\nReply to this email if you have any questions.'),
   ]),

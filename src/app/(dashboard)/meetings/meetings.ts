@@ -9,13 +9,17 @@ export interface Lead {
 export interface TeamMember {
   id: number; name: string; email: string; avatar: string; role: string; status: string
 }
+export type MeetingStatus = 'confirmed' | 'pending' | 'completed' | 'no_show' | 'cancelled' | 'rescheduled'
+
 export interface QuestionnaireItem { question: string; answer: string }
 
 export interface Attendee {
   id: number;
   lead: Lead;
   questionnaire: QuestionnaireItem[];
-  status: 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'rescheduled';
+  status: MeetingStatus;
+  /** The server says whether this user may mark how it went. */
+  canMarkOutcome?: boolean;
   notes?: string;
   outcome?: string;
 }
@@ -23,7 +27,8 @@ export interface Meeting {
   id: number; title: string; date: string; time: string; duration: string
   lead: Lead; assignedTo: TeamMember; agent?: { id: number; name: string }
   type: 'video' | 'phone' | 'in-person'
-  status: 'confirmed' | 'pending' | 'completed' | 'cancelled' | 'rescheduled'
+  status: MeetingStatus
+  canMarkOutcome?: boolean
   meetingLink?: string; agenda?: string[]
   questionnaire?: QuestionnaireItem[]; source: string
   notes?: string; outcome?: string; followUpDate?: string
@@ -44,10 +49,13 @@ export const statusConfig: Record<string, { label: string; tone: 'success' | 'wa
   confirmed: { label: 'Confirmed', tone: 'success' },
   pending: { label: 'Pending', tone: 'warning' },
   completed: { label: 'Completed', tone: 'neutral' },
+  no_show: { label: 'No-show', tone: 'warning' },
   cancelled: { label: 'Cancelled', tone: 'danger' },
   declined: { label: 'Cancelled', tone: 'danger' },
   rescheduled: { label: 'Rescheduled', tone: 'neutral' },
 }
+
+export const isOutcome = (status: string) => status === 'completed' || status === 'no_show'
 
 export const statusOf = (status?: string) =>
   statusConfig[status?.toLowerCase() ?? ''] ?? { label: status || 'Confirmed', tone: 'neutral' as const }
@@ -185,6 +193,7 @@ export const mapBooking = (booking: any, defaultStatus: string): Meeting => {
       },
       questionnaire: parseQuestionnaire(b.answers),
       status: b.status || defaultStatus,
+      canMarkOutcome: b.can_mark_outcome,
       notes: b.notes,
       outcome: b.outcome
     }))
@@ -198,6 +207,7 @@ export const mapBooking = (booking: any, defaultStatus: string): Meeting => {
     duration: `${repBooking.eventType?.duration || 30} minutes`,
     type: (repBooking.eventType?.location as Meeting['type']) || 'video',
     status: (repBooking.status || defaultStatus) as Meeting['status'],
+    canMarkOutcome: repBooking.can_mark_outcome,
     lead: {
       name, email, phone, profession: '', company: repBooking.lead?.company || '',
       state: '', requirements: '', avatar: '',

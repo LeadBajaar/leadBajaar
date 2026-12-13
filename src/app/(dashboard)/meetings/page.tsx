@@ -16,7 +16,7 @@ import { useMeetings, type MeetingsTab } from './useMeetings'
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'All statuses' },
-  ...['confirmed', 'pending', 'completed', 'cancelled', 'rescheduled'].map((value) => ({ value, label: statusConfig[value].label })),
+  ...['confirmed', 'pending', 'completed', 'no_show', 'cancelled', 'rescheduled'].map((value) => ({ value, label: statusConfig[value].label })),
 ]
 
 const downloadCsv = (meetings: Meeting[]) => {
@@ -48,7 +48,7 @@ export default function MeetingsPage() {
     searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     historyMonthFilter, setHistoryMonthFilter,
     loadMoreUpcoming, loadMoreHistory,
-    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule,
+    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule, handleMeetingMark,
   } = useMeetings(activeTab)
 
   useEffect(() => {
@@ -191,6 +191,7 @@ export default function MeetingsPage() {
           onUpdate={handleMeetingUpdate}
           onDelete={handleMeetingDelete}
           onReschedule={handleMeetingReschedule}
+          onMark={handleMeetingMark}
           team={team}
         />
       </div>

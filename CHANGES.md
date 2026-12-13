@@ -137,7 +137,8 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 11: "No reply from lead" trigger. Counts from the last WhatsApp message sent to the lead (Evolution inbox or official API; PayPerWA is not seen). Fires once until the lead writes again. A silence more than an hour past its time is left alone, so publishing does not message old leads. Template "Chase a quiet lead" creates a task.
 - [x] Step 12: "If / else" step on temperature, stage, source, city, deal value or a tag. The Yes and No paths do not meet again and cannot hold another If / else. Removing it keeps the Yes steps; on a phone, which has no Undo, it asks first when No has steps.
 - [x] Step 13: the WhatsApp Bot is removed from the web app and backend (pages, menu, API, sending, tests); it was not working. "Send WhatsApp" now offers Evolution, the official API and PayPerWA, each marked Connected or Not connected. Evolution shows "Some team members" when the owner's number is not connected. Old mockups and `ai-context/` notes still mention the bot.
-- [x] Step 14: meeting triggers are set up by booking event and "When" (booked, rescheduled, cancelled, before it starts, after it ends) instead of a name. Triggers are named as events ("Before a meeting", "After a meeting"); the reminder or follow-up itself is the send step. A reminder or follow-up takes up to 10 times; `{{time_left}}` says how long is left. "Meeting reminder" template: 1 day and 30 minutes before. If a workflow is still waiting on a step when the next reminder time comes, that reminder is skipped, so give reminders no long waits.
+- [x] Step 14: meeting triggers are set up by booking event and "When": booked, rescheduled, cancelled, marked completed, marked no-show. Completed and no-show are marked in the meeting window, once it has started, by those who manage the meeting (Agents: their own). Each starts a workflow once per meeting. Undo stops what has not been sent; it cannot recall a sent message.
+- [x] Step 16: "Wait" can run until before the meeting starts or after it ends (every trigger must be a meeting trigger). A passed time, or a run woken more than 60 minutes late, skips the messages up to the next wait and the run goes on; `{{time_left}}` says how long is left. A rescheduled meeting is reminded again in the same run, without repeating stage, tag, task, note or webhook steps. A cancelled meeting's reminder runs stop; a no-show gets no "after the meeting" message. A lead's meetings each have their own run. Run history lists every skipped message with its reason.
 - [x] Step 15: "Notify team" can also send email and WhatsApp (Evolution), both optional. WhatsApp goes to the phone number in each person's profile (with country code), from the owner's connected number. A message to or from a teammate's number no longer creates a lead.
 - [ ] After release: quiet hours, send a form link, AI helper.
 
@@ -148,11 +149,15 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 | Was automatic | Ready-made workflow |
 |---|---|
 | Meeting confirmation email and meeting WhatsApp | Meeting confirmation |
-| Reminder email to the lead, 30 minutes before | Meeting reminder |
-| Follow-up email, 2 hours after | Meeting follow-up |
+| Reminder email to the lead, 30 minutes before | Meeting reminder (1 day and 30 minutes) |
+| Follow-up email, 2 hours after | Meeting follow-up (2 hours after the meeting is marked completed) |
 | Welcome WhatsApp | Welcome new leads |
 | Stage change email | Stage change email (one stage per workflow) |
 
+- Meetings already booked when a reminder workflow is published get no reminder: only new bookings start it. The old 30-minute reminder to the lead stops at release, so remind those leads another way.
+- No follow-up is sent unless someone marks the meeting completed.
+- A reminder run that has already finished is not restarted by a later reschedule.
+- Bookings made before 16 June 2026 are read at their real time; nothing stored is changed. The meetings list's Upcoming/History split still compares the stored value.
 - Still automatic: the host's confirmation email (if they opted in) and reminder, team alerts, account emails, and the chatbot's lead form welcome.
 - The chatbot welcome no longer has a fallback. With both the chatbot welcome and "Welcome new leads" on, a lead gets two messages.
 - Workflow emails count toward the plan's monthly email limit and carry an unsubscribe link; the old meeting emails did neither.
@@ -182,7 +187,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 - Trigger: one entry in `src/app/(dashboard)/automations/workflows.ts` (`APPS`, `TRIGGERS`), its name in the backend `app/Services/Workflows/Definition.php`, and a `fire()` call.
 - Action: backend class in `app/Services/Workflows/Steps/` and `Definition::STEPS`; web `StepType` in `src/lib/api/workflows.api.ts`, `STEPS` in `workflows.ts`, its form in `StepPanel.tsx`, its group in `FlowCanvas.tsx`.
 - Message placeholders: `app/Services/Workflows/Placeholders.php`.
-- Triggers fired by time: `app/Services/Workflows/TimedTriggers.php` (run by `workflows:run`).
+- Triggers fired by time: `app/Services/Workflows/TimedTriggers.php` (run by `workflows:run`). Waits timed around a meeting: `MeetingTimer.php`.
 
 ## Security fixes
 
@@ -211,7 +216,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 232 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 241 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions, triggers, templates, email step and If / else were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.

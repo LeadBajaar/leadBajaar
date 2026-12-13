@@ -1,6 +1,6 @@
 import api from './client'
 
-export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'meeting_before' | 'meeting_after' | 'no_reply' | 'manual'
+export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'no_reply' | 'manual'
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
   | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
@@ -41,6 +41,8 @@ export interface WorkflowRun {
   wake_at: string | null
   created_at: string
   context: { test?: boolean } | null
+  /** How many steps did nothing; the run's logs say why. */
+  skipped_count?: number
   lead: { id: number; name: string; phone: string | null } | null
   logs?: { id: number; node_id: string; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
 }

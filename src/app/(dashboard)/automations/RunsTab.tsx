@@ -85,6 +85,7 @@ export function EnrollmentHistory({ workflowId }: { workflowId: number }) {
               </span>
             </span>
             {run.context?.test && <Badge>Test</Badge>}
+            {!!run.skipped_count && <Badge tone="warning">{run.skipped_count} skipped</Badge>}
             <Badge tone={RUN_STATUS[run.status].tone}>{RUN_STATUS[run.status].label}</Badge>
           </button>
         )}

@@ -374,7 +374,7 @@ function Canvas({ flow, onChange, options, test }: Props) {
         <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
           onBack={isNew ? () => open({ kind: 'pickStep', path, at }) : undefined}
           footer={footer('Save action step', () => saveStep(path, at, isNew, draft))}>
-          <StepFields step={draft} options={options} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
+          <StepFields step={draft} options={options} triggers={triggers} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
         </DockPanel>
       )
     }

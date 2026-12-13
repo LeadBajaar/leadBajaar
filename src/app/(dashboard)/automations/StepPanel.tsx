@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, meetingWhen, type Time, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: DropdownOption[]; placeholder: string; empty?: string
@@ -45,22 +45,6 @@ function People({ label, value, onChange, options }: {
 function MeetingFields({ trigger, onChange, options }: { trigger: Trigger; onChange: (t: Trigger) => void; options: Options }) {
   const { type, config } = trigger
   const set = (patch: Config) => onChange({ type, config: { ...config, ...patch } })
-  const times: Time[] = config.times ?? []
-  const setTime = (i: number, patch: Config) => set({ times: times.map((t, x) => (x === i ? { ...t, ...patch } : t)) })
-  const reminder = type === 'meeting_before'
-
-  // The other settings carry over when what happens to the meeting changes.
-  const choose = (value: string) => {
-    const next = MEETING_WHEN.find((m) => m.value === value)!
-    const { event_type_id, source, stage } = config
-    onChange({
-      type: next.type,
-      config: {
-        ...newTrigger(next.type).config, ...(next.status && { status: next.status }), ...(next.type === type && { times }),
-        ...Object.fromEntries(Object.entries({ event_type_id, source, stage }).filter(([, v]) => v != null)),
-      },
-    })
-  }
 
   return (
     <>
@@ -70,25 +54,34 @@ function MeetingFields({ trigger, onChange, options }: { trigger: Trigger; onCha
           options={[{ value: 'any', label: 'Any booking event' }, ...options.eventTypes]} />
       </Section>
       <Section title="When">
-        <Dropdown placeholder="When" value={meetingWhen(trigger)?.value ?? ''} onChange={choose} options={MEETING_WHEN} />
+        <Dropdown placeholder="When" value={config.status ?? ''} onChange={(status) => set({ status })} options={MEETING_WHEN} />
+        {(config.status === 'completed' || config.status === 'no_show') && (
+          <p className="text-xs text-text-secondary">Your team marks this on the meeting, once it has started.</p>
+        )}
       </Section>
-      {TRIGGERS[type].timed && (
-        <Section title={TRIGGERS[type].timed!.title}>
-          {times.map((time, i) => (
-            <div key={i} className="flex items-end gap-2">
-              <div className="min-w-0 flex-1"><HowLong label="How long" config={time} onChange={(patch) => setTime(i, patch)} /></div>
-              {times.length > 1 && (
-                <Button variant="text" size="icon" aria-label={`Remove time ${i + 1}`} onClick={() => set({ times: times.filter((_, x) => x !== i) })}><Trash2 aria-hidden="true" /></Button>
-              )}
-            </div>
-          ))}
-          {times.length < 10 && (
-            <Button variant="outline" size="sm" onClick={() => set({ times: [...times, { amount: 1, unit: 'hours' }] })}>
-              <Plus aria-hidden="true" />Add another time
-            </Button>
-          )}
-          {reminder && <p className="text-xs text-text-secondary">{'The steps run at each time. {{time_left}} in a message says how long is left.'}</p>}
-        </Section>
+    </>
+  )
+}
+
+/** How long to wait: a length of time, or up to a moment before or after the meeting. */
+function WaitFields({ config, onChange, triggers }: { config: Config; onChange: (patch: Config) => void; triggers: Trigger[] }) {
+  const mode: string = config.mode ?? 'duration'
+  const allowed = waitModes(triggers)
+  const unfit = !allowed.some((m) => m.value === mode)
+
+  return (
+    <>
+      {(allowed.length > 1 || unfit) && (
+        <Choose label="Wait" placeholder="Wait" value={mode} onChange={(next) => onChange({ mode: next })}
+          options={WAIT_MODES.filter((m) => m.value === mode || allowed.includes(m))} />
+      )}
+      {unfit && <p role="alert" className="text-xs text-destructive">The triggers of this workflow do not allow this wait. Change it, or the triggers.</p>}
+      <HowLong label="How long" config={config} onChange={onChange} />
+      {mode !== 'duration' && (
+        <p className="text-xs text-text-secondary">
+          If that time has already passed, the messages up to the next wait are not sent.
+          {mode === 'before_start' && ' {{time_left}} in a message says how long is left.'}
+        </p>
       )}
     </>
   )
@@ -111,7 +104,7 @@ function HowLong({ label, config, onChange }: { label: string; config: Config; o
 function Placeholders() {
   return (
     <p className="text-xs text-text-secondary">
-      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}. Reminders also have {'{{time_left}}'}.
+      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}. After a wait until before the meeting, also {'{{time_left}}'}.
     </p>
   )
 }
@@ -190,7 +183,7 @@ export function TriggerFields({ trigger, onChange, options }: {
         </Section>
       )}
 
-      {timed && !meeting && (
+      {timed && (
         <Section title={timed.title}>
           <HowLong label="How long" config={config} onChange={(patch) => set({ ...config, ...patch })} />
         </Section>
@@ -212,8 +205,8 @@ export function TriggerFields({ trigger, onChange, options }: {
   )
 }
 
-export function StepFields({ step, onChange, options }: {
-  step: Step; onChange: (s: Step) => void; options: Options
+export function StepFields({ step, onChange, options, triggers }: {
+  step: Step; onChange: (s: Step) => void; options: Options; triggers: Trigger[]
 }) {
   const config = step.config
   const set = (patch: Config) => onChange({ ...step, config: { ...config, ...patch } })
@@ -243,7 +236,7 @@ export function StepFields({ step, onChange, options }: {
         )
       }
       case 'wait':
-        return <HowLong label="How long" config={config} onChange={set} />
+        return <WaitFields config={config} onChange={set} triggers={triggers} />
       case 'change_stage':
         return <Choose label="New stage" placeholder="Choose a stage" value={config.stage} onChange={(stage) => set({ stage })}
           options={stageOptions(options.stages, config.stage)} empty="You have no stages yet." />
