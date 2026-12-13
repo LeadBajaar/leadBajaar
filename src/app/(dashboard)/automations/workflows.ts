@@ -1,5 +1,7 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
-import { ArrowRightLeft, CalendarCheck, Clock, Hand, Mail, UserPlus, type LucideIcon } from 'lucide-react'
+import {
+  ArrowRightLeft, CalendarCheck, ClipboardList, Clock, Facebook, Hand, Mail, MailOpen, MailX, MousePointerClick, UserPlus, Webhook,
+} from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
 
@@ -12,14 +14,18 @@ export interface Options {
   eventTypes: { value: string; label: string }[]
   cloudTemplates: { value: string; label: string }[]
   payperwaTemplates: { value: string; label: string }[]
+  facebookForms: { value: string; label: string }[]
+  websiteForms: { value: string; label: string }[]
+  webhooks: { value: string; label: string }[]
 }
 
 export interface Choice { value: string; label: string }
 
 /** A setting that narrows when a trigger fires. Without `choices` it is typed in. */
 export interface Filter {
-  key: 'stage' | 'source' | 'event_type_id' | 'status'
+  key: 'stage' | 'source' | 'event_type_id' | 'status' | 'form_id' | 'integration_id' | 'channel' | 'keyword' | 'url'
   label: string
+  placeholder?: string
   required?: boolean
   choices?: (options: Options) => Choice[]
 }
@@ -32,12 +38,43 @@ const APPOINTMENT: Filter = {
   choices: () => [{ value: 'booked', label: 'Booked' }, { value: 'rescheduled', label: 'Rescheduled' }, { value: 'cancelled', label: 'Cancelled' }],
 }
 
-/* A new trigger is one entry here (the picker, form and cards follow), plus the server firing it. */
-export const TRIGGERS: Record<TriggerType, { label: string; hint: string; group: string; icon: LucideIcon; filters: Filter[] }> = {
-  lead_created: { label: 'New lead', hint: 'Fires when a lead is added', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
+const FACEBOOK_FORM: Filter = { key: 'form_id', label: 'Lead form', choices: (o) => o.facebookForms }
+const WEBSITE_FORM: Filter = { key: 'form_id', label: 'Website form', choices: (o) => o.websiteForms }
+const WEBHOOK: Filter = { key: 'integration_id', label: 'Webhook', choices: (o) => o.webhooks }
+const KEYWORD: Filter = { key: 'keyword', label: 'Message contains', required: true, placeholder: 'A word or phrase, such as price' }
+const CHANNEL: Filter = {
+  key: 'channel', label: 'Received on',
+  choices: () => [{ value: 'device', label: 'WhatsApp device' }, { value: 'cloud', label: 'Official WhatsApp API' }],
+}
+const LINK: Filter = { key: 'url', label: 'Link contains', placeholder: 'Any link' }
+
+export type AppKey = 'facebook' | 'whatsapp' | 'website' | 'webhooks' | 'email'
+
+/* Only apps whose events really reach the CRM; each needs at least one trigger below. */
+export const APPS: Record<AppKey, { label: string; icon: React.ElementType; tone: string }> = {
+  facebook: { label: 'Facebook Lead Ads', icon: Facebook, tone: 'text-info' },
+  whatsapp: { label: 'WhatsApp', icon: WhatsAppIcon, tone: 'text-whatsapp' },
+  website: { label: 'Website forms', icon: ClipboardList, tone: 'text-purple' },
+  webhooks: { label: 'Webhooks', icon: Webhook, tone: 'text-warning' },
+  email: { label: 'Email', icon: Mail, tone: 'text-destructive' },
+}
+
+/*
+ * A new trigger is one entry here (the picker, form and cards follow), plus the server firing it.
+ * One with an `app` is listed under that app; one with a `group` in the main list.
+ */
+export const TRIGGERS: Record<TriggerType, { label: string; hint: string; group?: string; app?: AppKey; icon: React.ElementType; filters: Filter[] }> = {
+  lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
   appointment_status: { label: 'Appointment status', hint: 'Fires when a meeting is booked, rescheduled or cancelled', group: 'Appointments', icon: CalendarCheck, filters: [APPOINTMENT, BOOKING_LINK, SOURCE, STAGE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
+  facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
+  whatsapp_message: { label: 'WhatsApp message received', hint: 'Fires when a lead sends a message with your word in it', app: 'whatsapp', icon: WhatsAppIcon, filters: [KEYWORD, CHANNEL, STAGE, SOURCE] },
+  website_form: { label: 'Website form submitted', hint: 'Fires each time one of your LeadBajaar forms is sent', app: 'website', icon: ClipboardList, filters: [WEBSITE_FORM, STAGE] },
+  webhook_received: { label: 'Webhook received', hint: 'Fires when a webhook delivers a lead', app: 'webhooks', icon: Webhook, filters: [WEBHOOK, STAGE, SOURCE] },
+  email_opened: { label: 'Email opened', hint: 'Fires the first time a lead opens an email', app: 'email', icon: MailOpen, filters: [STAGE, SOURCE] },
+  email_clicked: { label: 'Email link clicked', hint: 'Fires the first time a lead clicks a link in an email', app: 'email', icon: MousePointerClick, filters: [LINK, STAGE] },
+  email_unsubscribed: { label: 'Email unsubscribed', hint: 'Fires when a lead unsubscribes', app: 'email', icon: MailX, filters: [STAGE] },
 }
 
 export const triggerName = (t: Trigger) => t.name || TRIGGERS[t.type].label

@@ -1,6 +1,8 @@
 import api from './client'
 
 export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'manual'
+  | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
+  | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
 export type Config = Record<string, any>
 
@@ -48,9 +50,13 @@ export interface WorkflowLog {
   run: { lead: { id: number; name: string } | null } | null
 }
 
+type Choices = { value: string; label: string }[]
+
 interface Page<T> { data: T[]; current_page: number; last_page: number }
 
 export const workflowsApi = {
+  /** The forms and webhooks a trigger can be narrowed to. */
+  options: async () => (await api.get<{ facebook_forms: Choices; website_forms: Choices; webhooks: Choices }>('/workflows/options')).data,
   list: async () => (await api.get<Workflow[]>('/workflows')).data,
   get: async (id: number) => (await api.get<Workflow>(`/workflows/${id}`)).data,
   create: async (name: string, definition?: WorkflowDefinition) => (await api.post<Workflow>('/workflows', { name, definition })).data,

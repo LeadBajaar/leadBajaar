@@ -73,37 +73,57 @@ export function DockPanel({ title, description, icon: Icon, onBack, onClose, foo
 /** `keywords` are searched but not shown. */
 export interface PickerItem { key: string; label: string; icon: React.ElementType; keywords?: string }
 
-/** A searchable list in collapsible groups. With `tab`, a second "Apps" tab sits beside it. */
-export function Picker({ search, tab, groups, onPick }: {
-  search: string; tab?: string; groups: { title: string; items: PickerItem[] }[]; onPick: (key: string) => void
+export interface PickerApp { key: string; label: string; icon: React.ElementType; tone: string; items: PickerItem[] }
+
+function Item({ item, onPick }: { item: PickerItem; onPick: (key: string) => void }) {
+  return (
+    <li>
+      <button type="button" onClick={() => onPick(item.key)} className="flex min-h-12 w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-secondary crm-focus-ring">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-info"><item.icon className="h-4 w-4" aria-hidden="true" /></span>
+        <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{item.label}</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+      </button>
+    </li>
+  )
+}
+
+/** A searchable list in collapsible groups. With `apps`, a second tab shows them as a grid. */
+export function Picker({ search, groups, apps, onPick }: {
+  search: string; groups: { title: string; items: PickerItem[] }[]; apps?: PickerApp[]; onPick: (key: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [closed, setClosed] = useState<string[]>([])
   const [view, setView] = useState<'list' | 'apps'>('list')
+  const [appKey, setAppKey] = useState<string | null>(null)
+
   const q = query.trim().toLowerCase()
-  const shown = groups
-    .map((g) => ({ ...g, items: g.items.filter((i) => !q || `${i.label} ${i.keywords ?? ''}`.toLowerCase().includes(q)) }))
-    .filter((g) => g.items.length > 0)
+  const matches = (i: PickerItem) => !q || `${i.label} ${i.keywords ?? ''}`.toLowerCase().includes(q)
+  const shown = groups.map((g) => ({ ...g, items: g.items.filter(matches) })).filter((g) => g.items.length > 0)
   const allClosed = groups.every((g) => closed.includes(g.title))
+  const inApps = view === 'apps'
+  const app = inApps ? apps?.find((a) => a.key === appKey) : undefined
+  const tiles = (apps ?? []).filter((a) => a.label.toLowerCase().includes(q) || a.items.some(matches))
+  const nothing = <p className="py-6 text-center text-sm text-text-secondary">Nothing matches “{query}”.</p>
+  const searchLabel = inApps && !app ? 'Search by app name' : search
 
   return (
     <div className="space-y-3">
       <div className="flex gap-2">
-        <Button variant="outline" size="icon" aria-label={allClosed ? 'Expand all groups' : 'Collapse all groups'} onClick={() => setClosed(allClosed ? [] : groups.map((g) => g.title))}>
-          <LayoutGrid aria-hidden="true" />
-        </Button>
-        <SearchInput autoFocus className="flex-1" label={search} placeholder={search} value={query} onChange={(e) => setQuery(e.target.value)} />
+        {!inApps && (
+          <Button variant="outline" size="icon" aria-label={allClosed ? 'Expand all groups' : 'Collapse all groups'} onClick={() => setClosed(allClosed ? [] : groups.map((g) => g.title))}>
+            <LayoutGrid aria-hidden="true" />
+          </Button>
+        )}
+        <SearchInput autoFocus className="flex-1" label={searchLabel} placeholder={searchLabel} value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
-      {tab && (
-        <Tabs value={view} onChange={setView} className="[&>button]:flex-1 [&>button]:justify-center"
-          tabs={[{ value: 'list', label: tab, icon: Wrench }, { value: 'apps', label: 'Apps', icon: ShoppingBag }]} />
+      {apps && (
+        <Tabs value={view} onChange={(v) => { setView(v); setAppKey(null); setQuery('') }} className="[&>button]:flex-1 [&>button]:justify-center"
+          tabs={[{ value: 'list', label: 'Triggers', icon: Wrench }, { value: 'apps', label: 'Apps', icon: ShoppingBag }]} />
       )}
 
-      {view === 'apps' ? (
-        <p className="py-10 text-center text-sm text-text-secondary">No app triggers yet. They will appear here as apps are connected.</p>
-      ) : (
+      {!inApps && (
         <>
-          {shown.length === 0 && <p className="py-6 text-center text-sm text-text-secondary">Nothing matches “{query}”.</p>}
+          {shown.length === 0 && nothing}
           {shown.map((g) => {
             const open = !!q || !closed.includes(g.title)
             return (
@@ -113,23 +133,39 @@ export function Picker({ search, tab, groups, onPick }: {
                   {g.title}
                   <ChevronDown className={cn('h-4 w-4 text-text-secondary transition-transform', !open && '-rotate-90')} aria-hidden="true" />
                 </button>
-                {open && (
-                  <ul className="border-t border-border p-1">
-                    {g.items.map((item) => (
-                      <li key={item.key}>
-                        <button type="button" onClick={() => onPick(item.key)} className="flex min-h-12 w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-secondary crm-focus-ring">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-info"><item.icon className="h-4 w-4" aria-hidden="true" /></span>
-                          <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{item.label}</span>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {open && <ul className="border-t border-border p-1">{g.items.map((item) => <Item key={item.key} item={item} onPick={onPick} />)}</ul>}
               </section>
             )
           })}
         </>
+      )}
+
+      {inApps && !app && (
+        <>
+          {tiles.length === 0 && nothing}
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
+            {tiles.map((a) => (
+              <li key={a.key}>
+                <button type="button" onClick={() => { setAppKey(a.key); setQuery('') }}
+                  className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-3 text-center shadow-sm transition-shadow hover:shadow-md crm-focus-ring">
+                  <a.icon className={cn('h-10 w-10', a.tone)} aria-hidden="true" />
+                  <span className="text-sm font-medium text-foreground">{a.label}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {app && (
+        <section className="space-y-2">
+          <div className="flex items-center gap-2">
+            <Button variant="text" size="sm" className="-ml-3" onClick={() => { setAppKey(null); setQuery('') }}><ArrowLeft aria-hidden="true" />All apps</Button>
+            <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">{app.label}</h3>
+          </div>
+          {app.items.filter(matches).length === 0 ? nothing
+            : <ul className="rounded-lg border border-border p-1">{app.items.filter(matches).map((item) => <Item key={item.key} item={item} onPick={onPick} />)}</ul>}
+        </section>
       )}
     </div>
   )

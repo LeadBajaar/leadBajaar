@@ -54,7 +54,7 @@ function Filters({ filters, config, onChange, options }: {
                 onChange={(key) => onChange({ ...without(f.key), [key]: '' })}
                 options={[f, ...unused].map((o) => ({ value: o.key, label: o.label }))} />
               {!f.choices
-                ? <TextInput aria-label={f.label} value={value} placeholder={`Any ${f.label.toLowerCase()}`} onChange={(e) => set(e.target.value)} />
+                ? <TextInput aria-label={f.label} value={value} placeholder={f.placeholder ?? `Any ${f.label.toLowerCase()}`} onChange={(e) => set(e.target.value)} />
                 : list.length === 0
                   ? <p className="self-center text-sm text-text-secondary">Nothing to choose yet.</p>
                   : <Dropdown placeholder={`Choose ${f.label.toLowerCase()}`} value={value} onChange={set} options={list} />}

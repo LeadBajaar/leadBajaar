@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import api, { getStages, integrationApi } from '@/lib/api'
+import { workflowsApi } from '@/lib/api/workflows.api'
 import type { Options } from './workflows'
 
-const EMPTY: Options = { stages: [], emailTemplates: [], eventTypes: [], cloudTemplates: [], payperwaTemplates: [] }
+const EMPTY: Options = { stages: [], emailTemplates: [], eventTypes: [], cloudTemplates: [], payperwaTemplates: [], facebookForms: [], websiteForms: [], webhooks: [] }
 
 /** Choices for the step forms. A missing integration just leaves its list empty. */
 export function useOptions() {
@@ -19,6 +20,9 @@ export function useOptions() {
     }
     const toOption = (t: any) => ({ value: String(t.id), label: t.name ?? t.title })
 
+    workflowsApi.options()
+      .then((r) => setOptions((o) => ({ ...o, facebookForms: r.facebook_forms, websiteForms: r.website_forms, webhooks: r.webhooks })))
+      .catch(() => {})
     load('stages', async () => (await getStages()).map((s: any) => s.name))
     load('emailTemplates', async () => (await api.get('/email/templates')).data.map(toOption))
     load('eventTypes', async () => (await api.get('/event-types')).data.data.map(toOption))

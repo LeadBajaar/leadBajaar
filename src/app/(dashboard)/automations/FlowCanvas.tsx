@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
-import { STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type Flow, type Options, type Step } from './workflows'
+import { APPS, STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step } from './workflows'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -31,8 +31,10 @@ const triggerItem = (key: TriggerType): PickerItem => ({ key, label: TRIGGERS[ke
 const stepItem = (key: StepType): PickerItem => ({ key, label: STEPS[key].label, icon: STEPS[key].icon })
 
 const TRIGGER_TYPES = Object.keys(TRIGGERS) as TriggerType[]
-const TRIGGER_GROUPS = [...new Set(TRIGGER_TYPES.map((t) => TRIGGERS[t].group))]
+const TRIGGER_GROUPS = [...new Set(TRIGGER_TYPES.flatMap((t) => TRIGGERS[t].group ?? []))]
   .map((title) => ({ title, items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].group === title).map(triggerItem) }))
+const TRIGGER_APPS = (Object.keys(APPS) as AppKey[])
+  .map((key) => ({ key, ...APPS[key], items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].app === key).map(triggerItem) }))
 
 /* The last few triggers this browser added, offered first. */
 const RECENT = 'workflow.recentTriggers'
@@ -296,7 +298,7 @@ function Canvas({ flow, onChange, options, test }: Props) {
       const recent = recentTriggers()
       return (
         <DockPanel title="Add trigger" onClose={close}>
-          <Picker search="Search triggers" tab="Triggers"
+          <Picker search="Search triggers" apps={TRIGGER_APPS}
             groups={recent.length ? [{ title: 'Recent triggers', items: recent.map(triggerItem) }, ...TRIGGER_GROUPS] : TRIGGER_GROUPS}
             onPick={(key) => open({ kind: 'trigger', index: null, draft: { type: key as TriggerType, config: {} } })} />
         </DockPanel>
