@@ -82,7 +82,7 @@ export const FacebookRetrievalDialog: React.FC<FacebookRetrievalDialogProps> = (
                 <SelectTrigger className="h-11 bg-muted border-border ">
                   <SelectValue placeholder="Chose a lead form" />
                 </SelectTrigger>
-                <SelectContent position="popper" sideOffset={5} className="z-[100] max-h-[300px] bg-card ">
+                <SelectContent position="popper" sideOffset={5} className="z-[100] [--select-max:300px] bg-card ">
                   {facebookForms.map((form) => (
                     <SelectItem key={String(form.id)} value={String(form.id)} className="py-2">
                       <div className="flex flex-col">

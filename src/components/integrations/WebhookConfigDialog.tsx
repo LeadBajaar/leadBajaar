@@ -320,7 +320,7 @@ export function WebhookConfigDialog({
                                   <SelectTrigger className="h-8.5 bg-card border-border rounded-xl font-mono text-xs">
                                     <SelectValue placeholder="Select field from payload" />
                                   </SelectTrigger>
-                                  <SelectContent position="popper" className="z-[200] max-h-[260px] bg-card border-border ">
+                                  <SelectContent position="popper" className="z-[200] [--select-max:260px] bg-card border-border ">
                                     {availableFields.map((f) => {
                                       const preview = f.value === null ? "null" : f.value === "" ? "(empty)" : String(f.value);
                                       const truncated = preview.length > 60 ? preview.slice(0, 57) + "..." : preview;

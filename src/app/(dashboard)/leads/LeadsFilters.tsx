@@ -168,7 +168,7 @@ export const LeadsFilters: React.FC<LeadsFiltersProps> = ({
                   <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{sourceFilterActive ? (selectedSource?.name || 'Connected Source') : 'All Sources'}</span>
                 </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
+                <SelectContent className="[--select-max:300px]">
                   <SelectItem value="all">All Sources</SelectItem>
                   {sources.map((wh) => (
                     <SelectItem key={wh.id} value={wh.id}>{wh.name}</SelectItem>

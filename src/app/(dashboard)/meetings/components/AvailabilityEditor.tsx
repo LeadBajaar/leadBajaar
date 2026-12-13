@@ -357,7 +357,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
             <SelectTrigger className="h-7 w-fit gap-1.5 border-none shadow-none px-0 mt-4 text-sm text-brand font-medium">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-xl max-h-[250px]">
+            <SelectContent className="rounded-xl [--select-max:250px]">
               {Array.from(new Set([...(typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : []), scheduling.timezone || 'UTC'])).map((tz) => (
                 <SelectItem key={tz} value={tz} className="text-xs">{tz}</SelectItem>
               ))}

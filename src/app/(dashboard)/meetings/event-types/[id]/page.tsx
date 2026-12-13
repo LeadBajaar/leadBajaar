@@ -741,7 +741,7 @@ export default function EventTypeForm() {
                           <Label className={labelStyle}>Time zone</Label>
                           <Select value={eventType.scheduling.timezone} onValueChange={(v) => updateScheduling('timezone', v)}>
                             <SelectTrigger className={inputStyle}><SelectValue placeholder="Select" /></SelectTrigger>
-                            <SelectContent className="rounded-xl max-h-[250px]">
+                            <SelectContent className="rounded-xl [--select-max:250px]">
                               {Array.from(new Set([...(typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : []), eventType.scheduling.timezone || 'UTC'])).map((tz) => (
                                 <SelectItem key={tz} value={tz} className="text-xs">{tz}</SelectItem>
                               ))}

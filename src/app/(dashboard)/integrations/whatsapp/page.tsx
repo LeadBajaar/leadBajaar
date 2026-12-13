@@ -1802,7 +1802,7 @@ export default function WhatsAppManagementPage() {
                               <SelectTrigger>
                                 <SelectValue />
                               </SelectTrigger>
-                              <SelectContent className="max-h-60">
+                              <SelectContent className="[--select-max:15rem]">
                                 {WHATSAPP_LANGUAGES_SORTED.map(lang => (
                                   <SelectItem key={lang.code} value={lang.code}>
                                     {lang.label}{lang.popular ? ' ★' : ''}

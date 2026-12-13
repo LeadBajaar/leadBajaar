@@ -249,7 +249,7 @@ export const SchedulingTab = ({ eventType, updateScheduling, updateEventField }:
                     <SelectTrigger className={inputStyle}>
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
-                    <SelectContent className="rounded-xl max-h-[250px]">
+                    <SelectContent className="rounded-xl [--select-max:250px]">
                       {Array.from(new Set([...Intl.supportedValuesOf('timeZone'), eventType.scheduling.timezone || 'Asia/Kolkata'])).map((tz) => (
                         <SelectItem key={tz} value={tz} className="text-xs font-medium">
                           {tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'Calcutta' : tz.split('/').pop()?.replace(/_/g, ' ')}

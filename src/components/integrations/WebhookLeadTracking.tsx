@@ -617,7 +617,7 @@ export function WebhookLeadTracking({
                 <SelectTrigger className="h-9 rounded-xl bg-muted border-border text-xs font-semibold">
                   <SelectValue placeholder="All Webhook Endpoints" />
                 </SelectTrigger>
-                <SelectContent className="max-h-[300px]">
+                <SelectContent className="[--select-max:300px]">
                   <SelectItem value="all" className="text-xs font-medium">
                     All Webhook Endpoints ({stats.total_leads} leads)
                   </SelectItem>
