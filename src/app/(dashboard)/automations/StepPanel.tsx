@@ -118,7 +118,7 @@ export function TriggerFields({ trigger, onChange, options }: {
         </Section>
       )}
 
-      {type === 'lead_created' && (
+      {(type === 'lead_created' || type === 'stage_changed') && (
         <Section title="Imported leads">
           <Toggle label="Include imported leads" checked={!!config.include_imported} onCheckedChange={(v) => set({ ...config, include_imported: v })} />
           <p className="text-xs text-text-secondary">Off: leads from file imports and form history do not start this workflow.</p>
