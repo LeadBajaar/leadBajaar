@@ -1049,7 +1049,7 @@ input[data-bare]:focus-visible, textarea[data-bare]:focus-visible {
 /* Workflow test run: the running card's border fills round from one corner, with a glow. */
 .workflow-trace rect:last-child {
   stroke-dasharray: 100;
-  filter: drop-shadow(0 0 4px var(--crm-blue)) drop-shadow(0 0 10px var(--crm-blue));
+  filter: drop-shadow(0 0 4px var(--crm-blue-border));
   animation: workflow-trace linear infinite;
 }
 
