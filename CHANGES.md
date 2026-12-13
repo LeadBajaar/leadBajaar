@@ -123,6 +123,13 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 6: two more actions, "Add note" (author shown as the workflow's maker) and "Update lead field" (temperature, deal value, city, profession, company only; name, phone and email cannot be changed, stage and owner have their own steps).
 - [x] Loops: workflows that set each other off stop after three in a chain. "Call webhook" also refuses the CRM's own host (`APP_URL`), because a call coming back in would not be counted. A second domain pointing at the same server, or a relay through another service, is not caught.
 - [x] Fixed: a message on the company's own WhatsApp number made a second lead when the saved number was written differently (`+91 …`, spaces, brackets) or the lead belonged to a teammate, so "New lead" workflows could welcome them again. It now searches the whole company by the last ten digits; a teammate's lead stays theirs. Duplicates already in the database are not merged.
+- [x] Step 7, trigger fixes (tests in backend `tests/Feature/WorkflowTriggerTest.php` and web `automations/search.test.ts`):
+  - A Facebook lead submitted more than 24 hours ago is history: it starts neither "New lead" (unless imports are included) nor "Facebook lead form submitted", on webhooks and every sync path. A recent one found by a sync starts both once.
+  - The automatic sync and "retrieve from Facebook" now save the company and Facebook details. Leads they saved before this have no company and stay hidden.
+  - One event starts a workflow once: repeat deliveries (Facebook, WhatsApp) and two triggers matching the same event. The database enforces it (`dedupe_key`).
+  - A file import starts "Stage changed" only with "Include imported leads".
+  - Picker search covers every trigger from both tabs; lead, contact and customer are the same, as are meeting, appointment, booking and calendar.
+- [ ] Known, not fixed (also on `main`): the automatic Facebook sync sends the chatbot lead form welcome again on every run that sees the lead, and moves the lead back to stage "Lead" (which can start "Stage changed"). The history sync and webhooks reset the stage too.
 - [ ] Later: if/else, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
 
 **Actions added in step 4**
@@ -170,13 +177,14 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 1. In the production backend `.env`, set `WHATSAPP_BOT_SECRET_KEY` to the service's current secret, and `WHATSAPP_BOT_URL`. Set `WHATSAPP_BOT_PUBLIC_URL` only if browsers reach the service at a different address.
 2. Deploy the backend, then the web app, from `main`.
 3. Check `APP_URL` is the backend's public address: the webhook loop check uses it.
-4. Backend: `php artisan migrate` (one new file, the workflow tables), `php artisan config:clear`, `php artisan queue:restart`.
+4. Backend: `php artisan migrate` (two new files: the workflow tables, and `dedupe_key` on workflow runs), `php artisan config:clear`, `php artisan queue:restart`.
 5. Make sure `queue:work` and the scheduler are running. Waits and test runs need them.
 6. Change the bot secret and switch on the service's check at the same time.
 7. Delete `NEXT_PUBLIC_WHATSAPP_SECRET` from the web host and `.env.local`.
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 207 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 219 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
