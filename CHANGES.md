@@ -131,7 +131,31 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
   - Picker search covers every trigger from both tabs; lead, contact and customer are the same, as are meeting, appointment, booking and calendar.
 - [x] Fixed (both still happen on `main` until release): the automatic Facebook sync sent the chatbot lead form welcome on every run; it now welcomes only a lead it has just saved and that was submitted in the last 24 hours. No sync moves an existing lead back to stage "Lead" any more. A new form submission arriving by webhook still does.
 - [ ] Known, not fixed: each sync still writes the form's name, email and city over the lead's (the history sync also company, profession and notes), undoing edits made in the CRM.
-- [ ] Later: if/else, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
+- [x] Step 8: "Before a meeting" and "After a meeting" triggers (minutes, hours or days; checked every minute). Each meeting time starts a workflow once. Moving or cancelling a meeting stops what was timed before it. A meeting booked after the moment has passed gets no late message.
+- [x] Step 9: "Send email" can carry its own subject and message, with `{{meeting_title}}`, `{{meeting_time}}`, `{{meeting_location}}` and the calendar invite. Email templates take the same placeholders. Official and PayPerWA WhatsApp templates get the meeting time as their second value.
+- [x] Step 10: ready-made workflows (table below) and removal of the automatic messages to leads.
+- [ ] Still to build: if/else, "no reply for N days".
+- [ ] After release: quiet hours, send a form link, AI helper.
+
+**Automatic messages replaced by workflows (step 10)**
+
+Nothing is created or switched on for anyone. A company that wants one of these creates it from the template and publishes it.
+
+| Was automatic | Ready-made workflow |
+|---|---|
+| Meeting confirmation email and meeting WhatsApp | Meeting confirmation |
+| Reminder email to the lead, 30 minutes before | Meeting reminder |
+| Follow-up email, 2 hours after | Meeting follow-up |
+| Welcome WhatsApp | Welcome new leads |
+| Stage change email | Stage change email (one stage per workflow) |
+
+- Still automatic: the host's confirmation email (if they opted in) and reminder, team alerts, account emails, and the chatbot's lead form welcome.
+- The chatbot welcome no longer has a fallback. With both the chatbot welcome and "Welcome new leads" on, a lead gets two messages.
+- Workflow emails count toward the plan's monthly email limit and carry an unsubscribe link; the old meeting emails did neither.
+- The old switches are still accepted by `/company/settings` but do nothing.
+- The app creates no video link, so `{{meeting_location}}` says "Video call" for video meetings.
+- The mobile app's booking link editor shows "Send Email Confirmation" and "Send WhatsApp Confirmation" switches that do nothing (not changed).
+- A built-in chatbot template still tells the customer they will get a confirmation email and Google Meet link (not changed).
 
 **Actions added in step 4**
 
@@ -145,7 +169,7 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 
 **Decisions**
 
-- The welcome and meeting confirmation switches ("Instant messages") stay for this release. Turning them into workflows would change who gets messages and could repeat the chatbot welcome.
+- Messages to leads are sent only by workflows (and the chatbot). No existing customers used the old automatic messages, so none were converted.
 - No data conversion: the old automations were not in use.
 - "New lead" workflows skip file imports and form history unless "Include imported leads" is on. Automatic lead sync counts as new.
 
@@ -163,8 +187,8 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 |---|---|---|
 | WhatsApp bot secret was in browser code | All web calls go through `/api/whatsapp-bot`, checking role and session owner | Managers and Agents get "not allowed"; the "test" session no longer works from the web |
 | Switched-off Cloud chatbot still replied | Off means no replies, including chats in progress and the lead form welcome | Check flows marked Inactive that should be replying |
-| Automation emails ignored unsubscribes | Unsubscribed leads are skipped; emails carry an unsubscribe link | Meeting emails are not covered; a template containing the word "unsubscribe" without a link gets none |
-| Every stage change emailed the lead | "Stage Change Email" switch on Automations, off by default | These emails stop for every company until switched on. They have no unsubscribe link of their own |
+| Automation emails ignored unsubscribes | Unsubscribed leads are skipped; emails carry an unsubscribe link | A template containing the word "unsubscribe" without a link gets none |
+| Every stage change emailed the lead | Only a workflow sends it now | These emails stop for every company |
 | Bookings saved an example meeting link | No example link saved or shown | No field yet for the host's own video link. The app's Share uses `leadbajaar.com/m/<id>` (not checked) |
 
 **Still to do: the WhatsApp bot service (separate code, not in these repos)**
@@ -185,7 +209,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 221 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 229 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
