@@ -5,8 +5,8 @@ export const evolutionApi = {
     const response = await api.get('/evolution/accounts');
     return response.data;
   },
-  createAccount: async (phoneNumber: string): Promise<any> => {
-    const response = await api.post('/evolution/accounts', { phone_number: phoneNumber });
+  createAccount: async (phoneNumber: string, settings?: { save_chats: boolean }): Promise<any> => {
+    const response = await api.post('/evolution/accounts', { phone_number: phoneNumber, ...settings });
     return response.data;
   },
   updateAccount: async (instanceName: string, settings: { save_chats: boolean }): Promise<any> => {
