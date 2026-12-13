@@ -134,7 +134,8 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 8: "Before a meeting" and "After a meeting" triggers (minutes, hours or days; checked every minute). Each meeting time starts a workflow once. Moving or cancelling a meeting stops what was timed before it. A meeting booked after the moment has passed gets no late message.
 - [x] Step 9: "Send email" can carry its own subject and message, with `{{meeting_title}}`, `{{meeting_time}}`, `{{meeting_location}}` and the calendar invite. Email templates take the same placeholders. Official and PayPerWA WhatsApp templates get the meeting time as their second value.
 - [x] Step 10: ready-made workflows (table below) and removal of the automatic messages to leads.
-- [ ] Still to build: if/else, "no reply for N days".
+- [x] Step 11: "No reply from lead" trigger. Counts from the last WhatsApp message sent to the lead (device inbox or official API; personal bot and PayPerWA are not seen). Fires once until the lead writes again. A silence more than an hour past its time is left alone, so publishing does not message old leads. Template "Chase a quiet lead" creates a task.
+- [x] Step 12: "If / else" step on temperature, stage, source, city, deal value or a tag. The Yes and No paths do not meet again and cannot hold another If / else. Removing it keeps the Yes steps; on a phone, which has no Undo, it asks first when No has steps.
 - [ ] After release: quiet hours, send a form link, AI helper.
 
 **Automatic messages replaced by workflows (step 10)**
@@ -178,6 +179,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 - Trigger: one entry in `src/app/(dashboard)/automations/workflows.ts` (`APPS`, `TRIGGERS`), its name in the backend `app/Services/Workflows/Definition.php`, and a `fire()` call.
 - Action: backend class in `app/Services/Workflows/Steps/` and `Definition::STEPS`; web `StepType` in `src/lib/api/workflows.api.ts`, `STEPS` in `workflows.ts`, its form in `StepPanel.tsx`, its group in `FlowCanvas.tsx`.
 - Message placeholders: `app/Services/Workflows/Placeholders.php`.
+- Triggers fired by time: `app/Services/Workflows/TimedTriggers.php` (run by `workflows:run`).
 
 ## Security fixes
 
@@ -209,7 +211,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 229 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 235 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
-- The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
+- The new actions, triggers, templates, email step and If / else were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
