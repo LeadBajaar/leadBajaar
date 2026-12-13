@@ -10,14 +10,14 @@ import {
   useNodesState, useReactFlow, useStore, type Edge, type Node, type NodeProps, type ReactFlowInstance,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { Check, Loader2, Maximize, Minus, Plus, SkipForward, Trash2, X } from 'lucide-react'
+import { Check, Maximize, Minus, Plus, SkipForward, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ds'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { StepType, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
-import type { NodeState, TestView } from './TestRun'
+import { RunningBorder, type NodeState, type TestView } from './TestRun'
 import { STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type Flow, type Options, type Step } from './workflows'
 
 const CARD = 300
@@ -70,8 +70,7 @@ const Ends = ({ top, bottom }: { top?: boolean; bottom?: boolean }) => (
 type CardData = { icon: React.ElementType; title: string; summary: string; tone: string; top: boolean; active: boolean; state?: NodeState; onOpen: () => void; onRemove: () => void }
 
 /* How a card looks while a test passes through it. */
-const STATES: Record<NodeState, { label: string; icon: React.ElementType; card: string; badge: string }> = {
-  running: { label: 'Running', icon: Loader2, card: 'border-info ring-2 ring-info-border', badge: 'bg-info-bg text-info [&>svg]:animate-spin motion-reduce:[&>svg]:animate-none' },
+const STATES: Record<Exclude<NodeState, 'running'>, { label: string; icon: React.ElementType; card: string; badge: string }> = {
   ok: { label: 'Done', icon: Check, card: 'border-success', badge: 'bg-success-bg text-success' },
   skipped: { label: 'Skipped', icon: SkipForward, card: 'border-border', badge: 'bg-warning-bg text-warning' },
   failed: { label: 'Failed', icon: X, card: 'border-destructive', badge: 'bg-destructive-bg text-destructive' },
@@ -79,11 +78,12 @@ const STATES: Record<NodeState, { label: string; icon: React.ElementType; card: 
 
 function CardNode({ data }: NodeProps<Node<CardData>>) {
   const Icon = data.icon
-  const state = data.state && STATES[data.state]
+  const running = data.state === 'running'
+  const state = data.state && data.state !== 'running' ? STATES[data.state] : undefined
   return (
-    <div className={cn('nopan relative flex h-full w-full items-center gap-1 rounded-xl border bg-card p-1 pr-2 shadow-sm transition-colors', state ? state.card : data.active ? 'border-info ring-2 ring-info-border' : 'border-border')}>
+    <div className={cn('nopan relative flex h-full w-full items-center gap-1 rounded-xl border bg-card p-1 pr-2 shadow-sm transition-colors', running ? 'border-transparent' : state ? state.card : data.active ? 'border-info ring-2 ring-info-border' : 'border-border')}>
       <Ends top={data.top} bottom />
-      {data.state === 'running' && <span aria-hidden="true" className="pointer-events-none absolute -inset-1.5 animate-pulse rounded-2xl border-2 border-info motion-reduce:animate-none" />}
+      {running && <RunningBorder />}
       {state && (
         <span role="img" aria-label={state.label} className={cn('absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-current', state.badge)}>
           <state.icon className="h-3.5 w-3.5" aria-hidden="true" />

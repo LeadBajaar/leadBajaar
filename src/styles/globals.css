@@ -1045,3 +1045,19 @@ input[data-bare]:focus-visible, textarea[data-bare]:focus-visible {
   box-shadow: none !important;
   border-color: transparent;
 }
+
+/* Workflow test run: the running card's border fills round from one corner, with a glow. */
+.workflow-trace rect:last-child {
+  stroke-dasharray: 100;
+  filter: drop-shadow(0 0 4px var(--crm-blue)) drop-shadow(0 0 10px var(--crm-blue));
+  animation: workflow-trace linear infinite;
+}
+
+@keyframes workflow-trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-trace rect:last-child { animation: none; stroke-dasharray: none; }
+}

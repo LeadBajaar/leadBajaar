@@ -114,6 +114,17 @@ export function useTestRun(workflowId: number) {
   }
 }
 
+/** A glowing line that runs round a card from its top left corner, once per paced step. */
+export function RunningBorder() {
+  const rect = { width: '100%', height: '100%', rx: 14, fill: 'none', strokeWidth: 3 }
+  return (
+    <svg role="img" aria-label="Running" className="workflow-trace pointer-events-none absolute -inset-0.5 h-[calc(100%+4px)] w-[calc(100%+4px)] overflow-visible">
+      <rect {...rect} stroke="var(--crm-blue-border)" />
+      <rect {...rect} stroke="var(--crm-blue)" strokeLinecap="round" pathLength={100} style={{ animationDuration: `${PACE}ms` }} />
+    </svg>
+  )
+}
+
 export function TestBar({ test, onHistory, onClose }: { test: TestView; onHistory: () => void; onClose: () => void }) {
   const problem = Object.values(test.nodes).find((n) => n.state === 'failed')?.message
   const text = {
