@@ -9,6 +9,10 @@ export const evolutionApi = {
     const response = await api.post('/evolution/accounts', { phone_number: phoneNumber });
     return response.data;
   },
+  updateAccount: async (instanceName: string, settings: { save_chats: boolean }): Promise<any> => {
+    const response = await api.patch(`/evolution/accounts/${instanceName}`, settings);
+    return response.data;
+  },
   connectInstance: async (instanceName: string): Promise<any> => {
     const response = await api.post(`/evolution/accounts/${instanceName}/connect`);
     return response.data;

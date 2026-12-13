@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast"
 import { useRouter } from 'next/navigation'
 import { ChevronLeft, QrCode, Loader2, CheckCircle2, Phone, Trash2, AlertCircle, RefreshCcw } from 'lucide-react'
 import { PageHeader } from "@/components/page-header/PageHeader"
+import { SaveChats } from './SaveChats'
 
 export default function EvolutionIntegrationPage() {
   const { toast } = useToast()
@@ -22,6 +23,7 @@ export default function EvolutionIntegrationPage() {
   const [step, setStep] = useState<'loading' | 'input' | 'creating' | 'qr' | 'connected' | 'disconnected'>('loading')
   const [qrBase64, setQrBase64] = useState<string | null>(null)
   const [qrError, setQrError] = useState<string | null>(null)
+  const [saveChats, setSaveChats] = useState(true)
   
   // Refs for polling intervals and error counters
   const qrPollRef = useRef<NodeJS.Timeout | null>(null)
@@ -43,6 +45,7 @@ export default function EvolutionIntegrationPage() {
           const account = connectedAccount || res.data[0];
           
           setInstanceName(account.instance_name);
+          setSaveChats(account.settings?.save_chats ?? true);
           
           if (account.whatsapp) {
             setPhoneNumber(account.whatsapp.owner?.split('@')[0] || account.whatsapp.ownerJid?.split('@')[0] || account.phone_number);
@@ -153,6 +156,7 @@ export default function EvolutionIntegrationPage() {
     } finally {
       stopPolling()
       setInstanceName('')
+      setSaveChats(true)
       setProfileName(null)
       setProfilePic(null)
       setPhoneNumber('')
@@ -379,6 +383,10 @@ export default function EvolutionIntegrationPage() {
                 <p className="text-sm text-destructive mt-2">This connection is offline</p>
               </div>
             </div>
+          )}
+
+          {instanceName && (step === 'connected' || step === 'disconnected') && (
+            <SaveChats key={instanceName} instanceName={instanceName} initial={saveChats} />
           )}
         </CardContent>
 

@@ -142,6 +142,7 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
 - [x] Step 15: "Notify team" can also send email and WhatsApp (Evolution), both optional. WhatsApp goes to the phone number in each person's profile (with country code), from the owner's connected number. A message to or from a teammate's number no longer creates a lead.
 - [x] Step 17: the standard meeting messages need no workflow. Settings → Notifications has "Meeting messages to your leads" (admins): booked, rescheduled and cancelled, each by email (on) and WhatsApp (off), with editable text or an approved template. Hosts hear of changes if "Meeting Notifications" email is on, and can switch off their 30-minute reminder. The builder lists each meeting trigger on its own and has "Meeting reminder" and "Meeting follow-up" actions; it warns when a workflow would repeat a standard message. "Notify team" can use an approved template on the official API, and on meeting workflows can tell the meeting host or the booking link's team. A message that cannot be sent no longer stops the rest of a run. The "Meeting confirmation" template is removed.
 - [x] Step 18: data for actions. Message boxes have "Insert data", listing what the workflow's triggers provide (lead, meeting, what the lead wrote, the clicked link). Publishing refuses other or misspelled `{{...}}`. A step with missing data is skipped with the reason instead of being sent blank. "Test workflow" and "Add a lead" use the lead's next (or last) meeting. Approved templates let you choose what fills each value. "Call webhook" also sends the meeting and trigger details. Website and Facebook form answers are not available yet.
+- [x] Step 19: "Save chats to the inbox" switch for a connected number (Integrations → WhatsApp (Evolution)), on by default. Off: nothing from a chat is saved, unknown numbers do not become leads, the chatbot and AI do not reply, and "No reply" ignores the number. Old chats stay. An existing lead's message still stops and starts workflows (a started run keeps its text). What someone types inside the inbox is still saved. No migration.
 - [ ] After release: quiet hours, send a form link, AI helper.
 
 **Automatic messages replaced by workflows (step 10)**
@@ -219,7 +220,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 257 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 264 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions, triggers, templates, email step and If / else were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
