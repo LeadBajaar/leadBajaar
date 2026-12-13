@@ -218,7 +218,11 @@ const say = (message: string): [StepType, Config] => ['send_whatsapp', { provide
 const wait = (amount: number, unit: string): [StepType, Config] => ['wait', { amount, unit }]
 
 const newLead: Trigger = { type: 'lead_created', config: {} }
+const booked: Trigger = { type: 'appointment_status', config: { status: 'booked' } }
 
+const email = (subject: string, body: string, config: Config = {}): [StepType, Config] => ['send_email', { subject, body, ...config }]
+
+/* Where a template does both, the email comes first: a WhatsApp that cannot be sent stops the run. */
 export const TEMPLATES = [
   { name: 'Start from scratch', hint: 'An empty workflow', build: () => toDefinition({ triggers: [], steps: [] }) },
   template('Welcome new leads', 'WhatsApp as soon as a lead arrives', newLead, [
@@ -230,7 +234,22 @@ export const TEMPLATES = [
     wait(3, 'days'),
     say('Hi {{first_name}}, we are here whenever you are ready.'),
   ], true),
-  template('Meeting confirmation', 'WhatsApp with the time after a booking', { type: 'appointment_status', config: { status: 'booked' } }, [
+  template('Meeting confirmation', 'Email with a calendar invite, then WhatsApp, after a booking', booked, [
+    email('Meeting confirmed: {{meeting_title}} on {{meeting_time}}',
+      'Hello {{name}},\n\nYour meeting is confirmed.\n\nMeeting: {{meeting_title}}\nTime: {{meeting_time}}\nWhere: {{meeting_location}}\n\nReply to this email if you need to change it.',
+      { attach_invite: true }),
     say('Hi {{first_name}}, your meeting is confirmed for {{meeting_time}}.'),
+  ]),
+  template('Meeting reminder', 'Email and WhatsApp 30 minutes before', { type: 'meeting_before', config: { amount: 30, unit: 'minutes' } }, [
+    email('Reminder: {{meeting_title}} at {{meeting_time}}',
+      'Hello {{name}},\n\nYour meeting starts in 30 minutes.\n\nMeeting: {{meeting_title}}\nTime: {{meeting_time}}\nWhere: {{meeting_location}}\n\nWe look forward to speaking with you.'),
+    say('Hi {{first_name}}, a reminder of your meeting at {{meeting_time}}.'),
+  ]),
+  template('Meeting follow-up', 'A thank-you email 2 hours after the meeting', { type: 'meeting_after', config: { amount: 2, unit: 'hours' } }, [
+    email('Thank you for meeting with us',
+      'Hi {{name}},\n\nThank you for your time today. We hope it was helpful.\n\nReply to this email if you have any questions.'),
+  ]),
+  template('Stage change email', 'Tell the lead when they reach a stage you choose', { type: 'stage_changed', config: {} }, [
+    email('Update on your request', 'Hello {{name}},\n\nYour request has moved to: {{stage}}.\n\nReply to this email if you have any questions.'),
   ]),
 ]
