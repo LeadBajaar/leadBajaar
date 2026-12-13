@@ -46,4 +46,10 @@ describe('meetings', () => {
     expect(standardOverlap(flow('send_whatsapp'), messages)).toEqual([])
     expect(standardOverlap(flow('wait', 'send_email'), messages)).toEqual([])
   })
+
+  it('names the meeting host on the Notify team card', () => {
+    const step = { id: 'a', type: 'notify_team' as const, config: { to: 'host', message: 'Call {{name}}' } }
+
+    expect(stepSummary(step, options)).toBe('Meeting host: Call {{name}}')
+  })
 })

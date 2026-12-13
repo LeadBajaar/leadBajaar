@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes, allMeetings, NOTIFY_TO } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: DropdownOption[]; placeholder: string; empty?: string
@@ -321,7 +321,11 @@ export function StepFields({ step, onChange, options, triggers }: {
         return (
           <>
             <Choose label="Notify" placeholder="Who" value={config.to} onChange={(to) => set({ to })}
-              options={[{ value: 'owner', label: 'The person the lead is assigned to' }, { value: 'users', label: 'Chosen people' }]} />
+              options={NOTIFY_TO.filter((o) => !o.meeting || allMeetings(triggers) || o.value === config.to)} />
+            {NOTIFY_TO.find((o) => o.value === config.to)?.meeting && !allMeetings(triggers) && (
+              <p role="alert" className="text-xs text-destructive">The triggers of this workflow have no meeting. Choose someone else, or change the triggers.</p>
+            )}
+            {config.to === 'link_team' && <p className="text-xs text-text-secondary">The people assigned to the booking link, or the host if nobody is.</p>}
             {config.to === 'users' && <People label="People" value={config.user_ids} options={options.team} onChange={(user_ids) => set({ user_ids })} />}
             <Field label="Message">
               {(ids) => <TextArea {...ids} rows={3} maxLength={500} value={config.message ?? ''} placeholder="{{name}} needs a call" onChange={(e) => set({ message: e.target.value })} />}

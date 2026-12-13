@@ -61,9 +61,20 @@ export const WAIT_MODES = [
   { value: 'after_end', label: 'Until after the meeting ends' },
 ]
 
+/** Whether every run of these triggers has a meeting behind it. */
+export const allMeetings = (triggers: Trigger[]) => triggers.length > 0 && triggers.every((t) => t.type === 'appointment_status')
+
+/* Who "Notify team" can tell. The last two are known from the meeting that started the run. */
+export const NOTIFY_TO = [
+  { value: 'owner', label: 'The person the lead is assigned to' },
+  { value: 'users', label: 'Chosen people' },
+  { value: 'host', label: 'Meeting host', meeting: true },
+  { value: 'link_team', label: 'Booking link\u2019s team', meeting: true },
+]
+
 /** The kinds of wait these triggers allow; the server refuses any other when publishing. */
 export function waitModes(triggers: Trigger[]) {
-  const meetings = triggers.length > 0 && triggers.every((t) => t.type === 'appointment_status')
+  const meetings = allMeetings(triggers)
   const upcoming = meetings && triggers.every((t) => t.config.status === 'booked' || t.config.status === 'rescheduled')
   return WAIT_MODES.filter((m) => m.value === 'duration' || (m.value === 'before_start' ? upcoming : meetings))
 }
@@ -312,7 +323,8 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   if (type === 'assign_lead') return people() || 'Choose a person'
   if (type === 'notify_team') {
     const also = [config.email && 'email', config.whatsapp && 'WhatsApp'].filter(Boolean).join(' and ')
-    const who = config.to === 'owner' ? 'Lead owner' : people() || 'Choose a person'
+    const who = config.to === 'users' ? people() || 'Choose a person'
+      : config.to === 'owner' ? 'Lead owner' : NOTIFY_TO.find((o) => o.value === config.to)?.label
     return config.message ? `${who}${also ? ` (also by ${also})` : ''}: ${config.message}` : 'Write a message'
   }
   if (type === 'create_task') return config.title || 'Name the task'
