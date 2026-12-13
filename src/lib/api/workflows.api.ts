@@ -60,7 +60,7 @@ interface Page<T> { data: T[]; current_page: number; last_page: number }
 
 export const workflowsApi = {
   /** The forms and webhooks a trigger can be narrowed to. */
-  options: async () => (await api.get<{ facebook_forms: Choices; website_forms: Choices; webhooks: Choices; team: Choices }>('/workflows/options')).data,
+  options: async () => (await api.get<{ sources: Choices; facebook_forms: Choices; website_forms: Choices; webhooks: Choices; team: Choices }>('/workflows/options')).data,
   list: async () => (await api.get<Workflow[]>('/workflows')).data,
   get: async (id: number) => (await api.get<Workflow>(`/workflows/${id}`)).data,
   create: async (name: string, definition?: WorkflowDefinition) => (await api.post<Workflow>('/workflows', { name, definition })).data,

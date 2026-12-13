@@ -167,7 +167,9 @@ export function StepFields({ step, onChange, options }: {
     switch (step.type) {
       case 'if_else': {
         const field = CONDITION_FIELDS.find((f) => f.value === config.field)
-        const choices = config.field === 'stage' ? stageOptions(options.stages, config.value) : field?.choices?.map((c) => ({ value: c, label: c }))
+        const choices = config.field === 'stage' ? stageOptions(options.stages, config.value)
+          : config.field === 'source' ? options.sources
+            : field?.choices?.map((c) => ({ value: c, label: c }))
         return (
           <>
             <Choose label="If the lead's" placeholder="Choose a field" value={config.field} options={CONDITION_FIELDS}

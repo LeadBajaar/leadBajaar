@@ -12,6 +12,7 @@ export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolea
 
 export interface Options {
   stages: string[]
+  sources: { value: string; label: string }[]
   emailTemplates: { value: string; label: string }[]
   eventTypes: { value: string; label: string }[]
   cloudTemplates: { value: string; label: string }[]
@@ -33,7 +34,7 @@ export interface Filter {
   choices?: (options: Options) => Choice[]
 }
 
-const SOURCE: Filter = { key: 'source', label: 'Lead source' }
+const SOURCE: Filter = { key: 'source', label: 'Lead source', choices: (o) => o.sources }
 const STAGE: Filter = { key: 'stage', label: 'Lead stage', choices: (o) => o.stages.map((s) => ({ value: s, label: s })) }
 const BOOKING_LINK: Filter = { key: 'event_type_id', label: 'Booking link', choices: (o) => o.eventTypes }
 const APPOINTMENT: Filter = {
@@ -238,7 +239,8 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   if (type === 'if_else') {
     const field = CONDITION_FIELDS.find((f) => f.value === config.field)
     const operator = operatorsFor(config.field).find((o) => o.value === config.operator)
-    return field && operator && config.value !== '' ? `${field.label} ${field.value === 'tag' ? `${config.value} ${operator.label}` : `${operator.label} ${config.value}`}` : 'Choose the condition'
+    const value = (field?.value === 'source' && find(options.sources, config.value)) || config.value
+    return field && operator && config.value !== '' ? `${field.label} ${field.value === 'tag' ? `${value} ${operator.label}` : `${operator.label} ${value}`}` : 'Choose the condition'
   }
   if (type === 'wait') return `${config.amount || '?'} ${config.unit}`
   if (type === 'change_stage') return config.stage ? `To ${config.stage}` : 'Choose a stage'
