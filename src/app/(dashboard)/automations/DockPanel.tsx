@@ -9,6 +9,7 @@ import { ArrowLeft, ChevronDown, ChevronRight, LayoutGrid, Maximize2, Minimize2,
 import { Button, SearchInput, Tabs } from '@/components/ds'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
+import { searchAll } from './search'
 
 export function DockPanel({ title, description, icon: Icon, onBack, onClose, footer, children }: {
   title: string; description?: string; icon?: React.ElementType; onBack?: () => void; onClose: () => void; footer?: React.ReactNode; children: React.ReactNode
@@ -96,15 +97,13 @@ export function Picker({ search, groups, apps, onPick }: {
   const [view, setView] = useState<'list' | 'apps'>('list')
   const [appKey, setAppKey] = useState<string | null>(null)
 
-  const q = query.trim().toLowerCase()
-  const matches = (i: PickerItem) => !q || `${i.label} ${i.keywords ?? ''}`.toLowerCase().includes(q)
-  const shown = groups.map((g) => ({ ...g, items: g.items.filter(matches) })).filter((g) => g.items.length > 0)
+  const q = query.trim()
+  // A search looks through everything, whichever tab or app is open.
+  const shown = q ? searchAll(groups, apps ?? [], q) : groups
   const allClosed = groups.every((g) => closed.includes(g.title))
   const inApps = view === 'apps'
   const app = inApps ? apps?.find((a) => a.key === appKey) : undefined
-  const tiles = (apps ?? []).filter((a) => a.label.toLowerCase().includes(q) || a.items.some(matches))
   const nothing = <p className="py-6 text-center text-sm text-text-secondary">Nothing matches “{query}”.</p>
-  const searchLabel = inApps && !app ? 'Search by app name' : search
 
   return (
     <div className="space-y-3">
@@ -114,14 +113,14 @@ export function Picker({ search, groups, apps, onPick }: {
             <LayoutGrid aria-hidden="true" />
           </Button>
         )}
-        <SearchInput autoFocus className="flex-1" label={searchLabel} placeholder={searchLabel} value={query} onChange={(e) => setQuery(e.target.value)} />
+        <SearchInput autoFocus className="flex-1" label={search} placeholder={search} value={query} onChange={(e) => setQuery(e.target.value)} />
       </div>
       {apps && (
         <Tabs value={view} onChange={(v) => { setView(v); setAppKey(null); setQuery('') }} className="[&>button]:flex-1 [&>button]:justify-center"
           tabs={[{ value: 'list', label: 'Triggers', icon: Wrench }, { value: 'apps', label: 'Apps', icon: ShoppingBag }]} />
       )}
 
-      {!inApps && (
+      {(q || !inApps) && (
         <>
           {shown.length === 0 && nothing}
           {shown.map((g) => {
@@ -140,11 +139,10 @@ export function Picker({ search, groups, apps, onPick }: {
         </>
       )}
 
-      {inApps && !app && (
+      {!q && inApps && !app && (
         <>
-          {tiles.length === 0 && nothing}
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
-            {tiles.map((a) => (
+            {(apps ?? []).map((a) => (
               <li key={a.key}>
                 <button type="button" onClick={() => { setAppKey(a.key); setQuery('') }}
                   className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card p-3 text-center shadow-sm transition-shadow hover:shadow-md crm-focus-ring">
@@ -157,14 +155,13 @@ export function Picker({ search, groups, apps, onPick }: {
         </>
       )}
 
-      {app && (
+      {!q && app && (
         <section className="space-y-2">
           <div className="flex items-center gap-2">
             <Button variant="text" size="sm" className="-ml-3" onClick={() => { setAppKey(null); setQuery('') }}><ArrowLeft aria-hidden="true" />All apps</Button>
             <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">{app.label}</h3>
           </div>
-          {app.items.filter(matches).length === 0 ? nothing
-            : <ul className="rounded-lg border border-border p-1">{app.items.filter(matches).map((item) => <Item key={item.key} item={item} onPick={onPick} />)}</ul>}
+          <ul className="rounded-lg border border-border p-1">{app.items.map((item) => <Item key={item.key} item={item} onPick={onPick} />)}</ul>
         </section>
       )}
     </div>
