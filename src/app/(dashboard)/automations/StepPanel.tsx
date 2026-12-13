@@ -84,7 +84,7 @@ function MeetingFields({ trigger, onChange, options }: { trigger: Trigger; onCha
           ))}
           {times.length < 10 && (
             <Button variant="outline" size="sm" onClick={() => set({ times: [...times, { amount: 1, unit: 'hours' }] })}>
-              <Plus aria-hidden="true" />{reminder ? 'Add another reminder' : 'Add another time'}
+              <Plus aria-hidden="true" />Add another time
             </Button>
           )}
           {reminder && <p className="text-xs text-text-secondary">{'The steps run at each time. {{time_left}} in a message says how long is left.'}</p>}

@@ -50,7 +50,7 @@ export const MEETING_WHEN: { value: string; label: string; type: TriggerType; st
   { value: 'booked', label: 'Meeting is booked', type: 'appointment_status', status: 'booked' },
   { value: 'rescheduled', label: 'Meeting is rescheduled', type: 'appointment_status', status: 'rescheduled' },
   { value: 'cancelled', label: 'Meeting is cancelled', type: 'appointment_status', status: 'cancelled' },
-  { value: 'before', label: 'Reminder before it starts', type: 'meeting_before' },
+  { value: 'before', label: 'Before it starts', type: 'meeting_before' },
   { value: 'after', label: 'After it ends', type: 'meeting_after' },
 ]
 
@@ -95,8 +95,8 @@ export const TRIGGERS: Record<TriggerType, {
   lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
   appointment_status: { label: 'Meeting booked or changed', hint: 'Fires when a meeting is booked, rescheduled or cancelled', group: 'Appointments', icon: CalendarCheck, meeting: true, initial: { status: 'booked' }, filters: [SOURCE, STAGE] },
-  meeting_before: { label: 'Meeting reminder', hint: 'Fires before a booked meeting starts, at one or several times', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'Remind before the meeting', suffix: 'before' }, initial: { times: [{ amount: 30, unit: 'minutes' }] }, filters: [SOURCE, STAGE] },
-  meeting_after: { label: 'Meeting follow-up', hint: 'Fires after a booked meeting has ended', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'Send after the meeting ends', suffix: 'after' }, initial: { times: [{ amount: 2, unit: 'hours' }] }, filters: [SOURCE, STAGE] },
+  meeting_before: { label: 'Before a meeting', hint: 'Fires before a booked meeting starts, such as for reminders', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'How long before the meeting', suffix: 'before' }, initial: { times: [{ amount: 30, unit: 'minutes' }] }, filters: [SOURCE, STAGE] },
+  meeting_after: { label: 'After a meeting', hint: 'Fires after a booked meeting ends, such as for a follow-up', group: 'Appointments', icon: CalendarClock, meeting: true, timed: { title: 'How long after it ends', suffix: 'after' }, initial: { times: [{ amount: 2, unit: 'hours' }] }, filters: [SOURCE, STAGE] },
   no_reply: { label: 'No reply from lead', hint: 'Fires when a lead stays silent after your WhatsApp message', group: 'Contact', app: 'whatsapp', icon: MessageCircleOff, timed: { title: 'Silent for', suffix: 'without a reply' }, initial: { amount: 3, unit: 'days' }, filters: [STAGE, SOURCE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
