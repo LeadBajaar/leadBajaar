@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, meetingWhen, type Time, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: DropdownOption[]; placeholder: string; empty?: string
@@ -41,6 +41,59 @@ function People({ label, value, onChange, options }: {
   )
 }
 
+/** Which booking event, and what happens to its meeting. */
+function MeetingFields({ trigger, onChange, options }: { trigger: Trigger; onChange: (t: Trigger) => void; options: Options }) {
+  const { type, config } = trigger
+  const set = (patch: Config) => onChange({ type, config: { ...config, ...patch } })
+  const times: Time[] = config.times ?? []
+  const setTime = (i: number, patch: Config) => set({ times: times.map((t, x) => (x === i ? { ...t, ...patch } : t)) })
+  const reminder = type === 'meeting_before'
+
+  // The other settings carry over when what happens to the meeting changes.
+  const choose = (value: string) => {
+    const next = MEETING_WHEN.find((m) => m.value === value)!
+    const { event_type_id, source, stage } = config
+    onChange({
+      type: next.type,
+      config: {
+        ...newTrigger(next.type).config, ...(next.status && { status: next.status }), ...(next.type === type && { times }),
+        ...Object.fromEntries(Object.entries({ event_type_id, source, stage }).filter(([, v]) => v != null)),
+      },
+    })
+  }
+
+  return (
+    <>
+      <Section title="Booking event">
+        <Dropdown placeholder="Booking event" value={config.event_type_id ? String(config.event_type_id) : 'any'}
+          onChange={(v) => set({ event_type_id: v === 'any' ? undefined : v })}
+          options={[{ value: 'any', label: 'Any booking event' }, ...options.eventTypes]} />
+      </Section>
+      <Section title="When">
+        <Dropdown placeholder="When" value={meetingWhen(trigger)?.value ?? ''} onChange={choose} options={MEETING_WHEN} />
+      </Section>
+      {TRIGGERS[type].timed && (
+        <Section title={TRIGGERS[type].timed!.title}>
+          {times.map((time, i) => (
+            <div key={i} className="flex items-end gap-2">
+              <div className="min-w-0 flex-1"><HowLong label="How long" config={time} onChange={(patch) => setTime(i, patch)} /></div>
+              {times.length > 1 && (
+                <Button variant="text" size="icon" aria-label={`Remove time ${i + 1}`} onClick={() => set({ times: times.filter((_, x) => x !== i) })}><Trash2 aria-hidden="true" /></Button>
+              )}
+            </div>
+          ))}
+          {times.length < 10 && (
+            <Button variant="outline" size="sm" onClick={() => set({ times: [...times, { amount: 1, unit: 'hours' }] })}>
+              <Plus aria-hidden="true" />{reminder ? 'Add another reminder' : 'Add another time'}
+            </Button>
+          )}
+          {reminder && <p className="text-xs text-text-secondary">{'The steps run at each time. {{time_left}} in a message says how long is left.'}</p>}
+        </Section>
+      )}
+    </>
+  )
+}
+
 /** An amount of time, such as 30 minutes. */
 function HowLong({ label, config, onChange }: { label: string; config: Config; onChange: (patch: Config) => void }) {
   return (
@@ -58,7 +111,7 @@ function HowLong({ label, config, onChange }: { label: string; config: Config; o
 function Placeholders() {
   return (
     <p className="text-xs text-text-secondary">
-      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}.
+      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}. Reminders also have {'{{time_left}}'}.
     </p>
   )
 }
@@ -121,7 +174,7 @@ export function TriggerFields({ trigger, onChange, options }: {
 }) {
   const { type, name, config } = trigger
   const set = (next: Config) => onChange({ ...trigger, config: next })
-  const { timed } = TRIGGERS[type]
+  const { timed, meeting } = TRIGGERS[type]
 
   return (
     <div className="space-y-5">
@@ -130,12 +183,14 @@ export function TriggerFields({ trigger, onChange, options }: {
           options={Object.entries(TRIGGERS).map(([value, t]) => ({ value, label: t.label }))} />
       </Section>
 
-      <Section title="Workflow trigger name">
-        <TextInput aria-label="Workflow trigger name" maxLength={100} value={name ?? ''} placeholder={TRIGGERS[type].label}
-          onChange={(e) => onChange({ type, ...(e.target.value && { name: e.target.value }), config })} />
-      </Section>
+      {meeting ? <MeetingFields trigger={trigger} onChange={onChange} options={options} /> : (
+        <Section title="Workflow trigger name">
+          <TextInput aria-label="Workflow trigger name" maxLength={100} value={name ?? ''} placeholder={TRIGGERS[type].label}
+            onChange={(e) => onChange({ type, ...(e.target.value && { name: e.target.value }), config })} />
+        </Section>
+      )}
 
-      {timed && (
+      {timed && !meeting && (
         <Section title={timed.title}>
           <HowLong label="How long" config={config} onChange={(patch) => set({ ...config, ...patch })} />
         </Section>
@@ -258,6 +313,17 @@ export function StepFields({ step, onChange, options }: {
             <Field label="Message">
               {(ids) => <TextArea {...ids} rows={3} maxLength={500} value={config.message ?? ''} placeholder="{{name}} needs a call" onChange={(e) => set({ message: e.target.value })} />}
             </Field>
+            <fieldset>
+              <legend className="text-sm font-medium text-foreground">Also send by (optional)</legend>
+              <div className="flex flex-col items-start">
+                <Checkbox label="Email" checked={!!config.email} onCheckedChange={(on) => set({ email: on === true })} />
+                <Checkbox label="WhatsApp (Evolution)" checked={!!config.whatsapp} onCheckedChange={(on) => set({ whatsapp: on === true })} />
+              </div>
+              <p className="text-xs text-text-secondary">
+                They always get it in the app. WhatsApp goes to the phone number in their profile
+                {options.channels.evolution === 'none' && ', once an Evolution number is connected'}.
+              </p>
+            </fieldset>
           </>
         )
       case 'create_task':
