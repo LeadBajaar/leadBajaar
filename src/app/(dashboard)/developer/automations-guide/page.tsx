@@ -75,7 +75,7 @@ export default function AutomationsGuidePage() {
                  <div className="space-y-2">
                     <h4 className="text-sm font-bold text-foreground ">Connection Verification</h4>
                     <p className="text-sm text-text-secondary leading-relaxed">
-                      Use the "Send Test Email" feature in the Integration Dialog to verify SMPT/SES heartbeat. Failure to verify will prevent sequences from dispatching to avoid queue blockage.
+                      Use the "Send Test Email" feature in the Integration Dialog to verify SMPT/SES heartbeat. Failure to verify will prevent workflow emails from sending to avoid queue blockage.
                     </p>
                  </div>
                  <div className="space-y-2">
@@ -128,14 +128,14 @@ export default function AutomationsGuidePage() {
                    <Zap className="w-6 h-6 text-primary" />
                    Designing Your First Automation
                  </h3>
-                 <p className="text-text-secondary">Master the Visual Sequence Builder located in your CRM dashboard.</p>
+                 <p className="text-text-secondary">Build workflows on the Automations page.</p>
                  
                  <div className="space-y-4">
                     {[
-                      { t: 'Step 1: Choose a Trigger', d: 'When should the sequence start? Popular choices: when a new lead is added or when you move a lead to "Qualified".' },
+                      { t: 'Step 1: Choose a Trigger', d: 'When should the workflow start? Popular choices: when a new lead is added or when you move a lead to "Qualified".' },
                       { t: 'Step 2: Connect Your Delivery Engine', d: 'Visit the Integrations page to link your Amazon SES or SMTP account. This ensures your emails are sent from your own professional domain.' },
                       { t: 'Step 3: Add Actions', d: 'Mix and match channels. Start with an Email, then wait 24 hours to send a WhatsApp message.' },
-                      { t: 'Step 4: Auto-Stages', d: 'Use the "Update Stage" action to automatically move leads through your pipeline as they progress in the sequence.' },
+                      { t: 'Step 4: Auto-Stages', d: 'Use the "Update Stage" action to automatically move leads through your pipeline as they progress through the workflow.' },
                     ].map((s, i) => (
                       <div key={i} className="flex gap-4 p-5 rounded-2xl bg-card border border-border shadow-sm group hover:ring-2  transition-all">
                         <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center text-sm font-bold text-primary shrink-0 border border-border ">{i+1}</div>
@@ -154,7 +154,7 @@ export default function AutomationsGuidePage() {
                       Conversion Magic
                     </h4>
                     <p className="text-sm text-white/80 leading-relaxed mb-6">
-                      Every person who clicks a link in your sequence is automatically pushed back into your Meta Ad Manager.
+                      Every person who clicks a link in your email is automatically pushed back into your Meta Ad Manager.
                     </p>
                     <ul className="space-y-4 text-xs font-medium">
                       <li className="flex gap-3 items-center"><CheckCircle2 className="w-4 h-4 text-white/80" /> 100% Attribution Accuracy</li>
@@ -180,7 +180,7 @@ export default function AutomationsGuidePage() {
                         <Mail className="w-5 h-5 text-text-tertiary" />
                      </div>
                      <h4 className="font-bold text-lg mb-2">The "Hot Lead" Express</h4>
-                     <p className="text-sm text-text-secondary mb-4 line-clamp-2 ">Drip sequence designed for immediate 5-minute outreach after form submission.</p>
+                     <p className="text-sm text-text-secondary mb-4 line-clamp-2 ">Workflow designed for immediate 5-minute outreach after form submission.</p>
                      <div className="flex items-center gap-3 text-xs font-bold text-text-tertiary uppercase tracking-widest">
                        3 EMAILS <ArrowRight className="w-3 h-3" /> 1 WHATSAPP <ArrowRight className="w-3 h-3" /> 48H DELAY
                      </div>

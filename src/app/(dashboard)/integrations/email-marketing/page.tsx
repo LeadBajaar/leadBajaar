@@ -35,13 +35,14 @@ import {
   Users,
   Edit2,
   Trash2,
-  Play,
-  Pause,
   ExternalLink
 } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { integrationApi, api } from "@/lib/api";
+import { workflowsApi, type Workflow } from "@/lib/api/workflows.api";
+import { WorkflowList } from "../../automations/WorkflowList";
+import { toFlow } from "../../automations/workflows";
 import { useErrorHandler } from "@/utils/useErrorHandler";
 import { TestEmailDialog } from "@/components/integrations/TestEmailDialog";
 import { CreateCampaignDialog } from "@/components/email/CreateCampaignDialog";
@@ -61,7 +62,7 @@ export default function EmailMarketingPage() {
   // Data states
   const [campaigns, setCampaigns] = useState<any[]>([]);
   const [templates, setTemplates] = useState<any[]>([]);
-  const [automations, setAutomations] = useState<any[]>([]);
+  const [emailWorkflows, setEmailWorkflows] = useState<Workflow[]>([]);
   const [stages, setStages] = useState<any[]>([]);
 
   // Dialog states
@@ -97,7 +98,7 @@ export default function EmailMarketingPage() {
         fetchEmailConfig(),
         fetchCampaigns(),
         fetchTemplates(),
-        fetchAutomations(),
+        fetchEmailWorkflows(),
         fetchStages()
       ]);
     } catch (e) {
@@ -145,14 +146,12 @@ export default function EmailMarketingPage() {
     }
   };
 
-  const fetchAutomations = async () => {
+  const fetchEmailWorkflows = async () => {
     try {
-      const res = await api.get('/automations');
-      const allSequences = Array.isArray(res.data) ? res.data : [];
-      // Filter or highlight sequences that include send_email
-      setAutomations(allSequences);
+      const all = await workflowsApi.list();
+      setEmailWorkflows(all.filter(w => toFlow(w.draft_definition).steps.some(step => step.type === 'send_email')));
     } catch (e) {
-      console.warn("Could not fetch automations", e);
+      console.warn("Could not fetch workflows", e);
     }
   };
 
@@ -234,16 +233,6 @@ export default function EmailMarketingPage() {
     }
   };
 
-  const handleToggleAutomation = async (id: number) => {
-    try {
-      await api.post(`/automations/${id}/toggle`);
-      setAutomations(automations.map(s => s.id === id ? { ...s, is_active: !s.is_active } : s));
-      toast.success("Automation status updated");
-    } catch (e) {
-      toast.error("Failed to update status");
-    }
-  };
-
   const handleDispatchDraft = async (campaign: any) => {
     try {
       // Fetch CRM leads to send
@@ -279,10 +268,7 @@ export default function EmailMarketingPage() {
 
   const isPlatformActive = emailMode === "platform";
 
-  // Filter automations that contain email actions
-  const emailSequences = automations.filter(seq => 
-    seq.steps?.some((st: any) => st.action_type === 'send_email') || true
-  );
+  const liveEmailWorkflows = emailWorkflows.filter(w => w.status === 'published').length;
 
   const totalEmailsSent = campaigns.reduce((acc, c) => acc + (c.sent_count || 0), 0);
 
@@ -316,7 +302,7 @@ export default function EmailMarketingPage() {
           </h1>
 
           <p className="text-[13px] md:text-[14px] text-text-tertiary leading-relaxed font-semibold max-w-[540px] mb-5">
-            Launch one-off broadcast campaigns, trigger automated drip sequences when leads arrive, and manage high-converting templates with full delivery tracking.
+            Launch one-off broadcast campaigns, trigger automated workflows when leads arrive, and manage high-converting templates with full delivery tracking.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -378,9 +364,9 @@ export default function EmailMarketingPage() {
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-text-secondary">Drip Automations</span>
+              <span className="font-semibold text-text-secondary">Email Workflows</span>
               <span className="font-bold text-foreground tabular-nums">
-                {automations.filter(a => a.is_active).length} Active
+                {liveEmailWorkflows} Active
               </span>
             </div>
           </div>
@@ -418,9 +404,9 @@ export default function EmailMarketingPage() {
               className="rounded-xl px-4 py-2 text-xs font-bold font-heading shrink-0 data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:text-foreground dark:data-[state=active]:text-white data-[state=active]:shadow-sm transition-all flex items-center gap-2 cursor-pointer"
             >
               <Zap className="h-3.5 w-3.5 text-success" />
-              <span>Drip Automations</span>
+              <span>Email Workflows</span>
               <Badge className="ml-1 text-xs font-extrabold px-1.5 py-0 rounded-full bg-success-bg text-success border-none">
-                {automations.filter(a => a.is_active).length}
+                {liveEmailWorkflows}
               </Badge>
             </TabsTrigger>
 
@@ -681,183 +667,28 @@ export default function EmailMarketingPage() {
             TAB 3: DRIP AUTOMATIONS
            ══════════════════════════════════════════════════════════════════════ */}
         <TabsContent value="automations" className="space-y-6 m-0">
-          
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-card p-5 rounded-2xl border border-border shadow-2xs">
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-foreground satoshi-heading">
-                  Automated Email Drip Sequences
-                </h2>
-                <Badge className="bg-success-bg text-success border-success-border text-xs">
-                  Real-Time Triggers
-                </Badge>
-              </div>
+              <h2 className="text-base font-bold text-foreground satoshi-heading">Email Workflows</h2>
               <p className="text-xs text-text-secondary font-semibold mt-0.5">
-                Automatically fire email sequences when leads enter CRM, move stages, or register online.
+                Workflows with a Send email step. Build and edit them on the Automations page.
               </p>
             </div>
-
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                onClick={() => router.push('/automations')}
-                className="h-10 px-4 rounded-xl border-border text-xs font-bold text-foreground flex items-center gap-1.5"
-              >
-                <span>Full Automations Studio</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </Button>
-            </div>
+            <Button
+              variant="outline"
+              onClick={() => router.push('/automations')}
+              className="h-10 px-4 rounded-xl border-border text-xs font-bold text-foreground flex items-center gap-1.5"
+            >
+              <span>Open Automations</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Button>
           </div>
 
-          {/* Drip Explanation Banner */}
-          <div className="p-4 rounded-2xl bg-info-bg border border-info-border flex items-start gap-3">
-            <span className="p-2 rounded-xl bg-info text-white shrink-0 mt-0.5">
-              <Zap className="h-4 w-4" />
-            </span>
-            <div className="text-xs space-y-1">
-              <h4 className="font-bold text-foreground ">How Email Drips Work:</h4>
-              <p className="text-text-tertiary leading-relaxed font-medium">
-                When a new lead arrives (e.g. Facebook Lead, Website Form), LeadBajaar instantly dispatches <strong>Email #1</strong>. 
-                If configured, the background queue waits 24 to 72 hours and dispatches <strong>Follow-up Email #2</strong> until the lead converts or moves pipeline stages.
-              </p>
-            </div>
-          </div>
-
-          {/* Sequences List */}
-          {emailSequences.length === 0 ? (
-            <div className="py-16 text-center border-2 border-dashed border-border rounded-2xl bg-card p-8 space-y-4">
-              <div className="mx-auto w-14 h-14 rounded-2xl bg-warning-bg text-warning flex items-center justify-center">
-                <Zap className="h-7 w-7" />
-              </div>
-              <div className="max-w-md mx-auto space-y-1">
-                <h3 className="text-base font-bold text-foreground ">
-                  No automated drip sequences yet
-                </h3>
-                <p className="text-xs text-text-secondary">
-                  Set up your first automated email drip to instantly follow up with new leads 24/7.
-                </p>
-              </div>
-              <Button
-                onClick={() => router.push('/automations')}
-                className="bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-xl h-10 px-6"
-              >
-                Build Drip Sequence in Automations Studio
-              </Button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-4">
-              {emailSequences.map((seq) => {
-                const emailSteps = seq.steps?.filter((s: any) => s.action_type === 'send_email') || [];
-
-                return (
-                  <div
-                    key={seq.id}
-                    className="p-5 rounded-2xl bg-card border border-border shadow-2xs space-y-4"
-                  >
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-sm font-bold text-foreground satoshi-heading">
-                            {seq.name}
-                          </h3>
-                          <Badge className={cn(
- "text-xs font-extrabold px-2 py-0.5 rounded-full capitalize",
-                            seq.is_active 
-                              ? "bg-success-bg text-success border-success-border" 
-                              : "bg-muted text-text-secondary border-border"
-                          )}>
-                            {seq.is_active ? "Active" : "Paused"}
-                          </Badge>
-                        </div>
-                        <p className="text-xs text-text-secondary font-medium">
-                          Trigger: <strong className="text-foreground capitalize">{seq.trigger_type?.replace(/_/g, " ") || "Lead Created"}</strong>
-                          {" • "}
-                          Enrolled Leads: <strong className="text-foreground ">{seq.enrollments_count || 0}</strong>
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 self-end sm:self-center">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleToggleAutomation(seq.id)}
-                          className="h-8 px-3 rounded-lg text-xs font-bold"
-                        >
-                          {seq.is_active ? (
-                            <><Pause className="h-3 w-3 mr-1" /> Pause</>
-                          ) : (
-                            <><Play className="h-3 w-3 mr-1" /> Activate</>
-                          )}
-                        </Button>
-
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => router.push('/automations')}
-                          className="h-8 px-3 text-xs font-bold text-info hover:bg-info-bg"
-                        >
-                          Edit Steps
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Step Visualizer */}
-                    <div className="p-3.5 rounded-xl bg-muted border border-border ">
-                      <div className="text-xs font-bold text-text-tertiary uppercase tracking-wider mb-2">
-                        Execution Pipeline:
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-bold text-foreground shadow-2xs">
-                          🎯 {seq.trigger_type === "stage_changed" ? "Stage Changed" : "Lead Enters CRM"}
-                        </div>
-
-                        <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
-
-                        {seq.steps && seq.steps.length > 0 ? (
-                          seq.steps.map((st: any, idx: number) => {
-                            const isEmail = st.action_type === 'send_email';
-                            const matchedTemplate = templates.find(t => t.id === st.template_id);
-
-                            return (
-                              <React.Fragment key={idx}>
-                                <div className={cn(
- "px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 shadow-2xs",
-                                  isEmail
-                                    ? "bg-info-bg text-info border-info-border"
-                                    : "bg-card text-foreground border-border"
-                                )}>
-                                  {isEmail ? <Mail className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
-                                  <span>
-                                    {isEmail 
-                                      ? `Send: ${matchedTemplate?.name || `Template #${st.template_id || 'Auto'}`}`
-                                      : `${st.action_type} (${st.delay_hours || 0}h)`
-                                    }
-                                  </span>
-                                  {st.delay_hours > 0 && (
-                                    <span className="text-xs opacity-75 font-normal ml-0.5">
-                                      (+{st.delay_hours}h)
-                                    </span>
-                                  )}
-                                </div>
-                                {idx < seq.steps.length - 1 && (
-                                  <ArrowRight className="h-3.5 w-3.5 text-text-tertiary" />
-                                )}
-                              </React.Fragment>
-                            );
-                          })
-                        ) : (
-                          <div className="text-xs text-text-tertiary font-semibold ">
-                            No steps configured yet.
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <WorkflowList
+            workflows={emailWorkflows}
+            onOpen={(id) => router.push(`/automations?id=${id}`)}
+            onNew={() => router.push('/automations')}
+          />
         </TabsContent>
 
         {/* ══════════════════════════════════════════════════════════════════════
