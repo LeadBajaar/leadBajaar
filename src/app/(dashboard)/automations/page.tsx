@@ -4,8 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Plus, Workflow as WorkflowIcon } from 'lucide-react'
 import { toast } from 'sonner'
-import GlobalAutomationsSettings from '@/components/automations/GlobalAutomationsSettings'
-import { Button, PageBar, PageSurface, Panel, ScreenState, Tabs } from '@/components/ds'
+import { Button, PageBar, PageSurface, ScreenState } from '@/components/ds'
 import { RoleGuard } from '@/components/RoleGuard'
 import { workflowsApi, type Workflow } from '@/lib/api/workflows.api'
 import { Builder } from './Builder'
@@ -14,7 +13,6 @@ import { NewWorkflowDialog, WorkflowList } from './WorkflowList'
 function Automations() {
   const router = useRouter()
   const id = Number(useSearchParams().get('id')) || null
-  const [tab, setTab] = useState<'workflows' | 'instant'>('workflows')
   const [workflows, setWorkflows] = useState<Workflow[] | null>(null)
   const [error, setError] = useState(false)
   const [choosing, setChoosing] = useState(false)
@@ -40,17 +38,10 @@ function Automations() {
       <PageBar
         icon={WorkflowIcon}
         title="Automations"
-        action={tab === 'workflows' && <Button onClick={() => setChoosing(true)}><Plus aria-hidden="true" />New workflow</Button>}
-      >
-        <Tabs className="border-b-0" value={tab} onChange={setTab} tabs={[{ value: 'workflows', label: 'Workflows' }, { value: 'instant', label: 'Instant messages' }]} />
-      </PageBar>
+        action={<Button onClick={() => setChoosing(true)}><Plus aria-hidden="true" />New workflow</Button>}
+      />
 
-      {tab === 'instant' ? (
-        <Panel aria-label="Instant messages" className="p-4">
-          <p className="mb-4 text-sm text-text-secondary">These switches send on their own. If a workflow does the same job, turn the switch off so the lead is not messaged twice.</p>
-          <GlobalAutomationsSettings />
-        </Panel>
-      ) : error ? (
+      {error ? (
         <ScreenState kind="error" title="Could not load your workflows" onAction={load} />
       ) : !workflows ? (
         <ScreenState kind="loading" />

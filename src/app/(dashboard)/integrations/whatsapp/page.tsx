@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogD
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Pencil, Plus, Trash2, MessageSquare, RefreshCcw, ChevronLeft, ChevronRight, AlertCircle, X, Loader2, CheckCircle2, ClipboardCopy, Settings, Eye, EyeOff, Globe, ShieldCheck, Sparkles, BarChart2, BookOpen, UploadCloud, Check } from 'lucide-react'
 import { useToast } from "@/hooks/use-toast"
-import { integrationApi, companyApi } from '@/lib/api'
+import { integrationApi } from '@/lib/api'
 import { useRouter } from 'next/navigation'
 import { useUser } from '@/contexts/UserContext'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -135,17 +135,6 @@ export default function WhatsAppManagementPage() {
     rejectionReason?: string;
     suggestedAction?: string;
   }>({})
-  const [welcomeSettings, setWelcomeSettings] = useState({
-    whatsapp_welcome_enabled: false,
-    whatsapp_welcome_message: '',
-    whatsapp_mode: 'cloud',
-    whatsapp_welcome_template_id: '',
-    whatsapp_meeting_enabled: false,
-    whatsapp_meeting_message: '',
-    whatsapp_meeting_mode: 'cloud',
-    whatsapp_meeting_template_id: ''
-  })
-  const [isSavingSettings, setIsSavingSettings] = useState(false)
   const [showSetupModal, setShowSetupModal] = useState(false)
   const [setupConfig, setSetupConfig] = useState({
     phoneNumberId: "",
@@ -289,7 +278,6 @@ export default function WhatsAppManagementPage() {
 
   useEffect(() => {
     fetchAccounts()
-    fetchWelcomeSettings()
   }, [])
 
   // Manage object URLs for file previews
@@ -443,42 +431,7 @@ export default function WhatsAppManagementPage() {
     }
   };
 
-  const fetchWelcomeSettings = async () => {
-    try {
-      const settings = await companyApi.getSettings()
-      setWelcomeSettings({
-        whatsapp_welcome_enabled: settings.whatsapp_welcome_enabled || false,
-        whatsapp_welcome_message: settings.whatsapp_welcome_message || '',
-        whatsapp_mode: settings.whatsapp_mode || 'cloud',
-        whatsapp_welcome_template_id: settings.whatsapp_welcome_template_id || '',
-        whatsapp_meeting_enabled: settings.whatsapp_meeting_enabled || false,
-        whatsapp_meeting_message: settings.whatsapp_meeting_message || '',
-        whatsapp_meeting_mode: settings.whatsapp_meeting_mode || 'cloud',
-        whatsapp_meeting_template_id: settings.whatsapp_meeting_template_id || ''
-      })
-    } catch (error) {
-      console.error('Failed to fetch welcome settings', error)
-    }
-  }
 
-  const saveWelcomeSettings = async () => {
-    try {
-      setIsSavingSettings(true)
-      await companyApi.updateSettings(welcomeSettings)
-      toast({
-        title: "Success",
-        description: "Automation settings saved successfully",
-      })
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to save settings",
-        variant: "destructive",
-      })
-    } finally {
-      setIsSavingSettings(false)
-    }
-  }
 
   const fetchTemplates = async (accountId: number) => {
     try {
