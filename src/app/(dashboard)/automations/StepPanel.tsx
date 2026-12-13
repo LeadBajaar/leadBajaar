@@ -1,8 +1,9 @@
 'use client'
 
-import { Button, Dropdown, Field, SidePanel, TextArea, TextInput, Toggle } from '@/components/ds'
+/* The settings forms for a trigger and for a step, shown in the docked panel. */
+import { Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { PROVIDERS, STEPS, TRIGGERS, type Options, type Step } from './workflows'
+import { PROVIDERS, TRIGGERS, type Options, type Step } from './workflows'
 
 const ANY = 'any'
 
@@ -22,15 +23,13 @@ function Choose({ label, value, onChange, options, placeholder, empty }: {
 const stageOptions = (stages: string[], current?: string) =>
   [...new Set(current ? [...stages, current] : stages)].map((s) => ({ value: s, label: s }))
 
-export function TriggerPanel({ trigger, onClose, onChange, options }: {
-  trigger: Trigger | null; onClose: () => void; onChange: (t: Trigger) => void; options: Options
+export function TriggerFields({ trigger, onChange, options }: {
+  trigger: Trigger; onChange: (t: Trigger) => void; options: Options
 }) {
-  if (!trigger) return null
   const { type, config } = trigger
   const set = (patch: Config) => onChange({ type, config: { ...config, ...patch } })
 
   return (
-    <SidePanel open onOpenChange={(o) => !o && onClose()} title="When does it start?">
       <div className="space-y-4">
         <Choose
           label="Trigger"
@@ -59,20 +58,18 @@ export function TriggerPanel({ trigger, onClose, onChange, options }: {
             <p className="text-xs text-text-secondary">Off: leads from file imports and form history do not start this workflow.</p>
           </>
         )}
-        <Button variant="outline" className="w-full" onClick={onClose}>Done</Button>
       </div>
-    </SidePanel>
   )
 }
 
-export function StepPanel({ step, onClose, onChange, options }: {
-  step: Step | null; onClose: () => void; onChange: (s: Step) => void; options: Options
+export function StepFields({ step, onChange, options }: {
+  step: Step; onChange: (s: Step) => void; options: Options
 }) {
-  const config = step?.config ?? {}
-  const set = (patch: Config) => step && onChange({ ...step, config: { ...config, ...patch } })
+  const config = step.config
+  const set = (patch: Config) => onChange({ ...step, config: { ...config, ...patch } })
 
   const fields = () => {
-    switch (step?.type) {
+    switch (step.type) {
       case 'wait':
         return (
           <div className="grid grid-cols-2 gap-2">
@@ -117,12 +114,5 @@ export function StepPanel({ step, onClose, onChange, options }: {
     }
   }
 
-  return (
-    <SidePanel open={!!step} onOpenChange={(o) => !o && onClose()} title={step ? STEPS[step.type].label : ''}>
-      <div className="space-y-4">
-        {fields()}
-        <Button variant="outline" className="w-full" onClick={onClose}>Done</Button>
-      </div>
-    </SidePanel>
-  )
+  return <div className="space-y-4">{fields()}</div>
 }
