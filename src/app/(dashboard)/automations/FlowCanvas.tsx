@@ -10,13 +10,14 @@ import {
   useNodesState, useReactFlow, useStore, type Edge, type Node, type NodeProps, type ReactFlowInstance,
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
-import { Maximize, Minus, Plus, Trash2 } from 'lucide-react'
+import { Check, Loader2, Maximize, Minus, Plus, SkipForward, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ds'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { StepType, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
+import type { NodeState, TestView } from './TestRun'
 import { STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type Flow, type Options, type Step } from './workflows'
 
 const CARD = 300
@@ -66,13 +67,28 @@ const Ends = ({ top, bottom }: { top?: boolean; bottom?: boolean }) => (
   </>
 )
 
-type CardData = { icon: React.ElementType; title: string; summary: string; tone: string; top: boolean; active: boolean; onOpen: () => void; onRemove: () => void }
+type CardData = { icon: React.ElementType; title: string; summary: string; tone: string; top: boolean; active: boolean; state?: NodeState; onOpen: () => void; onRemove: () => void }
+
+/* How a card looks while a test passes through it. */
+const STATES: Record<NodeState, { label: string; icon: React.ElementType; card: string; badge: string }> = {
+  running: { label: 'Running', icon: Loader2, card: 'border-info ring-2 ring-info-border', badge: 'bg-info-bg text-info [&>svg]:animate-spin motion-reduce:[&>svg]:animate-none' },
+  ok: { label: 'Done', icon: Check, card: 'border-success', badge: 'bg-success-bg text-success' },
+  skipped: { label: 'Skipped', icon: SkipForward, card: 'border-border', badge: 'bg-warning-bg text-warning' },
+  failed: { label: 'Failed', icon: X, card: 'border-destructive', badge: 'bg-destructive-bg text-destructive' },
+}
 
 function CardNode({ data }: NodeProps<Node<CardData>>) {
   const Icon = data.icon
+  const state = data.state && STATES[data.state]
   return (
-    <div className={cn('nopan flex h-full w-full items-center gap-1 rounded-xl border bg-card p-1 pr-2 shadow-sm', data.active ? 'border-info ring-2 ring-info-border' : 'border-border')}>
+    <div className={cn('nopan relative flex h-full w-full items-center gap-1 rounded-xl border bg-card p-1 pr-2 shadow-sm transition-colors', state ? state.card : data.active ? 'border-info ring-2 ring-info-border' : 'border-border')}>
       <Ends top={data.top} bottom />
+      {data.state === 'running' && <span aria-hidden="true" className="pointer-events-none absolute -inset-1.5 animate-pulse rounded-2xl border-2 border-info motion-reduce:animate-none" />}
+      {state && (
+        <span role="img" aria-label={state.label} className={cn('absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-current', state.badge)}>
+          <state.icon className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      )}
       <button type="button" onClick={data.onOpen} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-2 text-left hover:bg-secondary crm-focus-ring">
         <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', data.tone)}><Icon className="h-4 w-4" aria-hidden="true" /></span>
         <span className="min-w-0">
@@ -148,7 +164,9 @@ type Editing =
   | { kind: 'step'; at: number; isNew: boolean; draft: Step }
   | null
 
-function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) => void; options: Options }) {
+type Props = { flow: Flow; onChange: (f: Flow) => void; options: Options; test?: TestView | null }
+
+function Canvas({ flow, onChange, options, test }: Props) {
   const [editing, setEditing] = useState<Editing>(null)
   const [narrow, setNarrow] = useState(false)
   const frame = useRef<HTMLDivElement>(null)
@@ -180,8 +198,14 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     const edges: Edge[] = []
     const add = (id: string, type: keyof typeof nodeTypes, x: number, y: number, width: number, height: number, data: Record<string, unknown>) =>
       nodes.push({ id, type, position: { x, y }, width, height, data, style: { width, height, pointerEvents: 'all' } })
-    const link = (source: string, target: string) =>
-      edges.push({ id: `${source}-${target}`, source, target, type: 'smoothstep', style: { stroke: 'var(--border)', strokeWidth: 2 } })
+    /* The state of the action step a line leads to; past the last one it is the end. */
+    const reached = (i: number): NodeState | undefined =>
+      i < steps.length ? test?.nodes[steps[i].id]?.state : test?.status === 'completed' ? 'ok' : undefined
+    const link = (source: string, target: string, state?: NodeState) =>
+      edges.push({
+        id: `${source}-${target}`, source, target, type: 'smoothstep', animated: state === 'running',
+        style: { stroke: state === 'running' ? 'var(--crm-blue)' : state === 'ok' || state === 'skipped' ? 'var(--crm-green)' : 'var(--border)', strokeWidth: 2 },
+      })
 
     const addingAt = (at: number) => editing?.kind === 'pickStep' ? editing.at === at : editing?.kind === 'step' && editing.isNew && editing.at === at
 
@@ -191,6 +215,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     const place = (i: number) => (narrow ? { x: -CARD / 2, y: i * (CARD_HEIGHT + 12) } : { x: -rowWidth / 2 + i * (CARD + GAP), y: 0 })
     triggers.forEach((t, i) => add(`t${i}`, 'card', place(i).x, place(i).y, CARD, CARD_HEIGHT, {
       active: editing?.kind === 'trigger' && editing.index === i,
+      state: test ? (test.status === 'starting' ? 'running' : 'ok') : undefined,
       icon: TRIGGERS[t.type].icon, title: triggerName(t), summary: triggerSummary(t, options), tone: 'bg-purple-bg text-purple', top: false,
       onOpen: () => open({ kind: 'trigger', index: i, draft: t }),
       onRemove: () => { close(); onChange({ steps, triggers: triggers.filter((_, x) => x !== i) }) },
@@ -202,33 +227,50 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
 
     let y = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
     add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first action step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
-    ;[...triggers.map((_, i) => `t${i}`), 'add'].forEach((id) => link(id, 'p0'))
+    ;[...triggers.map((_, i) => `t${i}`), 'add'].forEach((id) => link(id, 'p0', id === 'add' ? undefined : reached(0)))
 
     let previous = 'p0'
     steps.forEach((step, i) => {
       y += DOT + 36
       add(step.id, 'card', -CARD / 2, y, CARD, CARD_HEIGHT, {
         active: editing?.kind === 'step' && !editing.isNew && editing.draft.id === step.id,
-        icon: STEPS[step.type].icon, title: STEPS[step.type].label, summary: stepSummary(step, options), tone: 'bg-info-bg text-info', top: true,
+        icon: STEPS[step.type].icon, title: STEPS[step.type].label, summary: test?.nodes[step.id]?.message ?? stepSummary(step, options), tone: 'bg-info-bg text-info', top: true,
+        state: test?.nodes[step.id]?.state,
         onOpen: () => open({ kind: 'step', at: i, isNew: false, draft: step }),
         onRemove: () => { close(); onChange({ triggers, steps: steps.filter((s) => s.id !== step.id) }) },
       })
-      link(previous, step.id)
+      link(previous, step.id, reached(i))
       y += CARD_HEIGHT + 36
       const plus = `p${i + 1}`
       add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add action step after step ${i + 1}`, active: addingAt(i + 1), onAdd: () => open({ kind: 'pickStep', at: i + 1 }) })
-      link(step.id, plus)
+      link(step.id, plus, reached(i + 1))
       previous = plus
     })
     add('end', 'end', -40, y + DOT + 36, 80, 28, {})
-    link(previous, 'end')
+    link(previous, 'end', reached(steps.length))
 
     return { nodes, edges }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flow, options, narrow, editing])
+  }, [flow, options, narrow, editing, test])
 
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([])
   useEffect(() => { setNodes(layout.nodes) }, [layout.nodes, setNodes])
+
+  // A test starts at the top, then the view follows the step being run.
+  useEffect(() => {
+    const view = flowRef.current?.getViewport()
+    if (test?.key && view) flowRef.current!.setViewport({ ...view, x: (frame.current?.clientWidth ?? 0) / 2, y: 32 })
+  }, [test?.key])
+  const running = Object.entries(test?.nodes ?? {}).find(([, n]) => n.state === 'running')?.[0]
+  useEffect(() => {
+    const view = flowRef.current?.getViewport()
+    const node = layout.nodes.find((n) => n.id === running)
+    const height = frame.current?.clientHeight
+    if (!view || !node || !height) return
+    const below = (node.position.y + CARD_HEIGHT) * view.zoom + view.y - (height - 24)
+    if (below > 0) flowRef.current!.setViewport({ ...view, y: view.y - below - 72 }, { duration: 400 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running])
 
   const saveTrigger = (index: number | null, draft: Trigger) => {
     const missing = missingFilter(draft)
@@ -338,7 +380,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
   )
 }
 
-export function FlowCanvas(props: { flow: Flow; onChange: (f: Flow) => void; options: Options }) {
+export function FlowCanvas(props: Props) {
   return (
     <ReactFlowProvider>
       <Canvas {...props} />

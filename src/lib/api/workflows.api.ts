@@ -36,7 +36,7 @@ export interface WorkflowRun {
   created_at: string
   context: { test?: boolean } | null
   lead: { id: number; name: string; phone: string | null } | null
-  logs?: { id: number; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
+  logs?: { id: number; node_id: string; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
 }
 
 export interface WorkflowLog {

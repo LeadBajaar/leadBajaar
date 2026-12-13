@@ -10,6 +10,7 @@ import { workflowsApi, type Workflow } from '@/lib/api/workflows.api'
 import { FlowCanvas } from './FlowCanvas'
 import { LeadPicker } from './LeadPicker'
 import { EnrollmentHistory, ExecutionLogs } from './RunsTab'
+import { TestBar, useTestRun } from './TestRun'
 import { useOptions } from './useOptions'
 import { fingerprint, hasUnpublishedChanges, toDefinition, toFlow, type Flow } from './workflows'
 
@@ -68,6 +69,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
   const [picker, setPicker] = useState<'test' | 'enroll' | null>(null)
   const [confirm, setConfirm] = useState<'leave' | 'off' | 'delete' | null>(null)
   const [runsKey, setRunsKey] = useState(0)
+  const testRun = useTestRun(id)
 
   const apply = useCallback((w: Workflow) => {
     setWorkflow(w)
@@ -153,12 +155,17 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
     setTab('enrollment')
   }
 
-  const test = (leadId: number) => attempt(async () => {
-    await save()
-    await workflowsApi.test(id, leadId)
-    showRuns()
-    toast.success('Test started')
-  })
+  const test = async (lead: { id: number; name: string }) => {
+    setTab('builder')
+    const key = testRun.begin(lead.name, flow.steps.map((s) => s.id))
+    const ok = await attempt(async () => {
+      await save()
+      const { run_id } = await workflowsApi.test(id, lead.id)
+      testRun.follow(key, run_id)
+      setRunsKey((k) => k + 1)
+    })
+    if (!ok) testRun.clear()
+  }
 
   const enroll = (leadId: number) => attempt(async () => {
     const { added } = await workflowsApi.enroll(id, [leadId])
@@ -220,9 +227,11 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
 
       {problems.length > 0 && <div className="p-2"><InlineError>{problems.join(' ')}</InlineError></div>}
 
+      {tab === 'builder' && testRun.view && <TestBar test={testRun.view} onHistory={showRuns} onClose={testRun.clear} />}
+
       <div className="min-h-0 flex-1">
         {tab === 'builder' ? (
-          <FlowCanvas flow={flow} onChange={(next) => { setProblems([]); change(next) }} options={options} />
+          <FlowCanvas flow={flow} onChange={(next) => { setProblems([]); testRun.clear(); change(next) }} options={options} test={testRun.view} />
         ) : (
           <div className="custom-scrollbar h-full overflow-y-auto p-3 sm:p-6">
             <div className="mx-auto max-w-3xl space-y-3">
@@ -257,7 +266,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
         onOpenChange={(o) => !o && setPicker(null)}
         title={picker === 'test' ? 'Test on a lead' : 'Add a lead'}
         description={picker === 'test' ? 'Messages are really sent to this lead. Waits are skipped.' : 'The lead starts at the first step.'}
-        onPick={(lead) => (picker === 'test' ? test(lead.id) : enroll(lead.id))}
+        onPick={(lead) => (picker === 'test' ? test(lead) : enroll(lead.id))}
       />
       <ConfirmDialog open={confirm === 'leave'} onOpenChange={() => setConfirm(null)} title="Leave without saving?" description="Your changes to this workflow will be lost." confirmLabel="Leave" onConfirm={onBack} />
       <ConfirmDialog open={confirm === 'off'} onOpenChange={() => setConfirm(null)} title="Turn this workflow off?" description="Leads waiting in it are removed and will not get the remaining steps." confirmLabel="Turn off" onConfirm={turnOff} />
