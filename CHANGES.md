@@ -129,7 +129,8 @@ Branch `workflows` in both repos. Not pushed or deployed. What existed before th
   - One event starts a workflow once: repeat deliveries (Facebook, WhatsApp) and two triggers matching the same event. The database enforces it (`dedupe_key`).
   - A file import starts "Stage changed" only with "Include imported leads".
   - Picker search covers every trigger from both tabs; lead, contact and customer are the same, as are meeting, appointment, booking and calendar.
-- [ ] Known, not fixed (also on `main`): the automatic Facebook sync sends the chatbot lead form welcome again on every run that sees the lead, and moves the lead back to stage "Lead" (which can start "Stage changed"). The history sync and webhooks reset the stage too.
+- [x] Fixed (both still happen on `main` until release): the automatic Facebook sync sent the chatbot lead form welcome on every run; it now welcomes only a lead it has just saved and that was submitted in the last 24 hours. No sync moves an existing lead back to stage "Lead" any more. A new form submission arriving by webhook still does.
+- [ ] Known, not fixed: each sync still writes the form's name, email and city over the lead's (the history sync also company, profession and notes), undoing edits made in the CRM.
 - [ ] Later: if/else, time-based triggers (no reply for N days, before or after a meeting), quiet hours, update a lead field, send a form link, AI helper.
 
 **Actions added in step 4**
@@ -184,7 +185,7 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 
 ## Checks before release
 
-- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 219 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
+- Backend: `php vendor/bin/phpunit --bootstrap tests/sqlite-bootstrap.php`. Last run 221 tests; the only 9 errors are older ones in `EvolutionChatbotRepetitionTest`.
 - Web unit tests: `npx jest`.
 - Web: `NODE_OPTIONS=--max-old-space-size=2048 npx tsc --noEmit`, no errors.
 - The new actions were checked in the browser on desktop and phone widths with a stand-in API. Nothing was tried against real WhatsApp, email or webhook services.
