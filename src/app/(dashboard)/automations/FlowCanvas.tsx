@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
-import { APPS, STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step } from './workflows'
+import { APPS, STEPS, TRIGGERS, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step } from './workflows'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -302,7 +302,7 @@ function Canvas({ flow, onChange, options, test }: Props) {
         <DockPanel title="Add trigger" onClose={close}>
           <Picker search="Search triggers" apps={TRIGGER_APPS}
             groups={recent.length ? [{ title: 'Recent triggers', items: recent.map(triggerItem) }, ...TRIGGER_GROUPS] : TRIGGER_GROUPS}
-            onPick={(key) => open({ kind: 'trigger', index: null, draft: { type: key as TriggerType, config: {} } })} />
+            onPick={(key) => open({ kind: 'trigger', index: null, draft: newTrigger(key as TriggerType) })} />
         </DockPanel>
       )
     }

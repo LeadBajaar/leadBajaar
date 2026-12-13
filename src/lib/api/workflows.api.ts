@@ -1,6 +1,6 @@
 import api from './client'
 
-export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'manual'
+export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'meeting_before' | 'meeting_after' | 'manual'
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
   | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'

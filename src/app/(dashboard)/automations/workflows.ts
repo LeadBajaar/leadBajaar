@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -64,10 +64,16 @@ export const APPS: Record<AppKey, { label: string; icon: React.ElementType; tone
  * A new trigger is one entry here (the picker, form and cards follow), plus the server firing it.
  * One with an `app` is listed under that app; one with a `group` in the main list.
  */
-export const TRIGGERS: Record<TriggerType, { label: string; hint: string; group?: string; app?: AppKey; icon: React.ElementType; filters: Filter[] }> = {
+export const TRIGGERS: Record<TriggerType, {
+  label: string; hint: string; group?: string; app?: AppKey; icon: React.ElementType; filters: Filter[]
+  /** Fired by the clock this long before or after a meeting; `initial` holds the starting length. */
+  timed?: 'before' | 'after'; initial?: Config
+}> = {
   lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
   appointment_status: { label: 'Appointment status', hint: 'Fires when a meeting is booked, rescheduled or cancelled', group: 'Appointments', icon: CalendarCheck, filters: [APPOINTMENT, BOOKING_LINK, SOURCE, STAGE] },
+  meeting_before: { label: 'Before a meeting', hint: 'Fires as a reminder ahead of a booked meeting', group: 'Appointments', icon: CalendarClock, timed: 'before', initial: { amount: 30, unit: 'minutes' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
+  meeting_after: { label: 'After a meeting', hint: 'Fires as a follow-up once a booked meeting has ended', group: 'Appointments', icon: CalendarClock, timed: 'after', initial: { amount: 2, unit: 'hours' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
   whatsapp_message: { label: 'WhatsApp message received', hint: 'Fires when a lead sends a message with your word in it', app: 'whatsapp', icon: WhatsAppIcon, filters: [KEYWORD, CHANNEL, STAGE, SOURCE] },
@@ -77,6 +83,8 @@ export const TRIGGERS: Record<TriggerType, { label: string; hint: string; group?
   email_clicked: { label: 'Email link clicked', hint: 'Fires the first time a lead clicks a link in an email', app: 'email', icon: MousePointerClick, filters: [LINK, STAGE] },
   email_unsubscribed: { label: 'Email unsubscribed', hint: 'Fires when a lead unsubscribes', app: 'email', icon: MailX, filters: [STAGE] },
 }
+
+export const newTrigger = (type: TriggerType): Trigger => ({ type, config: { ...TRIGGERS[type].initial } })
 
 export const triggerName = (t: Trigger) => t.name || TRIGGERS[t.type].label
 
@@ -170,6 +178,8 @@ export function triggerSummary({ type, config }: Trigger, options: Options): str
     if (!value) return f.required ? [`Choose: ${f.label.toLowerCase()}`] : []
     return [`${f.label}: ${f.choices?.(options).find((c) => c.value === String(value))?.label ?? value}`]
   })
+  const { timed } = TRIGGERS[type]
+  if (timed) parts.unshift(config.amount ? `${config.amount} ${config.unit} ${timed}` : 'Choose how long')
   if (config.include_imported) parts.push('including imports')
   return parts.join(', ') || TRIGGERS[type].hint
 }

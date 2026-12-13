@@ -4,7 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { type Filter, LEAD_FIELDS, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
+import { type Filter, LEAD_FIELDS, newTrigger, type Options, PROVIDERS, type Step, TRIGGERS } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder: string; empty?: string
@@ -38,6 +38,19 @@ function People({ label, value, onChange, options }: {
         {options.length === 0 && <p className="text-sm text-text-secondary">No team members to choose.</p>}
       </div>
     </fieldset>
+  )
+}
+
+/** An amount of time, such as 30 minutes. */
+function HowLong({ label, config, onChange }: { label: string; config: Config; onChange: (patch: Config) => void }) {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <Field label={label}>
+        {(ids) => <TextInput {...ids} type="number" min={1} max={365} value={config.amount ?? ''} onChange={(e) => onChange({ amount: e.target.value === '' ? '' : Number(e.target.value) })} />}
+      </Field>
+      <Choose label="Unit" placeholder="Unit" value={config.unit} onChange={(unit) => onChange({ unit })}
+        options={['minutes', 'hours', 'days'].map((u) => ({ value: u, label: u }))} />
+    </div>
   )
 }
 
@@ -99,11 +112,12 @@ export function TriggerFields({ trigger, onChange, options }: {
 }) {
   const { type, name, config } = trigger
   const set = (next: Config) => onChange({ ...trigger, config: next })
+  const { timed } = TRIGGERS[type]
 
   return (
     <div className="space-y-5">
       <Section title="Choose a workflow trigger">
-        <Dropdown placeholder="Trigger" value={type} onChange={(v) => onChange({ type: v as TriggerType, config: {} })}
+        <Dropdown placeholder="Trigger" value={type} onChange={(v) => onChange(newTrigger(v as TriggerType))}
           options={Object.entries(TRIGGERS).map(([value, t]) => ({ value, label: t.label }))} />
       </Section>
 
@@ -111,6 +125,12 @@ export function TriggerFields({ trigger, onChange, options }: {
         <TextInput aria-label="Workflow trigger name" maxLength={100} value={name ?? ''} placeholder={TRIGGERS[type].label}
           onChange={(e) => onChange({ type, ...(e.target.value && { name: e.target.value }), config })} />
       </Section>
+
+      {timed && (
+        <Section title={timed === 'before' ? 'Before the meeting starts' : 'After the meeting ends'}>
+          <HowLong label="How long" config={config} onChange={(patch) => set({ ...config, ...patch })} />
+        </Section>
+      )}
 
       {TRIGGERS[type].filters.length > 0 && (
         <Section title="Filters">
@@ -137,15 +157,7 @@ export function StepFields({ step, onChange, options }: {
   const fields = () => {
     switch (step.type) {
       case 'wait':
-        return (
-          <div className="grid grid-cols-2 gap-2">
-            <Field label="How long">
-              {(ids) => <TextInput {...ids} type="number" min={1} max={365} value={config.amount ?? ''} onChange={(e) => set({ amount: e.target.value === '' ? '' : Number(e.target.value) })} />}
-            </Field>
-            <Choose label="Unit" placeholder="Unit" value={config.unit} onChange={(unit) => set({ unit })}
-              options={['minutes', 'hours', 'days'].map((u) => ({ value: u, label: u }))} />
-          </div>
-        )
+        return <HowLong label="How long" config={config} onChange={set} />
       case 'change_stage':
         return <Choose label="New stage" placeholder="Choose a stage" value={config.stage} onChange={(stage) => set({ stage })}
           options={stageOptions(options.stages, config.stage)} empty="You have no stages yet." />
