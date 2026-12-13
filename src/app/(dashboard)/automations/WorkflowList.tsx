@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Zap } from 'lucide-react'
 import { Badge, Panel, ScreenState } from '@/components/ds'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Workflow } from '@/lib/api/workflows.api'
@@ -18,7 +18,8 @@ export function WorkflowList({ workflows, onOpen, onNew }: { workflows: Workflow
       <ul className="divide-y divide-border">
         {workflows.map((w) => {
           const flow = toFlow(w.draft_definition)
-          const Icon = TRIGGERS[flow.trigger.type].icon
+          const [first, ...more] = flow.triggers
+          const Icon = first ? TRIGGERS[first.type].icon : Zap
           return (
             <li key={w.id}>
               <button type="button" onClick={() => onOpen(w.id)} className={`${row} flex-wrap px-4 py-3`}>
@@ -26,7 +27,7 @@ export function WorkflowList({ workflows, onOpen, onNew }: { workflows: Workflow
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-foreground">{w.name}</span>
                   <span className="block text-xs text-text-secondary">
-                    {TRIGGERS[flow.trigger.type].label} · {flow.steps.length} {flow.steps.length === 1 ? 'step' : 'steps'}
+                    {first ? TRIGGERS[first.type].label : 'No trigger'}{more.length > 0 && ` +${more.length}`} · {flow.steps.length} {flow.steps.length === 1 ? 'step' : 'steps'}
                   </span>
                 </span>
                 <span className="text-xs text-text-secondary">{w.active_runs_count ?? 0} active · {w.runs_count ?? 0} total</span>

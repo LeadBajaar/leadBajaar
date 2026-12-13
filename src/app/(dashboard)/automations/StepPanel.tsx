@@ -1,8 +1,8 @@
 'use client'
 
 import { Button, Dropdown, Field, SidePanel, TextArea, TextInput, Toggle } from '@/components/ds'
-import type { Config, TriggerType } from '@/lib/api/workflows.api'
-import { PROVIDERS, STEPS, TRIGGERS, type Flow, type Options, type Step } from './workflows'
+import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
+import { PROVIDERS, STEPS, TRIGGERS, type Options, type Step } from './workflows'
 
 const ANY = 'any'
 
@@ -22,14 +22,15 @@ function Choose({ label, value, onChange, options, placeholder, empty }: {
 const stageOptions = (stages: string[], current?: string) =>
   [...new Set(current ? [...stages, current] : stages)].map((s) => ({ value: s, label: s }))
 
-export function TriggerPanel({ open, onClose, trigger, onChange, options }: {
-  open: boolean; onClose: () => void; trigger: Flow['trigger']; onChange: (t: Flow['trigger']) => void; options: Options
+export function TriggerPanel({ trigger, onClose, onChange, options }: {
+  trigger: Trigger | null; onClose: () => void; onChange: (t: Trigger) => void; options: Options
 }) {
+  if (!trigger) return null
   const { type, config } = trigger
   const set = (patch: Config) => onChange({ type, config: { ...config, ...patch } })
 
   return (
-    <SidePanel open={open} onOpenChange={(o) => !o && onClose()} title="When does it start?">
+    <SidePanel open onOpenChange={(o) => !o && onClose()} title="When does it start?">
       <div className="space-y-4">
         <Choose
           label="Trigger"

@@ -1,10 +1,10 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import { ArrowRightLeft, CalendarCheck, Clock, Hand, Mail, UserPlus, type LucideIcon } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
-import type { Config, StepType, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
+import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
 
 export interface Step { id: string; type: StepType; config: Config }
-export interface Flow { trigger: { type: TriggerType; config: Config }; steps: Step[] }
+export interface Flow { triggers: Trigger[]; steps: Step[] }
 
 export interface Options {
   stages: string[]
@@ -63,14 +63,12 @@ export function toFlow(definition: WorkflowDefinition | null | undefined): Flow 
     const node = nodes.get(id)!
     steps.push({ id: node.id, type: node.type, config: asObject(node.config) })
   }
-  return {
-    trigger: { type: definition?.trigger?.type ?? 'lead_created', config: asObject(definition?.trigger?.config) },
-    steps,
-  }
+  const triggers = definition?.triggers ?? (definition?.trigger ? [definition.trigger] : [])
+  return { triggers: triggers.map((t) => ({ type: t.type, config: asObject(t.config) })), steps }
 }
 
 export const toDefinition = (flow: Flow): WorkflowDefinition => ({
-  trigger: flow.trigger,
+  triggers: flow.triggers,
   start: flow.steps[0]?.id ?? null,
   nodes: flow.steps.map((s, i) => ({ ...s, next: flow.steps[i + 1]?.id ?? null })),
 })
@@ -81,7 +79,7 @@ export const fingerprint = (definition: WorkflowDefinition | null | undefined) =
 export const hasUnpublishedChanges = (w: Workflow) =>
   w.status === 'published' && !!w.published_version && fingerprint(w.draft_definition) !== fingerprint(w.published_version.definition)
 
-export function triggerSummary({ type, config }: Flow['trigger'], options: Options): string {
+export function triggerSummary({ type, config }: Trigger, options: Options): string {
   if (type === 'stage_changed') return config.stage ? `Moves to ${config.stage}` : 'Choose a stage'
   if (type === 'meeting_booked') return options.eventTypes.find((e) => e.value === String(config.event_type_id))?.label ?? 'Any booking link'
   if (type === 'lead_created') return `${config.source ? `Source: ${config.source}` : 'Any source'}${config.include_imported ? ', including imports' : ''}`
@@ -101,14 +99,14 @@ export function stepSummary({ type, config }: Step, options: Options): string {
 const template = (name: string, hint: string, trigger: TriggerType, steps: [StepType, Config][]) => ({
   name,
   hint,
-  build: () => toDefinition({ trigger: { type: trigger, config: {} }, steps: steps.map(([type, config]) => newStep(type, config)) }),
+  build: () => toDefinition({ triggers: [{ type: trigger, config: {} }], steps: steps.map(([type, config]) => newStep(type, config)) }),
 })
 
 const say = (message: string): [StepType, Config] => ['send_whatsapp', { provider: 'evolution', message }]
 const wait = (amount: number, unit: string): [StepType, Config] => ['wait', { amount, unit }]
 
 export const TEMPLATES = [
-  { name: 'Start from scratch', hint: 'An empty workflow', build: () => toDefinition({ trigger: { type: 'lead_created', config: {} }, steps: [] }) },
+  { name: 'Start from scratch', hint: 'An empty workflow', build: () => toDefinition({ triggers: [], steps: [] }) },
   template('Welcome new leads', 'WhatsApp as soon as a lead arrives', 'lead_created', [
     say('Hi {{first_name}}, thanks for your interest. How can we help you?'),
   ]),

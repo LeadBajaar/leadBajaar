@@ -6,8 +6,13 @@ export type Config = Record<string, any>
 
 export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null }
 
+export interface Trigger { type: TriggerType; config: Config }
+
 export interface WorkflowDefinition {
-  trigger: { type: TriggerType; config: Config }
+  /** Any one of them starts the workflow. */
+  triggers: Trigger[]
+  /** Drafts saved before there could be several. */
+  trigger?: Trigger
   start: string | null
   nodes: WorkflowNode[]
 }
@@ -34,6 +39,17 @@ export interface WorkflowRun {
   logs?: { id: number; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
 }
 
+export interface WorkflowLog {
+  id: number
+  type: StepType
+  status: 'ok' | 'skipped' | 'failed'
+  message: string
+  created_at: string
+  run: { lead: { id: number; name: string } | null } | null
+}
+
+interface Page<T> { data: T[]; current_page: number; last_page: number }
+
 export const workflowsApi = {
   list: async () => (await api.get<Workflow[]>('/workflows')).data,
   get: async (id: number) => (await api.get<Workflow>(`/workflows/${id}`)).data,
@@ -44,7 +60,7 @@ export const workflowsApi = {
   turnOff: async (id: number) => (await api.post<Workflow>(`/workflows/${id}/off`)).data,
   enroll: async (id: number, leadIds: number[]) => (await api.post<{ added: number }>(`/workflows/${id}/enroll`, { lead_ids: leadIds })).data,
   test: async (id: number, leadId: number) => (await api.post<{ run_id: number }>(`/workflows/${id}/test`, { lead_id: leadId })).data,
-  runs: async (id: number, page = 1) =>
-    (await api.get<{ data: WorkflowRun[]; current_page: number; last_page: number }>(`/workflows/${id}/runs`, { params: { page } })).data,
+  runs: async (id: number, page = 1) => (await api.get<Page<WorkflowRun>>(`/workflows/${id}/runs`, { params: { page } })).data,
+  logs: async (id: number, page = 1) => (await api.get<Page<WorkflowLog>>(`/workflows/${id}/logs`, { params: { page } })).data,
   run: async (id: number, runId: number) => (await api.get<WorkflowRun>(`/workflows/${id}/runs/${runId}`)).data,
 }

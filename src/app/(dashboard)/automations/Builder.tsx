@@ -1,15 +1,25 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-import { ArrowLeft, FlaskConical, Power, Trash2, UserPlus } from 'lucide-react'
+/* The workflow editor. It fills the page area; the app's sidebar and top bar stay. */
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowLeft, Check, FlaskConical, Pencil, Redo2, Trash2, Undo2, UserPlus } from 'lucide-react'
 import { toast } from 'sonner'
-import { ActionMenu, Badge, Button, ConfirmDialog, InlineError, ScreenState, Tabs, TextInput, type MenuItem } from '@/components/ds'
+import { Button, ConfirmDialog, Field, InlineError, Panel, ScreenState, Tabs, TextInput } from '@/components/ds'
+import { Switch } from '@/components/ui/switch'
 import { workflowsApi, type Workflow } from '@/lib/api/workflows.api'
 import { FlowCanvas } from './FlowCanvas'
 import { LeadPicker } from './LeadPicker'
-import { RunsTab } from './RunsTab'
+import { EnrollmentHistory, ExecutionLogs } from './RunsTab'
 import { useOptions } from './useOptions'
-import { STATUS, fingerprint, hasUnpublishedChanges, toDefinition, toFlow, type Flow } from './workflows'
+import { fingerprint, hasUnpublishedChanges, toDefinition, toFlow, type Flow } from './workflows'
+
+type Tab = 'builder' | 'settings' | 'enrollment' | 'logs'
+const TABS: { value: Tab; label: string }[] = [
+  { value: 'builder', label: 'Builder' },
+  { value: 'settings', label: 'Settings' },
+  { value: 'enrollment', label: 'Enrollment history' },
+  { value: 'logs', label: 'Execution logs' },
+]
 
 /** Server validation messages, or the general one. */
 const reasons = (err: any): string[] => {
@@ -17,12 +27,41 @@ const reasons = (err: any): string[] => {
   return list.length ? list : [err?.message ?? 'Something went wrong']
 }
 
+/** Undo and redo for the drawing. Quick successive edits (typing) count as one. */
+function useHistory() {
+  const [state, setState] = useState<{ past: Flow[]; present: Flow | null; future: Flow[] }>({ past: [], present: null, future: [] })
+  const lastEdit = useRef(0)
+
+  const reset = useCallback((present: Flow) => setState({ past: [], present, future: [] }), [])
+  const change = (next: Flow) => {
+    const merge = Date.now() - lastEdit.current < 800
+    lastEdit.current = Date.now()
+    setState((s) => ({ past: merge || !s.present ? s.past : [...s.past, s.present].slice(-50), present: next, future: [] }))
+  }
+  const undo = () => {
+    lastEdit.current = 0
+    setState((s) => (s.past.length ? { past: s.past.slice(0, -1), present: s.past[s.past.length - 1], future: [s.present!, ...s.future] } : s))
+  }
+  const redo = () => {
+    lastEdit.current = 0
+    setState((s) => (s.future.length ? { past: [...s.past, s.present!], present: s.future[0], future: s.future.slice(1) } : s))
+  }
+
+  return { flow: state.present, reset, change, undo, redo, canUndo: state.past.length > 0, canRedo: state.future.length > 0 }
+}
+
+/** Fills <main> (the nearest positioned parent) without its padding. */
+function EditorFrame({ children }: { children: React.ReactNode }) {
+  return <div className="absolute inset-0 z-10 flex flex-col overflow-hidden bg-background lg:rounded-tl-[var(--r-shell)]">{children}</div>
+}
+
 export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
   const options = useOptions()
+  const { flow, reset, change, undo, redo, canUndo, canRedo } = useHistory()
   const [workflow, setWorkflow] = useState<Workflow | null>(null)
-  const [flow, setFlow] = useState<Flow | null>(null)
   const [name, setName] = useState('')
-  const [tab, setTab] = useState<'steps' | 'runs'>('steps')
+  const [renaming, setRenaming] = useState(false)
+  const [tab, setTab] = useState<Tab>('builder')
   const [busy, setBusy] = useState<'save' | 'publish' | null>(null)
   const [problems, setProblems] = useState<string[]>([])
   const [loadError, setLoadError] = useState(false)
@@ -30,11 +69,11 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
   const [confirm, setConfirm] = useState<'leave' | 'off' | 'delete' | null>(null)
   const [runsKey, setRunsKey] = useState(0)
 
-  const apply = (w: Workflow) => {
+  const apply = useCallback((w: Workflow) => {
     setWorkflow(w)
     setName(w.name)
-    setFlow(toFlow(w.draft_definition))
-  }
+    reset(toFlow(w.draft_definition))
+  }, [reset])
 
   const load = useCallback(async () => {
     setLoadError(false)
@@ -43,7 +82,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
     } catch {
       setLoadError(true)
     }
-  }, [id])
+  }, [id, apply])
 
   useEffect(() => { load() }, [load])
 
@@ -56,10 +95,23 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
 
-  if (loadError) return <ScreenState kind="error" title="Could not load this workflow" onAction={load} />
-  if (!workflow || !flow) return <ScreenState kind="loading" />
+  const leave = () => (dirty ? setConfirm('leave') : onBack())
 
-  /** Returns false (and shows why) if it could not be done. */
+  if (!workflow || !flow) {
+    return (
+      <EditorFrame>
+        <div className="p-4">
+          <Button variant="text" onClick={onBack}><ArrowLeft aria-hidden="true" />Workflows list</Button>
+          {loadError ? <ScreenState kind="error" title="Could not load this workflow" onAction={load} /> : <ScreenState kind="loading" />}
+        </div>
+      </EditorFrame>
+    )
+  }
+
+  const published = workflow.status === 'published'
+  const changed = hasUnpublishedChanges(workflow) || (published && dirty)
+
+  /** Shows why if it could not be done. */
   const attempt = async (work: () => Promise<void>) => {
     setProblems([])
     try {
@@ -79,33 +131,38 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
 
   const saveDraft = async () => {
     setBusy('save')
-    if (await attempt(save)) toast.success('Draft saved')
+    if (await attempt(save)) toast.success('Saved')
     setBusy(null)
   }
 
   const publish = async () => {
+    if (flow.triggers.length === 0) return setProblems(['Add a trigger before publishing.'])
     if (flow.steps.length === 0) return setProblems(['Add at least one step before publishing.'])
     setBusy('publish')
     const ok = await attempt(async () => {
       await save()
-      apply(await workflowsApi.publish(id))
+      const next = await workflowsApi.publish(id)
+      setWorkflow(next)
     })
     if (ok) toast.success('Workflow published')
     setBusy(null)
   }
 
+  const showRuns = () => {
+    setRunsKey((k) => k + 1)
+    setTab('enrollment')
+  }
+
   const test = (leadId: number) => attempt(async () => {
     await save()
     await workflowsApi.test(id, leadId)
-    setRunsKey((k) => k + 1)
-    setTab('runs')
+    showRuns()
     toast.success('Test started')
   })
 
   const enroll = (leadId: number) => attempt(async () => {
     const { added } = await workflowsApi.enroll(id, [leadId])
-    setRunsKey((k) => k + 1)
-    setTab('runs')
+    showRuns()
     toast[added ? 'success' : 'info'](added ? 'Lead added' : 'That lead is already in this workflow')
   })
 
@@ -122,35 +179,78 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
     onBack()
   })
 
-  const menu: MenuItem[] = [
-    { label: 'Test on a lead', icon: FlaskConical, onSelect: () => setPicker('test') },
-    ...(workflow.status === 'published' ? [
-      { label: 'Add a lead', icon: UserPlus, onSelect: () => setPicker('enroll') },
-      { label: 'Turn off', icon: Power, onSelect: () => setConfirm('off') },
-    ] : []),
-    { label: 'Delete workflow', icon: Trash2, danger: true, onSelect: () => setConfirm('delete') },
-  ]
-  const changed = hasUnpublishedChanges(workflow)
-
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="text" size="icon" aria-label="Back to workflows" onClick={() => (dirty ? setConfirm('leave') : onBack())}><ArrowLeft aria-hidden="true" /></Button>
-        <div className="min-w-0 flex-1 sm:max-w-sm"><TextInput aria-label="Workflow name" value={name} maxLength={255} onChange={(e) => setName(e.target.value)} /></div>
-        <Badge tone={STATUS[workflow.status].tone}>{STATUS[workflow.status].label}</Badge>
-        {(changed || dirty) && <span className="text-xs text-warning">{dirty ? 'Not saved' : 'Changes not published'}</span>}
-        <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline" onClick={saveDraft} loading={busy === 'save'} disabled={!dirty}>Save</Button>
-          <Button onClick={publish} loading={busy === 'publish'} disabled={workflow.status === 'published' && !changed && !dirty}>Publish</Button>
-          <ActionMenu label="More workflow actions" items={menu} />
+    <EditorFrame>
+      <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-2 py-2 sm:grid-cols-[1fr_auto_1fr] sm:px-4">
+        <div>
+          <Button variant="text" aria-label="Back to workflows" onClick={leave}><ArrowLeft aria-hidden="true" /><span className="max-md:hidden">Workflows list</span></Button>
+        </div>
+        <div className="flex min-w-0 items-center justify-center gap-1">
+          {renaming ? (
+            <TextInput autoFocus aria-label="Workflow name" className="sm:w-80" value={name} maxLength={255}
+              onChange={(e) => setName(e.target.value)} onBlur={() => setRenaming(false)} onKeyDown={(e) => e.key === 'Enter' && setRenaming(false)} />
+          ) : (
+            <>
+              <h1 className="truncate text-base font-semibold text-foreground">{name || 'Untitled workflow'}</h1>
+              <Button variant="text" size="icon" aria-label="Rename workflow" onClick={() => setRenaming(true)}><Pencil aria-hidden="true" /></Button>
+            </>
+          )}
+        </div>
+        <div className="flex items-center justify-end gap-1">
+          <Button variant="outline" size="icon" className="max-sm:hidden" aria-label="Undo" disabled={!canUndo} onClick={undo}><Undo2 aria-hidden="true" /></Button>
+          <Button variant="outline" size="icon" className="max-sm:hidden" aria-label="Redo" disabled={!canRedo} onClick={redo}><Redo2 aria-hidden="true" /></Button>
+          <Button variant="outline" onClick={saveDraft} loading={busy === 'save'} disabled={!dirty}>
+            {!dirty && <Check aria-hidden="true" />}{dirty ? 'Save' : 'Saved'}
+          </Button>
+        </div>
+      </header>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-border bg-card px-2 sm:px-4">
+        <Tabs className="flex-1 flex-nowrap overflow-x-auto border-b-0 max-lg:w-full lg:justify-center" value={tab} onChange={setTab} tabs={TABS} />
+        <div className="flex flex-wrap items-center justify-end gap-2 py-1.5 max-lg:w-full">
+          {changed && <Button onClick={publish} loading={busy === 'publish'}>Publish changes</Button>}
+          <Button variant="outline" onClick={() => setPicker('test')}><FlaskConical aria-hidden="true" />Test workflow</Button>
+          <label className="flex min-h-11 items-center gap-2 text-sm text-foreground">
+            <span className={published ? 'text-text-secondary' : 'font-semibold'}>Draft</span>
+            <Switch aria-label="Published" checked={published} disabled={busy === 'publish'} onCheckedChange={(on) => (on ? publish() : setConfirm('off'))} />
+            <span className={published ? 'font-semibold' : 'text-text-secondary'}>Publish</span>
+          </label>
         </div>
       </div>
 
-      {problems.length > 0 && <InlineError>{problems.join(' ')}</InlineError>}
+      {problems.length > 0 && <div className="p-2"><InlineError>{problems.join(' ')}</InlineError></div>}
 
-      <Tabs value={tab} onChange={setTab} tabs={[{ value: 'steps', label: 'Builder' }, { value: 'runs', label: 'Runs' }]} />
-
-      {tab === 'steps' ? <FlowCanvas flow={flow} onChange={setFlow} options={options} /> : <RunsTab key={runsKey} workflowId={id} />}
+      <div className="min-h-0 flex-1">
+        {tab === 'builder' ? (
+          <FlowCanvas flow={flow} onChange={(next) => { setProblems([]); change(next) }} options={options} />
+        ) : (
+          <div className="custom-scrollbar h-full overflow-y-auto p-3 sm:p-6">
+            <div className="mx-auto max-w-3xl space-y-3">
+              {tab === 'enrollment' && <EnrollmentHistory key={runsKey} workflowId={id} />}
+              {tab === 'logs' && <ExecutionLogs key={runsKey} workflowId={id} />}
+              {tab === 'settings' && (
+                <Panel title="Settings">
+                  <div className="space-y-4 p-4">
+                    <Field label="Workflow name">
+                      {(ids) => <TextInput {...ids} value={name} maxLength={255} onChange={(e) => setName(e.target.value)} />}
+                    </Field>
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
+                      <li>A lead cannot be in this workflow twice at the same time.</li>
+                      <li>If a message cannot be sent, that lead stops there and the log says why.</li>
+                      <li>Editing does not change the path of leads already inside.</li>
+                      <li>Turning it off removes the leads waiting in it.</li>
+                    </ul>
+                    <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                      <Button variant="outline" disabled={!published} onClick={() => setPicker('enroll')}><UserPlus aria-hidden="true" />Add a lead</Button>
+                      <Button variant="danger" onClick={() => setConfirm('delete')}><Trash2 aria-hidden="true" />Delete workflow</Button>
+                    </div>
+                  </div>
+                </Panel>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
 
       <LeadPicker
         open={!!picker}
@@ -162,6 +262,6 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
       <ConfirmDialog open={confirm === 'leave'} onOpenChange={() => setConfirm(null)} title="Leave without saving?" description="Your changes to this workflow will be lost." confirmLabel="Leave" onConfirm={onBack} />
       <ConfirmDialog open={confirm === 'off'} onOpenChange={() => setConfirm(null)} title="Turn this workflow off?" description="Leads waiting in it are removed and will not get the remaining steps." confirmLabel="Turn off" onConfirm={turnOff} />
       <ConfirmDialog open={confirm === 'delete'} onOpenChange={() => setConfirm(null)} title={`Delete ${workflow.name}?`} description="This removes the workflow and its run history." confirmLabel="Delete workflow" onConfirm={remove} />
-    </div>
+    </EditorFrame>
   )
 }
