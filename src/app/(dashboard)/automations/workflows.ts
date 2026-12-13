@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, CalendarCheck, ClipboardList, Clock, Facebook, Hand, Mail, MailOpen, MailX, MousePointerClick, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -17,6 +17,7 @@ export interface Options {
   facebookForms: { value: string; label: string }[]
   websiteForms: { value: string; label: string }[]
   webhooks: { value: string; label: string }[]
+  team: { value: string; label: string }[]
 }
 
 export interface Choice { value: string; label: string }
@@ -87,6 +88,11 @@ export const STEPS: Record<StepType, { label: string; icon: React.ElementType; i
   send_email: { label: 'Send email', icon: Mail, initial: { template_id: '' } },
   change_stage: { label: 'Change stage', icon: ArrowRightLeft, initial: { stage: '' } },
   wait: { label: 'Wait', icon: Clock, initial: { amount: 1, unit: 'days' } },
+  assign_lead: { label: 'Assign lead', icon: UserCheck, initial: { user_ids: [] } },
+  notify_team: { label: 'Notify team', icon: Bell, initial: { to: 'owner', message: '' } },
+  create_task: { label: 'Create task', icon: ListTodo, initial: { title: '', due_in_days: 1 } },
+  update_tag: { label: 'Add or remove tag', icon: Tag, initial: { mode: 'add', name: '' } },
+  call_webhook: { label: 'Call webhook', icon: Webhook, initial: { url: '' } },
 }
 
 export const PROVIDERS = [
@@ -161,6 +167,12 @@ export function stepSummary({ type, config }: Step, options: Options): string {
   if (type === 'wait') return `${config.amount || '?'} ${config.unit}`
   if (type === 'change_stage') return config.stage ? `To ${config.stage}` : 'Choose a stage'
   if (type === 'send_email') return find(options.emailTemplates, config.template_id) ?? 'Choose a template'
+  const people = () => (config.user_ids ?? []).map((id: number) => find(options.team, id) ?? 'Someone').join(', ')
+  if (type === 'assign_lead') return people() || 'Choose a person'
+  if (type === 'notify_team') return config.message ? `${config.to === 'owner' ? 'Lead owner' : people() || 'Choose a person'}: ${config.message}` : 'Write a message'
+  if (type === 'create_task') return config.title || 'Name the task'
+  if (type === 'update_tag') return config.name ? `${config.mode === 'remove' ? 'Remove' : 'Add'} ${config.name}` : 'Name the tag'
+  if (type === 'call_webhook') return config.url || 'Enter the address'
   if (config.provider === 'cloud') return find(options.cloudTemplates, config.template_id) ?? 'Choose a template'
   if (config.provider === 'payperwa') return find(options.payperwaTemplates, config.template_name) ?? 'Choose a template'
   return config.message || 'Write a message'

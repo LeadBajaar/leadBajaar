@@ -2,7 +2,7 @@
 
 /* The settings forms for a trigger and for a step, shown in the docked panel. */
 import { Plus, Trash2 } from 'lucide-react'
-import { Button, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
+import { Button, Checkbox, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import { PROVIDERS, TRIGGERS, type Filter, type Options, type Step } from './workflows'
 
@@ -16,6 +16,28 @@ function Choose({ label, value, onChange, options, placeholder, empty }: {
         : <Dropdown id={id} value={value ? String(value) : ''} onChange={onChange} options={options} placeholder={placeholder} />
       )}
     </Field>
+  )
+}
+
+/** Tick one or several people. */
+function People({ label, value, onChange, options }: {
+  label: string; value: unknown; onChange: (ids: number[]) => void; options: Options['team']
+}) {
+  const chosen = Array.isArray(value) ? value.map(Number) : []
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-foreground">{label}</legend>
+      <div className="flex flex-col items-start">
+        {options.map((person) => {
+          const id = Number(person.value)
+          return (
+            <Checkbox key={id} label={person.label} checked={chosen.includes(id)}
+              onCheckedChange={(on) => onChange(on === true ? [...chosen, id] : chosen.filter((c) => c !== id))} />
+          )
+        })}
+        {options.length === 0 && <p className="text-sm text-text-secondary">No team members to choose.</p>}
+      </div>
+    </fieldset>
   )
 }
 
@@ -151,6 +173,58 @@ export function StepFields({ step, onChange, options }: {
                 <p className="text-xs text-text-secondary">You can use {'{{name}}, {{first_name}}, {{stage}}'} and, after a booking, {'{{meeting_time}}'}.</p>
               </>
             )}
+          </>
+        )
+      case 'assign_lead':
+        return (
+          <>
+            <People label="Assign to" value={config.user_ids} options={options.team} onChange={(user_ids) => set({ user_ids })} />
+            <p className="text-xs text-text-secondary">Choose several and they take turns.</p>
+          </>
+        )
+      case 'notify_team':
+        return (
+          <>
+            <Choose label="Notify" placeholder="Who" value={config.to} onChange={(to) => set({ to })}
+              options={[{ value: 'owner', label: 'The person the lead is assigned to' }, { value: 'users', label: 'Chosen people' }]} />
+            {config.to === 'users' && <People label="People" value={config.user_ids} options={options.team} onChange={(user_ids) => set({ user_ids })} />}
+            <Field label="Message">
+              {(ids) => <TextArea {...ids} rows={3} maxLength={500} value={config.message ?? ''} placeholder="{{name}} needs a call" onChange={(e) => set({ message: e.target.value })} />}
+            </Field>
+          </>
+        )
+      case 'create_task':
+        return (
+          <>
+            <Field label="Task">
+              {(ids) => <TextInput {...ids} maxLength={200} value={config.title ?? ''} placeholder="Call {{first_name}}" onChange={(e) => set({ title: e.target.value })} />}
+            </Field>
+            <Field label="Due after how many days">
+              {(ids) => <TextInput {...ids} type="number" min={0} max={365} value={config.due_in_days ?? ''} placeholder="No due date"
+                onChange={(e) => set({ due_in_days: e.target.value === '' ? null : Number(e.target.value) })} />}
+            </Field>
+          </>
+        )
+      case 'update_tag':
+        return (
+          <>
+            <Choose label="Do" placeholder="Add or remove" value={config.mode} onChange={(mode) => set({ mode })}
+              options={[{ value: 'add', label: 'Add the tag' }, { value: 'remove', label: 'Remove the tag' }]} />
+            <Field label="Tag">
+              {(ids) => <TextInput {...ids} maxLength={40} value={config.name ?? ''} onChange={(e) => set({ name: e.target.value })} />}
+            </Field>
+          </>
+        )
+      case 'call_webhook':
+        return (
+          <>
+            <Field label="Address (https)">
+              {(ids) => <TextInput {...ids} type="url" value={config.url ?? ''} placeholder="https://example.com/hook" onChange={(e) => set({ url: e.target.value })} />}
+            </Field>
+            <Field label="Signing secret (optional)">
+              {(ids) => <TextInput {...ids} maxLength={200} value={config.secret ?? ''} onChange={(e) => set({ secret: e.target.value })} />}
+            </Field>
+            <p className="text-xs text-text-secondary">The lead is sent as JSON. With a secret, the request carries an X-LeadBajaar-Signature header.</p>
           </>
         )
       default:
