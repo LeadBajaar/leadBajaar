@@ -13,11 +13,11 @@ import '@xyflow/react/dist/style.css'
 import { Maximize, Minus, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ds'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import type { StepType, TriggerType } from '@/lib/api/workflows.api'
+import type { StepType, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
-import { STEPS, TRIGGERS, newStep, stepSummary, triggerSummary, type Flow, type Options } from './workflows'
+import { STEPS, TRIGGERS, missingFilter, newStep, stepSummary, triggerName, triggerSummary, type Flow, type Options, type Step } from './workflows'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -26,14 +26,30 @@ const DOT = 32
 
 /* ---- what can be added ---- */
 
-const triggerItem = (key: TriggerType): PickerItem => ({ key, label: TRIGGERS[key].label, hint: TRIGGERS[key].hint, icon: TRIGGERS[key].icon })
+const triggerItem = (key: TriggerType): PickerItem => ({ key, label: TRIGGERS[key].label, icon: TRIGGERS[key].icon, keywords: TRIGGERS[key].hint })
 const stepItem = (key: StepType): PickerItem => ({ key, label: STEPS[key].label, icon: STEPS[key].icon })
 
-const TRIGGER_GROUPS = [
-  { title: 'Contact', items: (['lead_created', 'stage_changed'] as const).map(triggerItem) },
-  { title: 'Appointments', items: (['meeting_booked'] as const).map(triggerItem) },
-  { title: 'Manual', items: (['manual'] as const).map(triggerItem) },
-]
+const TRIGGER_TYPES = Object.keys(TRIGGERS) as TriggerType[]
+const TRIGGER_GROUPS = [...new Set(TRIGGER_TYPES.map((t) => TRIGGERS[t].group))]
+  .map((title) => ({ title, items: TRIGGER_TYPES.filter((t) => TRIGGERS[t].group === title).map(triggerItem) }))
+
+/* The last few triggers this browser added, offered first. */
+const RECENT = 'workflow.recentTriggers'
+const recentTriggers = (): TriggerType[] => {
+  try {
+    return (JSON.parse(localStorage.getItem(RECENT) ?? '[]') as TriggerType[]).filter((t) => t in TRIGGERS)
+  } catch {
+    return []
+  }
+}
+const remember = (type: TriggerType) => {
+  try {
+    localStorage.setItem(RECENT, JSON.stringify([type, ...recentTriggers().filter((t) => t !== type)].slice(0, 3)))
+  } catch {
+    // Storage is off: there are just no recent triggers.
+  }
+}
+
 const STEP_GROUPS = [
   { title: 'Communication', items: (['send_whatsapp', 'send_email'] as const).map(stepItem) },
   { title: 'Contact', items: (['change_stage'] as const).map(stepItem) },
@@ -124,12 +140,12 @@ function ZoomControls() {
 
 /* ---- canvas ---- */
 
-/** What the docked panel is showing. */
+/** What the panel is showing. A trigger or step is edited as a copy until it is saved. */
 type Editing =
-  | { kind: 'newTrigger' }
-  | { kind: 'newStep'; at: number }
-  | { kind: 'trigger'; index: number }
-  | { kind: 'step'; id: string }
+  | { kind: 'pickTrigger' }
+  | { kind: 'pickStep'; at: number }
+  | { kind: 'trigger'; index: number | null; draft: Trigger }
+  | { kind: 'step'; at: number; isNew: boolean; draft: Step }
   | null
 
 function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) => void; options: Options }) {
@@ -155,15 +171,9 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     return () => observer.disconnect()
   }, [])
 
-  const addTrigger = (type: TriggerType) => {
-    onChange({ steps, triggers: [...triggers, { type, config: {} }] })
-    setEditing({ kind: 'trigger', index: triggers.length })
-  }
-  const insert = (at: number, type: StepType) => {
-    const step = newStep(type)
-    onChange({ triggers, steps: [...steps.slice(0, at), step, ...steps.slice(at)] })
-    setEditing({ kind: 'step', id: step.id })
-  }
+  const [problem, setProblem] = useState('')
+  const open = (next: Editing) => { setProblem(''); setEditing(next) }
+  const close = () => open(null)
 
   const layout = useMemo(() => {
     const nodes: Node[] = []
@@ -173,35 +183,40 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
     const link = (source: string, target: string) =>
       edges.push({ id: `${source}-${target}`, source, target, type: 'smoothstep', style: { stroke: 'var(--border)', strokeWidth: 2 } })
 
+    const addingAt = (at: number) => editing?.kind === 'pickStep' ? editing.at === at : editing?.kind === 'step' && editing.isNew && editing.at === at
+
     // Triggers sit side by side, or stacked on a phone, with "Add new trigger" last.
     const count = triggers.length + 1
     const rowWidth = count * CARD + (count - 1) * GAP
     const place = (i: number) => (narrow ? { x: -CARD / 2, y: i * (CARD_HEIGHT + 12) } : { x: -rowWidth / 2 + i * (CARD + GAP), y: 0 })
     triggers.forEach((t, i) => add(`t${i}`, 'card', place(i).x, place(i).y, CARD, CARD_HEIGHT, {
       active: editing?.kind === 'trigger' && editing.index === i,
-      icon: TRIGGERS[t.type].icon, title: TRIGGERS[t.type].label, summary: triggerSummary(t, options), tone: 'bg-purple-bg text-purple', top: false,
-      onOpen: () => setEditing({ kind: 'trigger', index: i }),
-      onRemove: () => onChange({ steps, triggers: triggers.filter((_, x) => x !== i) }),
+      icon: TRIGGERS[t.type].icon, title: triggerName(t), summary: triggerSummary(t, options), tone: 'bg-purple-bg text-purple', top: false,
+      onOpen: () => open({ kind: 'trigger', index: i, draft: t }),
+      onRemove: () => { close(); onChange({ steps, triggers: triggers.filter((_, x) => x !== i) }) },
     }))
-    add('add', 'addTrigger', place(triggers.length).x, place(triggers.length).y, CARD, CARD_HEIGHT, { active: editing?.kind === 'newTrigger', onAdd: () => setEditing({ kind: 'newTrigger' }) })
+    add('add', 'addTrigger', place(triggers.length).x, place(triggers.length).y, CARD, CARD_HEIGHT, {
+      active: editing?.kind === 'pickTrigger' || (editing?.kind === 'trigger' && editing.index === null),
+      onAdd: () => open({ kind: 'pickTrigger' }),
+    })
 
     let y = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
-    add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first step', active: editing?.kind === 'newStep' && editing.at === 0, onAdd: () => setEditing({ kind: 'newStep', at: 0 }) })
+    add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
     ;(triggers.length ? triggers.map((_, i) => `t${i}`) : ['add']).forEach((id) => link(id, 'p0'))
 
     let previous = 'p0'
     steps.forEach((step, i) => {
       y += DOT + 36
       add(step.id, 'card', -CARD / 2, y, CARD, CARD_HEIGHT, {
-        active: editing?.kind === 'step' && editing.id === step.id,
+        active: editing?.kind === 'step' && !editing.isNew && editing.draft.id === step.id,
         icon: STEPS[step.type].icon, title: STEPS[step.type].label, summary: stepSummary(step, options), tone: 'bg-info-bg text-info', top: true,
-        onOpen: () => setEditing({ kind: 'step', id: step.id }),
-        onRemove: () => onChange({ triggers, steps: steps.filter((s) => s.id !== step.id) }),
+        onOpen: () => open({ kind: 'step', at: i, isNew: false, draft: step }),
+        onRemove: () => { close(); onChange({ triggers, steps: steps.filter((s) => s.id !== step.id) }) },
       })
       link(previous, step.id)
       y += CARD_HEIGHT + 36
       const plus = `p${i + 1}`
-      add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add step after step ${i + 1}`, active: editing?.kind === 'newStep' && editing.at === i + 1, onAdd: () => setEditing({ kind: 'newStep', at: i + 1 }) })
+      add(plus, 'plus', -DOT / 2, y, DOT, DOT, { label: `Add step after step ${i + 1}`, active: addingAt(i + 1), onAdd: () => open({ kind: 'pickStep', at: i + 1 }) })
       link(step.id, plus)
       previous = plus
     })
@@ -215,40 +230,65 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([])
   useEffect(() => { setNodes(layout.nodes) }, [layout.nodes, setNodes])
 
-  const trigger = editing?.kind === 'trigger' ? triggers[editing.index] : undefined
-  const step = editing?.kind === 'step' ? steps.find((x) => x.id === editing.id) : undefined
-  const close = () => setEditing(null)
+  const saveTrigger = (index: number | null, draft: Trigger) => {
+    const missing = missingFilter(draft)
+    if (missing) return setProblem(`Choose the ${missing.label.toLowerCase()} first.`)
+    if (index === null) remember(draft.type)
+    onChange({ steps, triggers: index === null ? [...triggers, draft] : triggers.map((t, i) => (i === index ? draft : t)) })
+    close()
+  }
+  const saveStep = (at: number, isNew: boolean, draft: Step) => {
+    onChange({ triggers, steps: isNew ? [...steps.slice(0, at), draft, ...steps.slice(at)] : steps.map((s) => (s.id === draft.id ? draft : s)) })
+    close()
+  }
+  const footer = (save: string, onSave: () => void) => (
+    <>
+      {problem && <p role="alert" className="mr-auto text-xs text-destructive">{problem}</p>}
+      <Button variant="outline" onClick={close}>Cancel</Button>
+      <Button onClick={onSave}>{save}</Button>
+    </>
+  )
 
   const panel = () => {
-    if (editing?.kind === 'newTrigger') {
+    if (editing?.kind === 'pickTrigger') {
+      const recent = recentTriggers()
       return (
         <DockPanel title="Add trigger" onClose={close}>
-          <Picker search="Search triggers" groups={TRIGGER_GROUPS} onPick={(key) => addTrigger(key as TriggerType)} />
+          <Picker search="Search triggers" tab="Triggers"
+            groups={recent.length ? [{ title: 'Recent triggers', items: recent.map(triggerItem) }, ...TRIGGER_GROUPS] : TRIGGER_GROUPS}
+            onPick={(key) => open({ kind: 'trigger', index: null, draft: { type: key as TriggerType, config: {} } })} />
         </DockPanel>
       )
     }
-    if (editing?.kind === 'newStep') {
+    if (editing?.kind === 'pickStep') {
       return (
         <DockPanel title="Add step" onClose={close}>
-          <Picker search="Search steps" groups={STEP_GROUPS} onPick={(key) => insert(editing.at, key as StepType)} />
+          <Picker search="Search steps" groups={STEP_GROUPS}
+            onPick={(key) => open({ kind: 'step', at: editing.at, isNew: true, draft: newStep(key as StepType) })} />
         </DockPanel>
       )
     }
-    // Undo can remove what was open; then nothing is shown.
-    if (editing?.kind === 'trigger' && trigger) {
+    if (editing?.kind === 'trigger') {
+      const { index, draft } = editing
+      // Undo can remove what was open; then nothing is shown.
+      if (index !== null && !triggers[index]) return null
+      const { icon, label, hint } = TRIGGERS[draft.type]
       return (
-        <DockPanel title={TRIGGERS[trigger.type].label} onClose={close}>
-          <TriggerFields trigger={trigger} options={options}
-            onChange={(next) => onChange({ steps, triggers: triggers.map((t, i) => (i === editing.index ? next : t)) })} />
-          <Button variant="outline" className="mt-4 w-full" onClick={close}>Done</Button>
+        <DockPanel title={label} description={`${hint}.`} icon={icon} onClose={close}
+          onBack={index === null ? () => open({ kind: 'pickTrigger' }) : undefined}
+          footer={footer('Save trigger', () => saveTrigger(index, draft))}>
+          <TriggerFields trigger={draft} options={options} onChange={(next) => open({ kind: 'trigger', index, draft: next })} />
         </DockPanel>
       )
     }
-    if (step) {
+    if (editing?.kind === 'step') {
+      const { at, isNew, draft } = editing
+      if (!isNew && !steps.some((s) => s.id === draft.id)) return null
       return (
-        <DockPanel title={STEPS[step.type].label} onClose={close}>
-          <StepFields step={step} options={options} onChange={(next) => onChange({ triggers, steps: steps.map((x) => (x.id === next.id ? next : x)) })} />
-          <Button variant="outline" className="mt-4 w-full" onClick={close}>Done</Button>
+        <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
+          onBack={isNew ? () => open({ kind: 'pickStep', at }) : undefined}
+          footer={footer('Save step', () => saveStep(at, isNew, draft))}>
+          <StepFields step={draft} options={options} onChange={(next) => open({ kind: 'step', at, isNew, draft: next })} />
         </DockPanel>
       )
     }
@@ -286,8 +326,8 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
                 <Button variant="outline"><Plus aria-hidden="true" />Add</Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-40">
-                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => setEditing({ kind: 'newTrigger' })}>Add trigger</DropdownMenuItem>
-                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => setEditing({ kind: 'newStep', at: steps.length })}>Add step</DropdownMenuItem>
+                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickTrigger' })}>Add trigger</DropdownMenuItem>
+                <DropdownMenuItem className="min-h-11 sm:min-h-8" onSelect={() => open({ kind: 'pickStep', at: steps.length })}>Add step</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FlowPanel>

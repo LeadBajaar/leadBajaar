@@ -1,12 +1,12 @@
 import api from './client'
 
-export type TriggerType = 'lead_created' | 'stage_changed' | 'meeting_booked' | 'manual'
+export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'manual'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
 export type Config = Record<string, any>
 
 export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null }
 
-export interface Trigger { type: TriggerType; config: Config }
+export interface Trigger { type: TriggerType; name?: string; config: Config }
 
 export interface WorkflowDefinition {
   /** Any one of them starts the workflow. */

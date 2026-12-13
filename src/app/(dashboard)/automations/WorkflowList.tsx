@@ -5,7 +5,7 @@ import { ChevronRight, Zap } from 'lucide-react'
 import { Badge, Panel, ScreenState } from '@/components/ds'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Workflow } from '@/lib/api/workflows.api'
-import { STATUS, TEMPLATES, TRIGGERS, hasUnpublishedChanges, toFlow } from './workflows'
+import { STATUS, TEMPLATES, TRIGGERS, hasUnpublishedChanges, toFlow, triggerName } from './workflows'
 
 const row = 'flex min-h-14 w-full items-center gap-3 text-left hover:bg-secondary crm-focus-ring'
 
@@ -27,7 +27,7 @@ export function WorkflowList({ workflows, onOpen, onNew }: { workflows: Workflow
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-foreground">{w.name}</span>
                   <span className="block text-xs text-text-secondary">
-                    {first ? TRIGGERS[first.type].label : 'No trigger'}{more.length > 0 && ` +${more.length}`} · {flow.steps.length} {flow.steps.length === 1 ? 'step' : 'steps'}
+                    {first ? triggerName(first) : 'No trigger'}{more.length > 0 && ` +${more.length}`} · {flow.steps.length} {flow.steps.length === 1 ? 'step' : 'steps'}
                   </span>
                 </span>
                 <span className="text-xs text-text-secondary">{w.active_runs_count ?? 0} active · {w.runs_count ?? 0} total</span>

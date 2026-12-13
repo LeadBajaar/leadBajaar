@@ -1,11 +1,10 @@
 'use client'
 
 /* The settings forms for a trigger and for a step, shown in the docked panel. */
-import { Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
+import { Plus, Trash2 } from 'lucide-react'
+import { Button, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
-import { PROVIDERS, TRIGGERS, type Options, type Step } from './workflows'
-
-const ANY = 'any'
+import { PROVIDERS, TRIGGERS, type Filter, type Options, type Step } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder: string; empty?: string
@@ -23,42 +22,87 @@ function Choose({ label, value, onChange, options, placeholder, empty }: {
 const stageOptions = (stages: string[], current?: string) =>
   [...new Set(current ? [...stages, current] : stages)].map((s) => ({ value: s, label: s }))
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-2">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-foreground">{title}</h3>
+      {children}
+    </section>
+  )
+}
+
+function Filters({ filters, config, onChange, options }: {
+  filters: Filter[]; config: Config; onChange: (c: Config) => void; options: Options
+}) {
+  // A filter is on the form when it is required or has been added, even while still empty.
+  const shown = filters.filter((f) => f.required || config[f.key] != null)
+  const unused = filters.filter((f) => !shown.includes(f))
+  const without = (key: string) => Object.fromEntries(Object.entries(config).filter(([k]) => k !== key))
+
+  return (
+    <div className="space-y-2">
+      {shown.map((f) => {
+        const value = config[f.key] ? String(config[f.key]) : ''
+        const choices = f.choices?.(options) ?? []
+        // Keep a saved choice visible even if it has since been deleted.
+        const list = !value || choices.some((c) => c.value === value) ? choices : [...choices, { value, label: value }]
+        const set = (v: string) => onChange({ ...config, [f.key]: v })
+        return (
+          <div key={f.key} className="flex items-start gap-2">
+            <div className="flex min-w-0 flex-1 flex-wrap gap-2 [&>*]:min-w-[10rem] [&>*]:flex-1">
+              <Dropdown placeholder="Filter field" value={f.key} disabled={f.required}
+                onChange={(key) => onChange({ ...without(f.key), [key]: '' })}
+                options={[f, ...unused].map((o) => ({ value: o.key, label: o.label }))} />
+              {!f.choices
+                ? <TextInput aria-label={f.label} value={value} placeholder={`Any ${f.label.toLowerCase()}`} onChange={(e) => set(e.target.value)} />
+                : list.length === 0
+                  ? <p className="self-center text-sm text-text-secondary">Nothing to choose yet.</p>
+                  : <Dropdown placeholder={`Choose ${f.label.toLowerCase()}`} value={value} onChange={set} options={list} />}
+            </div>
+            {!f.required && (
+              <Button variant="text" size="icon" aria-label={`Remove ${f.label} filter`} onClick={() => onChange(without(f.key))}><Trash2 aria-hidden="true" /></Button>
+            )}
+          </div>
+        )
+      })}
+      {unused.length > 0 && (
+        <Button variant="outline" size="sm" onClick={() => onChange({ ...config, [unused[0].key]: '' })}><Plus aria-hidden="true" />Add filter</Button>
+      )}
+    </div>
+  )
+}
+
 export function TriggerFields({ trigger, onChange, options }: {
   trigger: Trigger; onChange: (t: Trigger) => void; options: Options
 }) {
-  const { type, config } = trigger
-  const set = (patch: Config) => onChange({ type, config: { ...config, ...patch } })
+  const { type, name, config } = trigger
+  const set = (next: Config) => onChange({ ...trigger, config: next })
 
   return (
-      <div className="space-y-4">
-        <Choose
-          label="Trigger"
-          placeholder="Trigger"
-          value={type}
-          onChange={(v) => onChange({ type: v as TriggerType, config: {} })}
-          options={Object.entries(TRIGGERS).map(([value, t]) => ({ value, label: t.label }))}
-        />
-        <p className="text-sm text-text-secondary">{TRIGGERS[type].hint}.</p>
+    <div className="space-y-5">
+      <Section title="Choose a workflow trigger">
+        <Dropdown placeholder="Trigger" value={type} onChange={(v) => onChange({ type: v as TriggerType, config: {} })}
+          options={Object.entries(TRIGGERS).map(([value, t]) => ({ value, label: t.label }))} />
+      </Section>
 
-        {type === 'stage_changed' && (
-          <Choose label="Stage" placeholder="Choose a stage" value={config.stage} onChange={(stage) => set({ stage })}
-            options={stageOptions(options.stages, config.stage)} empty="You have no stages yet." />
-        )}
-        {type === 'meeting_booked' && (
-          <Choose label="Booking link" placeholder="Booking link" value={config.event_type_id ?? ANY}
-            onChange={(v) => set({ event_type_id: v === ANY ? null : v })}
-            options={[{ value: ANY, label: 'Any booking link' }, ...options.eventTypes]} />
-        )}
-        {type === 'lead_created' && (
-          <>
-            <Field label="Only this source (optional)">
-              {(ids) => <TextInput {...ids} value={config.source ?? ''} placeholder="Any source" onChange={(e) => set({ source: e.target.value })} />}
-            </Field>
-            <Toggle label="Include imported leads" checked={!!config.include_imported} onCheckedChange={(v) => set({ include_imported: v })} />
-            <p className="text-xs text-text-secondary">Off: leads from file imports and form history do not start this workflow.</p>
-          </>
-        )}
-      </div>
+      <Section title="Workflow trigger name">
+        <TextInput aria-label="Workflow trigger name" maxLength={100} value={name ?? ''} placeholder={TRIGGERS[type].label}
+          onChange={(e) => onChange({ type, ...(e.target.value && { name: e.target.value }), config })} />
+      </Section>
+
+      {TRIGGERS[type].filters.length > 0 && (
+        <Section title="Filters">
+          <Filters filters={TRIGGERS[type].filters} config={config} onChange={set} options={options} />
+        </Section>
+      )}
+
+      {type === 'lead_created' && (
+        <Section title="Imported leads">
+          <Toggle label="Include imported leads" checked={!!config.include_imported} onCheckedChange={(v) => set({ ...config, include_imported: v })} />
+          <p className="text-xs text-text-secondary">Off: leads from file imports and form history do not start this workflow.</p>
+        </Section>
+      )}
+    </div>
   )
 }
 
