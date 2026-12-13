@@ -202,7 +202,7 @@ function Canvas({ flow, onChange, options }: { flow: Flow; onChange: (f: Flow) =
 
     let y = (narrow ? count * (CARD_HEIGHT + 12) : CARD_HEIGHT) + 56
     add('p0', 'plus', -DOT / 2, y, DOT, DOT, { label: 'Add first action step', active: addingAt(0), onAdd: () => open({ kind: 'pickStep', at: 0 }) })
-    ;(triggers.length ? triggers.map((_, i) => `t${i}`) : ['add']).forEach((id) => link(id, 'p0'))
+    ;[...triggers.map((_, i) => `t${i}`), 'add'].forEach((id) => link(id, 'p0'))
 
     let previous = 'p0'
     steps.forEach((step, i) => {
