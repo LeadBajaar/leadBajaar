@@ -1,9 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
 import { toast } from 'sonner';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { useUser } from '@/contexts/UserContext';
 
 interface Flow {
@@ -62,9 +61,7 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
     if (!user) return;
     try {
       setLoading(true);
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/dashboard/status`, {
-        params: { userId: user.id }
-      });
+      const res = await whatsappBotApi.status();
       const activeSessions = res.data.activeSessions || [];
       const ghosts = res.data.ghostSessions || [];
       const historicals = res.data.historicalSessions || [];
@@ -87,7 +84,7 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
 
   const fetchFlows = useCallback(async (userId: string) => {
     try {
-      const res = await axios.get(`${WHATSAPP_BASE_URL}/chatbot/flows/${userId}`);
+      const res = await whatsappBotApi.flows(userId);
       setFlows(res.data.flows || []);
     } catch (err) {
       toast.error('Failed to load chatbot flows');
@@ -98,7 +95,7 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
     if (!confirm(`CAUTION: This will permanently DELETE all session credentials and history files for "${userId.split('_')[1] || userId}". Proceed?`)) return;
 
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/dashboard/session/${userId}`);
+      await whatsappBotApi.destroySession(userId);
       toast.success('Session cleared successfully');
       fetchSessions();
     } catch (err) {
@@ -109,10 +106,7 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
   const toggleFlow = useCallback(async (flowId: number, isActive: boolean) => {
     if (!selectedUser) return;
     try {
-      await axios.patch(`${WHATSAPP_BASE_URL}/chatbot/flows/${flowId}/toggle`, {
-        user_id: selectedUser,
-        is_active: isActive
-      });
+      await whatsappBotApi.toggleFlow(selectedUser, flowId, isActive);
       toast.success(isActive ? 'Flow enabled' : 'Flow disabled');
       fetchFlows(selectedUser);
     } catch (err) {
@@ -124,9 +118,7 @@ export function WhatsAppProvider({ children }: { children: React.ReactNode }) {
     if (!selectedUser) return;
     if (!confirm('Are you sure you want to delete this flow?')) return;
     try {
-      await axios.delete(`${WHATSAPP_BASE_URL}/chatbot/flows/${flowId}`, {
-        data: { user_id: selectedUser }
-      });
+      await whatsappBotApi.deleteFlow(selectedUser, flowId);
       toast.success('Flow deleted successfully');
       fetchFlows(selectedUser);
     } catch (err) {

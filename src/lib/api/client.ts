@@ -8,8 +8,6 @@ import { logger } from '@/utils/logger';
 export const API_BASE_URL =
   (process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_API_URL) || 'https://api.leadbajaar.com/api'
 // export const API_BASE_URL = 'http://localhost:8000/api'
-// export const WHATSAPP_BASE_URL = 'http://localhost:3000/api'
-export const WHATSAPP_BASE_URL = 'https://wp.leadbajaar.com/api'
 
 // Export both httpClient and api
 export const httpClient = {

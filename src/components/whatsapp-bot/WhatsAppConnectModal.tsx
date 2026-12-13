@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import axios from 'axios';
 import { Bot, QrCode, Loader2, RefreshCw, Activity } from 'lucide-react';
 import { 
   Dialog, 
@@ -13,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { WHATSAPP_BASE_URL } from '@/lib/api';
+import { whatsappBotApi } from '@/lib/api/whatsapp-bot.api';
 import { useUser } from '@/contexts/UserContext';
 import { useWhatsApp } from '@/contexts/WhatsAppContext';
 
@@ -45,7 +44,7 @@ export function WhatsAppConnectModal() {
       setQrCode(null);
 
       const scopedId = `${user!.id}_${idToUse}`;
-      await axios.post(`${WHATSAPP_BASE_URL}/messages/connect`, { userId: scopedId });
+      await whatsappBotApi.connect(scopedId);
 
       setConnectionStatus('qr');
       startPolling(scopedId);
@@ -75,12 +74,12 @@ export function WhatsAppConnectModal() {
       }
 
       try {
-        const qrRes = await axios.get(`${WHATSAPP_BASE_URL}/dashboard/qr/${userId}`);
+        const qrRes = await whatsappBotApi.qr(userId);
         if (qrRes.data.qr) {
           setQrCode(qrRes.data.qr);
         }
 
-        const statusRes = await axios.get(`${WHATSAPP_BASE_URL}/dashboard/status`);
+        const statusRes = await whatsappBotApi.status();
         const activeSessions = statusRes.data.activeSessions || [];
         if (activeSessions.includes(userId)) {
           setConnectionStatus('success');
