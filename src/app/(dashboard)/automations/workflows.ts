@@ -71,7 +71,7 @@ export const TRIGGERS: Record<TriggerType, { label: string; hint: string; group?
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
   whatsapp_message: { label: 'WhatsApp message received', hint: 'Fires when a lead sends a message with your word in it', app: 'whatsapp', icon: WhatsAppIcon, filters: [KEYWORD, CHANNEL, STAGE, SOURCE] },
-  website_form: { label: 'Website form submitted', hint: 'Fires each time one of your LeadBajaar forms is sent', app: 'website', icon: ClipboardList, filters: [WEBSITE_FORM, STAGE] },
+  website_form: { label: 'Website form submitted', hint: 'Fires each time a lead sends one of your LeadBajaar forms', app: 'website', icon: ClipboardList, filters: [WEBSITE_FORM, STAGE] },
   webhook_received: { label: 'Webhook received', hint: 'Fires when a webhook delivers a lead', app: 'webhooks', icon: Webhook, filters: [WEBHOOK, STAGE, SOURCE] },
   email_opened: { label: 'Email opened', hint: 'Fires the first time a lead opens an email', app: 'email', icon: MailOpen, filters: [STAGE, SOURCE] },
   email_clicked: { label: 'Email link clicked', hint: 'Fires the first time a lead clicks a link in an email', app: 'email', icon: MousePointerClick, filters: [LINK, STAGE] },

@@ -1,4 +1,5 @@
 import { matches, searchAll } from './search'
+import { TRIGGERS } from './workflows'
 
 const item = (key: string, label: string, keywords = '') => ({ key, label, keywords })
 const groups = [
@@ -34,5 +35,13 @@ describe('picker search', () => {
   it('shows an item once even when it is also under recent', () => {
     const recent = [{ title: 'Recent triggers', items: [groups[0].items[0]] }, ...groups]
     expect(searchAll(recent, apps, 'new lead').flatMap((g) => g.items)).toHaveLength(1)
+  })
+
+  it('gives lead, contact and customer the same real triggers', () => {
+    const items = Object.entries(TRIGGERS).map(([key, t]) => ({ key, label: t.label, keywords: t.hint }))
+    const real = (query: string) => searchAll([{ title: 'All', items }], [], query).flatMap((g) => g.items.map((i) => i.key))
+
+    expect(real('contact')).toEqual(real('lead'))
+    expect(real('customer')).toEqual(real('lead'))
   })
 })
