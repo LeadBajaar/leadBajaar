@@ -3,9 +3,11 @@
 /* The messages every meeting sends to the lead, with no workflow needed. */
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Button, Dropdown, Field, TextArea, TextInput, Toggle } from '@/components/ds'
+import { Button, Dropdown, Field, Toggle } from '@/components/ds'
+import { DataText } from '@/components/messaging/DataText'
 import { type MeetingEvent, type MeetingMessage, meetingMessagesApi, type MeetingMessages as Messages } from '@/lib/api/meetingMessages.api'
 import { workflowsApi } from '@/lib/api/workflows.api'
+import { LEAD_DATA, MEETING_DATA } from '@/lib/placeholders'
 import { loadCloudTemplates, loadPayperwaTemplates } from '@/lib/whatsapp-templates'
 import { type Options, providerChoices } from '../automations/workflows'
 
@@ -14,6 +16,8 @@ const EVENTS: { key: MeetingEvent; title: string }[] = [
   { key: 'rescheduled', title: 'Meeting rescheduled' },
   { key: 'cancelled', title: 'Meeting cancelled' },
 ]
+
+const DATA = [...LEAD_DATA, ...MEETING_DATA]
 
 export function MeetingMessages() {
   const [messages, setMessages] = useState<Messages | null>(null)
@@ -97,18 +101,11 @@ export function MeetingMessages() {
               )}
               {open === key && (
                 <div className="space-y-3">
-                  <Field label="Email subject">
-                    {(ids) => <TextInput {...ids} maxLength={200} value={message.subject} onChange={(e) => change(key, { subject: e.target.value })} />}
-                  </Field>
-                  <Field label="Email message">
-                    {(ids) => <TextArea {...ids} rows={7} maxLength={5000} value={message.body} onChange={(e) => change(key, { body: e.target.value })} />}
-                  </Field>
+                  <DataText label="Email subject" maxLength={200} fields={DATA} value={message.subject} onChange={(subject) => change(key, { subject })} />
+                  <DataText label="Email message" rows={7} maxLength={5000} fields={DATA} value={message.body} onChange={(body) => change(key, { body })} />
                   {!usesTemplate && (
-                    <Field label="WhatsApp message">
-                      {(ids) => <TextArea {...ids} rows={3} maxLength={2000} value={message.text} onChange={(e) => change(key, { text: e.target.value })} />}
-                    </Field>
+                    <DataText label="WhatsApp message" rows={3} maxLength={2000} fields={DATA} value={message.text} onChange={(text) => change(key, { text })} />
                   )}
-                  <p className="text-xs text-text-secondary">You can use {'{{name}}, {{first_name}}, {{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}.</p>
                 </div>
               )}
             </li>

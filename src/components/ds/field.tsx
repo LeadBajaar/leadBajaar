@@ -43,9 +43,10 @@ export const TextInput = React.forwardRef<HTMLInputElement, React.InputHTMLAttri
 )
 TextInput.displayName = 'TextInput'
 
-export function TextArea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(control, 'h-auto py-2 sm:h-auto', props['aria-invalid'] && 'border-[var(--crm-red)]', className)} {...props} />
-}
+export const TextArea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  ({ className, ...props }, ref) => <textarea ref={ref} className={cn(control, 'h-auto py-2 sm:h-auto', props['aria-invalid'] && 'border-[var(--crm-red)]', className)} {...props} />
+)
+TextArea.displayName = 'TextArea'
 
 export function SearchInput({ className, label = 'Search', ...props }: React.InputHTMLAttributes<HTMLInputElement> & { label?: string }) {
   return (
@@ -73,7 +74,8 @@ export function Dropdown({
 }) {
   return (
     <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <SelectTrigger id={id} aria-label={placeholder} className={cn(control, 'shadow-none', className)}>
+      {/* A label with a note may need two lines, so the box grows with it. */}
+      <SelectTrigger id={id} aria-label={placeholder} className={cn(control, 'shadow-none', options.some((o) => o.note) && 'h-auto min-h-11 py-1 text-left sm:h-auto sm:min-h-9 [&>span]:line-clamp-none', className)}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

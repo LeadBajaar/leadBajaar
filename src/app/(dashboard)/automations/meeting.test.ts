@@ -1,4 +1,5 @@
 import { newTrigger, standardOverlap, stepSummary, TEMPLATES, toFlow, triggerKeys, triggerName, triggerSummary, waitModes, type Options } from './workflows'
+import { dataFields } from '@/lib/placeholders'
 
 const options = { eventTypes: [{ value: 'demo', label: 'Demo call' }], sources: [], stages: [] } as unknown as Options
 const meeting = (status: string) => ({ type: 'appointment_status' as const, config: { status } })
@@ -51,5 +52,14 @@ describe('meetings', () => {
     const step = { id: 'a', type: 'notify_team' as const, config: { to: 'host', message: 'Call {{name}}' } }
 
     expect(stepSummary(step, options)).toBe('Meeting host: Call {{name}}')
+  })
+
+  it('offers only the data every run will have', () => {
+    const keys = (triggers: Parameters<typeof dataFields>[0], reminds = false) => dataFields(triggers, reminds).map((d) => d.value)
+
+    expect(keys([meeting('booked')], true)).toContain('time_left')
+    expect(keys([meeting('booked')])).toContain('host_name')
+    expect(keys([meeting('booked'), { type: 'lead_created', config: {} }])).not.toContain('meeting_time')
+    expect(keys([{ type: 'whatsapp_message', config: {} }])).toContain('message')
   })
 })

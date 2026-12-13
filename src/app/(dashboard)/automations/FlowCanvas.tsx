@@ -18,7 +18,8 @@ import { cn } from '@/lib/utils'
 import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
-import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path, MEETING_ACTIONS, triggerKeys, triggerLabel, waitModes } from './workflows'
+import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path, MEETING_ACTIONS, triggerKeys, triggerLabel, waitModes, toDefinition } from './workflows'
+import { dataFields } from '@/lib/placeholders'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -400,7 +401,8 @@ function Canvas({ flow, onChange, options, test }: Props) {
         <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
           onBack={isNew ? () => open({ kind: 'pickStep', path, at }) : undefined}
           footer={footer('Save action step', () => saveStep(path, at, isNew, draft))}>
-          <StepFields step={draft} options={options} triggers={triggers} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
+          <StepFields step={draft} options={options} triggers={triggers}
+            data={dataFields(triggers, toDefinition(flow).nodes.some((n) => n.config.mode === 'before_start'))} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
         </DockPanel>
       )
     }

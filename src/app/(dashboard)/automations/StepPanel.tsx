@@ -3,7 +3,9 @@
 /* The settings forms for a trigger and for a step, shown in the docked panel. */
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
+import { DataText } from '@/components/messaging/DataText'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
+import type { DataField } from '@/lib/placeholders'
 import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes, allMeetings, NOTIFY_TO } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
@@ -120,13 +122,38 @@ function TeamWhatsApp({ config, onChange, options }: { config: Config; onChange:
   )
 }
 
-/** What can be written into a message and is filled in when it is sent. */
-function Placeholders() {
+/** What fills each {{1}}, {{2}} of an approved template. */
+function TemplateValues({ values, slots, data, onChange }: {
+  values: string[]; slots?: number; data: DataField[]; onChange: (values: string[]) => void
+}) {
+  // A template whose text is known asks for exactly its own number of values.
+  const count = slots ?? values.length
+  const list = Array.from({ length: count }, (_, i) => values[i] ?? '')
+
   return (
-    <p className="text-xs text-text-secondary">
-      You can use {'{{name}}, {{first_name}}, {{stage}}'} and, when a meeting started the workflow, {'{{meeting_title}}, {{meeting_time}}, {{meeting_location}}'}. After a wait until before the meeting, also {'{{time_left}}'}.
-    </p>
+    <div className="space-y-2">
+      {list.map((value, i) => (
+        <div key={i} className="flex items-end gap-2">
+          <div className="min-w-0 flex-1">
+            <Choose label={`Value for {{${i + 1}}}`} placeholder="Choose data" value={value} options={data}
+              onChange={(next) => onChange(list.map((v, x) => (x === i ? next : v)))} />
+          </div>
+          {slots === undefined && (
+            <Button variant="text" size="icon" aria-label={`Remove value ${i + 1}`} onClick={() => onChange(list.filter((_, x) => x !== i))}><Trash2 aria-hidden="true" /></Button>
+          )}
+        </div>
+      ))}
+      {slots === undefined && values.length < 10 && (
+        <Button variant="outline" size="sm" onClick={() => onChange([...values, 'name'])}><Plus aria-hidden="true" />Add a value</Button>
+      )}
+    </div>
   )
+}
+
+/** The name, then the meeting time when there is one: what a template usually asks for first. */
+const firstValues = (data: DataField[], slots?: number) => {
+  const usual = ['name', 'meeting_time'].filter((key) => data.some((d) => d.value === key))
+  return slots === undefined ? usual : Array.from({ length: slots }, (_, i) => usual[i] ?? 'name')
 }
 
 const stageOptions = (stages: string[], current?: string) =>
@@ -225,8 +252,10 @@ export function TriggerFields({ trigger, onChange, options }: {
   )
 }
 
-export function StepFields({ step, onChange, options, triggers }: {
+export function StepFields({ step, onChange, options, triggers, data }: {
   step: Step; onChange: (s: Step) => void; options: Options; triggers: Trigger[]
+  /** What this workflow's runs have to write into a message. */
+  data: DataField[]
 }) {
   const config = step.config
   const set = (patch: Config) => onChange({ ...step, config: { ...config, ...patch } })
@@ -273,43 +302,42 @@ export function StepFields({ step, onChange, options, triggers }: {
                 options={options.emailTemplates} empty="Create an email template in Email Marketing first." />
             ) : (
               <>
-                <Field label="Subject">
-                  {(ids) => <TextInput {...ids} maxLength={200} value={config.subject ?? ''} onChange={(e) => set({ subject: e.target.value })} />}
-                </Field>
-                <Field label="Message">
-                  {(ids) => <TextArea {...ids} rows={8} maxLength={10000} value={config.body ?? ''} onChange={(e) => set({ body: e.target.value })} />}
-                </Field>
+                <DataText label="Subject" maxLength={200} fields={data} value={config.subject ?? ''} onChange={(subject) => set({ subject })} />
+                <DataText label="Message" rows={8} maxLength={10000} fields={data} value={config.body ?? ''} onChange={(body) => set({ body })} />
               </>
             )}
-            <Placeholders />
             <Toggle label="Attach the meeting's calendar invite" checked={!!attach_invite} onCheckedChange={(v) => set({ attach_invite: v })} />
             <p className="text-xs text-text-secondary">The invite is added only when a meeting started the workflow.</p>
           </>
         )
       }
-      case 'send_whatsapp':
+      case 'send_whatsapp': {
+        const cloud = config.provider === 'cloud'
+        const templates = cloud ? options.cloudTemplates : options.payperwaTemplates
+        const chosen = templates.find((t) => (cloud ? t.value === String(config.template_id) : t.label === config.template_name || t.value === config.template_name))
         return (
           <>
             <Choose label="Send from" placeholder="Send from" value={config.provider} options={providerChoices(options.channels)}
               onChange={(provider) => onChange({ ...step, config: { provider } })} />
-            {config.provider === 'cloud' && (
-              <Choose label="Template" placeholder="Choose a template" value={config.template_id} onChange={(v) => set({ template_id: Number(v) })}
-                options={options.cloudTemplates} empty="No approved templates. Connect the official WhatsApp API first." />
-            )}
-            {config.provider === 'payperwa' && (
-              <Choose label="Template" placeholder="Choose a template" value={config.template_name} onChange={(template_name) => set({ template_name })}
-                options={options.payperwaTemplates} empty="No templates. Connect PayPerWA first." />
+            {config.provider !== 'evolution' && (
+              <>
+                <Choose label="Template" placeholder="Choose a template" value={cloud ? config.template_id : config.template_name} options={templates}
+                  onChange={(v) => {
+                    const variables = firstValues(data, templates.find((t) => t.value === v)?.slots)
+                    set(cloud ? { template_id: Number(v), variables } : { template_name: v, variables })
+                  }}
+                  empty={cloud ? 'No approved templates. Connect the official WhatsApp API first.' : 'No templates. Connect PayPerWA first.'} />
+                {(cloud ? config.template_id : config.template_name) && (
+                  <TemplateValues values={config.variables ?? firstValues(data, chosen?.slots)} slots={chosen?.slots} data={data} onChange={(variables) => set({ variables })} />
+                )}
+              </>
             )}
             {config.provider === 'evolution' && (
-              <>
-                <Field label="Message">
-                  {(ids) => <TextArea {...ids} rows={6} maxLength={4000} value={config.message ?? ''} onChange={(e) => set({ message: e.target.value })} />}
-                </Field>
-                <Placeholders />
-              </>
+              <DataText label="Message" rows={6} maxLength={4000} fields={data} value={config.message ?? ''} onChange={(message) => set({ message })} />
             )}
           </>
         )
+      }
       case 'assign_lead':
         return (
           <>
@@ -327,9 +355,7 @@ export function StepFields({ step, onChange, options, triggers }: {
             )}
             {config.to === 'link_team' && <p className="text-xs text-text-secondary">The people assigned to the booking link, or the host if nobody is.</p>}
             {config.to === 'users' && <People label="People" value={config.user_ids} options={options.team} onChange={(user_ids) => set({ user_ids })} />}
-            <Field label="Message">
-              {(ids) => <TextArea {...ids} rows={3} maxLength={500} value={config.message ?? ''} placeholder="{{name}} needs a call" onChange={(e) => set({ message: e.target.value })} />}
-            </Field>
+            <DataText label="Message" rows={3} maxLength={500} fields={data} placeholder="{{name}} needs a call" value={config.message ?? ''} onChange={(message) => set({ message })} />
             <fieldset>
               <legend className="text-sm font-medium text-foreground">Also send by (optional)</legend>
               <div className="flex flex-col items-start">
@@ -344,9 +370,7 @@ export function StepFields({ step, onChange, options, triggers }: {
       case 'create_task':
         return (
           <>
-            <Field label="Task">
-              {(ids) => <TextInput {...ids} maxLength={200} value={config.title ?? ''} placeholder="Call {{first_name}}" onChange={(e) => set({ title: e.target.value })} />}
-            </Field>
+            <DataText label="Task" maxLength={200} fields={data} placeholder="Call {{first_name}}" value={config.title ?? ''} onChange={(title) => set({ title })} />
             <Field label="Due after how many days">
               {(ids) => <TextInput {...ids} type="number" min={0} max={365} value={config.due_in_days ?? ''} placeholder="No due date"
                 onChange={(e) => set({ due_in_days: e.target.value === '' ? null : Number(e.target.value) })} />}
@@ -381,17 +405,11 @@ export function StepFields({ step, onChange, options, triggers }: {
         )
       }
       case 'add_note':
-        return (
-          <>
-            <Field label="Note">
-              {(ids) => <TextArea {...ids} rows={4} maxLength={2000} value={config.body ?? ''} onChange={(e) => set({ body: e.target.value })} />}
-            </Field>
-            <p className="text-xs text-text-secondary">{'Added to the lead. {{first_name}}, {{stage}} and {{meeting_time}} are filled in.'}</p>
-          </>
-        )
+        return <DataText label="Note" rows={4} maxLength={2000} fields={data} value={config.body ?? ''} onChange={(body) => set({ body })} />
       case 'call_webhook':
         return (
           <>
+            <p className="text-xs text-text-secondary">Sends the lead, their meeting and what started the run.</p>
             <Field label="Address (https)">
               {(ids) => <TextInput {...ids} type="url" value={config.url ?? ''} placeholder="https://example.com/hook" onChange={(e) => set({ url: e.target.value })} />}
             </Field>

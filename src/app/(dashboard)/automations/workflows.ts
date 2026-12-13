@@ -16,8 +16,8 @@ export interface Options {
   channels: Partial<Record<string, Connection>>
   emailTemplates: { value: string; label: string }[]
   eventTypes: { value: string; label: string }[]
-  cloudTemplates: { value: string; label: string }[]
-  payperwaTemplates: { value: string; label: string }[]
+  cloudTemplates: { value: string; label: string; slots?: number }[]
+  payperwaTemplates: { value: string; label: string; slots?: number }[]
   facebookForms: { value: string; label: string }[]
   websiteForms: { value: string; label: string }[]
   webhooks: { value: string; label: string }[]
