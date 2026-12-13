@@ -714,11 +714,6 @@ export default function BookingPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 bg-[var(--lb-green-soft)] border-[0.5px] border-[var(--lb-green-border)] rounded-xl px-3.5 py-2.5 text-[12px] text-[var(--lb-green)] mb-3.5 w-full max-w-md mx-auto">
-                    <Calendar className="w-[15px] h-[15px] flex-shrink-0" />
-                    A calendar invite has been sent to your email
-                  </div>
-
                   {eventType?.redirect_url && (
                     <p className="text-xs text-text-secondary animate-pulse mt-2">
                       Redirecting you in a few seconds...
