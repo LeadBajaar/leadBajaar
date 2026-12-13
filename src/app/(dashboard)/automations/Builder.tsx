@@ -213,7 +213,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-border bg-card px-2 sm:px-4">
-        <Tabs className="flex-1 flex-nowrap overflow-x-auto border-b-0 max-lg:w-full lg:justify-center" value={tab} onChange={setTab} tabs={TABS} />
+        <Tabs className="no-scrollbar flex-1 flex-nowrap overflow-x-auto border-b-0 max-lg:w-full lg:justify-center [&>button]:mb-0" value={tab} onChange={setTab} tabs={TABS} />
         <div className="flex flex-wrap items-center justify-end gap-2 py-1.5 max-lg:w-full">
           {changed && <Button onClick={publish} loading={busy === 'publish'}>Publish changes</Button>}
           <Button variant="outline" onClick={() => setPicker('test')}><FlaskConical aria-hidden="true" />Test workflow</Button>
