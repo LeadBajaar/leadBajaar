@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -66,14 +66,15 @@ export const APPS: Record<AppKey, { label: string; icon: React.ElementType; tone
  */
 export const TRIGGERS: Record<TriggerType, {
   label: string; hint: string; group?: string; app?: AppKey; icon: React.ElementType; filters: Filter[]
-  /** Fired by the clock this long before or after a meeting; `initial` holds the starting length. */
-  timed?: 'before' | 'after'; initial?: Config
+  /** Fired after a length of time, held in `initial`: the form's heading and how it reads after "3 days". */
+  timed?: { title: string; suffix: string }; initial?: Config
 }> = {
   lead_created: { label: 'New lead', hint: 'Fires when a lead is added from anywhere', group: 'Contact', icon: UserPlus, filters: [SOURCE, STAGE] },
   stage_changed: { label: 'Stage changed', hint: 'Fires when a lead moves to a stage', group: 'Contact', icon: ArrowRightLeft, filters: [{ ...STAGE, required: true }, SOURCE] },
   appointment_status: { label: 'Appointment status', hint: 'Fires when a meeting is booked, rescheduled or cancelled', group: 'Appointments', icon: CalendarCheck, filters: [APPOINTMENT, BOOKING_LINK, SOURCE, STAGE] },
-  meeting_before: { label: 'Before a meeting', hint: 'Fires as a reminder ahead of a booked meeting', group: 'Appointments', icon: CalendarClock, timed: 'before', initial: { amount: 30, unit: 'minutes' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
-  meeting_after: { label: 'After a meeting', hint: 'Fires as a follow-up once a booked meeting has ended', group: 'Appointments', icon: CalendarClock, timed: 'after', initial: { amount: 2, unit: 'hours' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
+  meeting_before: { label: 'Before a meeting', hint: 'Fires as a reminder ahead of a booked meeting', group: 'Appointments', icon: CalendarClock, timed: { title: 'Before the meeting starts', suffix: 'before' }, initial: { amount: 30, unit: 'minutes' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
+  meeting_after: { label: 'After a meeting', hint: 'Fires as a follow-up once a booked meeting has ended', group: 'Appointments', icon: CalendarClock, timed: { title: 'After the meeting ends', suffix: 'after' }, initial: { amount: 2, unit: 'hours' }, filters: [BOOKING_LINK, SOURCE, STAGE] },
+  no_reply: { label: 'No reply from lead', hint: 'Fires when a lead stays silent after your WhatsApp message', group: 'Contact', app: 'whatsapp', icon: MessageCircleOff, timed: { title: 'Silent for', suffix: 'without a reply' }, initial: { amount: 3, unit: 'days' }, filters: [STAGE, SOURCE] },
   manual: { label: 'Added by hand', hint: 'Only leads you add yourself', group: 'Manual', icon: Hand, filters: [] },
   facebook_lead: { label: 'Facebook lead form submitted', hint: 'Fires each time someone sends a Facebook or Instagram lead form', app: 'facebook', icon: Facebook, filters: [FACEBOOK_FORM, STAGE] },
   whatsapp_message: { label: 'WhatsApp message received', hint: 'Fires when a lead sends a message with your word in it', app: 'whatsapp', icon: WhatsAppIcon, filters: [KEYWORD, CHANNEL, STAGE, SOURCE] },
@@ -179,7 +180,7 @@ export function triggerSummary({ type, config }: Trigger, options: Options): str
     return [`${f.label}: ${f.choices?.(options).find((c) => c.value === String(value))?.label ?? value}`]
   })
   const { timed } = TRIGGERS[type]
-  if (timed) parts.unshift(config.amount ? `${config.amount} ${config.unit} ${timed}` : 'Choose how long')
+  if (timed) parts.unshift(config.amount ? `${config.amount} ${config.unit} ${timed.suffix}` : 'Choose how long')
   if (config.include_imported) parts.push('including imports')
   return parts.join(', ') || TRIGGERS[type].hint
 }
@@ -234,6 +235,9 @@ export const TEMPLATES = [
     wait(3, 'days'),
     say('Hi {{first_name}}, we are here whenever you are ready.'),
   ], true),
+  template('Chase a quiet lead', 'A task for the owner after 3 days without a reply', { type: 'no_reply', config: { amount: 3, unit: 'days' } }, [
+    ['create_task', { title: 'Call {{first_name}}: no reply on WhatsApp', due_in_days: 0 }],
+  ]),
   template('Meeting confirmation', 'Email with a calendar invite, then WhatsApp, after a booking', booked, [
     email('Meeting confirmed: {{meeting_title}} on {{meeting_time}}',
       'Hello {{name}},\n\nYour meeting is confirmed.\n\nMeeting: {{meeting_title}}\nTime: {{meeting_time}}\nWhere: {{meeting_location}}\n\nReply to this email if you need to change it.',

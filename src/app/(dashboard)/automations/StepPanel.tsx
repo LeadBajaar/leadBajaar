@@ -136,7 +136,7 @@ export function TriggerFields({ trigger, onChange, options }: {
       </Section>
 
       {timed && (
-        <Section title={timed === 'before' ? 'Before the meeting starts' : 'After the meeting ends'}>
+        <Section title={timed.title}>
           <HowLong label="How long" config={config} onChange={(patch) => set({ ...config, ...patch })} />
         </Section>
       )}
