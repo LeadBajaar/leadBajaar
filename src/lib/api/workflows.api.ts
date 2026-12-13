@@ -4,7 +4,7 @@ export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
   | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
-  | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook'
+  | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook' | 'add_note'
 export type Config = Record<string, any>
 
 export interface WorkflowNode { id: string; type: StepType; config: Config; next: string | null }

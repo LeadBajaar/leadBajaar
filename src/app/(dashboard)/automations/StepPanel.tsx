@@ -215,6 +215,15 @@ export function StepFields({ step, onChange, options }: {
             </Field>
           </>
         )
+      case 'add_note':
+        return (
+          <>
+            <Field label="Note">
+              {(ids) => <TextArea {...ids} rows={4} maxLength={2000} value={config.body ?? ''} onChange={(e) => set({ body: e.target.value })} />}
+            </Field>
+            <p className="text-xs text-text-secondary">{'Added to the lead. {{first_name}}, {{stage}} and {{meeting_time}} are filled in.'}</p>
+          </>
+        )
       case 'call_webhook':
         return (
           <>
