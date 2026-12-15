@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
@@ -23,6 +24,12 @@ const plexDevanagari = IBM_Plex_Sans_Devanagari({
   display: 'swap',
   preload: false,
 })
+
+export const metadata: Metadata = {
+  title: { default: 'LeadBajaar', template: '%s | LeadBajaar' },
+  description: 'Marketing, automation and leads for businesses and agencies.',
+  icons: { icon: '/logo-sm.png', apple: '/logo-sm.png' },
+}
 
 export default function RootLayout({
   children,

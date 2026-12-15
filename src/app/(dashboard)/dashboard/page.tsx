@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,11 @@ interface DashboardData {
   pipeline: PipelineStage[];
   recent_activity: ActivityItem[];
 }
+
+const greeting = () => {
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+};
 
 const CACHE_KEY = "lb_dashboard_cache_v1";
 
@@ -128,6 +134,18 @@ export default function DashboardPage() {
     <div className="grid grid-cols-1 gap-6 overflow-x-hidden px-6 pb-8 pt-5 sm:px-8 xl:grid-cols-[minmax(0,1fr)_380px]">
       {/* ── Main column ─────────────────────────────────── */}
       <div className="flex min-w-0 flex-col gap-5">
+        <header className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-body-md font-medium text-text-secondary">{format(new Date(), "EEEE, d MMMM")}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              {greeting()}{user?.name ? `, ${String(user.name).split(" ")[0]}` : ""}
+            </h1>
+          </div>
+          <Button asChild size="lg" className="font-semibold">
+            <Link href="/leads">Add lead</Link>
+          </Button>
+        </header>
+
         <section aria-label="Key metrics">
           <StatGrid isLoading={status === "loading"} stats={data?.stats || []} />
         </section>
