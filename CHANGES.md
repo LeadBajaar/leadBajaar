@@ -195,7 +195,7 @@ Nothing is created or switched on for anyone. A company that wants one of these 
 
 ## Security fixes
 
-Branch `security-fixes` (from `main`), already merged into `workflows`. **The live site still has all five problems until release.**
+Branch `security-fixes` (from `main`), already merged into `workflows`. **The live site still has the first five problems until release.**
 
 | Problem | Now | Effect to expect after release |
 |---|---|---|
@@ -204,6 +204,9 @@ Branch `security-fixes` (from `main`), already merged into `workflows`. **The li
 | Automation emails ignored unsubscribes | Unsubscribed leads are skipped; emails carry an unsubscribe link | A template containing the word "unsubscribe" without a link gets none |
 | Every stage change emailed the lead | Only a workflow sends it now | These emails stop for every company |
 | Bookings saved an example meeting link | No example link saved or shown | No field yet for the host's own video link. The app's Share uses `leadbajaar.com/m/<id>` (not checked) |
+| Meta Conversions API: another company's `integration_id` could send events with their token | Only your own integration is accepted | None. Committed on backend `main` (not pushed) and in `workflows` |
+| Meta access tokens were written to the log | Token travels in the request body; the setup screen no longer logs integrations | Tokens already in old log files stay there: clear them and consider reconnecting Meta |
+| Public tracking address (`/api/tracking/event`) took any event name and logged visitors' details | Event names are checked, data is size-limited, events are limited per pixel as well as per address, errors log no visitor details | Anyone can still send a made-up event for a pixel ID they have seen: stopping that needs allowed domains per pixel and a signed website snippet |
 
 **Still to do: switch off the WhatsApp bot service (separate code, not in these repos)**
 
