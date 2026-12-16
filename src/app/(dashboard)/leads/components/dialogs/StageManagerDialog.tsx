@@ -15,10 +15,33 @@ import { Plus, Pencil, Trash, CheckCircle2, X, RefreshCcw, Layers } from 'lucide
 import { cn } from "@/lib/utils"
 import { useModalHistory } from '@/hooks/use-modal-history'
 
+export type StageType = 'open' | 'won' | 'lost'
+
+const TYPE_LABEL: Record<StageType, string> = { open: 'Open', won: 'Won (a sale)', lost: 'Lost' }
+const TYPE_HINT = 'Won stages close the deal. Lost stages ask for a reason.'
+
+const TypeSelect = ({ value, onChange, className }: { value: StageType; onChange: (t: StageType) => void; className?: string }) => (
+  <Select value={value} onValueChange={(v) => onChange(v as StageType)}>
+    <SelectTrigger className={className} title={TYPE_HINT}>
+      <SelectValue placeholder="Type" />
+    </SelectTrigger>
+    <SelectContent>
+      {(Object.keys(TYPE_LABEL) as StageType[]).map((t) => (
+        <SelectItem key={t} value={t} className="text-xs">{TYPE_LABEL[t]}</SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+)
+
 interface StageManagerDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  stages: Record<string, { color: string; icon: any }>;
+  stages: Record<string, { color: string; icon: any; type?: StageType }>;
+  newStageType: StageType;
+  setNewStageType: (t: StageType) => void;
+  editedStageType: StageType;
+  setEditedStageType: (t: StageType) => void;
+  onAddSalesPipeline?: () => void;
   newStageName: string;
   setNewStageName: (name: string) => void;
   selectedColor: string;
@@ -56,7 +79,12 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
   handleEditStage,
   handleUpdateStage,
   handleDeleteStage,
-  onSyncDefault
+  onSyncDefault,
+  newStageType,
+  setNewStageType,
+  editedStageType,
+  setEditedStageType,
+  onAddSalesPipeline
 }) => {
   const handleOpenChange = useModalHistory(isOpen, onOpenChange, 'stageManagerDialog');
 
@@ -102,6 +130,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
               />
             </div>
             <div className="flex gap-2">
+              <TypeSelect value={newStageType} onChange={setNewStageType} className="flex-1 sm:flex-none sm:w-[130px] h-9 sm:h-9 text-[13px] bg-muted border-border rounded-lg" />
               <Select value={selectedColor} onValueChange={setSelectedColor}>
                 <SelectTrigger className="flex-1 sm:flex-none sm:w-[110px] h-9 sm:h-9 text-[13px] bg-muted border-border rounded-lg">
                   <SelectValue placeholder="Color" />
@@ -150,6 +179,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                           autoFocus
                         />
                         <div className="flex items-center gap-2">
+                          <TypeSelect value={editedStageType} onChange={setEditedStageType} className="w-full sm:w-[120px] h-9 sm:h-9 text-[13px] bg-card rounded-md" />
                           <Select value={editedStageColor} onValueChange={setEditedStageColor}>
                             <SelectTrigger className="w-full sm:w-[110px] h-9 sm:h-9 text-[13px] bg-card rounded-md">
                             <SelectValue placeholder="Color" />
@@ -192,6 +222,12 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                             {React.createElement(config.icon, { className: "h-3.5 w-3.5" })}
                           </div>
                           <span className="text-[13px] font-semibold text-foreground">{name}</span>
+                          {config.type && config.type !== 'open' && (
+                            <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                              config.type === 'won' ? 'bg-success-bg text-success' : 'bg-destructive-bg text-destructive')}>
+                              {config.type}
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-center gap-0.5 -mr-1">
                           <Button
@@ -221,6 +257,16 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
         </div>
 
         <div className="px-4 py-3 sm:px-5 sm:py-3 border-t border-border bg-card flex max-sm:flex-row max-sm:gap-2 flex-row items-center sm:justify-end gap-2 shrink-0">
+          {onAddSalesPipeline && (
+            <Button
+              variant="outline"
+              onClick={onAddSalesPipeline}
+              className="max-sm:h-10 sm:h-9 text-[13px] sm:mr-auto"
+              title="Adds Contacted, In Discussion, Appointment Completed, Proposal / Negotiation, Deal Won and Deal Lost if you do not have them. Nothing existing is changed."
+            >
+              Add recommended sales stages
+            </Button>
+          )}
           <Button
             onClick={() => handleOpenChange(false)}
             className="w-full max-sm:h-10 max-sm:rounded-lg font-semibold sm:w-auto sm:min-w-[100px] sm:h-9 bg-[var(--crm-blue)] hover:opacity-90 text-white shadow-sm transition-all active:scale-95 text-[13px]"

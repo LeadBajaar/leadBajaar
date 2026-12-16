@@ -5,14 +5,50 @@ export interface LeadTaskItem { id: number; title: string; due_date: string | nu
 export interface LeadTagItem { id: number; name: string }
 export interface LeadActivityItem {
   id: number
-  type: 'stage_change' | 'note' | 'task' | 'call' | 'whatsapp' | 'email'
+  type: 'stage_change' | 'note' | 'task' | 'call' | 'whatsapp' | 'email' | 'deal'
   title: string
   description: string | null
   author: string | null
   created_at: string
 }
+export interface StageHistoryItem {
+  id: number
+  from: string | null
+  to: string
+  source: 'manual' | 'workflow' | 'booking' | 'import' | 'system'
+  reason: string | null
+  author: string | null
+  created_at: string
+}
+export interface LeadDealItem {
+  id: number
+  title: string
+  value: number | string
+  status: 'open' | 'won' | 'lost'
+  expected_close: string | null
+  proposal_url: string | null
+  proposal_sent_at: string | null
+  proposal_expires_at: string | null
+  lost_reason: string | null
+  closed_at: string | null
+  created_at: string
+}
+export interface LeadBookingItem {
+  id: number
+  start_time: string
+  end_time: string
+  status: string
+  outcome: string | null
+  meeting_link: string | null
+  timezone: string | null
+}
+export interface LeadPaymentItem { id: number; amount: number | string; status: string; payment_method: string | null; payment_date: string }
 export interface LeadDetail {
   score: number
+  stage_history: StageHistoryItem[]
+  deals: LeadDealItem[]
+  bookings: LeadBookingItem[]
+  payments: LeadPaymentItem[]
   notes: LeadNoteItem[]
   tasks: LeadTaskItem[]
   tags: LeadTagItem[]

@@ -2,7 +2,7 @@ import api from './client'
 
 export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'no_reply' | 'manual'
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
-  | 'email_opened' | 'email_clicked' | 'email_unsubscribed'
+  | 'email_opened' | 'email_clicked' | 'email_unsubscribed' | 'contact_logged'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
   | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook' | 'add_note' | 'update_field' | 'if_else'
 export type Config = Record<string, any>

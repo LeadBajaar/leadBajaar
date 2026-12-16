@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, Phone, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { type ChoiceNote, WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -36,7 +36,7 @@ export interface Choice { value: string; label: string }
 
 /** A setting that narrows when a trigger fires. Without `choices` it is typed in. */
 export interface Filter {
-  key: 'stage' | 'source' | 'event_type_id' | 'status' | 'form_id' | 'integration_id' | 'channel' | 'keyword' | 'url'
+  key: 'stage' | 'source' | 'event_type_id' | 'status' | 'form_id' | 'integration_id' | 'channel' | 'keyword' | 'url' | 'contact'
   label: string
   placeholder?: string
   required?: boolean
@@ -84,6 +84,10 @@ interface Time { amount: number | ''; unit: string }
 const FACEBOOK_FORM: Filter = { key: 'form_id', label: 'Lead form', choices: (o) => o.facebookForms }
 const WEBSITE_FORM: Filter = { key: 'form_id', label: 'Website form', choices: (o) => o.websiteForms }
 const WEBHOOK: Filter = { key: 'integration_id', label: 'Webhook', choices: (o) => o.webhooks }
+const CONTACT: Filter = {
+  key: 'contact', label: 'How you reached them',
+  choices: () => [{ value: 'call', label: 'Phone call' }, { value: 'whatsapp', label: 'WhatsApp' }, { value: 'email', label: 'Email' }],
+}
 const KEYWORD: Filter = { key: 'keyword', label: 'Message contains', required: true, placeholder: 'A word or phrase, such as price' }
 const CHANNEL: Filter = {
   key: 'channel', label: 'Received on',
@@ -124,6 +128,7 @@ export const TRIGGERS: Record<TriggerType, {
   webhook_received: { label: 'Webhook received', hint: 'Fires when a webhook delivers a lead', app: 'webhooks', icon: Webhook, filters: [WEBHOOK, STAGE, SOURCE] },
   email_opened: { label: 'Email opened', hint: 'Fires the first time a lead opens an email', app: 'email', icon: MailOpen, filters: [STAGE, SOURCE] },
   email_clicked: { label: 'Email link clicked', hint: 'Fires the first time a lead clicks a link in an email', app: 'email', icon: MousePointerClick, filters: [LINK, STAGE] },
+  contact_logged: { label: 'You contacted the lead', hint: 'Fires when you call, message or email a lead', group: 'Contact', icon: Phone, filters: [CONTACT, STAGE] },
   email_unsubscribed: { label: 'Email unsubscribed', hint: 'Fires when a lead unsubscribes', app: 'email', icon: MailX, filters: [STAGE] },
 }
 

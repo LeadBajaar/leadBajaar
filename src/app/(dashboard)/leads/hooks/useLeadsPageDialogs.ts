@@ -14,7 +14,7 @@ interface UseLeadsPageDialogsProps {
   handleError: (error: any, options?: any) => void;
   setCurrentPage: (page: number) => void;
   selectedLeads: number[];
-  stages: Record<string, { color: string; icon: LucideIcon; id?: number }>;
+  stages: Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }>;
 }
 
 export function useLeadsPageDialogs(props: UseLeadsPageDialogsProps) {

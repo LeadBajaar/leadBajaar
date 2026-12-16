@@ -22,6 +22,7 @@ import {
   Flame,
   ThermometerSun,
   Snowflake
+  , Eye
 } from 'lucide-react'
 import { cn } from "@/lib/utils"
 import { Lead, columns, temperatureConfig, sourceConfig, defaultStages } from './types'
@@ -38,6 +39,7 @@ interface LeadsTableProps {
   handleSelectLead: (id: number) => void;
   handleSelectAll: () => void;
   handleEdit: (lead: Lead) => void;
+  handleView?: (lead: Lead) => void;
   handleDelete: (lead: Lead) => void;
   handleWhatsAppClick: (lead: Lead) => void;
   handleCallClick: (lead: Lead) => void;
@@ -94,6 +96,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
   handleSelectLead,
   handleSelectAll,
   handleEdit,
+  handleView,
   handleDelete,
   handleWhatsAppClick,
   handleCallClick,
@@ -201,6 +204,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           {column.id === 'actions' ? (
                             <TooltipProvider>
                               <div className="flex items-center gap-1.5 whitespace-nowrap">
+                                {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
                                 <IconAction icon={MessageCircle} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
                                 <IconAction icon={Phone} label="Call" tone="info" onClick={() => handleCallClick(lead)} />
                                 <IconAction icon={IndianRupee} label="Deal value" tone="warning" onClick={() => handleDealValueClick(lead)} />
@@ -242,7 +246,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           ) : column.id === 'name' ? (
                             <div className="flex flex-col min-w-0">
                               <span className="font-semibold text-[13px] text-foreground truncate flex items-center gap-1.5 leading-snug">
-                                {lead.name}
+                                {handleView ? (<button type="button" onClick={() => handleView(lead)} className="truncate text-left hover:text-brand hover:underline">{lead.name}</button>) : lead.name}
                                 {lead.is_incomplete ? (
                                   <TooltipProvider>
                                     <Tooltip>

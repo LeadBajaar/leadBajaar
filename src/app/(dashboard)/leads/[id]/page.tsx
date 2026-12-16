@@ -20,6 +20,7 @@ import { AssignedCard, ContactCard, LeadStatusCard, LeadSummaryCard } from '../c
 import { ActivityCard, IntegrationsCard, NotesCard, TagsCard, TasksCard } from '../components/detail/LeadPanels'
 import { UnderlineTabs } from '@/components/ui/underline-tabs'
 import { useLeadDetail } from './useLeadDetail'
+import { useLostReason } from '../components/dialogs/LostReasonDialog'
 
 /** Tone-coloured action button shared by the toolbar and the mobile bar. */
 function ActionButton({ tone, icon: Icon, label, tip, onClick, large }: {
@@ -66,6 +67,8 @@ export default function LeadDetailsPage() {
   const detail = detailApi.detail
   const [stageNames, setStageNames] = useState<string[]>(Object.keys(defaultStages))
   const [isChangingStage, setIsChangingStage] = useState(false)
+  const [lostStages, setLostStages] = useState<string[]>([])
+  const lostAsk = useLostReason()
   
 
   useEffect(() => {
@@ -115,15 +118,22 @@ export default function LeadDetailsPage() {
 
   useEffect(() => {
     getStages()
+      .then((list) => { setLostStages(list.filter((st) => st.type === 'lost' || ['deal lost','lost','closed lost','disqualified'].includes(st.name.toLowerCase())).map((st) => st.name)); return list })
       .then((list) => list.length && setStageNames([...list].sort((a, b) => a.order - b.order).map((st) => st.name)))
       .catch(() => {})
   }, [])
 
   const handleStageChange = async (stage: string) => {
     if (!lead || stage === lead.stage) return
+    let reason: string | undefined
+    if (lostStages.includes(stage)) {
+      const r = await lostAsk.ask(stage, lead.name)
+      if (!r) return
+      reason = r
+    }
     try {
       setIsChangingStage(true)
-      await updateLeadStage(lead.id, stage)
+      await updateLeadStage(lead.id, stage, undefined, reason)
       toast.success('Stage updated')
       setLead(await getLead(lead.id))
     } catch {
@@ -321,6 +331,7 @@ export default function LeadDetailsPage() {
           </div>
         )}
 
+        {lostAsk.dialog}
         <EditLeadDialog
           isOpen={showEditLead}
           onOpenChange={setShowEditLead}

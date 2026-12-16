@@ -65,8 +65,8 @@ export const bulkUpdateLeadStatus = async (ids: number[], status: string): Promi
   await api.post('/leads/bulk-update-status', { ids, status });
 };
 
-export const bulkUpdateLeadStage = async (ids: number[], stage: string): Promise<void> => {
-  await api.post('/leads/bulk-update-stage', { ids, stage });
+export const bulkUpdateLeadStage = async (ids: number[], stage: string, lost_reason?: string): Promise<void> => {
+  await api.post('/leads/bulk-update-stage', { ids, stage, lost_reason });
 };
 
 export const updateLead = async (id: number, data: Partial<Lead>): Promise<Lead> => {
@@ -74,8 +74,8 @@ export const updateLead = async (id: number, data: Partial<Lead>): Promise<Lead>
   return response.data;
 };
 
-export const updateLeadStage = async (id: number, stage: string, deal_value?: number): Promise<Lead> => {
-  const response = await api.patch(`/leads/${id}/stage`, { stage, deal_value });
+export const updateLeadStage = async (id: number, stage: string, deal_value?: number, lost_reason?: string): Promise<Lead> => {
+  const response = await api.patch(`/leads/${id}/stage`, { stage, deal_value, lost_reason });
   return response.data;
 };
 

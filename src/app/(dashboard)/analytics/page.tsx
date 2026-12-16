@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils'
 import { RoleGuard } from '@/components/RoleGuard'
 import { PageHeader } from '@/components/page-header/PageHeader'
 import { getAnalyticsData } from '@/lib/api'
+import { PipelineSection } from './PipelineSection'
 import { getAgentColor } from '@/utils/agentColors'
 
 // ─── Stat Card ─────────────────────────────────────────────────────────────────
@@ -461,6 +462,7 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
+      <PipelineSection />
     </div>
     </RoleGuard>
   )

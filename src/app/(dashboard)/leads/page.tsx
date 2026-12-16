@@ -87,6 +87,7 @@ import { useLeadsData } from './hooks/useLeadsData'
 import { parseCSVContent, prepareImportData } from '@/lib/leads/csv-import'
 import { LeadsFilters } from './LeadsFilters'
 import { LeadsTable, LeadsTableSkeleton } from './LeadsTable'
+import { LeadDetailDrawer } from './components/detail/LeadDetailDrawer'
 import { PaginationControls } from './components/PaginationControls'
 import { toTelHref, toWhatsAppPhone } from '@/lib/phone'
 import { BOARD_LIMIT } from './hooks/useLeadsData'
@@ -141,8 +142,9 @@ export default function LeadsPage() {
 
   // Add these new state variables at the top of your component
 
-  const [stages, setStages] = useState<Record<string, { color: string; icon: LucideIcon; id?: number }>>(defaultStages);
+  const [stages, setStages] = useState<Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }>>(defaultStages);
   const [stagesList, setStagesList] = useState<ApiStage[]>([]);
+  const [viewLeadId, setViewLeadId] = useState<number | null>(null);
   const [selectedLeads, setSelectedLeads] = useState<number[]>([]);
   const router = useRouter();
 
@@ -208,10 +210,11 @@ export default function LeadsPage() {
        setStagesList(data);
        
        if (data.length > 0) {
-         const stagesRecord: Record<string, { color: string; icon: LucideIcon; id?: number }> = {};
+         const stagesRecord: Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }> = {};
          data.forEach(s => {
            stagesRecord[s.name] = {
              id: s.id,
+             type: s.type,
              color: s.color.startsWith('bg-') 
                ? s.color 
                : `bg-${s.color}-500 text-white font-extrabold border-none hover:bg-${s.color}-600`,
@@ -328,7 +331,9 @@ export default function LeadsPage() {
     setCurrentPage,
     handleError,
     setShowStageChange,
-    setSelectedStage
+    setSelectedStage,
+    stageType: dialogs.stageType,
+    askLostReason: dialogs.askLostReason
   });
 
   useEffect(() => {
@@ -781,6 +786,7 @@ export default function LeadsPage() {
             handleSelectLead={handleSelectLead}
             handleSelectAll={handleSelectAll}
             handleEdit={handleEditLead}
+            handleView={(l) => setViewLeadId(l.id)}
             handleDelete={handleDeleteLead}
             handleWhatsAppClick={handleWhatsAppClick}
             handleCallClick={handleCallClick}
@@ -805,6 +811,15 @@ export default function LeadsPage() {
         )}
         </div>
       </div>
+
+      <LeadDetailDrawer
+        leadId={viewLeadId}
+        onClose={() => setViewLeadId(null)}
+        onChanged={fetchLeads}
+        onEdit={(l) => { setViewLeadId(null); handleEditLead(l as any) }}
+      />
+
+      {dialogs.lostDialog}
 
       <LeadsDialogsRenderer
         dialogs={dialogs}

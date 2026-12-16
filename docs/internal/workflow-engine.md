@@ -41,6 +41,7 @@ Editing after publishing never changes runs already in progress, because each ru
 | `webhook_received` | An incoming webhook creates a lead | Integration |
 | `whatsapp_message` | An inbound WhatsApp message contains a keyword | Keyword (required), channel (cloud or device) |
 | `email_opened`, `email_clicked`, `email_unsubscribed` | Email tracking events | |
+| `contact_logged` | A team member calls, WhatsApps or emails a lead (logged from the lead page, live chat or the WhatsApp inbox) | `contact` (call / whatsapp / email), `stage` |
 
 A trigger only fires when its settings match (`stage`, `source`, `event_type_id`, `status`, `form_id`, `integration_id`, `channel` must be equal when set). Older definitions that used `meeting_booked` are read as `appointment_status = booked`.
 

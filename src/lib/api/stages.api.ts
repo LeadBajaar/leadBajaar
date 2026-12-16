@@ -27,3 +27,9 @@ export const reorderStages = async (stages: { id: number; order: number }[]): Pr
 export const syncDefaultStages = async (): Promise<void> => {
   await api.post('/stages/initialize-default');
 };
+
+/** Adds the recommended sales stages the company is missing. Existing stages are never changed. */
+export const addSalesPipeline = async (): Promise<{ added: string[]; stages: Stage[] }> => {
+  const response = await api.post<{ added: string[]; stages: Stage[] }>('/stages/add-sales-pipeline');
+  return response.data;
+};

@@ -75,6 +75,7 @@ export const LeadsDialogsRenderer: React.FC<LeadsDialogsRendererProps> = ({
     handleSaveDealValue, handleStageChange,
     handleAddStage, handleUpdateStage, handleSyncDefaultStages,
     handleEditStage, handleDeleteStage,
+    newStageType, setNewStageType, editedStageType, setEditedStageType, handleAddSalesPipeline,
     
     // dataDialogs
     showMapping, setShowMapping,
@@ -137,6 +138,11 @@ export const LeadsDialogsRenderer: React.FC<LeadsDialogsRendererProps> = ({
         handleEditStage={handleEditStage}
         handleDeleteStage={handleDeleteStage}
         onSyncDefault={handleSyncDefaultStages}
+        newStageType={newStageType}
+        setNewStageType={setNewStageType}
+        editedStageType={editedStageType}
+        setEditedStageType={setEditedStageType}
+        onAddSalesPipeline={handleAddSalesPipeline}
       />
 
       <StageChangeDialog
