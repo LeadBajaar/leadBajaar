@@ -2,16 +2,17 @@
 
 Workflows (Automations page) replace the old fixed automations and sequences. A workflow is a trigger, optional conditions and delays, and a list of actions.
 
-## Triggers (live)
-Lead created (imports excluded unless chosen), lead enrolled by hand, stage changed, form submitted, meeting booked / before / after meeting, inbound message and keyword events, and time-based steps. See the full audited list in the backend repository's automation notes.
+## Triggers
+Lead created, stage changed, appointment status (booked, rescheduled, cancelled, completed, no-show), no reply after a set time, manual enrolment, Facebook lead, website form, webhook received, WhatsApp message with a keyword, email opened, email clicked, email unsubscribed. Triggers can be filtered by stage, source, form, event type or channel.
 
-## Actions (live)
-- Send WhatsApp message or template; send email written in the step.
-- Assign a lead (including round robin) and notify a team member.
-- Create a task; add or remove a tag; add a note.
-- Update a lead field (temperature, deal value, city, profession, company).
+## Actions
+- Send WhatsApp (Cloud template, PayPerWA template or device text) and send email.
+- Change stage; assign a lead (including round robin); notify a team member.
+- Create a task; add or remove a tag; add a note; update a lead field (temperature, deal value, city, profession, company).
 - Call a webhook.
-- Wait (delay) and branch.
+- Wait (minutes, hours, days, or relative to a meeting) and branch with if/else.
+
+Full detail, limits and troubleshooting: [workflow engine](../internal/workflow-engine.md).
 
 ## Ready-made workflows
 Welcome new lead, meeting confirmation, reminder, follow-up and stage-change email ship as templates instead of hidden automatic messages, so customers can see and edit them.

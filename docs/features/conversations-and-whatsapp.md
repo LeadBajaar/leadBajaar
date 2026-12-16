@@ -5,6 +5,7 @@
 |---|---|---|
 | **WhatsApp Cloud API** | Official Meta API, connected from Integrations | Templates, scale, compliance |
 | **WhatsApp device (Evolution)** | Scan a QR code | Quick start, existing number |
+| **PayPerWA** | Partner WhatsApp provider, template messages | Customers already on that provider |
 | **Email** | Amazon SES or custom SMTP | Campaigns and notifications |
 
 ## Live Chat

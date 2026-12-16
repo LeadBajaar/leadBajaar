@@ -1,5 +1,7 @@
 # Architecture
 
+Deep dives: [backend](backend.md), [web app](web-app.md), [mobile app](mobile-app-dev.md), [database](database.md), [integrations](integrations.md), [workflow engine](workflow-engine.md), [jobs and scheduler](jobs-and-scheduler.md), [security and known issues](security-and-known-issues.md).
+
 ## Repositories
 | Repo | Stack | Role |
 |---|---|---|

@@ -9,4 +9,4 @@
 | **Manual** | Add lead on web or mobile |
 
 ## Reliability
-Synced leads are de-duplicated, Facebook tokens are encrypted and refreshed automatically, and health monitoring alerts on sync failures.
+Synced leads are de-duplicated, Facebook tokens are stored encrypted and checked for expiry (users are notified to reconnect), and health monitoring alerts on sync failures.

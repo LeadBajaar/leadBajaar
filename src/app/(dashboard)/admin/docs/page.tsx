@@ -14,7 +14,7 @@ import { DOC_FILES } from '@/lib/docs.generated'
 type Doc = { path: string; title: string; group: string; content: string }
 
 const TOP_ORDER = [
-  'README.md', 'product-overview.md', 'getting-started.md', 'use-cases.md', 'plans-and-roles.md',
+  'README.md', 'how-it-works.md', 'product-overview.md', 'getting-started.md', 'use-cases.md', 'plans-and-roles.md',
   'competitor-comparison.md', 'sales-playbook.md', 'faq-and-glossary.md',
 ]
 
@@ -24,7 +24,13 @@ function toDoc(f: { path: string; content: string }): Doc {
   return { path: f.path, title: f.path === 'README.md' ? 'Documentation home' : title, group, content: f.content }
 }
 
+const INTERNAL_ORDER = [
+  'architecture', 'backend', 'api-reference', 'database', 'workflow-engine', 'integrations', 'jobs-and-scheduler',
+  'web-app', 'mobile-app-dev', 'environments', 'development', 'operations', 'platform-admin', 'security-and-known-issues',
+]
+
 function rank(d: Doc) {
+  if (d.group === 'Internal') return INTERNAL_ORDER.indexOf(d.path.replace('internal/', '').replace('.md', ''))
   if (d.group === 'Product and sales') return TOP_ORDER.indexOf(d.path)
   if (d.path.endsWith('README.md')) return -1
   return 0

@@ -20,13 +20,13 @@ Lead sync (15 min, hourly, daily, weekly), health monitor, meeting reminders/fol
 ## Troubleshooting
 | Symptom | Check |
 |---|---|
-| Leads from Facebook missing | Token expiry (`meta:refresh-tokens`), `leads:monitor` output, webhook subscription |
+| Leads from Facebook missing | Token expiry (`meta:check-tokens`), `leads:monitor` output, webhook subscription |
 | Workflows not firing | Queue worker and scheduler running; workflow enabled |
 | Live chat not updating | Reverb running; host/port/scheme in `.env.production` |
 | Slow pages | Run migrations (indexes); check `/dashboard/stats` query count; cached UI shows last data first |
 | WhatsApp not sending | Cloud API token/template approval, or Evolution instance connection |
 
-Useful commands: `leads:auto-sync --dry-run`, `leads:show-config`, `leads:show-todays`, `leads:merge-duplicates`, `leads:normalize-phones`.
+Useful commands: `leads:auto-sync --dry-run`, `leads:show-config`, `leads:show-todays`, `leads:merge-duplicates`, `leads:normalize-phone-numbers`.
 
 ## Open items
 Production `.env` review (debug off), CORS domain list, `.env.production` domains, mobile launcher icon regeneration, deciding the app branch merge.
