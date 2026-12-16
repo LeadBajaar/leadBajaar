@@ -8,6 +8,7 @@ import {
   Check, ChevronDown, ExternalLink, Mail, MessageCircle, Pencil, Phone, Plus, Trash2, Trophy, XCircle, Link2,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -17,7 +18,7 @@ import { UnderlineTabs } from '@/components/ui/underline-tabs'
 import { TemperatureBadge } from '@/components/ui/temperature-badge'
 import { cn } from '@/lib/utils'
 import { toTelHref, toWhatsAppPhone } from '@/lib/phone'
-import { getLead, getStages, updateLeadStage } from '@/lib/api'
+import { getLead, getStages, updateLeadStage, createStage } from '@/lib/api'
 import { createDeal, updateDeal, deleteDeal } from '@/lib/api/deals.api'
 import type { Stage } from '@/lib/api/types/stages.types'
 import type { Lead } from '../../types'
@@ -30,7 +31,8 @@ type Tab = 'overview' | 'deals' | 'activity' | 'notes' | 'tasks'
 const money = (v: number | string | null | undefined) => `₹${Number(v || 0).toLocaleString('en-IN')}`
 const when = (d?: string | null, f = 'dd MMM yyyy') => { try { return d ? format(new Date(d), f) : '—' } catch { return '—' } }
 
-const STANDARD_FLOW = ['lead', 'contacted', 'qualified', 'appointment booked', 'appointment completed', 'proposal / negotiation']
+const STANDARD_FLOW = ['Lead', 'Contacted', 'Qualified', 'Appointment Booked', 'Appointment Completed', 'Proposal / Negotiation']
+const norm = (n: string) => n.toLowerCase().replace(/\s+/g, ' ').trim()
 const LEGACY_WON = ['deal closed', 'closed won', 'deal won', 'won']
 const LEGACY_LOST = ['deal lost', 'lost', 'closed lost', 'disqualified']
 
@@ -58,6 +60,7 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
   const [stages, setStages] = useState<Stage[]>([])
   const [tab, setTab] = useState<Tab>('overview')
   const [moving, setMoving] = useState(false)
+  const [creating, setCreating] = useState<{ label: string; type: 'open' | 'won' | 'lost' } | null>(null)
   const api = useLeadDetail(leadId)
   const detail = api.detail
   const deals = detail?.deals ?? []
@@ -94,17 +97,15 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
   }, [stages])
 
   const currentType = lead ? typeOf(lead.stage) : 'open'
-  /** The standard sales flow; everything else lives under "More stages". */
+  /** The standard sales flow, always shown in full. A step the company hasn't created yet has no `stage`. */
   const { flow, wonStages, lostStages, moreStages } = useMemo(() => {
-    const open = stages.filter((s) => typeOf(s.name) === 'open')
-    const pick = STANDARD_FLOW.map((n) => open.find((s) => s.name.toLowerCase().replace(/\s+/g, ' ') === n)).filter(Boolean) as Stage[]
-    const flow = pick.length >= 3 ? pick : open.slice(0, 5)
-    const used = new Set(flow.map((s) => s.name))
+    const flow = STANDARD_FLOW.map((label) => ({ label, stage: stages.find((s) => norm(s.name) === norm(label) && typeOf(s.name) === 'open') }))
+    const used = new Set(flow.flatMap((f) => (f.stage ? [f.stage.name] : [])))
     const won = stages.filter((s) => typeOf(s.name) === 'won')
     const lost = stages.filter((s) => typeOf(s.name) === 'lost')
     return { flow, wonStages: won, lostStages: lost, moreStages: stages.filter((s) => !used.has(s.name)) }
   }, [stages, typeOf])
-  const currentFlowIdx = flow.findIndex((s) => s.name === lead?.stage)
+  const currentFlowIdx = flow.findIndex((f) => f.stage?.name === lead?.stage)
   const onFlow = currentFlowIdx >= 0
   const offFlow = !!lead && !onFlow && currentType === 'open'
 
@@ -132,6 +133,20 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
       toast.error(e?.response?.data?.message || 'Failed to change stage')
     } finally {
       setMoving(false)
+    }
+  }
+
+  const createMissing = async () => {
+    if (!creating) return
+    const { label: name, type } = creating
+    setCreating(null)
+    try {
+      await createStage({ name, type, color: type === 'won' ? 'green' : type === 'lost' ? 'red' : 'blue', icon: 'User', order: stages.length + 1 })
+      setStages([...(await getStages())].sort((a, b) => a.order - b.order))
+      toast.success(`Created the "${name}" stage`)
+      onChanged()
+    } catch (e: any) {
+      toast.error(e?.response?.data?.message || 'Failed to create the stage')
     }
   }
 
@@ -214,18 +229,20 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                   </div>
 
                   <ol className="flex items-start">
-                    {flow.map((s, i) => {
-                      const isCurrent = s.name === lead.stage
+                    {flow.map((f, i) => {
+                      const missing = !f.stage
+                      const isCurrent = f.stage?.name === lead.stage
                       const done = onFlow && currentFlowIdx > i
                       return (
-                        <li key={s.id ?? s.name} className="relative flex min-w-0 flex-1 flex-col items-center">
+                        <li key={f.label} className="relative flex min-w-0 flex-1 flex-col items-center">
                           {i > 0 && (
                             <span aria-hidden className={cn('absolute right-1/2 top-[13px] h-0.5 w-full -translate-y-1/2', onFlow && currentFlowIdx >= i ? 'bg-brand' : 'bg-border')} />
                           )}
                           <button
                             type="button"
                             disabled={moving}
-                            onClick={() => moveTo(s.name)}
+                            onClick={() => (f.stage ? moveTo(f.stage.name) : setCreating({ label: f.label, type: 'open' }))}
+                            title={missing ? `Create the "${f.label}" stage` : undefined}
                             aria-current={isCurrent ? 'step' : undefined}
                             className="group relative z-10 flex w-full flex-col items-center gap-1.5 crm-focus-ring disabled:opacity-60"
                           >
@@ -233,14 +250,16 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                               'flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 text-[11px] font-bold transition-all',
                               isCurrent && 'border-brand bg-brand text-white shadow-[0_0_0_4px_rgba(254,69,72,0.15)]',
                               done && 'border-brand bg-brand/10 text-brand',
-                              !isCurrent && !done && 'border-border bg-card text-text-tertiary group-hover:border-brand/50',
+                              !isCurrent && !done && !missing && 'border-border bg-card text-text-tertiary group-hover:border-brand/50',
+                              missing && 'border-dashed border-border bg-card text-text-tertiary group-hover:border-brand/50',
                             )}>
-                              {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                              {done ? <Check className="h-3.5 w-3.5" /> : missing ? <Plus className="h-3 w-3" /> : i + 1}
                             </span>
                             <span className={cn(
                               'px-0.5 text-center text-[11px] leading-tight',
                               isCurrent ? 'font-bold text-foreground' : 'font-medium text-text-secondary group-hover:text-foreground',
-                            )}>{s.name}</span>
+                              missing && 'italic text-text-tertiary',
+                            )}>{f.label}</span>
                           </button>
                         </li>
                       )
@@ -254,15 +273,15 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                   )}
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                    {wonStages.length > 0 && (
-                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => moveTo(wonStages[0].name)}
+                    {(
+                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => (wonStages[0] ? moveTo(wonStages[0].name) : setCreating({ label: 'Deal Won', type: 'won' }))}
                         className={cn('h-8 w-auto gap-1.5 rounded-lg px-3 text-xs font-semibold',
                           currentType === 'won' ? 'bg-success text-white hover:bg-success' : 'text-success')}>
                         <Trophy className="h-3.5 w-3.5" />{currentType === 'won' ? 'Won' : 'Mark as won'}
                       </Button>
                     )}
-                    {lostStages.length > 0 && (
-                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => moveTo(lostStages[0].name)}
+                    {(
+                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => (lostStages[0] ? moveTo(lostStages[0].name) : setCreating({ label: 'Deal Lost', type: 'lost' }))}
                         className={cn('h-8 w-auto gap-1.5 rounded-lg px-3 text-xs font-semibold',
                           currentType === 'lost' ? 'bg-destructive text-white hover:bg-destructive' : 'text-destructive')}>
                         <XCircle className="h-3.5 w-3.5" />{currentType === 'lost' ? 'Lost' : 'Mark as lost'}
@@ -385,6 +404,20 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
         </SheetContent>
       </Sheet>
       {dialog}
+      <AlertDialog open={creating !== null} onOpenChange={(o) => { if (!o) setCreating(null) }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Create the "{creating?.label}" stage?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Your pipeline doesn't have this standard stage yet. It will be added as {creating?.type === 'open' ? 'an open' : `a ${creating?.type}`} stage, and you can rename or reorder it any time in Manage stages.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Not now</AlertDialogCancel>
+            <AlertDialogAction onClick={createMissing}>Create stage</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 }
