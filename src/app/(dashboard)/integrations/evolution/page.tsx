@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { AlertCircle, ChevronLeft, Loader2, Phone, QrCode } from 'lucide-react'
 import { Avatar, Badge, Button, PageBar, PageSurface, Panel } from '@/components/ds'
 import { SaveChats } from './SaveChats'
+import { AiControls } from './AiControls'
 import { type DeviceStep, useDevice } from './useDevice'
 
 const STATUS: Partial<Record<DeviceStep, { label: string; tone: 'neutral' | 'success' | 'warning' | 'danger' }>> = {
@@ -117,6 +118,8 @@ export default function EvolutionIntegrationPage() {
 
         {step !== 'loading' && <SaveChats on={device.saveChats} saving={device.savingChats} onChange={device.changeSaveChats} />}
       </div>
+
+      {(step === 'connected' || step === 'disconnected') && <AiControls />}
     </PageSurface>
   )
 }

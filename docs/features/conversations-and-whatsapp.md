@@ -20,8 +20,8 @@
 - Platform admin can publish chatbot templates for customers to start from.
 
 ## AI replies on the device-linked number: controls
-Open **Live Chat → the sliders icon** in a conversation header.
-- **Send automatically or draft for approval.** In draft mode the AI writes the reply and it waits above the message box. Edit it if you like, then Send or Discard. A newer draft replaces an older unsent one.
+Open **Integrations → Evolution WhatsApp → AI replies**. The rules apply to every chat on the number.
+- **Send automatically or draft for approval.** In draft mode the AI writes the reply and it waits above the message box in Live Chat. Edit it if you like, then Send or Discard. A newer draft replaces an older unsent one.
 - **Ignore groups** (on by default) and a **never-answer list** of phone numbers.
 - **Replies per chat per day** cap (0 = no limit).
 - **Business hours** with days and time zone. Outside them the AI stays quiet, or sends an optional away message at most once every 12 hours per chat.
