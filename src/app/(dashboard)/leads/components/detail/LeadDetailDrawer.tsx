@@ -232,11 +232,11 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                     {flow.map((f, i) => {
                       const missing = !f.stage
                       const isCurrent = f.stage?.name === lead.stage
-                      const done = onFlow && currentFlowIdx > i
+                      const done = onFlow && currentFlowIdx > i && !missing
                       return (
                         <li key={f.label} className="relative flex min-w-0 flex-1 flex-col items-center">
                           {i > 0 && (
-                            <span aria-hidden className={cn('absolute right-1/2 top-[13px] h-0.5 w-full -translate-y-1/2', onFlow && currentFlowIdx >= i ? 'bg-brand' : 'bg-border')} />
+                            <span aria-hidden style={{ right: 'calc(50% + 17px)', width: 'calc(100% - 34px)' }} className={cn('absolute top-[13px] h-0.5 -translate-y-1/2 rounded-full', onFlow && currentFlowIdx >= i ? 'bg-brand' : 'bg-border')} />
                           )}
                           <button
                             type="button"
