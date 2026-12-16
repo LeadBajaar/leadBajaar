@@ -18,11 +18,8 @@ function DashboardPreview() {
     <img
       src="/auth/dashboard-preview.png"
       alt=""
-      className="h-full w-full object-contain object-left"
-      style={{
-        WebkitMaskImage: 'radial-gradient(ellipse 72% 72% at 50% 50%, #000 48%, transparent 98%)',
-        maskImage: 'radial-gradient(ellipse 72% 72% at 50% 50%, #000 48%, transparent 98%)',
-      }}
+      className="h-full w-full object-contain object-center"
+      style={{ filter: 'drop-shadow(0 24px 40px rgba(8,2,24,0.55))' }}
     />
   )
 }
@@ -62,9 +59,9 @@ const TAB = 'relative flex flex-1 items-center justify-center gap-2 py-3.5 text-
 export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?: 'signup' | 'signin'; onTab?: (t: 'signup' | 'signin') => void }) {
   return (
     <div className="grid min-h-screen bg-background lg:h-screen lg:grid-cols-[43%_minmax(0,1fr)] lg:overflow-hidden">
-      <aside className="relative hidden min-h-0 flex-col overflow-hidden bg-[#2B1B45] px-14 py-8 text-white lg:flex" style={{ backgroundImage: 'linear-gradient(160deg, #35204F 0%, #1C1830 70%)' }}>
-        <div aria-hidden="true" className="absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-white/[0.06]" />
-        <div aria-hidden="true" className="absolute -bottom-44 -right-44 h-[320px] w-[320px] rounded-full bg-[#E5484D]" />
+      <aside className="relative hidden min-h-0 flex-col overflow-hidden bg-[#1A0E33] px-14 py-8 text-white lg:flex" style={{ backgroundImage: 'linear-gradient(160deg, #2E1760 0%, #1A0E33 55%, #120A26 100%)' }}>
+        <div aria-hidden="true" className="absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#8B5CF6]/[0.10]" />
+        <div aria-hidden="true" className="absolute -bottom-44 -right-44 h-[320px] w-[320px] rounded-full" style={{ backgroundImage: 'linear-gradient(135deg, #C2268F 0%, #E5484D 100%)' }} />
 
         <Link href="/" className="relative flex w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,7 +86,7 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
           </p>
         </div>
 
-        <div className="relative my-[2vh] min-h-0 flex-1"><DashboardPreview /></div>
+        <div className="relative -mr-8 my-[2vh] min-h-0 flex-1"><DashboardPreview /></div>
 
         <div className="relative flex items-center gap-5">
           {FEATURES.map(({ icon: Icon, text }) => (
