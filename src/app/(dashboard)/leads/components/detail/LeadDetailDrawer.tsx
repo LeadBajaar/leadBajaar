@@ -57,6 +57,12 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
   const [moving, setMoving] = useState(false)
   const api = useLeadDetail(leadId)
   const detail = api.detail
+  const deals = detail?.deals ?? []
+  const bookings = detail?.bookings ?? []
+  const payments = detail?.payments ?? []
+  const history = detail?.stage_history ?? []
+  const notes = detail?.notes ?? []
+  const tasks = detail?.tasks ?? []
   const { ask, dialog } = useLostReason()
 
   const reload = useCallback(async () => {
@@ -119,10 +125,10 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
 
   const tabs = [
     { value: 'overview' as const, label: 'Overview' },
-    { value: 'deals' as const, label: 'Deals', count: detail?.deals.length },
+    { value: 'deals' as const, label: 'Deals', count: deals.length },
     { value: 'activity' as const, label: 'Activity' },
-    { value: 'notes' as const, label: 'Notes', count: detail?.notes.length },
-    { value: 'tasks' as const, label: 'Tasks', count: detail?.tasks.filter((t) => !t.completed_at).length },
+    { value: 'notes' as const, label: 'Notes', count: notes.length },
+    { value: 'tasks' as const, label: 'Tasks', count: tasks.filter((t) => !t.completed_at).length },
   ]
 
   return (
@@ -259,11 +265,11 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
 
                     <TagsCard tags={detail?.tags ?? []} onAdd={api.addTag} onRemove={api.removeTag} />
 
-                    {!!detail?.bookings.length && (
+                    {bookings.length > 0 && (
                       <div className="rounded-xl border border-border bg-card p-3.5">
                         <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-text-secondary">Meetings</h3>
                         <ul className="space-y-1.5">
-                          {detail.bookings.map((b) => (
+                          {bookings.map((b) => (
                             <li key={b.id} className="flex items-center justify-between gap-2 text-[13px]">
                               <span className="font-medium">{when(b.start_time, 'dd MMM, h:mm a')}</span>
                               <span className="flex items-center gap-2 text-xs text-text-secondary">
@@ -276,11 +282,11 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                       </div>
                     )}
 
-                    {!!detail?.payments.length && (
+                    {payments.length > 0 && (
                       <div className="rounded-xl border border-border bg-card p-3.5">
                         <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-text-secondary">Payments</h3>
                         <ul className="space-y-1.5">
-                          {detail.payments.map((p) => (
+                          {payments.map((p) => (
                             <li key={p.id} className="flex justify-between text-[13px]">
                               <span>{when(p.payment_date)} · {p.payment_method ?? '—'}</span>
                               <span className="font-semibold">{money(p.amount)} <span className="text-xs font-normal text-text-secondary">{p.status}</span></span>
@@ -292,9 +298,9 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
 
                     <div className="rounded-xl border border-border bg-card p-3.5">
                       <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-text-secondary">Stage history</h3>
-                      {detail?.stage_history.length ? (
+                      {history.length ? (
                         <ol className="space-y-2.5 border-l border-border pl-3.5">
-                          {detail.stage_history.map((h) => (
+                          {history.map((h) => (
                             <li key={h.id} className="relative text-[13px]">
                               <span className="absolute -left-[19px] top-1.5 h-2 w-2 rounded-full bg-brand" />
                               <p className="font-semibold">{h.from ? `${h.from} → ${h.to}` : `Entered ${h.to}`}</p>
@@ -310,7 +316,7 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                   </div>
                 )}
 
-                {tab === 'deals' && <DealsTab leadId={lead.id} deals={detail?.deals ?? []} onChanged={refreshAll} askLost={(s) => ask('Lost', lead.name).then((r) => r)} />}
+                {tab === 'deals' && <DealsTab leadId={lead.id} deals={deals} onChanged={refreshAll} askLost={(s) => ask('Lost', lead.name).then((r) => r)} />}
                 {tab === 'activity' && <ActivityCard lead={lead as any} activities={detail?.activities ?? []} />}
                 {tab === 'notes' && <NotesCard full lead={lead as any} notes={detail?.notes ?? []} onAdd={api.addNote} onRemove={api.removeNote} />}
                 {tab === 'tasks' && <TasksCard tasks={detail?.tasks ?? []} onAdd={api.addTask} onToggle={api.toggleTask} onRemove={api.removeTask} />}
