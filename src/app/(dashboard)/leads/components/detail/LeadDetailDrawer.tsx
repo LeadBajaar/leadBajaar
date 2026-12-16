@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
 import {
-  Check, ExternalLink, Mail, MessageCircle, Pencil, Phone, Plus, Trash2, Trophy, XCircle, Link2,
+  Check, ChevronDown, ExternalLink, Mail, MessageCircle, Pencil, Phone, Plus, Trash2, Trophy, XCircle, Link2,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { UnderlineTabs } from '@/components/ui/underline-tabs'
@@ -29,6 +30,7 @@ type Tab = 'overview' | 'deals' | 'activity' | 'notes' | 'tasks'
 const money = (v: number | string | null | undefined) => `₹${Number(v || 0).toLocaleString('en-IN')}`
 const when = (d?: string | null, f = 'dd MMM yyyy') => { try { return d ? format(new Date(d), f) : '—' } catch { return '—' } }
 
+const STANDARD_FLOW = ['lead', 'contacted', 'qualified', 'appointment booked', 'appointment completed', 'proposal / negotiation']
 const LEGACY_WON = ['deal closed', 'closed won', 'deal won', 'won']
 const LEGACY_LOST = ['deal lost', 'lost', 'closed lost', 'disqualified']
 
@@ -91,8 +93,20 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
     return s?.type ?? 'open'
   }, [stages])
 
-  const currentIdx = useMemo(() => stages.findIndex((s) => s.name === lead?.stage), [stages, lead?.stage])
   const currentType = lead ? typeOf(lead.stage) : 'open'
+  /** The standard sales flow; everything else lives under "More stages". */
+  const { flow, wonStages, lostStages, moreStages } = useMemo(() => {
+    const open = stages.filter((s) => typeOf(s.name) === 'open')
+    const pick = STANDARD_FLOW.map((n) => open.find((s) => s.name.toLowerCase().replace(/\s+/g, ' ') === n)).filter(Boolean) as Stage[]
+    const flow = pick.length >= 3 ? pick : open.slice(0, 5)
+    const used = new Set(flow.map((s) => s.name))
+    const won = stages.filter((s) => typeOf(s.name) === 'won')
+    const lost = stages.filter((s) => typeOf(s.name) === 'lost')
+    return { flow, wonStages: won, lostStages: lost, moreStages: stages.filter((s) => !used.has(s.name)) }
+  }, [stages, typeOf])
+  const currentFlowIdx = flow.findIndex((s) => s.name === lead?.stage)
+  const onFlow = currentFlowIdx >= 0
+  const offFlow = !!lead && !onFlow && currentType === 'open'
 
   const moveTo = async (stage: string) => {
     if (!lead || stage === lead.stage || moving) return
@@ -193,49 +207,93 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
             ) : (
               <>
                 {/* Pipeline */}
-                <section aria-label="Pipeline" className="rounded-xl border border-border bg-card p-3.5">
-                  <div className="mb-2.5 flex items-center justify-between">
+                <section aria-label="Pipeline" className="rounded-xl border border-border bg-card p-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <h3 className="text-xs font-bold uppercase tracking-wide text-text-secondary">Pipeline</h3>
-                    <span className="text-[11px] text-text-tertiary">Click a stage to move this lead</span>
+                    <span className="text-[11px] text-text-tertiary">Click a step to move this lead</span>
                   </div>
-                  <ol className="flex flex-wrap gap-1.5">
-                    {stages.map((s, i) => {
-                      const t = typeOf(s.name)
+
+                  <ol className="flex items-start">
+                    {flow.map((s, i) => {
                       const isCurrent = s.name === lead.stage
-                      const passed = currentType === 'open' && currentIdx >= 0 && i < currentIdx && t === 'open'
+                      const done = onFlow && currentFlowIdx > i
                       return (
-                        <li key={s.id ?? s.name}>
+                        <li key={s.id ?? s.name} className="relative flex min-w-0 flex-1 flex-col items-center">
+                          {i > 0 && (
+                            <span aria-hidden className={cn('absolute right-1/2 top-[13px] h-0.5 w-full -translate-y-1/2', onFlow && currentFlowIdx >= i ? 'bg-brand' : 'bg-border')} />
+                          )}
                           <button
                             type="button"
                             disabled={moving}
                             onClick={() => moveTo(s.name)}
                             aria-current={isCurrent ? 'step' : undefined}
-                            className={cn(
-                              'flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors crm-focus-ring disabled:opacity-60',
-                              isCurrent && t === 'won' && 'border-success bg-success text-white',
-                              isCurrent && t === 'lost' && 'border-destructive bg-destructive text-white',
-                              isCurrent && t === 'open' && 'border-brand bg-brand text-white',
-                              !isCurrent && passed && 'border-brand/30 bg-brand/10 text-brand',
-                              !isCurrent && !passed && 'border-border bg-card text-text-secondary hover:border-brand/40 hover:text-foreground',
-                            )}
+                            className="group relative z-10 flex w-full flex-col items-center gap-1.5 crm-focus-ring disabled:opacity-60"
                           >
-                            {isCurrent && t === 'won' ? <Trophy className="h-3 w-3" />
-                              : isCurrent && t === 'lost' ? <XCircle className="h-3 w-3" />
-                              : passed || isCurrent ? <Check className="h-3 w-3" /> : null}
-                            {s.name}
+                            <span className={cn(
+                              'flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 text-[11px] font-bold transition-all',
+                              isCurrent && 'border-brand bg-brand text-white shadow-[0_0_0_4px_rgba(254,69,72,0.15)]',
+                              done && 'border-brand bg-brand/10 text-brand',
+                              !isCurrent && !done && 'border-border bg-card text-text-tertiary group-hover:border-brand/50',
+                            )}>
+                              {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
+                            </span>
+                            <span className={cn(
+                              'px-0.5 text-center text-[11px] leading-tight',
+                              isCurrent ? 'font-bold text-foreground' : 'font-medium text-text-secondary group-hover:text-foreground',
+                            )}>{s.name}</span>
                           </button>
                         </li>
                       )
                     })}
                   </ol>
+
+                  {offFlow && (
+                    <p className="mt-3 rounded-lg bg-muted px-3 py-1.5 text-xs text-text-secondary">
+                      Currently in <span className="font-semibold text-foreground">{lead.stage}</span>
+                    </p>
+                  )}
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                    {wonStages.length > 0 && (
+                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => moveTo(wonStages[0].name)}
+                        className={cn('h-8 w-auto gap-1.5 rounded-lg px-3 text-xs font-semibold',
+                          currentType === 'won' ? 'bg-success text-white hover:bg-success' : 'text-success')}>
+                        <Trophy className="h-3.5 w-3.5" />{currentType === 'won' ? 'Won' : 'Mark as won'}
+                      </Button>
+                    )}
+                    {lostStages.length > 0 && (
+                      <Button type="button" size="sm" variant="subtle" disabled={moving} onClick={() => moveTo(lostStages[0].name)}
+                        className={cn('h-8 w-auto gap-1.5 rounded-lg px-3 text-xs font-semibold',
+                          currentType === 'lost' ? 'bg-destructive text-white hover:bg-destructive' : 'text-destructive')}>
+                        <XCircle className="h-3.5 w-3.5" />{currentType === 'lost' ? 'Lost' : 'Mark as lost'}
+                      </Button>
+                    )}
+                    {moreStages.length > 0 && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button type="button" size="sm" variant="ghost" disabled={moving} className="ml-auto h-8 w-auto gap-1 rounded-lg px-3 text-xs">
+                            More stages <ChevronDown className="h-3.5 w-3.5" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="max-h-72 overflow-y-auto rounded-xl">
+                          {moreStages.map((s) => (
+                            <DropdownMenuItem key={s.id ?? s.name} className="cursor-pointer text-xs" onClick={() => moveTo(s.name)}>
+                              {s.name}{s.name === lead.stage && <Check className="ml-auto h-3.5 w-3.5 text-brand" />}
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </div>
+
                   {currentType === 'won' && (
-                    <p className="mt-2.5 rounded-lg bg-success/10 px-3 py-2 text-xs font-medium text-success">
-                      Won{lead.deal_value ? ` — ${money(lead.deal_value)}` : ''}{(lead as any).closed_at ? ` on ${when((lead as any).closed_at)}` : ''}
+                    <p className="mt-3 rounded-lg bg-success/10 px-3 py-2 text-xs font-medium text-success">
+                      {lead.stage}{lead.deal_value ? ` — ${money(lead.deal_value)}` : ''}{(lead as any).closed_at ? ` on ${when((lead as any).closed_at)}` : ''}
                     </p>
                   )}
                   {currentType === 'lost' && (
-                    <p className="mt-2.5 rounded-lg bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
-                      Lost{(lead as any).lost_reason ? ` — ${(lead as any).lost_reason}` : ''}{(lead as any).lost_at ? ` on ${when((lead as any).lost_at)}` : ''}
+                    <p className="mt-3 rounded-lg bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
+                      {lead.stage}{(lead as any).lost_reason ? ` — ${(lead as any).lost_reason}` : ''}{(lead as any).lost_at ? ` on ${when((lead as any).lost_at)}` : ''}
                     </p>
                   )}
                 </section>
