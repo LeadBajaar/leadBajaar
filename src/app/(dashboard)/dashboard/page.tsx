@@ -78,7 +78,7 @@ function statCount(data: DashboardData | null, key: string): number {
 
 // ── Main Dashboard ─────────────────────────────────────────────
 export default function DashboardPage() {
-  const { user, isLoading: userLoading } = useUser();
+  const { user } = useUser();
 
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [data, setData] = useState<DashboardData | null>(null);
@@ -98,10 +98,10 @@ export default function DashboardPage() {
     };
   }, []);
 
-  // Cache is only used as a silent fallback when the live fetch fails —
-  // the user always sees the skeleton first (fresh-load feel).
+  // Shows the skeleton only when there is no earlier copy. When the live fetch fails,
+  // the earlier copy stays on screen with a "couldn't refresh" notice.
   const fetchDashboard = useCallback(async () => {
-    setStatus("loading");
+    setStatus((prev) => (prev === "success" ? prev : "loading"));
     try {
       const normalized = normalize(await getDashboardStats());
       setData(normalized);
@@ -125,11 +125,18 @@ export default function DashboardPage() {
     }
   }, []);
 
+  // Paint the last copy immediately, then refresh it. The stats request only needs the
+  // token, so it no longer waits for /user to finish first.
   useEffect(() => {
-    if (!userLoading && user) fetchDashboard();
-    else if (!userLoading && !user) setStatus("error");
+    const cached = readCache();
+    if (cached) {
+      setData(cached.data);
+      setLastUpdated(cached.fetchedAt);
+      setStatus("success");
+    }
+    fetchDashboard();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userLoading, user]);
+  }, []);
 
   return (
     <div className="grid grid-cols-1 gap-6 overflow-x-hidden px-6 pb-8 pt-5 sm:px-8 xl:grid-cols-[minmax(0,1fr)_380px]">

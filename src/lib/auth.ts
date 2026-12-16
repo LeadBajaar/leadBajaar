@@ -17,6 +17,9 @@ export const setSession = (token: string) => {
 export const clearSession = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('rememberedCredentials');  // Also clear remembered credentials
+  // Cached copies of the last user and dashboard must not outlive the session
+  localStorage.removeItem('lb_user_cache_v1');
+  localStorage.removeItem('lb_dashboard_cache_v1');
 };
 
 export const authOptions: NextAuthOptions = {

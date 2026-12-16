@@ -7,7 +7,10 @@ import { UserProvider } from '@/contexts/UserContext'
 import { SubscriptionGuard } from '@/components/SubscriptionGuard'
 import { GlobalBanners } from '@/components/global-banners'
 import { SubscriptionValidityBanner } from '@/components/subscription-validity-banner'
-import { CopilotWidget } from '@/components/copilot/CopilotWidget'
+import dynamic from 'next/dynamic'
+
+// Loaded after the page is interactive: it carries the booking form and is not needed to paint.
+const CopilotWidget = dynamic(() => import('@/components/copilot/CopilotWidget').then((m) => m.CopilotWidget), { ssr: false })
 
 import { cn } from '@/lib/utils'
 
