@@ -25,7 +25,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
         <div className="max-w-md">
           <h2 className="text-[34px] font-semibold leading-[1.15] tracking-tight">
-            From first lead to closed sale.
+            From first lead to <span className="text-[#FE4548]">closed sale.</span>
           </h2>
           <p className="mt-3 text-base text-[#C9C6D6]">
             Marketing, automation and leads for businesses and agencies, all in one place.

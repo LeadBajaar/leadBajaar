@@ -51,7 +51,6 @@ export const register = async (name: string, email: string, password: string, pa
       password_confirmation,
       phone
     });
-    setSession('your_auth_token');
     return response.data;
   } catch (error) {
     throw error;
@@ -163,4 +162,4 @@ export const me = async (): Promise<User> => {
   });
   return response.data;
 };
-
+

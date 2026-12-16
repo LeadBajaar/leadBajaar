@@ -25,16 +25,12 @@ export default function LoginPage() {
   const { register, handleSubmit, formState: { errors }, setValue, setError } = useForm<LoginFormData>()
 
   useEffect(() => {
-    const savedCredentials = localStorage.getItem('rememberedCredentials')
-    if (savedCredentials) {
-      try {
-        const { email, password } = JSON.parse(savedCredentials)
-        setValue('email', email)
-        setValue('password', password)
-        setValue('remember', true)
-      } catch {
-        localStorage.removeItem('rememberedCredentials')
-      }
+    // Older versions stored the password here in plain text. Remove it.
+    localStorage.removeItem('rememberedCredentials')
+    const savedEmail = localStorage.getItem('rememberedEmail')
+    if (savedEmail) {
+      setValue('email', savedEmail)
+      setValue('remember', true)
     }
   }, [setValue])
 
@@ -42,11 +38,9 @@ export default function LoginPage() {
     setIsLoading(true)
     try {
       const { email, password, remember } = data
-      if (remember) {
-        localStorage.setItem('rememberedCredentials', JSON.stringify({ email, password }))
-      } else {
-        localStorage.removeItem('rememberedCredentials')
-      }
+      // Only the email is remembered, never the password.
+      if (remember) localStorage.setItem('rememberedEmail', email)
+      else localStorage.removeItem('rememberedEmail')
 
       await login(email, password)
       toast.success('Welcome back!')
@@ -103,7 +97,7 @@ export default function LoginPage() {
 
         <div className="flex items-center gap-2">
           <Checkbox id="remember" {...register('remember')} />
-          <Label htmlFor="remember" className="cursor-pointer text-sm text-text-secondary">Stay signed in</Label>
+          <Label htmlFor="remember" className="cursor-pointer text-sm text-text-secondary">Remember my email</Label>
         </div>
 
         {errors.root && (

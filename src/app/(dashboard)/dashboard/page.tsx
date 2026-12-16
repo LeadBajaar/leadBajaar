@@ -18,6 +18,7 @@ import { IntegrationStatusCard } from "./IntegrationStatusCard";
 import type { ConnectedIntegration } from "@/lib/integrations";
 import { MobileAppCard } from "./MobileAppCard";
 import { AccountInfoCard } from "./AccountInfoCard";
+import { TailoredCard } from "./TailoredCard";
 
 // ── Types ─────────────────────────────────────────────────────
 interface DashboardData {
@@ -204,6 +205,7 @@ export default function DashboardPage() {
         {status === "success" && data && (
           <FinishSetupCard leadsCount={statCount(data, "leads")} meetingsCount={statCount(data, "meetings")} integrations={integrations} />
         )}
+        <TailoredCard />
         <AccountInfoCard user={user} />
         <IntegrationStatusCard integrations={integrations} />
         <MobileAppCard />

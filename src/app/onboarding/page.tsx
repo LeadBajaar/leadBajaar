@@ -56,7 +56,7 @@ function Chip({ on, onClick, children, multi }: { on: boolean; onClick: () => vo
       onClick={onClick}
       className={cn(
         'inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]',
-        on ? 'border-[#1C1830] bg-[#1C1830] text-white dark:border-[#A99CFF] dark:bg-[#A99CFF] dark:text-[#1C1830]'
+        on ? 'border-[#D42A2F] bg-[#FFF1F1] text-[#B01F28] dark:border-[#FE4548] dark:bg-[#D42A2F]/15 dark:text-[#FE4548]'
            : 'border-border bg-card text-foreground hover:border-[var(--crm-border-hover)]'
       )}
     >
@@ -104,7 +104,7 @@ type StepDef = { id: string; rail: string; title: string; sub: string; valid: (a
 
 const STEPS: StepDef[] = [
   { id: 'you', rail: 'About you', title: 'First, tell us about you', sub: 'So we can greet you properly and tune LeadBajaar to your role.', valid: (a) => !!a.name.trim() && !!a.jobTitle.trim() && !!a.position },
-  { id: 'biz', rail: 'Your business', title: 'Tell us about your business', sub: 'We use this to suggest the right pipeline and templates.', valid: (a) => !!a.business.trim() && !!a.industry && !!a.teamSize },
+  { id: 'biz', rail: 'Your business', title: 'Tell us about your business', sub: 'We use this to recommend what to set up next.', valid: (a) => !!a.business.trim() && !!a.industry && !!a.teamSize },
   { id: 'leads', rail: 'Your leads', title: 'Where do your leads come from?', sub: 'We will point you to the right integrations first.', valid: (a) => a.sources.length > 0 && !!a.volume },
   { id: 'tools', rail: 'Your process', title: 'How do you handle leads today?', sub: 'Knowing what hurts helps us show you the right features.', valid: (a) => a.tools.length > 0 && a.challenges.length > 0 },
   { id: 'goal', rail: 'Your first goal', title: 'What should we set up first?', sub: 'Pick one. We will take you straight there when you are done.', valid: (a) => !!a.goal && !!a.heard },
@@ -141,10 +141,10 @@ export default function OnboardingPage() {
   // Building animation, then persist the answers.
   const BUILD_STEPS = useMemo(() => [
     'Creating your workspace',
-    'Setting up your sales pipeline',
-    `Tailoring LeadBajaar for ${a.industry || 'your business'}`,
+    'Preparing your recommendations',
+    `Getting ${a.business || 'your workspace'} ready`,
     'Preparing your dashboard',
-  ], [a.industry])
+  ], [a.business])
 
   useEffect(() => {
     if (step !== 6) return
@@ -185,7 +185,7 @@ export default function OnboardingPage() {
                 <li key={s.id} className="relative flex gap-4 pb-8 last:pb-0" aria-current={current ? 'step' : undefined}>
                   {i < STEPS.length - 1 && <span className={cn('absolute left-[13px] top-8 h-[calc(100%-2rem)] w-px', done ? 'bg-[#FE4548]' : 'bg-[#2E2948]')} aria-hidden="true" />}
                   <span className={cn('z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors',
-                    done ? 'border-[#FE4548] bg-[#FE4548] text-white' : current ? 'border-white text-white' : 'border-[#2E2948] text-[#C9C6D6]/60')}>
+                    done ? 'border-[#FE4548] bg-[#FE4548] text-white' : current ? 'border-[#FE4548] text-white ring-4 ring-[#FE4548]/25' : 'border-[#2E2948] text-[#C9C6D6]/60')}>
                     {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : i + 1}
                   </span>
                   <span className={cn('pt-0.5 text-sm font-medium transition-colors', current ? 'text-white' : done ? 'text-[#C9C6D6]' : 'text-[#C9C6D6]/60')}>{s.rail}</span>
@@ -194,7 +194,7 @@ export default function OnboardingPage() {
             })}
           </ol>
         </div>
-        <p className="text-xs text-[#C9C6D6]/70">Takes about 2 minutes. Your answers stay private to your workspace.</p>
+        <div className="border-l-2 border-[#FE4548] pl-4"><p className="text-sm font-medium text-white">From first lead to closed sale.</p><p className="mt-1 text-xs text-[#C9C6D6]/80">About 2 minutes. Your answers stay private to your workspace.</p></div>
       </aside>
 
       <div className="flex min-h-screen flex-col">
@@ -228,8 +228,8 @@ export default function OnboardingPage() {
                   Answer a few quick questions and we will set up your workspace around the way you sell.
                 </p>
                 <ul className="mx-auto mt-8 flex max-w-xs flex-col gap-3 text-left text-sm text-text-secondary">
-                  {['5 short steps, about 2 minutes', 'A pipeline tuned to your industry', 'Straight to your first task after'].map((t) => (
-                    <li key={t} className="flex items-center gap-3"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-success-bg text-success"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>
+                  {['5 short steps, about 2 minutes', 'Recommendations based on your answers', 'Straight to your first task after'].map((t) => (
+                    <li key={t} className="flex items-center gap-3"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-brand"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>
                   ))}
                 </ul>
                 <Button size="lg" className="mt-10 h-12 gap-2 px-8 font-semibold" onClick={() => go(1)} autoFocus>Get started <ArrowRight className="h-4 w-4" /></Button>
@@ -239,7 +239,7 @@ export default function OnboardingPage() {
             {/* Questions */}
             {def && (
               <section onKeyDown={(e) => { if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') { e.preventDefault(); next() } }}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-tertiary">Step {step} of {STEPS.length}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand">Step {step} of {STEPS.length}</p>
                 <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{step === 1 && a.name ? `Nice to meet you, ${firstName}` : def.title}</h1>
                 <p className="mt-2 text-sm text-text-secondary">{def.sub}</p>
 
@@ -274,10 +274,10 @@ export default function OnboardingPage() {
                         return (
                           <button key={id} type="button" role="radio" aria-checked={on} onClick={() => set('goal', id)}
                             className={cn('relative flex flex-col items-start gap-3 rounded-[10px] border bg-card p-4 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]',
-                              on ? 'border-foreground ring-1 ring-foreground' : 'border-border hover:border-[var(--crm-border-hover)]')}>
-                            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+                              on ? 'border-primary bg-brand-soft ring-1 ring-primary' : 'border-border hover:border-[var(--crm-border-hover)]')}>
+                            <span className={cn('flex h-9 w-9 items-center justify-center rounded-lg transition-colors', on ? 'bg-primary text-white' : 'bg-muted text-foreground')}><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
                             <span><span className="block text-sm font-semibold">{title}</span><span className="mt-0.5 block text-xs text-text-secondary">{text}</span></span>
-                            {on && <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-foreground text-background"><Check className="h-3 w-3" strokeWidth={3} /></span>}
+                            {on && <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white"><Check className="h-3 w-3" strokeWidth={3} /></span>}
                           </button>
                         )
                       })}
