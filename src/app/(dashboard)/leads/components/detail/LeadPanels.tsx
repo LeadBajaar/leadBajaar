@@ -1,5 +1,6 @@
 'use client'
 
+import { WhatsAppIcon } from '@/components/ds'
 import React, { useState } from 'react'
 import {
   Plus, X, Trash2, CalendarDays, MessageCircle, Phone, Mail, UserPlus, RefreshCw, StickyNote, ListChecks, Facebook, Search,
@@ -101,7 +102,7 @@ export function NotesCard({ lead, notes, onAdd, onRemove, full }: {
 /* ───────── Activity ───────── */
 
 const ACTIVITY_ICON: Record<string, { icon: React.ElementType; tone: Tone }> = {
-  whatsapp: { icon: MessageCircle, tone: 'success' },
+  whatsapp: { icon: WhatsAppIcon, tone: 'success' },
   call: { icon: Phone, tone: 'info' },
   email: { icon: Mail, tone: 'purple' },
   note: { icon: StickyNote, tone: 'warning' },
@@ -209,7 +210,7 @@ export function TagsCard({ tags, onAdd, onRemove }: { tags: LeadTagItem[]; onAdd
 }
 
 const INTEGRATION_META = {
-  whatsapp: { label: 'WhatsApp', icon: MessageCircle, tone: 'success' as Tone },
+  whatsapp: { label: 'WhatsApp', icon: WhatsAppIcon, tone: 'success' as Tone },
   meta: { label: 'Meta Ads', icon: Facebook, tone: 'info' as Tone },
   google: { label: 'Google Ads', icon: Search, tone: 'warning' as Tone },
 }

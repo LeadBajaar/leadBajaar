@@ -5,6 +5,7 @@ import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea
 import { Lead, defaultStages, temperatureConfig, sourceConfig } from './types'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { WhatsAppIcon } from '@/components/ds'
 import { IconAction } from '@/components/ui/icon-action'
 import { TemperatureBadge } from '@/components/ui/temperature-badge'
 import { toneStyles } from '@/components/ui/panel'
@@ -256,7 +257,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                                   
                                   <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                                     <TooltipProvider>
-                                      <IconAction icon={MessageCircle} label="WhatsApp" tone="success" onClick={(e) => { e.stopPropagation(); handleWhatsAppClick(lead); }} />
+                                      <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" onClick={(e) => { e.stopPropagation(); handleWhatsAppClick(lead); }} />
                                       <IconAction icon={Phone} label="Call" tone="info" onClick={(e) => { e.stopPropagation(); handleCallClick(lead); }} />
                                       <IconAction icon={IndianRupee} label="Deal value" tone="warning" onClick={(e) => { e.stopPropagation(); handleDealValueClick(lead); }} />
                                       <Tooltip>

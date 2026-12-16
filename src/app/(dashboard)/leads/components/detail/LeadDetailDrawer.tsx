@@ -7,6 +7,7 @@ import { format } from 'date-fns'
 import {
   Check, ExternalLink, Mail, MessageCircle, Pencil, Phone, Plus, Trash2, Trophy, XCircle, Link2,
 } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/ds'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -160,7 +161,7 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                     <>
                       <Button size="sm" variant="subtle" className="h-8 w-auto gap-1.5 rounded-lg px-3 text-xs"
                         onClick={() => { touch('whatsapp'); window.open(`https://wa.me/${toWhatsAppPhone(lead.phone)}`, '_blank') }}>
-                        <MessageCircle className="h-3.5 w-3.5" />WhatsApp
+                        <WhatsAppIcon className="h-3.5 w-3.5" />WhatsApp
                       </Button>
                       <Button size="sm" variant="subtle" asChild className="h-8 w-auto gap-1.5 rounded-lg px-3 text-xs">
                         <a href={toTelHref(lead.phone)} onClick={() => touch('call')}><Phone className="h-3.5 w-3.5" />Call</a>

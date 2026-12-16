@@ -1,4 +1,5 @@
 'use client'
+import { WhatsAppIcon } from '@/components/ds'
 
 import React from 'react'
 import { formatDistanceToNow, format } from 'date-fns'
@@ -229,7 +230,7 @@ export function ContactCard({ lead, onEdit, copiedField, onCopy, onCall, onWhats
             <>
               <CopyButton text={lead.phone} field="Phone" copied={copiedField === 'Phone'} onCopy={onCopy} />
               <button type="button" aria-label="Call" onClick={onCall} className="flex h-6 w-6 items-center justify-center rounded-md text-text-tertiary hover:bg-muted hover:text-foreground crm-focus-ring"><Phone className="h-3.5 w-3.5" /></button>
-              <button type="button" aria-label="WhatsApp" onClick={onWhatsApp} className="flex h-6 w-6 items-center justify-center rounded-md text-text-tertiary hover:bg-muted hover:text-success crm-focus-ring"><MessageCircle className="h-3.5 w-3.5" /></button>
+              <button type="button" aria-label="WhatsApp" onClick={onWhatsApp} className="flex h-6 w-6 items-center justify-center rounded-md text-text-tertiary hover:bg-muted hover:text-success crm-focus-ring"><WhatsAppIcon className="h-3.5 w-3.5" /></button>
             </>
           )}
         </ContactLine>

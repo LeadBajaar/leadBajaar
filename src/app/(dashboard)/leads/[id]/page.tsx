@@ -1,4 +1,5 @@
 'use client'
+import { WhatsAppIcon } from '@/components/ds'
 
 import React, { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
@@ -269,7 +270,7 @@ export default function LeadDetailsPage() {
             <TooltipProvider>
               {lead.phone && (
                 <div className="hidden items-center gap-2 sm:flex">
-                  <ActionButton tone="success" icon={MessageCircle} label="WhatsApp" tip="Send WhatsApp message" onClick={openWhatsApp} />
+                  <ActionButton tone="success" icon={WhatsAppIcon} label="WhatsApp" tip="Send WhatsApp message" onClick={openWhatsApp} />
                   <ActionButton tone="info" icon={Phone} label="Call" tip="Call lead" onClick={handleCall} />
                 </div>
               )}
@@ -326,7 +327,7 @@ export default function LeadDetailsPage() {
         {/* Mobile action bar */}
         {lead.phone && (
           <div className="fixed bottom-4 left-4 right-4 z-40 flex items-center gap-2 sm:hidden">
-            <ActionButton large tone="success" icon={MessageCircle} label="WhatsApp" onClick={openWhatsApp} />
+            <ActionButton large tone="success" icon={WhatsAppIcon} label="WhatsApp" onClick={openWhatsApp} />
             <ActionButton large tone="info" icon={Phone} label="Call" onClick={handleCall} />
           </div>
         )}

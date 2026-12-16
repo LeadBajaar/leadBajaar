@@ -4,6 +4,7 @@ import React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { WhatsAppIcon } from '@/components/ds'
 import { IconAction } from '@/components/ui/icon-action'
 import { TemperatureBadge } from '@/components/ui/temperature-badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -205,7 +206,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                             <TooltipProvider>
                               <div className="flex items-center gap-1.5 whitespace-nowrap">
                                 {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
-                                <IconAction icon={MessageCircle} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
+                                <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
                                 <IconAction icon={Phone} label="Call" tone="info" onClick={() => handleCallClick(lead)} />
                                 <IconAction icon={IndianRupee} label="Deal value" tone="warning" onClick={() => handleDealValueClick(lead)} />
                                 <IconAction icon={Pencil} label="Edit lead" tone="purple" onClick={() => handleEdit(lead)} />
