@@ -136,7 +136,7 @@ export default function DocsPage() {
                     ) : (
                       <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[13px]" {...p}>{children}</code>
                     ),
-                  pre: (p) => <pre className="my-4 overflow-x-auto rounded-lg bg-[#1C1830] p-4 text-[#E8EBEF]" {...p} />,
+                  pre: (p) => <pre className="my-4 overflow-x-auto rounded-lg bg-[#1C1830] p-4 text-[#E8EBEF] [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit" {...p} />,
                   table: (p) => <div className="my-4 overflow-x-auto rounded-lg border border-border"><table className="w-full border-collapse text-sm" {...p} /></div>,
                   thead: (p) => <thead className="bg-muted/60" {...p} />,
                   th: (p) => <th className="border-b border-border px-3 py-2 text-left font-semibold" {...p} />,
