@@ -55,7 +55,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthShell>
+    <AuthShell tab="signup">
       <AuthHeading title="Create your account" subtitle="Set up your workspace in a minute. No card needed." />
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -97,9 +97,9 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-8 text-center text-sm text-text-secondary">
+      <p className="mt-6 text-center text-sm text-text-secondary">
         Already have an account?{' '}
-        <Link href="/signin" className="font-semibold text-foreground underline-offset-4 hover:underline">Sign in</Link>
+        <Link href="/signin" className="font-semibold text-[#E5484D] underline-offset-4 hover:underline">Sign in</Link>
       </p>
     </AuthShell>
   )
