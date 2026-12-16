@@ -165,9 +165,13 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                 .map(column => (
                   <th 
                     key={column.id}
-                    className="sticky top-0 z-30 whitespace-nowrap px-3 py-2 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border text-left select-none backdrop-blur-sm"
+                    className={cn(
+                      "sticky top-0 z-30 whitespace-nowrap px-3 py-2 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border select-none backdrop-blur-sm",
+                      column.id === 'actions' ? 'text-right w-px' : 'text-left',
+                      column.id === 'name' && 'w-[42%]',
+                    )}
                   >
-                    <div className="flex items-center gap-1.5">
+                    <div className={cn("flex items-center gap-1.5", column.id === 'actions' && 'justify-end')}>
                       {column.icon && <column.icon className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
                       <span>{column.label}</span>
                     </div>
@@ -293,10 +297,16 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               </TooltipProvider>
                             </div>
                           ) : column.id === 'stage' ? (
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-col items-start gap-1">
                               <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
                                 {lead.stage}
                               </Badge>
+                              <span className="flex items-center gap-1.5 text-xs text-text-secondary">
+                                {lead.status && (
+                                  <span className={cn('h-1.5 w-1.5 rounded-full', lead.status === 'Hot' ? 'bg-red-500' : lead.status === 'Warm' ? 'bg-orange-500' : 'bg-blue-500')} />
+                                )}
+                                {[lead.status, lead.source].filter(Boolean).join(' · ') || '—'}
+                              </span>
                             </div>
                           ) : column.id === 'status' ? (
                             <TemperatureBadge status={lead.status} icon={(temperatureConfig as any)[lead.status]?.icon} />
