@@ -102,27 +102,27 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
         </div>
       </aside>
 
-      <main className="relative flex min-h-0 flex-col overflow-hidden px-6 py-5 sm:px-12">
-        <div aria-hidden="true" className="absolute -right-28 -top-24 h-[300px] w-[300px] rounded-full bg-[#FE4548]/[0.035]" />
-        <div aria-hidden="true" className="absolute -bottom-40 -right-28 h-[340px] w-[340px] rounded-full bg-[#FE4548]/[0.04]" />
+      <main className="relative flex min-h-0 flex-col overflow-hidden bg-card px-5 py-5 sm:px-12 lg:bg-transparent">
+        <div aria-hidden="true" className="absolute -right-28 -top-24 hidden lg:block h-[300px] w-[300px] rounded-full bg-[#FE4548]/[0.035]" />
+        <div aria-hidden="true" className="absolute -bottom-40 -right-28 hidden lg:block h-[340px] w-[340px] rounded-full bg-[#FE4548]/[0.04]" />
 
-        <Link href="/" className="relative mb-6 flex w-fit items-center gap-2.5 lg:hidden">
+        <Link href="/" className="relative mb-7 flex w-fit items-center gap-2.5 lg:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-sm.png" alt="" className="h-8 w-8 rounded-lg" />
           <span className="text-lg font-semibold tracking-tight text-foreground">Lead<span className="text-brand">Bajaar</span></span>
         </Link>
 
-        <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center">
+        <div className="relative flex min-h-0 flex-1 flex-col items-center lg:justify-center">
           {tab ? (
             <FitToScreen><div className="mx-auto w-full max-w-[620px]">
-              <div className="mb-6 text-center">
-                <h1 className="text-[clamp(28px,3vw,40px)] font-bold tracking-[-0.02em] text-foreground">
+              <div className="mb-5 text-left lg:mb-6 lg:text-center">
+                <h1 className="text-[26px] font-bold leading-tight lg:text-[clamp(28px,3vw,40px)] tracking-[-0.02em] text-foreground">
                   Get started with Lead<span className="text-[#E5484D]">Bajaar</span>
                 </h1>
-                <p className="mt-2 text-base text-text-secondary">Create your account or sign in to continue to your workspace.</p>
+                <p className="mt-1.5 text-[15px] text-text-secondary lg:mt-2 lg:text-base">Create your account or sign in to continue to your workspace.</p>
               </div>
-              <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_20px_50px_-20px_rgba(28,24,48,0.18)]">
-                <div role="tablist" aria-label="Account" className="flex border-b border-border px-4 pt-1">
+              <div className="lg:overflow-hidden lg:rounded-3xl lg:border lg:border-border lg:bg-card lg:shadow-[0_20px_50px_-20px_rgba(28,24,48,0.18)]">
+                <div role="tablist" aria-label="Account" className="flex border-b border-border lg:px-4 lg:pt-1">
                   {([['signup', 'Sign up', UserPlus], ['signin', 'Sign in', LogIn]] as const).map(([id, label, Icon]) => (
                     <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => onTab?.(id)}
                       className={cn(TAB, tab === id ? 'text-[#E5484D]' : 'text-text-secondary hover:text-foreground')}>
@@ -131,11 +131,11 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
                     </button>
                   ))}
                 </div>
-                <div className="p-6 sm:px-8 sm:py-6">{children}</div>
+                <div className="pb-6 pt-6 lg:px-8 lg:py-6">{children}</div>
               </div>
             </div></FitToScreen>
           ) : (
-            <div className="w-full max-w-[380px]">{children}</div>
+            <div className="w-full max-w-[380px] max-lg:max-w-none">{children}</div>
           )}
         </div>
       </main>
