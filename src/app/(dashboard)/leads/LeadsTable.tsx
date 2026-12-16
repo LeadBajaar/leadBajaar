@@ -168,7 +168,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                     className={cn(
                       "sticky top-0 z-30 whitespace-nowrap px-3 py-2 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border select-none backdrop-blur-sm",
                       column.id === 'actions' ? 'text-right w-px' : 'text-left',
-                      column.id === 'name' && 'w-[42%]',
+                      column.id === 'name' && 'w-[30%]',
                     )}
                   >
                     <div className={cn("flex items-center gap-1.5", column.id === 'actions' && 'justify-end')}>
@@ -281,21 +281,25 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               {(() => {
                                 const detail = [lead.company || lead.profession, (lead as any).city].filter(Boolean).join(' · ')
                                 return detail ? (
-                                  <span className="mt-0.5 max-w-[260px] truncate text-xs font-normal leading-none text-text-secondary">{detail}</span>
-                                ) : null
+                                  <span className="mt-0.5 max-w-[260px] truncate text-xs font-normal leading-tight text-text-secondary">{detail}</span>
+                                ) : <span className="mt-0.5 text-xs font-normal text-text-tertiary">No address</span>
                               })()}
-                              <TooltipProvider>
-                                <div className="mt-1 flex items-center gap-2">
-                                  <span className="text-xs tabular-nums text-text-secondary">{lead.phone || lead.email || 'No contact'}</span>
-                                  {lead.phone && (
-                                    <>
-                                      <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" className="h-5 w-5" onClick={() => handleWhatsAppClick(lead)} />
-                                      <IconAction icon={Phone} label="Call" tone="info" className="h-5 w-5" onClick={() => handleCallClick(lead)} />
-                                    </>
-                                  )}
-                                </div>
-                              </TooltipProvider>
                             </div>
+                          ) : column.id === 'contact' ? (
+                            <TooltipProvider>
+                              <div className="flex items-center gap-3">
+                                <div className="flex min-w-0 flex-col leading-tight">
+                                  <span className="text-[13px] tabular-nums text-foreground">{lead.phone || 'No phone'}</span>
+                                  <span className="max-w-[200px] truncate text-xs text-text-secondary">{lead.email || 'No email'}</span>
+                                </div>
+                                {lead.phone && (
+                                  <div className="flex items-center gap-1.5">
+                                    <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
+                                    <IconAction icon={Phone} label="Call" tone="info" onClick={() => handleCallClick(lead)} />
+                                  </div>
+                                )}
+                              </div>
+                            </TooltipProvider>
                           ) : column.id === 'stage' ? (
                             <div className="flex flex-col items-start gap-1">
                               <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
