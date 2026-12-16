@@ -22,13 +22,22 @@ export function readLocalProfile(): OnboardingProfile | null {
   }
 }
 
-/** Saved answers: the company setting first (works across devices), this browser's copy as a fallback. */
-export async function loadProfile(): Promise<OnboardingProfile | null> {
-  try {
-    const settings = await companyApi.getSettings()
-    if (settings?.onboarding_profile) return settings.onboarding_profile as OnboardingProfile
-  } catch { /* fall back to local copy */ }
-  return readLocalProfile()
+let memo: { token: string | null; at: number; value: Promise<OnboardingProfile | null> } | null = null
+
+/** Saved answers: the company setting first (works across devices), this browser's copy as a fallback.
+ *  The result is reused for a minute so moving between pages does not ask the server again. */
+export function loadProfile(): Promise<OnboardingProfile | null> {
+  const token = localStorage.getItem('token')
+  if (memo && memo.token === token && Date.now() - memo.at < 60_000) return memo.value
+  const value = (async () => {
+    try {
+      const settings = await companyApi.getSettings()
+      if (settings?.onboarding_profile) return settings.onboarding_profile as OnboardingProfile
+    } catch { /* fall back to local copy */ }
+    return readLocalProfile()
+  })()
+  memo = { token, at: Date.now(), value }
+  return value
 }
 
 const GOAL: Record<string, Recommendation> = {

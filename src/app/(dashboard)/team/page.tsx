@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
+import { useCachedList } from '@/lib/fetchCache'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -51,8 +52,11 @@ const permissions: Permission[] = [
 ]
 
 export default function TeamManagementPage() {
-  const [members, setMembers] = useState<TeamMember[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const { items: members, loading: isLoading, reload: fetchMembers } = useCachedList<TeamMember>(
+    'team-members',
+    () => teamApi.getMembers(),
+    (error) => handleError(error, { title: 'Failed to fetch team members' })
+  )
   const [searchQuery, setSearchQuery] = useState('')
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false)
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
@@ -62,22 +66,6 @@ export default function TeamManagementPage() {
   const [isInviting, setIsInviting] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
-  const fetchMembers = async () => {
-    try {
-      setIsLoading(true)
-      const data = await teamApi.getMembers()
-      setMembers(data)
-    } catch (error: any) {
-      handleError(error, { title: 'Failed to fetch team members' })
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    fetchMembers()
-  }, [])
 
   const handleInvite = async () => {
     if (!inviteEmail) return

@@ -16,7 +16,7 @@ const POINTS = [
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-shell-bg p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-shell-bg p-12 text-white lg:flex" style={{ backgroundImage: 'var(--crm-shell-gradient)' }}>
         <Link href="/" className="flex w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-sm.png" alt="" className="h-10 w-10 rounded-[10px]" />

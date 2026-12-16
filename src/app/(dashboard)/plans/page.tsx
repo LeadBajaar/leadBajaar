@@ -172,7 +172,7 @@ export default function PlansPage() {
 
               <button
                 onClick={() => handleSelectPlan(p.id, p.price)}
-                disabled={isCurrent}
+                disabled={isCurrent || p.id === 'free'}
                 className={`mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF] focus-visible:ring-offset-2 disabled:cursor-default ${
                   isCurrent
                     ? 'border border-border bg-muted text-text-secondary'
@@ -181,7 +181,7 @@ export default function PlansPage() {
                       : 'border border-border bg-card text-foreground hover:bg-muted'
                 }`}
               >
-                {isCurrent ? 'Your current plan' : p.cta}
+                {isCurrent ? 'Your current plan' : p.id === 'free' ? 'Free forever' : p.cta}
                 {!isCurrent && p.id !== 'free' && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </button>
 

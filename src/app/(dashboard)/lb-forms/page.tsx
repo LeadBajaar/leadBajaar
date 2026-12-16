@@ -1,7 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useCachedList } from '@/lib/fetchCache'
 import { useRouter } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -47,38 +48,31 @@ interface LBForm {
 
 export default function LBFormsPage() {
   const router = useRouter()
-  const [forms, setForms] = useState<LBForm[]>([])
-  const [loading, setLoading] = useState(true)
+  const { items: forms, setItems: setForms, loading, reload: fetchForms } = useCachedList<LBForm>(
+    'lb-forms',
+    async () => {
+      const response = await fetch(`${API_BASE_URL}/lb-forms`, {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('token')}`,
+          'Accept': 'application/json'
+        }
+      })
+      if (!response.ok) throw new Error('Failed to fetch forms')
+      setError(null)
+      return response.json()
+    },
+    (err) => {
+      console.error(err)
+      setError('Failed to load forms. Please try again.')
+      toast.error('Failed to load forms')
+    }
+  )
   const [error, setError] = useState<string | null>(null)
   const [showShareDialog, setShowShareDialog] = useState(false)
   const [selectedForm, setSelectedForm] = useState<LBForm | null>(null)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [formToDelete, setFormToDelete] = useState<LBForm | null>(null)
   const [forceDelete, setForceDelete] = useState(false)
-
-  useEffect(() => {
-    fetchForms()
-  }, [])
-
-  const fetchForms = async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/lb-forms`, {
-        headers: {
- 'Authorization': `Bearer ${localStorage.getItem('token')}`,
- 'Accept': 'application/json'
-        }
-      })
-      if (!response.ok) throw new Error('Failed to fetch forms')
-      const data = await response.json()
-      setForms(data)
-    } catch (err) {
-      console.error(err)
-      setError('Failed to load forms. Please try again.')
-      toast.error('Failed to load forms')
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const handleDelete = async () => {
     if (!formToDelete) return

@@ -1,6 +1,7 @@
 import NextAuth, { NextAuthOptions, Session } from 'next-auth'
 import { JWT } from 'next-auth/jwt'
 import GoogleProvider from 'next-auth/providers/google'
+import { clearFetchCache } from './fetchCacheStore'
 
 // Simple session management using localStorage
 export const getSession = async () => {
@@ -19,6 +20,7 @@ export const clearSession = () => {
   localStorage.removeItem('rememberedCredentials');  // Also clear remembered credentials
   // Cached copies of the last user and dashboard must not outlive the session
   localStorage.removeItem('lb_user_cache_v1');
+  clearFetchCache();
   localStorage.removeItem('lb_dashboard_cache_v1');
 };
 

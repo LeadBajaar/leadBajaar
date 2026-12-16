@@ -170,7 +170,7 @@ export default function OnboardingPage() {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[320px_minmax(0,1fr)]">
       {/* Progress rail */}
-      <aside className="hidden flex-col justify-between bg-shell-bg p-10 text-white lg:flex">
+      <aside className="hidden flex-col justify-between bg-shell-bg p-10 text-white lg:flex" style={{ backgroundImage: 'var(--crm-shell-gradient)' }}>
         <div>
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}

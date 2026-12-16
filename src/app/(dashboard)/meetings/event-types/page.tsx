@@ -1,7 +1,8 @@
 'use client'
 
 import * as React from 'react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { useCachedList } from '@/lib/fetchCache'
 import { useRouter } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
@@ -50,8 +51,20 @@ const locationIcons = {
 export default function EventTypesPage() {
   const router = useRouter()
   const { user } = useUser()
-  const [eventTypes, setEventTypes] = useState<EventType[]>([])
-  const [loading, setLoading] = useState(true)
+  const { items: eventTypes, setItems: setEventTypes, loading } = useCachedList<EventType>(
+    'event-types',
+    async () =>
+      ((await eventTypeService.getAll()) || []).map((eventType) => ({
+        ...eventType,
+        teamMembers: eventType.teamMembers || [],
+        questions: eventType.questions || [],
+        location: eventType.location || 'video',
+      })),
+    (error) => {
+      console.error('Error loading event types:', error)
+      toast.error("Failed to load event types")
+    }
+  )
   const [showShareDialog, setShowShareDialog] = useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [typeToDelete, setTypeToDelete] = useState<string | number | null>(null)
@@ -59,29 +72,6 @@ export default function EventTypesPage() {
   const [selectedEventType, setSelectedEventType] = useState<EventType | null>(null)
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false)
 
-  useEffect(() => {
-    const loadEventTypes = async () => {
-      try {
-        setLoading(true)
-        const data = await eventTypeService.getAll()
-        const processedData = (data || []).map(eventType => ({
-          ...eventType,
-          teamMembers: eventType.teamMembers || [],
-          questions: eventType.questions || [],
-          location: eventType.location || 'video'
-        }))
-        setEventTypes(processedData)
-      } catch (error) {
-        console.error('Error loading event types:', error)
-        toast.error("Failed to load event types")
-        setEventTypes([])
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    loadEventTypes()
-  }, [])
 
   const getBookingUrl = (eventType: EventType) => {
     // If owner name exists, format it nicely, otherwise use the logged-in user's name
