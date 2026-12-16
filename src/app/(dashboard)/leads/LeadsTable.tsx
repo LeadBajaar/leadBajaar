@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '@/components/ds'
 import { IconAction } from '@/components/ui/icon-action'
 import { TemperatureBadge } from '@/components/ui/temperature-badge'
 import { Skeleton } from '@/components/ui/skeleton'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import {
   Pencil,
@@ -22,8 +23,9 @@ import {
   Globe,
   Flame,
   ThermometerSun,
-  Snowflake
-  , Eye
+  Snowflake,
+  Eye,
+  MoreHorizontal
 } from 'lucide-react'
 import { cn } from "@/lib/utils"
 import { Lead, columns, temperatureConfig, sourceConfig, defaultStages } from './types'
@@ -57,7 +59,7 @@ export const LeadsTableSkeleton = ({ columns, visibleColumns }: { columns: any[]
       <table className="crm-table w-full border-collapse">
         <thead>
           <tr>
-            <th className="sticky top-0 z-30 px-4 py-3 bg-muted border-b border-border w-12 text-left backdrop-blur-sm">
+            <th className="sticky top-0 z-30 px-3 py-2 bg-muted border-b border-border w-10 text-left backdrop-blur-sm">
               <Skeleton className="h-4 w-4 rounded" />
             </th>
             {columns.filter(c => visibleColumns.includes(c.id)).map(c => (
@@ -70,11 +72,11 @@ export const LeadsTableSkeleton = ({ columns, visibleColumns }: { columns: any[]
         <tbody>
           {Array.from({ length: 10 }).map((_, i) => (
             <tr key={i} className="border-b border-border last:border-b-0">
-              <td className="px-4 py-3.5 w-12 text-left">
+              <td className="px-3 py-2 w-12 text-left">
                 <Skeleton className="h-4 w-4 rounded" />
               </td>
               {columns.filter(c => visibleColumns.includes(c.id)).map(c => (
-                <td key={c.id} className="px-4 py-3.5">
+                <td key={c.id} className="px-3 py-2">
                   <div className="flex items-center gap-2">
                     <Skeleton className={cn("h-3.5", c.id === 'name' ? "w-28" : "w-16", "rounded")} />
                   </div>
@@ -150,7 +152,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
         <table className="crm-table w-full border-collapse">
           <thead>
             <tr>
-              <th className="sticky top-0 z-30 px-4 py-3 bg-muted border-b border-border w-12 text-left select-none backdrop-blur-sm">
+              <th className="sticky top-0 z-30 px-3 py-2 bg-muted border-b border-border w-10 text-left select-none backdrop-blur-sm">
                 <input
                   type="checkbox"
                   className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
@@ -163,7 +165,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                 .map(column => (
                   <th 
                     key={column.id}
-                    className="sticky top-0 z-30 whitespace-nowrap px-4 py-3 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border text-left select-none backdrop-blur-sm"
+                    className="sticky top-0 z-30 whitespace-nowrap px-3 py-2 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border text-left select-none backdrop-blur-sm"
                   >
                     <div className="flex items-center gap-1.5">
                       {column.icon && <column.icon className="h-3.5 w-3.5 text-text-tertiary shrink-0" />}
@@ -187,7 +189,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       : "hover:bg-muted"
                   )}
                 >
-                  <td className="px-4 py-3 w-12 text-left">
+                  <td className="px-3 py-2 w-10 text-left">
                     <input
                       type="checkbox"
                       className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
@@ -201,16 +203,26 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       const value = (lead as any)[column.id];
 
                       return (
-                        <td key={`${lead.id}-${column.id}`} className="whitespace-nowrap px-4 py-3 text-[13px] font-normal text-foreground">
+                        <td key={`${lead.id}-${column.id}`} className="whitespace-nowrap px-3 py-2 text-[13px] font-normal text-foreground">
                           {column.id === 'actions' ? (
                             <TooltipProvider>
-                              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                              <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                                 {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
                                 <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
-                                <IconAction icon={Phone} label="Call" tone="info" onClick={() => handleCallClick(lead)} />
-                                <IconAction icon={IndianRupee} label="Deal value" tone="warning" onClick={() => handleDealValueClick(lead)} />
-                                <IconAction icon={Pencil} label="Edit lead" tone="purple" onClick={() => handleEdit(lead)} />
-                                <IconAction icon={Trash} label="Delete lead" tone="danger" onClick={() => handleDelete(lead)} />
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <button type="button" aria-label="More actions" className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-muted hover:text-foreground crm-focus-ring">
+                                      <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end" className="w-44">
+                                    <DropdownMenuItem onClick={() => handleCallClick(lead)}><Phone className="mr-2 h-3.5 w-3.5" />Call</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleDealValueClick(lead)}><IndianRupee className="mr-2 h-3.5 w-3.5" />Deal value</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Edit lead</DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleDelete(lead)} className="text-destructive focus:text-destructive"><Trash className="mr-2 h-3.5 w-3.5" />Delete lead</DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
                               </div>
                             </TooltipProvider>
                           ) : column.id === 'agent' ? (
@@ -247,6 +259,10 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           ) : column.id === 'name' ? (
                             <div className="flex flex-col min-w-0">
                               <span className="font-semibold text-[13px] text-foreground truncate flex items-center gap-1.5 leading-snug">
+                                {(() => {
+                                  const dot = lead.status === 'Hot' ? 'bg-red-500' : lead.status === 'Warm' ? 'bg-orange-500' : lead.status === 'Cold' ? 'bg-blue-500' : null
+                                  return dot ? <span title={`${lead.status} lead`} className={cn('h-2 w-2 shrink-0 rounded-full', dot)} /> : null
+                                })()}
                                 {handleView ? (<button type="button" onClick={() => handleView(lead)} className="truncate text-left hover:text-brand hover:underline">{lead.name}</button>) : lead.name}
                                 {lead.is_incomplete ? (
                                   <TooltipProvider>
@@ -261,11 +277,12 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   </TooltipProvider>
                                 ) : null}
                               </span>
-                              {(lead.company || lead.email) ? (
-                                <span className="text-xs text-text-secondary font-normal truncate leading-none mt-0.5">
-                                  {lead.company || lead.email}
-                                </span>
-                              ) : null}
+                              {(() => {
+                                const detail = [lead.company || lead.email, (lead as any).city, lead.source].filter(Boolean).join(' · ')
+                                return detail ? (
+                                  <span className="mt-0.5 max-w-[260px] truncate text-xs font-normal leading-none text-text-secondary">{detail}</span>
+                                ) : null
+                              })()}
                             </div>
                           ) : column.id === 'stage' ? (
                             <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
