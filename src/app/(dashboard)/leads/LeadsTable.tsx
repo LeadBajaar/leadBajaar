@@ -167,8 +167,8 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                     key={column.id}
                     className={cn(
                       "sticky top-0 z-30 whitespace-nowrap px-3 py-2 text-micro font-semibold uppercase tracking-wider text-text-secondary bg-muted border-b border-border select-none backdrop-blur-sm",
-                      column.id === 'actions' ? 'text-right w-px' : 'text-left',
-                      column.id === 'name' && 'w-[30%]',
+                      'text-left',
+                      column.id === 'name' && 'w-[34%]',
                     )}
                   >
                     <div className={cn("flex items-center gap-1.5", column.id === 'actions' && 'justify-end')}>
@@ -209,23 +209,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       return (
                         <td key={`${lead.id}-${column.id}`} className="whitespace-nowrap px-3 py-2 text-[13px] font-normal text-foreground">
                           {column.id === 'actions' ? (
-                            <TooltipProvider>
-                              <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-                                {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
-                                <DropdownMenu>
-                                  <DropdownMenuTrigger asChild>
-                                    <button type="button" aria-label="More actions" className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-muted hover:text-foreground crm-focus-ring">
-                                      <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                                    </button>
-                                  </DropdownMenuTrigger>
-                                  <DropdownMenuContent align="end" className="w-44">
-                                    <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Open & edit</DropdownMenuItem>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem onClick={() => handleDelete(lead)} className="text-destructive focus:text-destructive"><Trash className="mr-2 h-3.5 w-3.5" />Delete lead</DropdownMenuItem>
-                                  </DropdownMenuContent>
-                                </DropdownMenu>
-                              </div>
-                            </TooltipProvider>
+                            null
                           ) : column.id === 'agent' ? (
                             <Button variant="ghost"
                               onClick={() => handleAssignAgentClick(lead)}
@@ -258,6 +242,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               )}
                             </Button>
                           ) : column.id === 'name' ? (
+                            <div className="flex items-start justify-between gap-3">
                             <div className="flex flex-col min-w-0">
                               <span className="font-semibold text-[13px] text-foreground truncate flex items-center gap-1.5 leading-snug">
                                 {(() => {
@@ -284,6 +269,24 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   <span className="mt-0.5 max-w-[260px] truncate text-xs font-normal leading-tight text-text-secondary">{detail}</span>
                                 ) : <span className="mt-0.5 text-xs font-normal text-text-tertiary">No address</span>
                               })()}
+                            </div>
+                            <TooltipProvider>
+                              <div className="flex items-center shrink-0 gap-1.5 whitespace-nowrap">
+                                {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <button type="button" aria-label="More actions" className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-muted hover:text-foreground crm-focus-ring">
+                                      <MoreHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end" className="w-44">
+                                    <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Open & edit</DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleDelete(lead)} className="text-destructive focus:text-destructive"><Trash className="mr-2 h-3.5 w-3.5" />Delete lead</DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
+                              </div>
+                            </TooltipProvider>
                             </div>
                           ) : column.id === 'contact' ? (
                             <TooltipProvider>

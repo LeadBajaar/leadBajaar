@@ -95,7 +95,6 @@ export const tableColumns = [
   { id: 'notes', label: 'Notes', icon: MessageSquare },
   { id: 'stage', label: 'Stage', icon: Tag },
   { id: 'lastContact', label: 'Activity', icon: CalendarIcon },
-  { id: 'actions', label: 'Actions' },
 ];
 
 export const temperatureConfig: Record<TemperatureType, { color: string; icon: LucideIcon }> = {
