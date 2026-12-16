@@ -58,7 +58,7 @@ export const TimePickerInput = ({ value, onChange, className }: TimePickerInputP
         className={cn('cursor-pointer', className)}
       />
       {open && (
-        <div className="absolute left-0 top-full mt-1 z-30 w-full min-w-[104px] max-h-[168px] overflow-y-auto rounded-lg border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-lg py-1">
+        <div className="absolute left-0 top-full mt-1 z-30 w-full min-w-[104px] max-h-[168px] overflow-y-auto rounded-lg border border-border bg-card shadow-lg py-1">
           {TIME_OPTIONS.map(t => (
             <button
               key={t}
@@ -67,8 +67,8 @@ export const TimePickerInput = ({ value, onChange, className }: TimePickerInputP
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => { onChange(t); setOpen(false) }}
               className={cn(
-                'w-full text-left px-3 py-1.5 text-sm hover:bg-[var(--crm-surface-2)]',
-                t === value ? 'bg-[var(--crm-accent-soft)] text-[var(--crm-accent)] font-medium' : 'text-[var(--crm-text-primary)]'
+ 'w-full text-left px-3 py-1.5 text-sm hover:bg-muted',
+                t === value ? 'bg-brand-soft text-brand font-medium' : 'text-foreground'
               )}
             >
               {formatTo12Hour(t)}

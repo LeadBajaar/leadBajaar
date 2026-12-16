@@ -34,7 +34,7 @@ export function NotificationBell() {
   if (!isMounted) {
     return (
       <button className="flex items-center justify-center h-10 w-10 rounded-full text-[var(--crm-shell-text)] transition-all bg-transparent hover:bg-transparent">
-        <Bell className="h-[22px] w-[22px]" />
+        <Bell className="h-[23px] w-[23px]" />
       </button>
     );
   }
@@ -45,13 +45,13 @@ export function NotificationBell() {
         <SheetTrigger asChild>
           <button className="relative group flex items-center justify-center h-10 w-10 rounded-full text-[var(--crm-shell-text)] transition-all bg-transparent hover:bg-transparent">
             {unreadCount > 0 ? (
-              <BellRing className="h-[22px] w-[22px] text-primary animate-pulse group-hover:scale-110 transition-transform" />
+              <BellRing className="h-[23px] w-[23px] text-primary animate-pulse group-hover:scale-110 transition-transform" />
             ) : (
-              <Bell className="h-[22px] w-[22px] transition-all" />
+              <Bell className="h-[23px] w-[23px] transition-all" />
             )}
             {unreadCount > 0 && (
               <Badge
-                className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] flex items-center justify-center p-0.5 text-[8px] font-black bg-primary hover:bg-primary text-white border-2 border-white dark:border-slate-900 shadow-sm"
+                className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] flex items-center justify-center p-0.5 text-xs font-bold bg-primary hover:bg-primary text-white border-2 border-white shadow-sm"
               >
                 {unreadCount > 99 ? '99+' : unreadCount}
               </Badge>

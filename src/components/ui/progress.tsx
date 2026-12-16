@@ -14,14 +14,14 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       <div
         ref={ref}
         className={cn(
-          "relative h-4 w-full overflow-hidden rounded-full bg-slate-800",
+ "relative h-4 w-full overflow-hidden rounded-full bg-shell-bg",
           className
         )}
         {...props}
       >
         <div
           className={cn(
-            "h-full w-full flex-1 bg-primary transition-all duration-300 ease-in-out",
+ "h-full w-full flex-1 bg-primary transition-all duration-300 ease-in-out",
             indicatorClassName
           )}
           style={{ width: `${value || 0}%` }}

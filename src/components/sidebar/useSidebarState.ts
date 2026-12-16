@@ -2,74 +2,11 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { integrationApi, evolutionApi } from '@/lib/api'
 import { useUser } from '@/contexts/UserContext'
-import { NavItemDef, NavSection } from './types'
+import { NavItemDef } from './types'
 
-export const mainNav: NavItemDef[] = [
-  { name: 'Dashboard', href: '/dashboard', iconClass: 'ti ti-layout-dashboard', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'dashboard' },
-  { name: 'Leads', href: '/leads', iconClass: 'ti ti-users', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'leads' },
-  { name: 'Live Chat', href: '/live-chat', iconClass: 'ti ti-brand-whatsapp', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'live_chat' },
-  { name: 'Evolution Inbox', href: '/evolution/inbox', iconClass: 'ti ti-message-circle', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'live_chat' },
-  { name: 'Chatbot', href: '/chatbot', iconClass: 'ti ti-robot', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'chatbot' },
-  { name: 'Evolution Chatbot', href: '/evolution/chatbot', iconClass: 'ti ti-robot-face', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'chatbot' },
-  { name: 'Meetings', href: '/meetings', iconClass: 'ti ti-calendar-event', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'meetings' },
-  { name: 'Tutorials', href: '/tutorials', iconClass: 'ti ti-video', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], feature: 'tutorials' },
-]
+import { mainNav, sidebarSections } from './nav-config'
 
-export const sidebarSections: NavSection[] = [
-  {
-    label: 'Clients & Growth',
-    items: [
-      { name: 'Clients', href: '/agency', iconClass: 'ti ti-briefcase', roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin'], feature: 'agency_management' },
-      { name: 'Analytics', href: '/analytics', iconClass: 'ti ti-chart-arrows', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'analytics' },
-    ],
-  },
-  {
-    label: 'Organization',
-    items: [
-      { name: 'Team', href: '/team', iconClass: 'ti ti-users-group', roles: ['Super Admin', 'Admin'], feature: 'team_management' },
-    ],
-  },
-  {
-    label: 'Automation',
-    items: [
-      { name: 'Automations', href: '/automations', iconClass: 'ti ti-bolt', roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin', 'individual'], feature: 'automations' },
-    ],
-  },
-  {
-    label: 'Platform Control',
-    items: [
-      { name: 'Admin', href: '/admin', iconClass: 'ti ti-shield', roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin', exact: true },
-      { name: 'Chatbot Templates', href: '/admin/chatbot-templates', iconClass: 'ti ti-messages', roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin' },
-      { name: 'Emails', href: '/admin/emails', iconClass: 'ti ti-mail', roles: ['Super Admin'], types: ['super_admin'], feature: 'email_logs' },
-      { name: 'Error Logs', href: '/admin/errors', iconClass: 'ti ti-activity', roles: ['Super Admin'], types: ['super_admin'], feature: 'error_logs' },
-      { name: 'Finance', href: '/admin/finance/dashboard', iconClass: 'ti ti-currency-dollar', roles: ['Super Admin'], types: ['super_admin'], feature: 'finance_module' },
-      { name: 'Payments', href: '/admin/payments', iconClass: 'ti ti-cash', roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin' },
-      { name: 'Dev Hub', href: '/developer', iconClass: 'ti ti-code', roles: ['Super Admin', 'Admin'], feature: 'developer_tools' },
-    ],
-  },
-  {
-    label: 'Meta Ads',
-    items: [
-      { name: 'Campaigns', href: '/ads/campaigns', iconClass: 'ti ti-ad', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], types: ['agency', 'super_admin', 'individual'] },
-      { name: 'Performance', href: '/ads/performance', iconClass: 'ti ti-chart-bar', roles: ['Super Admin', 'Admin', 'Manager', 'Agent'], types: ['agency', 'super_admin', 'individual'] },
-    ],
-  },
-  {
-    label: 'Integrations',
-    items: [
-      { name: 'LB Forms', href: '/lb-forms', iconClass: 'ti ti-file-description', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'WhatsApp Cloud API', href: '/integrations/whatsapp', iconClass: 'ti ti-brand-whatsapp', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'WhatsApp (Evolution)', href: '/integrations/evolution', iconClass: 'ti ti-brand-whatsapp', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Facebook Lead Forms', href: '/integrations/facebook-lead-forms', iconClass: 'ti ti-brand-facebook', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Meta Conversion API', href: '/integrations/meta-capi', iconClass: 'ti ti-brand-meta', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Webhooks', href: '/integrations/webhooks', iconClass: 'ti ti-webhook', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Email Marketing', href: '/integrations/email-marketing', iconClass: 'ti ti-mail', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Facebook Auth', href: '/integrations/facebook-auth', iconClass: 'ti ti-brand-facebook', roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Integrations', href: '/integrations', iconClass: 'ti ti-puzzle', roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations', exact: true },
-      { name: 'WhatsApp Bot', href: '/whatsapp-bot', iconClass: 'ti ti-brand-whatsapp', roles: ['Super Admin', 'Admin'], types: ['agency', 'super_admin', 'individual'], feature: 'whatsapp_bot' },
-    ],
-  },
-]
+export { mainNav, sidebarSections }
 
 export function useSidebarState(setMobileOpen?: (open: boolean) => void) {
   const pathname = usePathname()
@@ -180,10 +117,6 @@ export function useSidebarState(setMobileOpen?: (open: boolean) => void) {
 
   const visibleMain = mainNav.filter(canSee)
   const visibleSections = sidebarSections
-    .filter(section => {
-      if (section.label === 'Meta Ads' && !fbAuthEnabled) return false
-      return true
-    })
     .map(s => ({ ...s, items: s.items.filter(canSee) }))
     .filter(s => s.items.length > 0)
 

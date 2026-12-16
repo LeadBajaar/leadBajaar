@@ -31,7 +31,7 @@ import {
   Wallet,
   UserCheck
 } from 'lucide-react'
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MessageCircle, Trash2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import {
   createLead,
@@ -62,7 +62,7 @@ import { MobileFilterBottomSheet } from './mobile/MobileFilterBottomSheet'
 import { MobileBulkActionBar } from './mobile/MobileBulkActionBar'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useDebounce } from '@/hooks/use-debounce'
 import { RoleGuard } from '@/components/RoleGuard'
 import { handleError as baseHandleError } from '@/utils/handleError'
@@ -87,8 +87,10 @@ import { useLeadsData } from './hooks/useLeadsData'
 import { parseCSVContent, prepareImportData } from '@/lib/leads/csv-import'
 import { LeadsFilters } from './LeadsFilters'
 import { LeadsTable, LeadsTableSkeleton } from './LeadsTable'
+import { LeadDetailDrawer } from './components/detail/LeadDetailDrawer'
 import { PaginationControls } from './components/PaginationControls'
 import { toTelHref, toWhatsAppPhone } from '@/lib/phone'
+import { BOARD_LIMIT } from './hooks/useLeadsData'
 
 const ErrorAlert = ({ message }: { message: string }) => (
   <Alert variant="destructive" className="mb-4">
@@ -140,10 +142,19 @@ export default function LeadsPage() {
 
   // Add these new state variables at the top of your component
 
-  const [stages, setStages] = useState<Record<string, { color: string; icon: LucideIcon; id?: number }>>(defaultStages);
+  const [stages, setStages] = useState<Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }>>(defaultStages);
   const [stagesList, setStagesList] = useState<ApiStage[]>([]);
+  const [viewLeadId, setViewLeadId] = useState<number | null>(null);
   const [selectedLeads, setSelectedLeads] = useState<number[]>([]);
   const router = useRouter();
+
+  // Notification and webhook links point here with ?id= or ?leadId=.
+  const searchParams = useSearchParams();
+  const linkedLead = searchParams.get('id') || searchParams.get('leadId');
+  useEffect(() => {
+    if (linkedLead && /^\d+$/.test(linkedLead)) router.replace(`/leads/${linkedLead}`);
+  }, [linkedLead, router]);
+
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
 
   // Sync horizontal scroll between table body and sticky bottom scrollbar
@@ -199,10 +210,11 @@ export default function LeadsPage() {
        setStagesList(data);
        
        if (data.length > 0) {
-         const stagesRecord: Record<string, { color: string; icon: LucideIcon; id?: number }> = {};
+         const stagesRecord: Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }> = {};
          data.forEach(s => {
            stagesRecord[s.name] = {
              id: s.id,
+             type: s.type,
              color: s.color.startsWith('bg-') 
                ? s.color 
                : `bg-${s.color}-500 text-white font-extrabold border-none hover:bg-${s.color}-600`,
@@ -319,14 +331,16 @@ export default function LeadsPage() {
     setCurrentPage,
     handleError,
     setShowStageChange,
-    setSelectedStage
+    setSelectedStage,
+    stageType: dialogs.stageType,
+    askLostReason: dialogs.askLostReason
   });
 
   useEffect(() => {
     fetchStagesData();
     fetchTeamMembers();
     fetchLeads();
-  }, [currentPage, itemsPerPage, debouncedSearch, filters.status, filters.stage, filters.source, filters.webhookId, filters.dateRange, filters.createdAt]);
+  }, [currentPage, itemsPerPage, viewMode, debouncedSearch, filters.status, filters.stage, filters.source, filters.webhookId, filters.dateRange, filters.createdAt]);
 
   useEffect(() => {
     if (showDealValue && editingLead) {
@@ -644,48 +658,34 @@ export default function LeadsPage() {
           viewMode={viewMode}
           setViewMode={setViewMode}
           onOpenMobileFilters={() => setIsMobileFilterOpen(true)}
+          totalItems={totalItems}
         />
       </div>
 
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative">
         {leads.length > 0 && selectedLeads.length > 0 && !isMobile && (
-          <div className="mx-2 mb-2 flex items-center justify-between p-2.5 rounded-[var(--r-xl)] border bg-[var(--crm-surface-1)] animate-in fade-in slide-in-from-top-1 duration-300" style={{ borderColor: 'var(--crm-border)' }}>
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 shadow-card animate-in fade-in slide-in-from-top-1 duration-300">
             <div className="flex items-center gap-2.5 px-1">
-              <div className="flex h-5 w-5 items-center justify-center rounded-[var(--r-pill)] bg-[var(--crm-accent)] text-white text-[10px] font-black">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-white">
                 {selectedLeads.length}
-              </div>
-              <span className="text-[13px] font-semibold text-[var(--crm-text-primary)]">Selected</span>
+              </span>
+              <span className="text-body-lg font-semibold text-foreground">selected</span>
+              <button type="button" onClick={() => setSelectedLeads([])} className="text-body-md text-text-secondary hover:text-foreground hover:underline">
+                Clear
+              </button>
             </div>
             <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                className="text-emerald-600 border-none"
-                onClick={() => setShowBroadcastDialog(true)}
-              >
-                <i className="ti ti-message-circle mr-1" />
-                Broadcast
+              <Button variant="subtle" size="sm" onClick={() => setShowBroadcastDialog(true)} className="gap-1.5">
+                <MessageCircle className="h-3.5 w-3.5 text-success" aria-hidden="true" /> Broadcast
               </Button>
-              <Button
-                variant="ghost"
-                className="text-[var(--crm-text-primary)] border-none"
-                onClick={() => setShowStageChange(true)}
-              >
-                Change Stage
+              <Button variant="subtle" size="sm" onClick={() => { setEditingLead(null); setShowStageChange(true); }}>
+                Change stage
               </Button>
-              <Button
-                variant="ghost"
-                className="text-blue-600 dark:text-blue-400 border-none"
-                onClick={() => setShowExportDialog(true)}
-              >
-                <i className="ti ti-upload mr-1" />
-                Export
+              <Button variant="subtle" size="sm" onClick={() => setShowExportDialog(true)} className="gap-1.5">
+                <FileDown className="h-3.5 w-3.5 text-info" aria-hidden="true" /> Export
               </Button>
-              <Button
-                variant="ghost"
-                className="text-red-500 border-none"
-                onClick={handleBulkDelete}
-              >
-                Delete
+              <Button variant="danger" size="sm" onClick={handleBulkDelete} className="gap-1.5">
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
               </Button>
             </div>
           </div>
@@ -702,18 +702,18 @@ export default function LeadsPage() {
             {/* Pull-to-refresh indicator */}
             <div
               style={{ height: pullDistance }}
-              className="flex items-end justify-center overflow-hidden bg-[var(--crm-surface-2)]/50"
+              className="flex items-end justify-center overflow-hidden bg-muted"
             >
-              <div className="mb-2 h-8 w-8 rounded-full bg-[var(--crm-surface-1)] border border-[var(--crm-border)] shadow-sm flex items-center justify-center">
+              <div className="mb-2 h-8 w-8 rounded-full bg-card border border-border shadow-sm flex items-center justify-center">
                 <i
-                  className={`ti ti-refresh text-[16px] text-[var(--crm-accent)] ${(isRefreshing || pullDistance > 60) ? 'animate-spin' : ''}`}
+                  className={`ti ti-refresh text-[16px] text-brand ${(isRefreshing || pullDistance > 60) ? 'animate-spin' : ''}`}
                   style={{ transform: `rotate(${pullDistance * 2}deg)` }}
                 />
               </div>
             </div>
             {/* Total lead count — sticky while the list scrolls */}
             {!error && totalItems > 0 && (
-              <div className="sticky top-0 z-20 px-4 py-2 text-[12px] font-medium text-[var(--crm-text-tertiary)] bg-[var(--crm-surface-1)]/95 backdrop-blur-sm border-b border-[var(--crm-border)]">
+              <div className="sticky top-0 z-20 px-4 py-2 text-[12px] font-medium text-text-tertiary bg-card backdrop-blur-sm border-b border-border">
                 {leads.length < totalItems
                   ? `Showing ${leads.length} of ${totalItems.toLocaleString('en-IN')} leads`
                   : `${totalItems.toLocaleString('en-IN')} lead${totalItems === 1 ? '' : 's'}`}
@@ -751,12 +751,16 @@ export default function LeadsPage() {
             {leads.length > 0 && currentPage < totalPages && (
               <div ref={loadMoreRef} className="py-5 flex items-center justify-center">
                 {isLoading && currentPage > 1 && (
-                  <i className="ti ti-loader-2 animate-spin text-[20px] text-[var(--crm-text-tertiary)]" />
+                  <i className="ti ti-loader-2 animate-spin text-[20px] text-text-tertiary" />
                 )}
               </div>
             )}
           </div>
         ) : viewMode === 'kanban' ? (
+          <>
+          {totalItems > BOARD_LIMIT && (
+            <p className="mb-2 text-xs text-text-secondary">The board shows the newest {BOARD_LIMIT} of {totalItems.toLocaleString('en-IN')} leads. Use filters to narrow it.</p>
+          )}
           <KanbanBoard
             leads={leads}
             stages={stages}
@@ -771,6 +775,7 @@ export default function LeadsPage() {
             handleDelete={handleDeleteLead}
             handleCardClick={(id) => router.push(`/leads/${id}`)}
           />
+          </>
         ) : (
           <LeadsTable
             leads={leads}
@@ -781,6 +786,7 @@ export default function LeadsPage() {
             handleSelectLead={handleSelectLead}
             handleSelectAll={handleSelectAll}
             handleEdit={handleEditLead}
+            handleView={(l) => setViewLeadId(l.id)}
             handleDelete={handleDeleteLead}
             handleWhatsAppClick={handleWhatsAppClick}
             handleCallClick={handleCallClick}
@@ -805,6 +811,15 @@ export default function LeadsPage() {
         )}
         </div>
       </div>
+
+      <LeadDetailDrawer
+        leadId={viewLeadId}
+        onClose={() => setViewLeadId(null)}
+        onChanged={fetchLeads}
+        onEdit={(l) => { setViewLeadId(null); handleEditLead(l as any) }}
+      />
+
+      {dialogs.lostDialog}
 
       <LeadsDialogsRenderer
         dialogs={dialogs}
@@ -836,7 +851,7 @@ export default function LeadsPage() {
           onClearSelection={() => setSelectedLeads([])}
           onSelectAll={() => setSelectedLeads(leads.map(lead => lead.id))}
           onBroadcast={() => setShowBroadcastDialog(true)}
-          onChangeStage={() => setShowStageChange(true)}
+          onChangeStage={() => { setEditingLead(null); setShowStageChange(true); }}
           onExport={() => setShowExportDialog(true)}
           onDelete={handleBulkDelete}
         />
@@ -847,9 +862,9 @@ export default function LeadsPage() {
         <button
           onClick={() => setShowNewLead(true)}
           aria-label="Add lead"
-          className="fixed bottom-6 right-4 z-40 h-14 w-14 rounded-full bg-[#E84C3A] text-white shadow-lg shadow-[#E84C3A]/30 flex items-center justify-center active:scale-95 transition-transform"
+          className="fixed bottom-6 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-card-md transition-transform active:scale-95"
         >
-          <i className="ti ti-plus text-[24px]" />
+          <Plus className="h-6 w-6" aria-hidden="true" />
         </button>
       )}
 

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { API_BASE_URL } from '@/lib/config'
 
-const API_URL = process.env.API_URL || 'http://localhost:8000/api'
+const API_URL = API_BASE_URL
 
 export const runtime = 'edge'
 export const dynamic = 'force-dynamic'

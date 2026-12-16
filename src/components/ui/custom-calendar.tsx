@@ -35,8 +35,8 @@ export function CustomCalendar({
   
   const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
   const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+ 'January', 'February', 'March', 'April', 'May', 'June',
+ 'July', 'August', 'September', 'October', 'November', 'December'
   ]
 
   const checkDateAvailable = (date: Date) => {
@@ -137,7 +137,7 @@ export function CustomCalendar({
       <div
         key={key}
         className={cn(
-          "aspect-square w-full max-w-[45px] sm:w-10 sm:h-10 flex items-center justify-center text-[14px] sm:text-[13px] rounded-full transition-all duration-200 mx-auto",
+ "aspect-square w-full max-w-[45px] sm:w-10 sm:h-10 flex items-center justify-center text-[14px] sm:text-[13px] rounded-full transition-all duration-200 mx-auto",
           isFaded && !isAvailable && "opacity-50",
           isSelected && "bg-[var(--lb-navy)] text-white font-medium shadow-sm",
           isTodayDate && !isSelected && "border-[0.5px] border-[var(--lb-navy)] text-[var(--lb-navy)] font-medium",
@@ -217,9 +217,9 @@ export function CustomCalendar({
           onClick={goToPreviousMonth}
           disabled={isPrevDisabled}
           className={cn(
-            "w-9 h-9 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors shadow-2xs",
+ "w-9 h-9 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors shadow-2xs",
             isPrevDisabled
-              ? "opacity-30 cursor-not-allowed border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              ? "opacity-30 cursor-not-allowed border-border bg-card text-foreground "
               : "cursor-pointer border-[var(--lb-navy-border)] bg-[var(--lb-navy-soft)] text-[var(--lb-navy)] hover:bg-[var(--lb-navy)] hover:text-white active:scale-95"
           )}
           aria-label="Previous month"
@@ -227,7 +227,7 @@ export function CustomCalendar({
           <ChevronLeft className="h-4 w-4" />
         </button>
         
-        <h2 className="text-[15px] sm:text-[14px] font-bold text-slate-900 dark:text-white">
+        <h2 className="text-[15px] sm:text-[14px] font-bold text-foreground ">
           {months[currentMonth.getMonth()]} {currentMonth.getFullYear()}
         </h2>
         
@@ -235,9 +235,9 @@ export function CustomCalendar({
           onClick={goToNextMonth}
           disabled={isNextDisabled}
           className={cn(
-            "w-9 h-9 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors shadow-2xs",
+ "w-9 h-9 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-colors shadow-2xs",
             isNextDisabled
-              ? "opacity-30 cursor-not-allowed border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+              ? "opacity-30 cursor-not-allowed border-border bg-card text-foreground "
               : "cursor-pointer border-[var(--lb-navy-border)] bg-[var(--lb-navy-soft)] text-[var(--lb-navy)] hover:bg-[var(--lb-navy)] hover:text-white active:scale-95"
           )}
           aria-label="Next month"
@@ -251,7 +251,7 @@ export function CustomCalendar({
         {weekDays.map(day => (
           <div
             key={day}
-            className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lb-t3)] text-center py-1.5"
+            className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--lb-t3)] text-center py-1.5"
           >
             {day.substring(0, 3)}
           </div>
@@ -264,7 +264,7 @@ export function CustomCalendar({
       </div>
 
       {/* Legend */}
-      <div className="flex justify-center gap-4 pt-3 mt-2 border-t-[0.5px] border-[var(--lb-border)] text-[11px] text-[var(--lb-t2)]">
+      <div className="flex justify-center gap-4 pt-3 mt-2 border-t-[0.5px] border-[var(--lb-border)] text-xs text-[var(--lb-t2)]">
         <div className="flex items-center gap-1.5">
           <div className="h-2 w-2 rounded-full bg-[var(--lb-navy-soft)] border-[0.5px] border-[var(--lb-navy-border)]" />
           Available

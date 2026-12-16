@@ -128,7 +128,7 @@ export default function EmployeesPage() {
         description="Manage team profiles and employment details"
         icon={<Users className="h-6 w-6 text-primary" />}
         actions={
-          <Button onClick={() => { resetForm(); setShowAdd(true) }} className="bg-primary hover:bg-primary/90 text-white gap-2">
+          <Button onClick={() => { resetForm(); setShowAdd(true) }} className="bg-primary hover:bg-brand-hover text-white gap-2">
             <Plus className="h-4 w-4" /> Add Employee
           </Button>
         }
@@ -138,33 +138,33 @@ export default function EmployeesPage() {
       <div className="grid grid-cols-3 gap-4">
         <Card>
           <CardContent className="pt-4 flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-primary/20 dark:bg-indigo-900/20 flex items-center justify-center">
+            <div className="h-10 w-10 rounded-xl bg-brand-soft flex items-center justify-center">
               <Users className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Active Headcount</p>
+              <p className="text-xs text-text-secondary">Active Headcount</p>
               <p className="text-xl font-bold">{headcount}</p>
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-red-100 dark:bg-red-900/20 flex items-center justify-center">
-              <Building2 className="h-5 w-5 text-red-500" />
+            <div className="h-10 w-10 rounded-xl bg-destructive-bg flex items-center justify-center">
+              <Building2 className="h-5 w-5 text-destructive" />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Monthly Salary Burn</p>
-              <p className="text-xl font-bold text-red-500">{fmt(totalBurn)}</p>
+              <p className="text-xs text-text-secondary">Monthly Salary Burn</p>
+              <p className="text-xl font-bold text-destructive">{fmt(totalBurn)}</p>
             </div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/20 flex items-center justify-center">
-              <UserCheck className="h-5 w-5 text-emerald-600" />
+            <div className="h-10 w-10 rounded-xl bg-success-bg flex items-center justify-center">
+              <UserCheck className="h-5 w-5 text-success" />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">Avg Salary</p>
+              <p className="text-xs text-text-secondary">Avg Salary</p>
               <p className="text-xl font-bold">{headcount > 0 ? fmt(totalBurn / headcount) : '—'}</p>
             </div>
           </CardContent>
@@ -183,37 +183,37 @@ export default function EmployeesPage() {
               <CardContent className="pt-4">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+                    <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-sm">
                       {emp.name?.charAt(0)?.toUpperCase()}
                     </div>
                     <div>
                       <p className="font-semibold text-sm">{emp.name}</p>
-                      <p className="text-xs text-muted-foreground">{emp.role ?? 'No role'}</p>
+                      <p className="text-xs text-text-secondary">{emp.role ?? 'No role'}</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className={`text-[10px] capitalize ${emp.is_active ? 'text-emerald-600 border-emerald-300' : 'text-red-500 border-red-300'}`}>
+                  <Badge variant="outline" className={`text-xs capitalize ${emp.is_active ? 'text-success border-success-border' : 'text-destructive border-destructive-border'}`}>
                     {emp.is_active ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>
 
                 <div className="mt-3 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2 text-xs text-text-secondary">
                     <Mail className="h-3 w-3" /> {emp.email}
                   </div>
                   {emp.phone && (
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 text-xs text-text-secondary">
                       <Phone className="h-3 w-3" /> {emp.phone}
                     </div>
                   )}
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2 text-xs text-text-secondary">
                     <Calendar className="h-3 w-3" /> Joined {emp.joining_date}
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between mt-3 pt-3 border-t">
                   <div>
-                    <p className="text-xs text-muted-foreground">Base Salary</p>
-                    <p className="font-bold text-sm">{fmt(emp.base_salary)}<span className="text-xs font-normal text-muted-foreground">/mo</span></p>
+                    <p className="text-xs text-text-secondary">Base Salary</p>
+                    <p className="font-bold text-sm">{fmt(emp.base_salary)}<span className="text-xs font-normal text-text-secondary">/mo</span></p>
                   </div>
                   <div className="flex gap-1">
                     <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => openView(emp)}>
@@ -222,7 +222,7 @@ export default function EmployeesPage() {
                     <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => openEdit(emp)}>
                       <Pencil className="h-3.5 w-3.5" />
                     </Button>
-                    <Button size="icon" variant="ghost" className={`h-7 w-7 ${emp.is_active ? 'text-red-400' : 'text-emerald-500'}`} onClick={() => handleToggleActive(emp)}>
+                    <Button size="icon" variant="ghost" className={`h-7 w-7 ${emp.is_active ? 'text-destructive' : 'text-success'}`} onClick={() => handleToggleActive(emp)}>
                       {emp.is_active ? <UserX className="h-3.5 w-3.5" /> : <UserCheck className="h-3.5 w-3.5" />}
                     </Button>
                   </div>
@@ -231,7 +231,7 @@ export default function EmployeesPage() {
                 {/* Current month payout badge */}
                 {emp.current_month_payout && (
                   <div className="mt-2">
-                    <Badge variant="outline" className={`text-[10px] w-full justify-center py-1 ${emp.current_month_payout.status === 'paid' ? 'text-emerald-600 border-emerald-300 bg-emerald-50' : 'text-amber-600 border-amber-300 bg-amber-50'}`}>
+                    <Badge variant="outline" className={`text-xs w-full justify-center py-1 ${emp.current_month_payout.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
                       {emp.current_month_payout.status === 'paid' ? `✓ Paid ${fmt(emp.current_month_payout.net_salary)}` : `⏳ Pending ${fmt(emp.current_month_payout.net_salary)}`}
                     </Badge>
                   </div>
@@ -301,7 +301,7 @@ export default function EmployeesPage() {
             </div>
 
             <div className="col-span-2 border-t pt-3">
-              <p className="text-xs font-semibold text-muted-foreground uppercase mb-3">Bank & Payment Details</p>
+              <p className="text-xs font-semibold text-text-secondary uppercase mb-3">Bank & Payment Details</p>
             </div>
             <div className="space-y-1.5">
               <Label className="text-xs">Bank Account Number</Label>
@@ -330,7 +330,7 @@ export default function EmployeesPage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => { resetForm(); setShowAdd(false) }}>Cancel</Button>
-            <Button onClick={handleSave} disabled={saving} className="bg-primary hover:bg-primary/90 text-white">
+            <Button onClick={handleSave} disabled={saving} className="bg-primary hover:bg-brand-hover text-white">
               {saving ? 'Saving...' : editEmp ? 'Update' : 'Add Employee'}
             </Button>
           </DialogFooter>
@@ -343,7 +343,7 @@ export default function EmployeesPage() {
           <DialogHeader className="flex flex-row items-center justify-between pb-4 border-b">
             <div>
               <DialogTitle className="text-xl font-bold">{viewEmp?.name}</DialogTitle>
-              <p className="text-xs text-muted-foreground">{viewEmp?.role} • {viewEmp?.department}</p>
+              <p className="text-xs text-text-secondary">{viewEmp?.role} • {viewEmp?.department}</p>
             </div>
             <Button size="sm" className="bg-primary text-white h-8" onClick={() => setShowRevModal(true)}>
               <ArrowUpRight className="h-3.5 w-3.5 mr-1" /> Log Salary Hike
@@ -358,31 +358,31 @@ export default function EmployeesPage() {
 
             <TabsContent value="payouts" className="pt-4">
               {salaryHistory.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 bg-muted/20 rounded-xl border border-dashed">
-                  <History className="h-8 w-8 text-muted-foreground/50 mb-2" />
-                  <p className="text-sm text-muted-foreground">No payout history yet</p>
+                <div className="flex flex-col items-center justify-center py-12 bg-muted rounded-xl border border-dashed">
+                  <History className="h-8 w-8 text-text-secondary/50 mb-2" />
+                  <p className="text-sm text-text-secondary">No payout history yet</p>
                 </div>
               ) : (
                 <div className="border rounded-xl overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b bg-muted/30">
-                        <th className="text-left p-3 text-xs font-bold text-muted-foreground">Month</th>
-                        <th className="text-right p-3 text-xs font-bold text-muted-foreground">Gross</th>
-                        <th className="text-right p-3 text-xs font-bold text-muted-foreground">TDS</th>
-                        <th className="text-right p-3 text-xs font-bold text-muted-foreground">Net Pay</th>
-                        <th className="text-center p-3 text-xs font-bold text-muted-foreground">Status</th>
+                      <tr className="border-b bg-muted">
+                        <th className="text-left p-3 text-xs font-bold text-text-secondary">Month</th>
+                        <th className="text-right p-3 text-xs font-bold text-text-secondary">Gross</th>
+                        <th className="text-right p-3 text-xs font-bold text-text-secondary">TDS</th>
+                        <th className="text-right p-3 text-xs font-bold text-text-secondary">Net Pay</th>
+                        <th className="text-center p-3 text-xs font-bold text-text-secondary">Status</th>
                       </tr>
                     </thead>
                     <tbody>
                       {salaryHistory.map((p: any) => (
-                        <tr key={p.id} className="border-b hover:bg-muted/10 transition-colors">
+                        <tr key={p.id} className="border-b hover:bg-muted transition-colors">
                           <td className="p-3 font-medium">{['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p.month-1]} {p.year}</td>
                           <td className="p-3 text-right">{fmt(p.gross_salary)}</td>
-                          <td className="p-3 text-right text-red-500">{fmt(p.tds_deducted)}</td>
+                          <td className="p-3 text-right text-destructive">{fmt(p.tds_deducted)}</td>
                           <td className="p-3 text-right font-bold text-primary">{fmt(p.net_salary)}</td>
                           <td className="p-3 text-center">
-                            <Badge variant="outline" className={`text-[10px] capitalize ${p.status === 'paid' ? 'text-emerald-600 border-emerald-200 bg-emerald-50' : 'text-amber-600 border-amber-200 bg-amber-50'}`}>
+                            <Badge variant="outline" className={`text-xs capitalize ${p.status === 'paid' ? 'text-success border-success-border bg-success-bg' : 'text-warning border-warning-border bg-warning-bg'}`}>
                               {p.status}
                             </Badge>
                           </td>
@@ -396,9 +396,9 @@ export default function EmployeesPage() {
 
             <TabsContent value="revisions" className="pt-4">
               {revisions.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 bg-muted/20 rounded-xl border border-dashed">
-                  <TrendingUp className="h-8 w-8 text-muted-foreground/50 mb-2" />
-                  <p className="text-sm text-muted-foreground">No salary revisions recorded</p>
+                <div className="flex flex-col items-center justify-center py-12 bg-muted rounded-xl border border-dashed">
+                  <TrendingUp className="h-8 w-8 text-text-secondary/50 mb-2" />
+                  <p className="text-sm text-text-secondary">No salary revisions recorded</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -407,17 +407,17 @@ export default function EmployeesPage() {
                       <CardContent className="p-4 flex items-center justify-between">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs text-muted-foreground line-through">{fmt(rev.old_salary)}</span>
-                            <ChevronRight className="h-3 w-3 text-muted-foreground" />
-                            <span className="text-sm font-bold text-emerald-600">{fmt(rev.new_salary)}</span>
-                            <Badge className="text-[10px] bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-none">+{rev.hike_percentage}%</Badge>
+                            <span className="text-xs text-text-secondary line-through">{fmt(rev.old_salary)}</span>
+                            <ChevronRight className="h-3 w-3 text-text-secondary" />
+                            <span className="text-sm font-bold text-success">{fmt(rev.new_salary)}</span>
+                            <Badge className="text-xs bg-success-bg text-success hover:bg-success-bg border-none">+{rev.hike_percentage}%</Badge>
                           </div>
                           <p className="text-xs font-medium">{rev.reason}</p>
-                          <p className="text-[10px] text-muted-foreground">Effective: {rev.effective_date}</p>
+                          <p className="text-xs text-text-secondary">Effective: {rev.effective_date}</p>
                         </div>
                         {rev.notes && (
                           <div className="max-w-[200px]">
-                            <p className="text-[10px] text-muted-foreground italic truncate" title={rev.notes}>{rev.notes}</p>
+                            <p className="text-xs text-text-secondary truncate" title={rev.notes}>{rev.notes}</p>
                           </div>
                         )}
                       </CardContent>
@@ -437,15 +437,15 @@ export default function EmployeesPage() {
             <DialogTitle>Log Salary Revision — {viewEmp?.name}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
-            <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30 border">
+            <div className="flex items-center justify-between p-3 rounded-lg bg-muted border">
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase font-bold">Current Salary</p>
+                <p className="text-xs text-text-secondary uppercase font-bold">Current Salary</p>
                 <p className="text-sm font-bold">{fmt(viewEmp?.base_salary)}</p>
               </div>
-              <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+              <ArrowUpRight className="h-5 w-5 text-text-secondary" />
               <div className="text-right">
-                <p className="text-[10px] text-muted-foreground uppercase font-bold">New Salary</p>
-                <p className="text-sm font-bold text-emerald-600">{revForm.new_salary ? fmt(parseFloat(revForm.new_salary)) : '—'}</p>
+                <p className="text-xs text-text-secondary uppercase font-bold">New Salary</p>
+                <p className="text-sm font-bold text-success">{revForm.new_salary ? fmt(parseFloat(revForm.new_salary)) : '—'}</p>
               </div>
             </div>
 
@@ -477,7 +477,7 @@ export default function EmployeesPage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" size="sm" onClick={() => setShowRevModal(false)}>Cancel</Button>
-            <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white" onClick={handleAddRevision}>
+            <Button size="sm" className="bg-success hover:bg-success text-white" onClick={handleAddRevision}>
               Confirm Salary Hike
             </Button>
           </DialogFooter>

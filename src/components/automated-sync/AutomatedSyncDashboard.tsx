@@ -142,9 +142,9 @@ export function AutomatedSyncDashboard() {
   }
 
   const getHealthColor = (score: number) => {
-    if (score >= 90) return 'text-green-600'
-    if (score >= 70) return 'text-yellow-600'
-    return 'text-red-600'
+    if (score >= 90) return 'text-success'
+    if (score >= 70) return 'text-warning'
+    return 'text-destructive'
   }
 
   const getHealthBadgeVariant = (score: number) => {
@@ -157,10 +157,10 @@ export function AutomatedSyncDashboard() {
     return (
       <div className="space-y-6">
         <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
+          <div className="h-8 bg-secondary rounded w-1/4 mb-4"></div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-32 bg-gray-200 rounded"></div>
+              <div key={i} className="h-32 bg-secondary rounded"></div>
             ))}
           </div>
         </div>
@@ -177,7 +177,7 @@ export function AutomatedSyncDashboard() {
             <Bot className="h-6 w-6 text-primary" />
             Automated Lead Sync
           </h2>
-          <p className="text-gray-600">AI-powered lead synchronization to catch webhook failures</p>
+          <p className="text-text-secondary">AI-powered lead synchronization to catch webhook failures</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -204,7 +204,7 @@ export function AutomatedSyncDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Sync Status</CardTitle>
-            <Activity className="h-4 w-4 text-muted-foreground" />
+            <Activity className="h-4 w-4 text-text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
@@ -220,7 +220,7 @@ export function AutomatedSyncDashboard() {
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-text-secondary mt-1">
               {syncStatus.lastRun ? `Last run: ${new Date(syncStatus.lastRun).toLocaleTimeString()}` : 'Never run'}
             </p>
           </CardContent>
@@ -229,7 +229,7 @@ export function AutomatedSyncDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Health Score</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <TrendingUp className="h-4 w-4 text-text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-2">
@@ -248,11 +248,11 @@ export function AutomatedSyncDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Today's Leads</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+            <Users className="h-4 w-4 text-text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{syncStats.today.processed}</div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-text-secondary">
               {syncStats.today.newLeads} new, {syncStats.today.existingLeads} existing
             </p>
           </CardContent>
@@ -261,11 +261,11 @@ export function AutomatedSyncDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
-            <CheckCircle className="h-4 w-4 text-muted-foreground" />
+            <CheckCircle className="h-4 w-4 text-text-secondary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{syncStatus.successRate.toFixed(1)}%</div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-text-secondary">
               {syncStatus.errors} errors today
             </p>
           </CardContent>
@@ -289,7 +289,7 @@ export function AutomatedSyncDashboard() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium">New Leads</span>
-                <span className="text-lg font-bold text-green-600">{syncStats.thisWeek.newLeads}</span>
+                <span className="text-lg font-bold text-success">{syncStats.thisWeek.newLeads}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium">Existing Leads</span>
@@ -297,7 +297,7 @@ export function AutomatedSyncDashboard() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium">Errors</span>
-                <span className="text-lg font-bold text-red-600">{syncStats.thisWeek.errors}</span>
+                <span className="text-lg font-bold text-destructive">{syncStats.thisWeek.errors}</span>
               </div>
             </div>
           </CardContent>
@@ -322,7 +322,7 @@ export function AutomatedSyncDashboard() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium">Next Scheduled Run</span>
-                <span className="text-sm text-muted-foreground">
+                <span className="text-sm text-text-secondary">
                   {syncStatus.nextRun ? new Date(syncStatus.nextRun).toLocaleTimeString() : 'Not scheduled'}
                 </span>
               </div>
@@ -348,37 +348,37 @@ export function AutomatedSyncDashboard() {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-success-bg rounded-lg">
               <div className="flex items-center gap-3">
-                <CheckCircle className="h-4 w-4 text-green-600" />
+                <CheckCircle className="h-4 w-4 text-success" />
                 <div>
                   <p className="text-sm font-medium">Sync completed successfully</p>
-                  <p className="text-xs text-gray-600">12 new leads, 8 existing leads processed</p>
+                  <p className="text-xs text-text-secondary">12 new leads, 8 existing leads processed</p>
                 </div>
               </div>
-              <span className="text-xs text-gray-500">2 minutes ago</span>
+              <span className="text-xs text-text-secondary">2 minutes ago</span>
             </div>
             
-            <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-warning-bg rounded-lg">
               <div className="flex items-center gap-3">
-                <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                <AlertTriangle className="h-4 w-4 text-warning" />
                 <div>
                   <p className="text-sm font-medium">High error rate detected</p>
-                  <p className="text-xs text-gray-600">3 consecutive sync failures</p>
+                  <p className="text-xs text-text-secondary">3 consecutive sync failures</p>
                 </div>
               </div>
-              <span className="text-xs text-gray-500">15 minutes ago</span>
+              <span className="text-xs text-text-secondary">15 minutes ago</span>
             </div>
             
-            <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+            <div className="flex items-center justify-between p-3 bg-info-bg rounded-lg">
               <div className="flex items-center gap-3">
                 <Bot className="h-4 w-4 text-primary" />
                 <div>
                   <p className="text-sm font-medium">Automated sync started</p>
-                  <p className="text-xs text-gray-600">Processing leads from last 2 hours</p>
+                  <p className="text-xs text-text-secondary">Processing leads from last 2 hours</p>
                 </div>
               </div>
-              <span className="text-xs text-gray-500">30 minutes ago</span>
+              <span className="text-xs text-text-secondary">30 minutes ago</span>
             </div>
           </div>
         </CardContent>

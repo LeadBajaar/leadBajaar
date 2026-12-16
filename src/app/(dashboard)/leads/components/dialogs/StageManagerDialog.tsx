@@ -15,10 +15,33 @@ import { Plus, Pencil, Trash, CheckCircle2, X, RefreshCcw, Layers } from 'lucide
 import { cn } from "@/lib/utils"
 import { useModalHistory } from '@/hooks/use-modal-history'
 
+export type StageType = 'open' | 'won' | 'lost'
+
+const TYPE_LABEL: Record<StageType, string> = { open: 'Open', won: 'Won (a sale)', lost: 'Lost' }
+const TYPE_HINT = 'Won stages close the deal. Lost stages ask for a reason.'
+
+const TypeSelect = ({ value, onChange, className }: { value: StageType; onChange: (t: StageType) => void; className?: string }) => (
+  <Select value={value} onValueChange={(v) => onChange(v as StageType)}>
+    <SelectTrigger className={className} title={TYPE_HINT}>
+      <SelectValue placeholder="Type" />
+    </SelectTrigger>
+    <SelectContent>
+      {(Object.keys(TYPE_LABEL) as StageType[]).map((t) => (
+        <SelectItem key={t} value={t} className="text-xs">{TYPE_LABEL[t]}</SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+)
+
 interface StageManagerDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  stages: Record<string, { color: string; icon: any }>;
+  stages: Record<string, { color: string; icon: any; type?: StageType }>;
+  newStageType: StageType;
+  setNewStageType: (t: StageType) => void;
+  editedStageType: StageType;
+  setEditedStageType: (t: StageType) => void;
+  onAddSalesPipeline?: () => void;
   newStageName: string;
   setNewStageName: (name: string) => void;
   selectedColor: string;
@@ -56,22 +79,27 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
   handleEditStage,
   handleUpdateStage,
   handleDeleteStage,
-  onSyncDefault
+  onSyncDefault,
+  newStageType,
+  setNewStageType,
+  editedStageType,
+  setEditedStageType,
+  onAddSalesPipeline
 }) => {
   const handleOpenChange = useModalHistory(isOpen, onOpenChange, 'stageManagerDialog');
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[500px] sm:max-h-[85vh] max-sm:!max-w-none max-sm:w-full max-sm:h-[100dvh] max-sm:!max-h-[100dvh] max-sm:!rounded-none max-sm:border-0 max-sm:!left-0 max-sm:!top-0 max-sm:!translate-x-0 max-sm:!translate-y-0 flex flex-col overflow-hidden bg-[var(--crm-surface-1)] p-0 shadow-2xl">
-        <DialogHeader className="px-4 py-3 sm:px-5 sm:py-4 border-b border-[var(--crm-border)] bg-[var(--crm-surface-1)] shrink-0">
+      <DialogContent className="sm:max-w-[500px] sm:max-h-[85vh] max-sm:!max-w-none max-sm:w-full max-sm:h-[100dvh] max-sm:!max-h-[100dvh] max-sm:!rounded-none max-sm:border-0 max-sm:!left-0 max-sm:!top-0 max-sm:!translate-x-0 max-sm:!translate-y-0 flex flex-col overflow-hidden bg-card p-0 shadow-2xl">
+        <DialogHeader className="px-4 py-3 sm:px-5 sm:py-4 border-b border-border bg-card shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-info-bg text-info ">
                 <Layers className="h-4 w-4" />
               </div>
               <div>
-                <DialogTitle className="text-[15px] font-semibold text-[var(--crm-text-primary)]">Manage stages</DialogTitle>
-                <DialogDescription className="text-[12px] text-[var(--crm-text-secondary)]">
+                <DialogTitle className="text-[15px] font-semibold text-foreground">Manage stages</DialogTitle>
+                <DialogDescription className="text-[12px] text-text-secondary">
                   Customize your sales pipeline
                 </DialogDescription>
               </div>
@@ -82,7 +110,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                 size="sm"
                 onClick={onSyncDefault}
                 aria-label="Reset defaults"
-                className="h-7 w-7 p-0 text-[var(--crm-text-secondary)] hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 shrink-0 rounded-md"
+                className="h-7 w-7 p-0 text-text-secondary hover:text-info hover:bg-info-bg shrink-0 rounded-md"
               >
                 <RefreshCcw className="h-3.5 w-3.5" />
               </Button>
@@ -90,20 +118,21 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
           </div>
         </DialogHeader>
 
-        <div className="flex-1 min-h-0 flex flex-col bg-[var(--crm-surface-1)]">
-          <div className="p-4 sm:p-5 border-b border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
+        <div className="flex-1 min-h-0 flex flex-col bg-card">
+          <div className="p-4 sm:p-5 border-b border-border bg-card">
             <div className="flex flex-col sm:flex-row gap-2">
             <div className="sm:flex-1">
               <Input
                 placeholder="Enter new stage name..."
                 value={newStageName}
                 onChange={(e) => setNewStageName(e.target.value)}
-                className="h-9 sm:h-9 text-[13px] bg-[var(--crm-surface-2)] border-[var(--crm-border)] rounded-lg"
+                className="h-9 sm:h-9 text-[13px] bg-muted border-border rounded-lg"
               />
             </div>
             <div className="flex gap-2">
+              <TypeSelect value={newStageType} onChange={setNewStageType} className="flex-1 sm:flex-none sm:w-[130px] h-9 sm:h-9 text-[13px] bg-muted border-border rounded-lg" />
               <Select value={selectedColor} onValueChange={setSelectedColor}>
-                <SelectTrigger className="flex-1 sm:flex-none sm:w-[110px] h-9 sm:h-9 text-[13px] bg-[var(--crm-surface-2)] border-[var(--crm-border)] rounded-lg">
+                <SelectTrigger className="flex-1 sm:flex-none sm:w-[110px] h-9 sm:h-9 text-[13px] bg-muted border-border rounded-lg">
                   <SelectValue placeholder="Color" />
                 </SelectTrigger>
                 <SelectContent>
@@ -135,10 +164,10 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                   <div
                     key={name}
                     className={cn(
-                      "flex items-center justify-between px-4 sm:px-5 py-2.5 transition-all",
+ "flex items-center justify-between px-4 sm:px-5 py-2.5 transition-all",
                       editingStage === name 
-                        ? "bg-blue-50/50 dark:bg-blue-900/10" 
-                        : "bg-[var(--crm-surface-1)] hover:bg-[var(--crm-surface-2)]"
+                        ? "bg-info-bg " 
+                        : "bg-card hover:bg-muted"
                     )}
                   >
                     {editingStage === name ? (
@@ -146,12 +175,13 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                         <Input
                           value={editedStageName}
                           onChange={(e) => setEditedStageName(e.target.value)}
-                          className="h-9 sm:h-9 text-[13px] bg-[var(--crm-surface-1)] flex-1 rounded-md"
+                          className="h-9 sm:h-9 text-[13px] bg-card flex-1 rounded-md"
                           autoFocus
                         />
                         <div className="flex items-center gap-2">
+                          <TypeSelect value={editedStageType} onChange={setEditedStageType} className="w-full sm:w-[120px] h-9 sm:h-9 text-[13px] bg-card rounded-md" />
                           <Select value={editedStageColor} onValueChange={setEditedStageColor}>
-                            <SelectTrigger className="w-full sm:w-[110px] h-9 sm:h-9 text-[13px] bg-[var(--crm-surface-1)] rounded-md">
+                            <SelectTrigger className="w-full sm:w-[110px] h-9 sm:h-9 text-[13px] bg-card rounded-md">
                             <SelectValue placeholder="Color" />
                           </SelectTrigger>
                           <SelectContent>
@@ -169,7 +199,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 w-8 rounded-full p-0 text-emerald-600 hover:bg-emerald-100 dark:hover:bg-emerald-900/30"
+                              className="h-8 w-8 rounded-full p-0 text-success hover:bg-success-bg "
                               onClick={handleUpdateStage}
                             >
                               <CheckCircle2 className="h-4 w-4" />
@@ -177,7 +207,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 w-8 rounded-full p-0 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                              className="h-8 w-8 rounded-full p-0 text-text-tertiary hover:text-destructive hover:bg-destructive-bg "
                               onClick={() => setEditingStage(null)}
                             >
                               <X className="h-4 w-4" />
@@ -188,16 +218,22 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                     ) : (
                       <>
                         <div className="flex items-center gap-3">
-                          <div className={cn("flex h-7 w-7 items-center justify-center rounded-md shadow-sm border border-[var(--crm-border)]", config.color.split(' ')[0])}>
+                          <div className={cn("flex h-7 w-7 items-center justify-center rounded-md shadow-sm border border-border", config.color.split(' ')[0])}>
                             {React.createElement(config.icon, { className: "h-3.5 w-3.5" })}
                           </div>
-                          <span className="text-[13px] font-semibold text-[var(--crm-text-primary)]">{name}</span>
+                          <span className="text-[13px] font-semibold text-foreground">{name}</span>
+                          {config.type && config.type !== 'open' && (
+                            <span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                              config.type === 'won' ? 'bg-success-bg text-success' : 'bg-destructive-bg text-destructive')}>
+                              {config.type}
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-center gap-0.5 -mr-1">
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 rounded-full p-0 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                            className="h-8 w-8 rounded-full p-0 text-info hover:bg-info-bg transition-colors"
                             onClick={() => handleEditStage(name)}
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -205,7 +241,7 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 rounded-full p-0 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                            className="h-8 w-8 rounded-full p-0 text-destructive hover:bg-destructive-bg transition-colors"
                             onClick={() => handleDeleteStage(name)}
                             disabled={Object.keys(stages).length <= 1}
                           >
@@ -220,7 +256,17 @@ export const StageManagerDialog: React.FC<StageManagerDialogProps> = ({
           </div>
         </div>
 
-        <div className="px-4 py-3 sm:px-5 sm:py-3 border-t border-[var(--crm-border)] bg-[var(--crm-surface-1)] flex max-sm:flex-row max-sm:gap-2 flex-row items-center sm:justify-end gap-2 shrink-0">
+        <div className="px-4 py-3 sm:px-5 sm:py-3 border-t border-border bg-card flex max-sm:flex-row max-sm:gap-2 flex-row items-center sm:justify-end gap-2 shrink-0">
+          {onAddSalesPipeline && (
+            <Button
+              variant="outline"
+              onClick={onAddSalesPipeline}
+              className="max-sm:h-10 sm:h-9 text-[13px] sm:mr-auto"
+              title="Adds Contacted, In Discussion, Appointment Completed, Proposal / Negotiation, Deal Won and Deal Lost if you do not have them. Nothing existing is changed."
+            >
+              Add recommended sales stages
+            </Button>
+          )}
           <Button
             onClick={() => handleOpenChange(false)}
             className="w-full max-sm:h-10 max-sm:rounded-lg font-semibold sm:w-auto sm:min-w-[100px] sm:h-9 bg-[var(--crm-blue)] hover:opacity-90 text-white shadow-sm transition-all active:scale-95 text-[13px]"

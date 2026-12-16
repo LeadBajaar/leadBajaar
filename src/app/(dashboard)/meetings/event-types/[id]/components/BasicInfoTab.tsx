@@ -19,20 +19,20 @@ interface Props {
   errors?: Record<string, string>
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputStyle = "h-10 text-sm bg-[var(--crm-surface-2)]  border-[var(--crm-border)]  focus:bg-[var(--crm-surface-1)] transition-all rounded-lg no-scrollbar"
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar"
 const COLORS = [
-  '#4f46e5', // indigo
-  '#2563eb', // blue
-  '#0ea5e9', // sky
-  '#10b981', // emerald
-  '#84cc16', // lime
-  '#eab308', // yellow
-  '#f97316', // orange
-  '#ef4444', // red
-  '#d946ef', // fuchsia
-  '#8b5cf6', // violet
-  '#64748b', // slate
+ '#4f46e5', // indigo
+ '#2563eb', // blue
+ '#0ea5e9', // sky
+ '#10b981', // emerald
+ '#84cc16', // lime
+ '#eab308', // yellow
+ '#f97316', // orange
+ '#ef4444', // red
+ '#d946ef', // fuchsia
+ '#8b5cf6', // violet
+ '#64748b', // slate
 ]
 
 export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
@@ -40,35 +40,35 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
     <TabsContent value="basic" className="mt-0 outline-none">
       <div className="space-y-4">
         <div>
-          <h3 className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-wider mb-0.5">Basic Settings</h3>
-          <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight">General information about your event type.</p>
+          <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Basic Settings</h3>
+          <p className="text-xs text-text-secondary font-medium tracking-tight">General information about your event type.</p>
         </div>
 
-        <Card className="border-[var(--crm-border)] shadow-sm rounded-xl overflow-hidden bg-[var(--crm-surface-1)]">
+        <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card">
           <CardContent className="p-5 space-y-5">
             <div className="grid gap-y-4 gap-x-6 sm:grid-cols-2">
               <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="title" className={cn(labelStyle, errors?.title && "text-red-500")}>Event Title <span className="text-red-500">*</span></Label>
+                <Label htmlFor="title" className={cn(labelStyle, errors?.title && "text-destructive")}>Event Title <span className="text-destructive">*</span></Label>
                 <Input
                   id="title"
                   value={eventType.title}
                   onChange={(e) => setEventType({ ...eventType, title: e.target.value })}
                   placeholder="e.g., Product Demo Call"
-                  className={cn(inputStyle, errors?.title && "border-red-500 bg-red-50/50 focus:bg-[var(--crm-surface-1)]")}
+                  className={cn(inputStyle, errors?.title && "border-destructive bg-destructive-bg focus:bg-card")}
                 />
-                {errors?.title && <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.title}</p>}
+                {errors?.title && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.title}</p>}
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="description" className={cn(labelStyle, errors?.description && "text-red-500")}>Description <span className="text-red-500">*</span></Label>
+                <Label htmlFor="description" className={cn(labelStyle, errors?.description && "text-destructive")}>Description <span className="text-destructive">*</span></Label>
                 <Textarea
                   id="description"
                   value={eventType.description}
                   onChange={(e) => setEventType({ ...eventType, description: e.target.value })}
                   placeholder="Add a description for your event"
-                  className={cn(inputStyle, "min-h-[70px] py-2 no-scrollbar resize-none", errors?.description && "border-red-500 bg-red-50/50 focus:bg-[var(--crm-surface-1)]")}
+                  className={cn(inputStyle, "min-h-[70px] py-2 no-scrollbar resize-none", errors?.description && "border-destructive bg-destructive-bg focus:bg-card")}
                 />
-                {errors?.description && <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{Array.isArray(errors.description) ? errors.description[0] : errors.description}</p>}
+                {errors?.description && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{Array.isArray(errors.description) ? errors.description[0] : errors.description}</p>}
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
@@ -89,7 +89,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
 
               {eventType.type === 'group' && (
                 <div className="space-y-1.5 sm:col-span-2 animate-in fade-in slide-in-from-top-1 duration-200">
-                  <Label htmlFor="max_invitees" className={cn(labelStyle, errors?.max_invitees && "text-red-500")}>Maximum Invitees <span className="text-red-500">*</span></Label>
+                  <Label htmlFor="max_invitees" className={cn(labelStyle, errors?.max_invitees && "text-destructive")}>Maximum Invitees <span className="text-destructive">*</span></Label>
                   <Input
                     id="max_invitees"
                     type="number"
@@ -97,22 +97,22 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     value={eventType.max_invitees || 2}
                     onChange={(e) => setEventType({ ...eventType, max_invitees: parseInt(e.target.value) || 2 })}
                     placeholder="e.g., 10"
-                    className={cn(inputStyle, errors?.max_invitees && "border-red-500 bg-red-50/50 focus:bg-[var(--crm-surface-1)]")}
+                    className={cn(inputStyle, errors?.max_invitees && "border-destructive bg-destructive-bg focus:bg-card")}
                   />
-                  <p className="text-[9px] text-[var(--crm-text-secondary)] font-medium italic mt-1.5 leading-tight uppercase tracking-tighter">
+                  <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                     Maximum number of people that can book the exact same time slot.
                   </p>
-                  {errors?.max_invitees && <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.max_invitees}</p>}
+                  {errors?.max_invitees && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.max_invitees}</p>}
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <Label className={cn(labelStyle, errors?.duration && "text-red-500")}>Duration <span className="text-red-500">*</span></Label>
+                <Label className={cn(labelStyle, errors?.duration && "text-destructive")}>Duration <span className="text-destructive">*</span></Label>
                 <Select
                   value={eventType.duration?.toString()}
                   onValueChange={(value) => setEventType({ ...eventType, duration: parseInt(value) })}
                 >
-                  <SelectTrigger className={cn(inputStyle, errors?.duration && "border-red-500 bg-red-50/50 focus:bg-[var(--crm-surface-1)]")}>
+                  <SelectTrigger className={cn(inputStyle, errors?.duration && "border-destructive bg-destructive-bg focus:bg-card")}>
                     <SelectValue placeholder="Select duration" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
@@ -124,7 +124,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     <SelectItem value="120">120 minutes</SelectItem>
                   </SelectContent>
                 </Select>
-                {errors?.duration && <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.duration}</p>}
+                {errors?.duration && <p className="text-xs font-bold text-destructive uppercase tracking-widest mt-1 animate-in fade-in slide-in-from-top-1 duration-200">{errors.duration}</p>}
               </div>
 
               <div className="space-y-1.5">
@@ -145,7 +145,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     <SelectItem value="120">120 minutes</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-[9px] text-[var(--crm-text-secondary)] font-medium italic mt-1.5 leading-tight uppercase tracking-tighter">
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                   Start times grid (e.g., 30 mins means slots start at 11:00, 11:30, etc.). 
                   Breaks are calculated dynamically after each booking.
                 </p>
@@ -209,7 +209,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                   placeholder="e.g., https://yourwebsite.com/thank-you"
                   className={inputStyle}
                 />
-                <p className="text-[9px] text-[var(--crm-text-secondary)] font-medium italic mt-1.5 leading-tight uppercase tracking-tighter">Redirect users to this URL after they successfully book a meeting.</p>
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">Redirect users to this URL after they successfully book a meeting.</p>
               </div>
 
               <div className="space-y-2 sm:col-span-2 mt-2">
@@ -223,14 +223,14 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                         type="button"
                         onClick={() => setEventType({ ...eventType, color })}
                         className={cn(
-                          "w-8 h-8 rounded-full transition-all duration-200 flex items-center justify-center",
+ "w-8 h-8 rounded-full transition-all duration-200 flex items-center justify-center",
                           isSelected 
                             ? "ring-2 ring-offset-2 scale-110 shadow-md" 
                             : "hover:scale-110 shadow-sm opacity-80 hover:opacity-100"
                         )}
                         style={{ 
                           backgroundColor: color,
-                          '--tw-ring-color': color,
+ '--tw-ring-color': color,
                         } as any}
                       >
                         {isSelected && (
@@ -242,7 +242,7 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                     )
                   })}
                 </div>
-                <p className="text-[10px] text-[var(--crm-text-secondary)] font-medium italic mt-1.5 leading-tight uppercase tracking-tighter">
+                <p className="text-xs text-text-secondary font-medium mt-1.5 leading-tight uppercase tracking-tighter">
                   This color helps you visually identify this event type on your meetings dashboard.
                 </p>
               </div>

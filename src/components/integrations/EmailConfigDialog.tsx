@@ -54,17 +54,17 @@ export function EmailConfigDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[680px] rounded-2xl p-0 overflow-hidden border border-gray-200/80 shadow-2xl dark:bg-slate-900">
-        <div className="bg-gradient-to-br from-[#EBF3FF] via-[#EAE9FC] to-[#F1F3FE] dark:from-slate-900 dark:via-indigo-950/40 dark:to-slate-900 p-6 border-b border-gray-200/60 dark:border-slate-800">
+      <DialogContent className="sm:max-w-[680px] rounded-2xl p-0 overflow-hidden border border-border shadow-2xl ">
+        <div className="p-6 border-b border-border ">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/80 dark:bg-slate-800 text-[#2A3ED6] border border-blue-200/50">
+            <span className="px-2 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-card text-brand border border-info-border">
               Delivery Settings
             </span>
           </div>
-          <DialogTitle className="text-xl font-black text-slate-900 dark:text-white satoshi-heading">
+          <DialogTitle className="text-xl font-bold text-foreground satoshi-heading">
             Email Delivery Integration
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">
+          <DialogDescription className="text-xs text-text-secondary mt-1 font-medium">
             Choose between LeadBajaar's built-in platform mailer or your custom connected SES/SMTP.
           </DialogDescription>
         </div>
@@ -76,20 +76,20 @@ export function EmailConfigDialog({
               onClick={() => setActiveMode("platform")}
               className={`p-4 rounded-xl border transition-all cursor-pointer select-none ${
                 activeMode === "platform"
-                  ? "bg-white dark:bg-slate-900 border-[#2A3ED6] ring-2 ring-[#2A3ED6]/10 shadow-sm"
-                  : "bg-slate-50/60 dark:bg-slate-800/40 border-gray-200/80 dark:border-slate-700 hover:border-gray-300"
+                  ? "bg-card border-brand ring-2 shadow-sm"
+                  : "bg-muted border-border hover:border-border"
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Sparkles className="h-4 w-4 text-[#2A3ED6]" />
-                <span className="font-bold text-[13px] text-slate-900 dark:text-white">Platform Mailer</span>
+                <Sparkles className="h-4 w-4 text-brand" />
+                <span className="font-bold text-[13px] text-foreground ">Platform Mailer</span>
                 {activeMode === "platform" && (
-                  <Badge className="bg-emerald-500 text-white text-[9px] px-1.5 py-0 h-4 ml-auto">
+                  <Badge className="bg-success text-white text-xs px-1.5 py-0 h-4 ml-auto">
                     Active
                   </Badge>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-text-secondary">
                 Managed high-speed delivery with zero setup required.
               </p>
             </div>
@@ -98,34 +98,34 @@ export function EmailConfigDialog({
               onClick={() => setActiveMode("custom")}
               className={`p-4 rounded-xl border transition-all cursor-pointer select-none ${
                 activeMode === "custom"
-                  ? "bg-white dark:bg-slate-900 border-[#2A3ED6] ring-2 ring-[#2A3ED6]/10 shadow-sm"
-                  : "bg-slate-50/60 dark:bg-slate-800/40 border-gray-200/80 dark:border-slate-700 hover:border-gray-300"
+                  ? "bg-card border-brand ring-2 shadow-sm"
+                  : "bg-muted border-border hover:border-border"
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Server className="h-4 w-4 text-[#2A3ED6]" />
-                <span className="font-bold text-[13px] text-slate-900 dark:text-white">Custom SES / SMTP</span>
+                <Server className="h-4 w-4 text-brand" />
+                <span className="font-bold text-[13px] text-foreground ">Custom SES / SMTP</span>
                 {activeMode === "custom" && (
-                  <Badge className="bg-[#2A3ED6] text-white text-[9px] px-1.5 py-0 h-4 ml-auto">
+                  <Badge className="bg-primary text-white text-xs px-1.5 py-0 h-4 ml-auto">
                     Selected
                   </Badge>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-text-secondary">
                 Connect your private Amazon SES, SMTP, or Mailgun domain.
               </p>
             </div>
           </div>
 
           {activeMode === "platform" ? (
-            <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700 space-y-2">
+            <div className="p-4 rounded-xl bg-muted border border-border space-y-2">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-success shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-[13px] font-bold text-foreground ">
                     LeadBajaar Platform Mailer Active
                   </h4>
-                  <p className="text-[12px] text-slate-500 mt-0.5 leading-relaxed">
+                  <p className="text-[12px] text-text-secondary mt-0.5 leading-relaxed">
                     All notifications, campaign sequences, and meeting confirmations are dispatched via LeadBajaar's verified delivery cloud. No API keys or domain DNS records needed.
                   </p>
                 </div>
@@ -135,14 +135,14 @@ export function EmailConfigDialog({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Provider Type
                   </Label>
                   <Select
                     value={emailConfig.provider || "ses"}
                     onValueChange={(v) => setEmailConfig({ ...emailConfig, provider: v })}
                   >
-                    <SelectTrigger className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700">
+                    <SelectTrigger className="h-11 rounded-xl bg-muted border-none ring-1 ">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -154,26 +154,26 @@ export function EmailConfigDialog({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Sender Name
                   </Label>
                   <Input
                     placeholder="e.g., John from LeadBajaar"
                     value={emailConfig.from_name || ""}
                     onChange={(e) => setEmailConfig({ ...emailConfig, from_name: e.target.value })}
-                    className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                    className="h-11 rounded-xl bg-muted border-none ring-1 "
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                  <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                     Sender Email
                   </Label>
                   <Input
                     placeholder="johndoe@yourdomain.com"
                     value={emailConfig.from_email || ""}
                     onChange={(e) => setEmailConfig({ ...emailConfig, from_email: e.target.value })}
-                    className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                    className="h-11 rounded-xl bg-muted border-none ring-1 "
                   />
                 </div>
               </div>
@@ -182,7 +182,7 @@ export function EmailConfigDialog({
                 {emailConfig.provider === "ses" && (
                   <div className="animate-in fade-in slide-in-from-right-2 duration-300 space-y-4">
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Access Key
                       </Label>
                       <Input
@@ -194,11 +194,11 @@ export function EmailConfigDialog({
                             credentials: { ...emailConfig.credentials, key: e.target.value },
                           })
                         }
-                        className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700 font-mono"
+                        className="h-11 rounded-xl bg-muted border-none ring-1 ring-border  font-mono"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Secret Key
                       </Label>
                       <Input
@@ -210,11 +210,11 @@ export function EmailConfigDialog({
                             credentials: { ...emailConfig.credentials, secret: e.target.value },
                           })
                         }
-                        className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700 font-mono"
+                        className="h-11 rounded-xl bg-muted border-none ring-1 ring-border  font-mono"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         AWS Region
                       </Label>
                       <Input
@@ -226,7 +226,7 @@ export function EmailConfigDialog({
                             credentials: { ...emailConfig.credentials, region: e.target.value },
                           })
                         }
-                        className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                        className="h-11 rounded-xl bg-muted border-none ring-1 "
                       />
                     </div>
                   </div>
@@ -236,7 +236,7 @@ export function EmailConfigDialog({
                   <div className="animate-in fade-in slide-in-from-right-2 duration-300 space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                        <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                           Host
                         </Label>
                         <Input
@@ -248,11 +248,11 @@ export function EmailConfigDialog({
                               credentials: { ...emailConfig.credentials, host: e.target.value },
                             })
                           }
-                          className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                          className="h-11 rounded-xl bg-muted border-none ring-1 "
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                        <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                           Port
                         </Label>
                         <Input
@@ -264,12 +264,12 @@ export function EmailConfigDialog({
                               credentials: { ...emailConfig.credentials, port: e.target.value },
                             })
                           }
-                          className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                          className="h-11 rounded-xl bg-muted border-none ring-1 "
                         />
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         Username
                       </Label>
                       <Input
@@ -280,11 +280,11 @@ export function EmailConfigDialog({
                             credentials: { ...emailConfig.credentials, username: e.target.value },
                           })
                         }
-                        className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                        className="h-11 rounded-xl bg-muted border-none ring-1 "
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest pl-1">
+                      <Label className="text-xs font-bold text-text-secondary uppercase tracking-widest pl-1">
                         Password
                       </Label>
                       <Input
@@ -296,17 +296,17 @@ export function EmailConfigDialog({
                             credentials: { ...emailConfig.credentials, password: e.target.value },
                           })
                         }
-                        className="h-11 rounded-xl bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700"
+                        className="h-11 rounded-xl bg-muted border-none ring-1 "
                       />
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/30 text-amber-900 dark:text-amber-200 shadow-sm mt-auto">
-                  <Info className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                  <p className="text-[10px] font-bold leading-relaxed">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-warning-bg border border-warning-border text-warning shadow-sm mt-auto">
+                  <Info className="h-4 w-4 text-warning shrink-0" />
+                  <p className="text-xs font-bold leading-relaxed">
                     Verify your sender email in dashboard. For Gmail, use an{" "}
-                    <strong className="text-amber-800 dark:text-amber-300 underline underline-offset-2">
+                    <strong className="text-warning underline underline-offset-2">
                       App Password
                     </strong>
                     .
@@ -317,10 +317,10 @@ export function EmailConfigDialog({
           )}
         </div>
 
-        <div className="p-6 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800 flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <div className="p-6 bg-muted border-t flex flex-col sm:flex-row gap-4 items-center justify-between">
           <Button
             variant="outline"
-            className="w-full sm:w-auto h-11 px-6 rounded-xl border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-2 group"
+            className="w-full sm:w-auto h-11 px-6 rounded-xl border-border font-bold hover:bg-muted transition-all flex items-center gap-2 group"
             onClick={onSendTest}
           >
             Send Test Email{" "}
@@ -329,22 +329,22 @@ export function EmailConfigDialog({
           <div className="flex gap-3 w-full sm:w-auto">
             <Button
               variant="ghost"
-              className="h-11 px-6 rounded-xl font-bold dark:text-slate-400"
+              className="h-11 px-6 rounded-xl font-bold "
               onClick={() => onOpenChange(false)}
             >
               Cancel
             </Button>
             <Button
-              className="w-full sm:w-44 h-11 rounded-xl bg-primary hover:bg-primary/90 font-black text-white shadow-xl shadow-primary/20 dark:shadow-none transition-all"
+              className="w-full sm:w-44 h-11 rounded-xl bg-primary hover:bg-brand-hover font-bold text-white shadow-xl shadow-primary/20 dark:shadow-none transition-all"
               onClick={() => onSave(activeMode)}
               disabled={isConnecting}
             >
               {isConnecting ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : activeMode === "platform" ? (
-                "Use Platform Mailer"
+ "Use Platform Mailer"
               ) : (
-                "Save Changes"
+ "Save Changes"
               )}
             </Button>
           </div>

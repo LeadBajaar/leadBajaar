@@ -65,7 +65,7 @@ export function FacebookServicesManager() {
     try {
       const response = await fetch('/api/facebook/oauth/connected-services', {
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
+ 'Authorization': `Bearer ${localStorage.getItem('token')}`
         }
       })
       
@@ -90,8 +90,8 @@ export function FacebookServicesManager() {
       const response = await fetch('/api/facebook/oauth/refresh-token', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-          'Content-Type': 'application/json'
+ 'Authorization': `Bearer ${localStorage.getItem('token')}`,
+ 'Content-Type': 'application/json'
         }
       })
       
@@ -132,11 +132,11 @@ export function FacebookServicesManager() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-green-100 text-green-800">Active</Badge>
+        return <Badge className="bg-success-bg text-success">Active</Badge>
       case 'expiring':
-        return <Badge className="bg-yellow-100 text-yellow-800">Expiring Soon</Badge>
+        return <Badge className="bg-warning-bg text-warning">Expiring Soon</Badge>
       case 'expired':
-        return <Badge className="bg-red-100 text-red-800">Expired</Badge>
+        return <Badge className="bg-destructive-bg text-destructive">Expired</Badge>
       case 'disconnected':
         return <Badge variant="secondary">Disconnected</Badge>
       default:
@@ -182,23 +182,23 @@ export function FacebookServicesManager() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+            <div className="text-center p-4 bg-info-bg rounded-lg">
               <div className="text-2xl font-bold text-primary">{totalPages}</div>
-              <div className="text-sm text-gray-600">Facebook Pages</div>
+              <div className="text-sm text-text-secondary">Facebook Pages</div>
             </div>
-            <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-              <div className="text-2xl font-bold text-green-600">{totalWaba}</div>
-              <div className="text-sm text-gray-600">WhatsApp Accounts</div>
+            <div className="text-center p-4 bg-success-bg rounded-lg">
+              <div className="text-2xl font-bold text-success">{totalWaba}</div>
+              <div className="text-sm text-text-secondary">WhatsApp Accounts</div>
             </div>
-            <div className="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-              <div className="text-2xl font-bold text-purple-600">{totalPhoneNumbers}</div>
-              <div className="text-sm text-gray-600">Phone Numbers</div>
+            <div className="text-center p-4 bg-purple-bg rounded-lg">
+              <div className="text-2xl font-bold text-purple">{totalPhoneNumbers}</div>
+              <div className="text-sm text-text-secondary">Phone Numbers</div>
             </div>
-            <div className="text-center p-4 bg-gray-50 dark:bg-gray-900/20 rounded-lg">
+            <div className="text-center p-4 bg-muted rounded-lg">
               <div className="flex items-center justify-center mb-1">
                 {getStatusBadge(tokenStatus.status)}
               </div>
-              <div className="text-sm text-gray-600">{tokenStatus.message}</div>
+              <div className="text-sm text-text-secondary">{tokenStatus.message}</div>
             </div>
           </div>
         </CardContent>
@@ -224,10 +224,10 @@ export function FacebookServicesManager() {
                 {totalPages > 0 ? (
                   <div className="space-y-2">
                     {services.facebook_pages.slice(0, 3).map((page) => (
-                      <div key={page.id} className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded">
+                      <div key={page.id} className="flex items-center justify-between p-2 bg-muted rounded">
                         <div>
                           <p className="font-medium">{page.name}</p>
-                          <p className="text-sm text-gray-500">{page.category || 'No category'}</p>
+                          <p className="text-sm text-text-secondary">{page.category || 'No category'}</p>
                         </div>
                         <Badge variant={page.is_active ? "default" : "secondary"}>
                           {page.is_active ? 'Active' : 'Inactive'}
@@ -235,13 +235,13 @@ export function FacebookServicesManager() {
                       </div>
                     ))}
                     {totalPages > 3 && (
-                      <p className="text-sm text-gray-500 text-center">
+                      <p className="text-sm text-text-secondary text-center">
                         +{totalPages - 3} more pages
                       </p>
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-center py-4">No Facebook pages connected</p>
+                  <p className="text-text-secondary text-center py-4">No Facebook pages connected</p>
                 )}
               </CardContent>
             </Card>
@@ -257,10 +257,10 @@ export function FacebookServicesManager() {
                 {totalWaba > 0 ? (
                   <div className="space-y-2">
                     {services.whatsapp_business.slice(0, 3).map((waba) => (
-                      <div key={waba.id} className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded">
+                      <div key={waba.id} className="flex items-center justify-between p-2 bg-muted rounded">
                         <div>
                           <p className="font-medium">{waba.name}</p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-text-secondary">
                             {waba.phone_numbers.length} phone number(s)
                           </p>
                         </div>
@@ -270,13 +270,13 @@ export function FacebookServicesManager() {
                       </div>
                     ))}
                     {totalWaba > 3 && (
-                      <p className="text-sm text-gray-500 text-center">
+                      <p className="text-sm text-text-secondary text-center">
                         +{totalWaba - 3} more accounts
                       </p>
                     )}
                   </div>
                 ) : (
-                  <p className="text-gray-500 text-center py-4">No WhatsApp Business accounts connected</p>
+                  <p className="text-text-secondary text-center py-4">No WhatsApp Business accounts connected</p>
                 )}
               </CardContent>
             </Card>
@@ -331,9 +331,9 @@ export function FacebookServicesManager() {
                 </Table>
               ) : (
                 <div className="text-center py-8">
-                  <Globe className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">No Facebook pages connected</p>
-                  <p className="text-sm text-gray-400 mt-2">
+                  <Globe className="h-12 w-12 text-text-tertiary mx-auto mb-4" />
+                  <p className="text-text-secondary">No Facebook pages connected</p>
+                  <p className="text-sm text-text-tertiary mt-2">
                     Connect your Facebook account to see your pages here
                   </p>
                 </div>
@@ -372,19 +372,19 @@ export function FacebookServicesManager() {
                           {waba.phone_numbers.length > 0 ? (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                               {waba.phone_numbers.map((phone) => (
-                                <div key={phone.id} className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded">
+                                <div key={phone.id} className="flex items-center justify-between p-2 bg-muted rounded">
                                   <div>
                                     <p className="font-medium">{phone.display_phone_number}</p>
                                     {phone.verified_name && (
-                                      <p className="text-sm text-gray-500">{phone.verified_name}</p>
+                                      <p className="text-sm text-text-secondary">{phone.verified_name}</p>
                                     )}
                                   </div>
-                                  <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                  <CheckCircle2 className="h-4 w-4 text-success" />
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <p className="text-gray-500">No phone numbers available</p>
+                            <p className="text-text-secondary">No phone numbers available</p>
                           )}
                         </div>
                       </CardContent>
@@ -393,9 +393,9 @@ export function FacebookServicesManager() {
                 </div>
               ) : (
                 <div className="text-center py-8">
-                  <MessageCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">No WhatsApp Business accounts connected</p>
-                  <p className="text-sm text-gray-400 mt-2">
+                  <MessageCircle className="h-12 w-12 text-text-tertiary mx-auto mb-4" />
+                  <p className="text-text-secondary">No WhatsApp Business accounts connected</p>
+                  <p className="text-sm text-text-tertiary mt-2">
                     Connect your Facebook account to see your WhatsApp Business accounts here
                   </p>
                 </div>

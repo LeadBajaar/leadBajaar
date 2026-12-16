@@ -28,7 +28,7 @@ function exportToCsv(filename: string, rows: any[]) {
   const keys = Object.keys(rows[0])
   const csvContent =
     keys.join(separator) +
-    '\n' +
+ '\n' +
     rows.map(row => {
       return keys.map(k => {
         let cell = row[k] === null || row[k] === undefined ? '' : row[k]
@@ -176,12 +176,12 @@ export default function ReportsPage() {
               <SelectTrigger className="w-24 h-9 text-xs"><SelectValue /></SelectTrigger>
               <SelectContent>{[2024,2025,2026,2027].map(y => <SelectItem key={y} value={String(y)}>{y}</SelectItem>)}</SelectContent>
             </Select>
-            <Button onClick={handleFetch} disabled={loading} size="sm" className="bg-primary hover:bg-primary/90 text-white h-9 gap-1">
+            <Button onClick={handleFetch} disabled={loading} size="sm" className="bg-primary hover:bg-brand-hover text-white h-9 gap-1">
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /> Generate
             </Button>
             {report && (
               <div className="flex items-center gap-2">
-                <Button onClick={handleExport} variant="outline" size="sm" className="h-9 gap-1 text-emerald-600 border-emerald-200 hover:bg-emerald-50">
+                <Button onClick={handleExport} variant="outline" size="sm" className="h-9 gap-1 text-success border-success-border hover:bg-success-bg">
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
                 <Button onClick={handlePrint} variant="outline" size="sm" className="h-9 gap-1">
@@ -194,7 +194,7 @@ export default function ReportsPage() {
       />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="print:hidden">
-        <TabsList className="grid grid-cols-4 w-full md:w-[600px] bg-muted/50">
+        <TabsList className="grid grid-cols-4 w-full md:w-[600px] bg-muted">
           <TabsTrigger value="pl" className="text-xs">Monthly P&amp;L</TabsTrigger>
           <TabsTrigger value="annual" className="text-xs">Annual Summary</TabsTrigger>
           <TabsTrigger value="payroll" className="text-xs">Payroll (CA)</TabsTrigger>
@@ -203,9 +203,9 @@ export default function ReportsPage() {
       </Tabs>
 
       {!report && !loading && (
-        <div className="flex flex-col items-center justify-center py-20 bg-muted/20 rounded-xl border-2 border-dashed">
-          <FileText className="h-12 w-12 text-muted-foreground/50 mb-4" />
-          <p className="text-muted-foreground font-medium">Select parameters and click Generate to view report</p>
+        <div className="flex flex-col items-center justify-center py-20 bg-muted rounded-xl border-2 border-dashed">
+          <FileText className="h-12 w-12 text-text-secondary/50 mb-4" />
+          <p className="text-text-secondary font-medium">Select parameters and click Generate to view report</p>
         </div>
       )}
 
@@ -226,13 +226,13 @@ export default function ReportsPage() {
               <CardHeader className="text-center border-b pb-6">
                 <div className="flex justify-center mb-2"><TrendingUp className="h-8 w-8 text-primary" /></div>
                 <CardTitle className="text-xl">Profit &amp; Loss Statement</CardTitle>
-                <p className="text-sm text-muted-foreground">{MONTHS[month-1]} {year}</p>
+                <p className="text-sm text-text-secondary">{MONTHS[month-1]} {year}</p>
               </CardHeader>
               <CardContent className="pt-8 px-0 sm:px-6">
                 <div className="max-w-3xl mx-auto space-y-8">
                   {/* Revenue Section */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-text-secondary mb-4 flex items-center gap-2">
                       <TrendingUp className="h-3 w-3" /> Operating Revenue
                     </h3>
                     <div className="space-y-2 text-sm font-mono">
@@ -242,7 +242,7 @@ export default function ReportsPage() {
                       <div className="flex justify-between py-2 border-b">
                         <span>Adjustments &amp; Fees</span><span>{fmt(report.revenue?.adjustments)}</span>
                       </div>
-                      <div className="flex justify-between py-3 border-b-2 font-bold text-emerald-600">
+                      <div className="flex justify-between py-3 border-b-2 font-bold text-success">
                         <span>Total Revenue</span><span>{fmt(report.revenue?.total)}</span>
                       </div>
                     </div>
@@ -250,7 +250,7 @@ export default function ReportsPage() {
 
                   {/* Expenses Section */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-text-secondary mb-4 flex items-center gap-2">
                       <TrendingDown className="h-3 w-3" /> Operating Expenses
                     </h3>
                     <div className="space-y-2 text-sm font-mono">
@@ -259,29 +259,29 @@ export default function ReportsPage() {
                           <span>{cat.category}</span><span>{fmt(cat.total)}</span>
                         </div>
                       ))}
-                      <div className="flex justify-between py-2 border-b italic text-muted-foreground">
+                      <div className="flex justify-between py-2 border-b text-text-secondary">
                         <span>Total Operational Opex</span><span>{fmt(report.expenses?.total_opex)}</span>
                       </div>
                       <div className="flex justify-between py-2 border-b mt-4 font-semibold">
                         <span>Salaries &amp; Payroll</span><span>{fmt(report.expenses?.payroll)}</span>
                       </div>
-                      <div className="flex justify-between py-3 border-b-2 font-bold text-red-500">
+                      <div className="flex justify-between py-3 border-b-2 font-bold text-destructive">
                         <span>Total Expenses</span><span>{fmt(report.expenses?.total)}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Net Summary */}
-                  <div className={`p-6 rounded-2xl border-2 ${report.pnl?.is_profitable ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30'}`}>
+                  <div className={`p-6 rounded-2xl border-2 ${report.pnl?.is_profitable ? 'border-success-border bg-success-bg' : 'border-destructive-border bg-destructive-bg'}`}>
                     <div className="flex justify-between items-center">
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Net {report.pnl?.is_profitable ? 'Profit' : 'Loss'}</p>
-                        <p className={`text-4xl font-black mt-1 ${report.pnl?.is_profitable ? 'text-emerald-600' : 'text-red-500'}`}>
+                        <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">Net {report.pnl?.is_profitable ? 'Profit' : 'Loss'}</p>
+                        <p className={`text-4xl font-bold mt-1 ${report.pnl?.is_profitable ? 'text-success' : 'text-destructive'}`}>
                           {fmt(report.pnl?.net_profit_loss)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Gross Margin</p>
+                        <p className="text-xs font-bold uppercase tracking-wider text-text-secondary">Gross Margin</p>
                         <p className="text-2xl font-bold mt-1">{report.pnl?.gross_margin}%</p>
                       </div>
                     </div>
@@ -302,7 +302,7 @@ export default function ReportsPage() {
               <CardContent className="pt-6">
                 <table className="w-full text-sm font-mono">
                   <thead>
-                    <tr className="border-b bg-muted/50">
+                    <tr className="border-b bg-muted">
                       <th className="p-3 text-left">Month</th>
                       <th className="p-3 text-right">Revenue</th>
                       <th className="p-3 text-right">Payroll</th>
@@ -312,21 +312,21 @@ export default function ReportsPage() {
                   </thead>
                   <tbody>
                     {report.months?.map((m: any) => (
-                      <tr key={m.month} className="border-b hover:bg-muted/10">
+                      <tr key={m.month} className="border-b hover:bg-muted">
                         <td className="p-3 font-semibold">{m.label}</td>
-                        <td className="p-3 text-right text-emerald-600">{fmt(m.revenue)}</td>
-                        <td className="p-3 text-right text-red-500">{fmt(m.payroll)}</td>
-                        <td className="p-3 text-right text-red-400">{fmt(m.opex)}</td>
-                        <td className={`p-3 text-right font-bold ${m.pnl >= 0 ? 'text-emerald-600' : 'text-red-500'}`}>{fmt(m.pnl)}</td>
+                        <td className="p-3 text-right text-success">{fmt(m.revenue)}</td>
+                        <td className="p-3 text-right text-destructive">{fmt(m.payroll)}</td>
+                        <td className="p-3 text-right text-destructive">{fmt(m.opex)}</td>
+                        <td className={`p-3 text-right font-bold ${m.pnl >= 0 ? 'text-success' : 'text-destructive'}`}>{fmt(m.pnl)}</td>
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-muted/50 font-black">
+                  <tfoot className="bg-muted font-bold">
                     <tr>
                       <td className="p-3 uppercase">Annual Total</td>
-                      <td className="p-3 text-right text-emerald-700">{fmt(report.annual_revenue)}</td>
+                      <td className="p-3 text-right text-success">{fmt(report.annual_revenue)}</td>
                       <td colSpan={2}></td>
-                      <td className={`p-3 text-right text-xl ${report.annual_pnl >= 0 ? 'text-emerald-700' : 'text-red-700'}`}>{fmt(report.annual_pnl)}</td>
+                      <td className={`p-3 text-right text-xl ${report.annual_pnl >= 0 ? 'text-success' : 'text-destructive'}`}>{fmt(report.annual_pnl)}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -342,31 +342,31 @@ export default function ReportsPage() {
               <CardHeader className="text-center border-b pb-6">
                 <div className="flex justify-center mb-2"><ShieldCheck className="h-8 w-8 text-primary" /></div>
                 <CardTitle className="text-xl">Consolidated Payroll Report (TDS Compliance)</CardTitle>
-                <p className="text-sm text-muted-foreground">Financial Year {year}</p>
+                <p className="text-sm text-text-secondary">Financial Year {year}</p>
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="grid grid-cols-4 gap-4 mb-8">
                   <div className="p-4 border rounded-xl text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Total Gross</p>
+                    <p className="text-xs uppercase font-bold text-text-secondary">Total Gross</p>
                     <p className="text-lg font-bold">{fmt(report.totals?.gross)}</p>
                   </div>
-                  <div className="p-4 border rounded-xl text-center border-red-200 bg-red-50/20">
-                    <p className="text-[10px] uppercase font-bold text-red-600">Total TDS</p>
-                    <p className="text-lg font-bold text-red-600">{fmt(report.totals?.tds)}</p>
+                  <div className="p-4 border rounded-xl text-center border-destructive-border bg-destructive-bg">
+                    <p className="text-xs uppercase font-bold text-destructive">Total TDS</p>
+                    <p className="text-lg font-bold text-destructive">{fmt(report.totals?.tds)}</p>
                   </div>
                   <div className="p-4 border rounded-xl text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Total Bonus</p>
-                    <p className="text-lg font-bold text-emerald-600">{fmt(report.totals?.bonus)}</p>
+                    <p className="text-xs uppercase font-bold text-text-secondary">Total Bonus</p>
+                    <p className="text-lg font-bold text-success">{fmt(report.totals?.bonus)}</p>
                   </div>
-                  <div className="p-4 border rounded-xl text-center bg-primary/0 border-primary/20">
-                    <p className="text-[10px] uppercase font-bold text-primary">Net Disbursed</p>
+                  <div className="p-4 border rounded-xl text-center bg-brand-soft border-brand-soft">
+                    <p className="text-xs uppercase font-bold text-primary">Net Disbursed</p>
                     <p className="text-lg font-bold text-primary">{fmt(report.totals?.net)}</p>
                   </div>
                 </div>
 
                 <table className="w-full text-xs font-mono">
                   <thead>
-                    <tr className="border-b-2 bg-muted/50">
+                    <tr className="border-b-2 bg-muted">
                       <th className="p-3 text-left">Employee</th>
                       <th className="p-3 text-left">Dept</th>
                       <th className="p-3 text-right">Gross Salary</th>
@@ -378,15 +378,15 @@ export default function ReportsPage() {
                   </thead>
                   <tbody>
                     {report.employees?.map((emp: any) => (
-                      <tr key={emp.employee.id} className="border-b hover:bg-muted/10">
+                      <tr key={emp.employee.id} className="border-b hover:bg-muted">
                         <td className="p-3">
                           <p className="font-bold">{emp.employee.name}</p>
-                          <p className="text-[10px] text-muted-foreground">{emp.employee.email}</p>
+                          <p className="text-xs text-text-secondary">{emp.employee.email}</p>
                         </td>
                         <td className="p-3 uppercase">{emp.employee.department}</td>
                         <td className="p-3 text-right">{fmt(emp.gross_total)}</td>
-                        <td className="p-3 text-right text-red-500 font-semibold">{fmt(emp.tds_total)}</td>
-                        <td className="p-3 text-right text-emerald-600">{fmt(emp.bonus_total)}</td>
+                        <td className="p-3 text-right text-destructive font-semibold">{fmt(emp.tds_total)}</td>
+                        <td className="p-3 text-right text-success">{fmt(emp.bonus_total)}</td>
                         <td className="p-3 text-right font-bold">{fmt(emp.net_total)}</td>
                         <td className="p-3 text-center">{emp.months_paid}</td>
                       </tr>
@@ -404,26 +404,26 @@ export default function ReportsPage() {
             <Card className="border-none shadow-none">
               <CardHeader className="text-center border-b pb-6">
                 <CardTitle className="text-xl">GSTR-2B Reconciliation Report (Expenses)</CardTitle>
-                <p className="text-sm text-muted-foreground">{MONTHS[month-1]} {year}</p>
+                <p className="text-sm text-text-secondary">{MONTHS[month-1]} {year}</p>
               </CardHeader>
               <CardContent className="pt-6">
-                <div className="flex justify-between items-center mb-6 p-4 bg-muted/20 rounded-xl border border-dashed">
+                <div className="flex justify-between items-center mb-6 p-4 bg-muted rounded-xl border border-dashed">
                   <div className="flex items-center gap-4">
-                    <Receipt className="h-8 w-8 text-muted-foreground" />
+                    <Receipt className="h-8 w-8 text-text-secondary" />
                     <div>
-                      <p className="text-xs font-bold text-muted-foreground uppercase">Eligible Input Tax Credit (ITC)</p>
-                      <p className="text-2xl font-black text-primary">{fmt(report.total_gst)}</p>
+                      <p className="text-xs font-bold text-text-secondary uppercase">Eligible Input Tax Credit (ITC)</p>
+                      <p className="text-2xl font-bold text-primary">{fmt(report.total_gst)}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] text-muted-foreground">Base Taxable Value: {fmt(report.total_base)}</p>
-                    <p className="text-[10px] text-muted-foreground">Total Incl. GST: {fmt(report.total_incl_gst)}</p>
+                    <p className="text-xs text-text-secondary">Base Taxable Value: {fmt(report.total_base)}</p>
+                    <p className="text-xs text-text-secondary">Total Incl. GST: {fmt(report.total_incl_gst)}</p>
                   </div>
                 </div>
 
-                <table className="w-full text-[10px] font-mono">
+                <table className="w-full text-xs font-mono">
                   <thead>
-                    <tr className="border-b bg-muted/50">
+                    <tr className="border-b bg-muted">
                       <th className="p-2 text-left">Date</th>
                       <th className="p-2 text-left">Vendor</th>
                       <th className="p-2 text-left">GSTIN</th>
@@ -435,7 +435,7 @@ export default function ReportsPage() {
                   </thead>
                   <tbody>
                     {report.expenses?.map((exp: any) => (
-                      <tr key={exp.id} className="border-b hover:bg-muted/10">
+                      <tr key={exp.id} className="border-b hover:bg-muted">
                         <td className="p-2">{exp.expense_date}</td>
                         <td className="p-2 font-semibold">{exp.vendor_name}</td>
                         <td className="p-2">{exp.gstin_vendor}</td>

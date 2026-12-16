@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Check, Shield, HelpCircle, ArrowRight, Zap, Sparkles, Building, Star } from 'lucide-react'
+import { Check, Shield, ArrowRight, Zap, Sparkles, Building, Star } from 'lucide-react'
 import { useUser } from '@/contexts/UserContext'
 
 export default function PlansPage() {
@@ -20,15 +20,15 @@ export default function PlansPage() {
       description: 'Perfect for exploring CRM capabilities.',
       icon: Shield,
       features: [
-        '100 leads per month limit',
-        '1 Team member seat',
-        'Basic lead list and details',
-        'Standard Kanban pipeline view',
-        'Email notifications'
+ '100 leads per month limit',
+ '1 Team member seat',
+ 'Basic lead list and details',
+ 'Standard Kanban pipeline view',
+ 'Email notifications'
       ],
       cta: 'Current Plan',
       popular: false,
-      color: 'border-slate-200 text-slate-800 bg-white hover:bg-slate-50'
+      color: 'border-border text-foreground bg-card hover:bg-muted'
     },
     {
       name: 'Pro',
@@ -37,16 +37,16 @@ export default function PlansPage() {
       description: 'Ideal for small teams and active agents.',
       icon: Zap,
       features: [
-        '5,000 leads per month limit',
-        'Up to 5 Team member seats',
-        'Full WhatsApp Cloud API access',
-        'Live Chat interface integration',
-        'Custom Webhooks for automation',
-        'Priority email support'
+ '5,000 leads per month limit',
+ 'Up to 5 Team member seats',
+ 'Full WhatsApp Cloud API access',
+ 'Live Chat interface integration',
+ 'Custom Webhooks for automation',
+ 'Priority email support'
       ],
       cta: 'Upgrade to Pro',
       popular: true,
-      color: 'bg-gradient-to-r from-[#4E54F3] to-[#3B82F6] text-white hover:opacity-95 shadow-md shadow-blue-500/10'
+      color: ' text-white hover:opacity-95 shadow-md '
     },
     {
       name: 'Enterprise',
@@ -55,17 +55,17 @@ export default function PlansPage() {
       description: 'Built for scaling sales operations.',
       icon: Star,
       features: [
-        '50,000 leads per month limit',
-        'Unlimited Team member seats',
-        'Custom Lead Forms with builder',
-        'Advanced Analytics and exports',
-        'Multiple WhatsApp lines',
-        'Dedicated account manager',
-        '24/7 Priority support SLA'
+ '50,000 leads per month limit',
+ 'Unlimited Team member seats',
+ 'Custom Lead Forms with builder',
+ 'Advanced Analytics and exports',
+ 'Multiple WhatsApp lines',
+ 'Dedicated account manager',
+ '24/7 Priority support SLA'
       ],
       cta: 'Upgrade to Enterprise',
       popular: false,
-      color: 'bg-slate-900 text-white hover:bg-slate-800 shadow-sm'
+      color: 'bg-shell-bg text-white hover:bg-shell-bg shadow-sm'
     },
     {
       name: 'Agency',
@@ -74,16 +74,16 @@ export default function PlansPage() {
       description: 'White-label solutions for resellers.',
       icon: Building,
       features: [
-        'Unlimited leads per month',
-        'Multi-tenant workspace setup',
-        'Custom white-label branding',
-        'Custom domains integration',
-        'Full API access & developer hub',
-        'Direct developer-to-developer support'
+ 'Unlimited leads per month',
+ 'Multi-tenant workspace setup',
+ 'Custom white-label branding',
+ 'Custom domains integration',
+ 'Full API access & developer hub',
+ 'Direct developer-to-developer support'
       ],
       cta: 'Upgrade to Agency',
       popular: false,
-      color: 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-95 shadow-md shadow-purple-500/10'
+      color: 'bg-purple text-white hover:opacity-95 shadow-md '
     }
   ]
 
@@ -113,131 +113,106 @@ export default function PlansPage() {
   ]
 
   return (
-    <div className="flex-1 flex flex-col bg-slate-50/50 p-6 sm:p-8 lg:p-12 overflow-y-auto custom-scrollbar">
-      {/* Header Info */}
-      <div className="text-center max-w-2xl mx-auto mb-10">
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-none mb-4 satoshi-heading">
-          Plans & Pricing
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 font-semibold leading-relaxed">
-          Upgrade your LeadBajaar CRM workspace to unlock higher lead thresholds, live chat integration, and advanced automations.
+    <div className="flex flex-1 flex-col overflow-y-auto bg-muted px-6 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <div className="mx-auto mb-12 max-w-2xl text-center">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-text-tertiary">Plans &amp; pricing</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Pick the plan that fits how you sell</h1>
+        <p className="mt-4 text-base text-text-secondary">
+          Higher lead limits, live chat, automations and more. Change or cancel any time from Billing.
         </p>
 
-        {/* Toggle */}
-        <div className="flex items-center justify-center gap-3 mt-8">
-          <span className={`text-xs font-extrabold transition-all duration-150 ${!isYearly ? 'text-slate-900' : 'text-slate-400'}`}>
-            Monthly
-          </span>
-          <button 
-            onClick={() => setIsYearly(!isYearly)}
-            className="w-12 h-6.5 rounded-full bg-slate-200 p-0.5 transition-all duration-200 relative flex items-center"
-          >
-            <div className={`w-5.5 h-5.5 rounded-full bg-white shadow-sm transition-all duration-200 transform ${isYearly ? 'translate-x-5.5' : 'translate-x-0'}`} />
-          </button>
-          <span className={`text-xs font-extrabold transition-all duration-150 flex items-center gap-1.5 ${isYearly ? 'text-slate-900' : 'text-slate-400'}`}>
-            Yearly 
-            <span className="bg-emerald-100 text-emerald-700 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md leading-none select-none">
-              Save 17%
-            </span>
-          </span>
+        <div role="radiogroup" aria-label="Billing period" className="mx-auto mt-8 inline-flex rounded-full border border-border bg-card p-1">
+          {[{ y: false, label: 'Monthly' }, { y: true, label: 'Yearly' }].map(({ y, label }) => (
+            <button
+              key={label}
+              role="radio"
+              aria-checked={isYearly === y}
+              onClick={() => setIsYearly(y)}
+              className={`flex h-9 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                isYearly === y ? 'bg-[#1C1830] text-white dark:bg-[#A99CFF] dark:text-[#1C1830]' : 'text-text-secondary hover:text-foreground'
+              }`}
+            >
+              {label}
+              {y && <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isYearly ? 'bg-white/15' : 'bg-success-bg text-success'}`}>Save 17%</span>}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto w-full mb-16">
+      <div className="mx-auto mb-20 grid w-full max-w-7xl grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
         {plans.map((p) => {
           const isCurrent = currentPlan === p.id
           const Icon = p.icon
           const displayPrice = isYearly ? p.price * 10 : p.price
+          const featured = p.popular
 
           return (
-            <div 
+            <div
               key={p.id}
-              className={`relative flex flex-col bg-white rounded-2xl border transition-all duration-200 p-6 flex-1 shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:scale-[1.01] ${
-                p.popular 
-                  ? 'border-[#2563EB]/80 ring-2 ring-[#2563EB]/10' 
-                  : 'border-slate-200/80'
+              className={`relative flex flex-col rounded-[14px] border p-7 transition-transform duration-200 motion-reduce:transition-none hover:-translate-y-0.5 ${
+                featured ? 'border-[#1C1830] bg-[#1C1830] text-white' : 'border-border bg-card text-foreground'
               }`}
             >
-              {p.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#4E54F3] to-[#3B82F6] text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1 select-none">
-                  <Sparkles className="h-2.5 w-2.5" />
-                  Most Popular
+              {featured && (
+                <span className="absolute right-5 top-5 flex items-center gap-1 rounded-full bg-[#FE4548] px-2.5 py-1 text-xs font-semibold text-white">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" /> Most popular
                 </span>
               )}
 
-              <div className="mb-6 flex items-center gap-3">
-                <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${
-                  p.popular ? 'bg-blue-50 text-[#2563EB]' : 'bg-slate-50 text-slate-600'
-                }`}>
-                  <Icon className="h-5 w-5 shrink-0" strokeWidth={2.2} />
-                </div>
-                <div>
-                  <h3 className="text-[16px] font-extrabold text-slate-900 satoshi-heading">{p.name}</h3>
-                  <p className="text-[11px] font-bold text-slate-400 capitalize">{p.id} tier</p>
-                </div>
+              <span className={`mb-5 flex h-10 w-10 items-center justify-center rounded-lg ${featured ? 'bg-[#2E2948] text-[#FE4548]' : 'bg-muted text-text-secondary'}`}>
+                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <h3 className="text-lg font-semibold">{p.name}</h3>
+              <p className={`mt-1 min-h-[40px] text-sm ${featured ? 'text-[#C9C6D6]' : 'text-text-secondary'}`}>{p.description}</p>
+
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="text-4xl font-semibold tracking-tight tabular-nums">{p.price === 0 ? 'Free' : `₹${displayPrice.toLocaleString('en-IN')}`}</span>
+                {p.price > 0 && <span className={`text-sm ${featured ? 'text-[#C9C6D6]' : 'text-text-tertiary'}`}>/{isYearly ? 'year' : 'month'}</span>}
               </div>
 
-              <div className="mb-5 flex items-baseline gap-1">
-                <span className="text-3xl font-black text-slate-900 satoshi-heading">₹{displayPrice.toLocaleString()}</span>
-                <span className="text-[12px] font-bold text-slate-400">/{isYearly ? 'year' : 'month'}</span>
-              </div>
-
-              <p className="text-[12px] font-semibold text-slate-500 mb-6 leading-relaxed min-h-[36px]">
-                {p.description}
-              </p>
-
-              {/* Select Button */}
               <button
                 onClick={() => handleSelectPlan(p.id, p.price)}
-                disabled={isCurrent && p.id === 'free'}
-                className={`w-full h-11 rounded-xl text-[12px] font-extrabold transition-all flex items-center justify-center gap-2 select-none hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 ${
-                  isCurrent 
-                    ? 'bg-slate-100 text-slate-500 border border-slate-200 cursor-default' 
-                    : p.color
+                disabled={isCurrent || p.id === 'free'}
+                className={`mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF] focus-visible:ring-offset-2 disabled:cursor-default ${
+                  isCurrent
+                    ? 'border border-border bg-muted text-text-secondary'
+                    : featured
+                      ? 'bg-[#D42A2F] text-white hover:bg-[#B01F28]'
+                      : 'border border-border bg-card text-foreground hover:bg-muted'
                 }`}
               >
-                {isCurrent ? 'Your Plan' : p.cta}
-                {!isCurrent && p.id !== 'free' && <ArrowRight className="h-3.5 w-3.5" />}
+                {isCurrent ? 'Your current plan' : p.id === 'free' ? 'Free forever' : p.cta}
+                {!isCurrent && p.id !== 'free' && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </button>
 
-              <hr className="my-6 border-slate-100" />
+              <div className={`my-6 h-px ${featured ? 'bg-[#2E2948]' : 'bg-border'}`} />
 
-              {/* Features List */}
-              <div className="flex-1 flex flex-col gap-3">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Features</p>
-                {p.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5">
-                    <div className="h-4.5 w-4.5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100 mt-0.5">
-                      <Check className="h-3 w-3" strokeWidth={3} />
-                    </div>
-                    <span className="text-[12px] font-semibold text-slate-600 leading-snug">
-                      {feat}
+              <ul className="flex flex-1 flex-col gap-3">
+                {p.features.map((feat) => (
+                  <li key={feat} className="flex items-start gap-3 text-sm">
+                    <span className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${featured ? 'bg-[#2E2948] text-[#5CC98B]' : 'bg-success-bg text-success'}`}>
+                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                     </span>
-                  </div>
+                    <span className={featured ? 'text-[#E8EBEF]' : 'text-text-secondary'}>{feat}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           )
         })}
       </div>
 
-      {/* FAQ Section */}
-      <div className="max-w-4xl mx-auto w-full pt-10 border-t border-slate-200">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 text-center mb-8 satoshi-heading">
-          Frequently Asked Questions
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {faqs.map((faq, idx) => (
-            <div key={idx} className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-[0_2px_8px_rgba(0,0,0,0.01)]">
-              <div className="flex gap-2.5 items-start">
-                <HelpCircle className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-[13px] font-extrabold text-slate-900 leading-snug mb-1.5">{faq.q}</h4>
-                  <p className="text-[12px] font-semibold text-slate-500 leading-relaxed">{faq.a}</p>
-                </div>
-              </div>
-            </div>
+      <div className="mx-auto w-full max-w-3xl">
+        <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-foreground">Questions about billing</h2>
+        <div className="divide-y divide-border overflow-hidden rounded-[10px] border border-border bg-card">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="group px-6 py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                {faq.q}
+                <span className="text-xl leading-none text-text-tertiary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">{faq.a}</p>
+            </details>
           ))}
         </div>
       </div>

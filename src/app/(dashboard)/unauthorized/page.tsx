@@ -11,15 +11,15 @@ export default function UnauthorizedPage() {
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[70vh] p-4">
       <div className="max-w-md w-full text-center space-y-6">
-        <div className="mx-auto w-16 h-16 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center">
-          <Lock className="w-8 h-8 text-slate-400 dark:text-slate-500" strokeWidth={1.5} />
+        <div className="mx-auto w-16 h-16 bg-muted rounded-2xl border border-border flex items-center justify-center">
+          <Lock className="w-8 h-8 text-text-tertiary " strokeWidth={1.5} />
         </div>
         
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-semibold text-foreground ">
             Access Restricted
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-text-secondary ">
             You don't have the necessary permissions to access this page. Please contact your workspace administrator if you need access.
           </p>
         </div>

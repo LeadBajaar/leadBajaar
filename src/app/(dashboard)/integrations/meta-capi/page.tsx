@@ -118,7 +118,7 @@ export default function MetaCapiHubPage() {
     }
   };
 
-  const COLORS = ['#6366F1', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+  const COLORS = ['var(--crm-accent)', 'var(--crm-green)', 'var(--crm-amber)', 'var(--crm-red)', 'var(--crm-purple)', '#EC4899'];
 
   return (
     <div className="flex flex-col flex-1 gap-4 sm:gap-5">
@@ -130,7 +130,7 @@ export default function MetaCapiHubPage() {
           <Button 
             variant="outline" 
             onClick={fetchData}
-            className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white rounded-lg font-semibold h-9 px-4 shadow-sm"
+            className="bg-card border-border text-text-tertiary hover:text-foreground rounded-lg font-semibold h-9 px-4 shadow-sm"
           >
             <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh Data
@@ -140,16 +140,16 @@ export default function MetaCapiHubPage() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Stat 1: Total Events */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
+        <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-900/30 flex items-center justify-center shrink-0">
-              <Activity className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+            <div className="h-10 w-10 rounded-xl bg-brand-soft border border-brand-soft flex items-center justify-center shrink-0">
+              <Activity className="h-5 w-5 text-brand " />
             </div>
-            <h3 className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Events (30d)</h3>
+            <h3 className="text-[12px] font-bold text-text-secondary uppercase tracking-wider">Total Events (30d)</h3>
           </div>
           <div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{metrics?.total_events || 0}</div>
-            <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-500 flex items-center mt-1.5 uppercase tracking-wide">
+            <div className="text-3xl font-extrabold text-foreground tracking-tight">{metrics?.total_events || 0}</div>
+            <p className="text-xs font-semibold text-success flex items-center mt-1.5 uppercase tracking-wide">
               <TrendingUp className="h-3.5 w-3.5 mr-1" />
               Live server-side signals
             </p>
@@ -157,50 +157,50 @@ export default function MetaCapiHubPage() {
         </div>
 
         {/* Stat 2: Total Conversions */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
+        <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-900/30 flex items-center justify-center shrink-0">
-              <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="h-10 w-10 rounded-xl bg-success-bg border border-success-border flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-5 w-5 text-success " />
             </div>
-            <h3 className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Conversions</h3>
+            <h3 className="text-[12px] font-bold text-text-secondary uppercase tracking-wider">Total Conversions</h3>
           </div>
           <div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{metrics?.total_conversions || 0}</div>
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center mt-1.5 uppercase tracking-wide">
+            <div className="text-3xl font-extrabold text-foreground tracking-tight">{metrics?.total_conversions || 0}</div>
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               Matched attribution data
             </p>
           </div>
         </div>
 
         {/* Stat 3: Tracked Revenue */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
+        <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/30 flex items-center justify-center shrink-0">
-              <BarChart3 className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+            <div className="h-10 w-10 rounded-xl bg-warning-bg border border-warning-border flex items-center justify-center shrink-0">
+              <BarChart3 className="h-5 w-5 text-warning " />
             </div>
-            <h3 className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tracked Revenue</h3>
+            <h3 className="text-[12px] font-bold text-text-secondary uppercase tracking-wider">Tracked Revenue</h3>
           </div>
           <div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <div className="text-3xl font-extrabold text-foreground tracking-tight">
               {metrics?.currency || 'INR'} {metrics?.total_revenue?.toLocaleString() || 0}
             </div>
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center mt-1.5 uppercase tracking-wide">
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               From Purchase events
             </p>
           </div>
         </div>
 
         {/* Stat 4: Active Pixels */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
+        <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-900/30 flex items-center justify-center shrink-0">
-              <Database className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+            <div className="h-10 w-10 rounded-xl bg-purple-bg border border-purple flex items-center justify-center shrink-0">
+              <Database className="h-5 w-5 text-purple " />
             </div>
-            <h3 className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Pixels</h3>
+            <h3 className="text-[12px] font-bold text-text-secondary uppercase tracking-wider">Active Pixels</h3>
           </div>
           <div>
-            <div className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{pixels.filter(p => p.is_active).length}</div>
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 flex items-center mt-1.5 uppercase tracking-wide">
+            <div className="text-3xl font-extrabold text-foreground tracking-tight">{pixels.filter(p => p.is_active).length}</div>
+            <p className="text-xs font-semibold text-text-secondary flex items-center mt-1.5 uppercase tracking-wide">
               Of {pixels.length} total synced
             </p>
           </div>
@@ -208,13 +208,13 @@ export default function MetaCapiHubPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-7">
-        <div className="col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm min-w-0 rounded-2xl flex flex-col">
+        <div className="col-span-4 bg-card border border-border shadow-sm min-w-0 rounded-2xl flex flex-col">
           <div className="p-5 pb-0">
-            <h3 className="text-[15px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <LineChartIcon className="h-5 w-5 text-indigo-500" />
+            <h3 className="text-[15px] font-bold text-foreground flex items-center gap-2">
+              <LineChartIcon className="h-5 w-5 text-brand" />
               Event Volume Trends
             </h3>
-            <p className="text-[13px] text-slate-500 mt-1">
+            <p className="text-[13px] text-text-secondary mt-1">
               Daily conversion events sent via server-side API.
             </p>
           </div>
@@ -226,7 +226,7 @@ export default function MetaCapiHubPage() {
                   dataKey="date" 
                   stroke="currentColor" 
                   className="opacity-50"
-                  fontSize={10} 
+                  fontSize={12} 
                   tickLine={false} 
                   axisLine={false}
                   tickFormatter={(val) => new Date(val).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
@@ -234,7 +234,7 @@ export default function MetaCapiHubPage() {
                 <YAxis 
                   stroke="currentColor" 
                   className="opacity-50"
-                  fontSize={10} 
+                  fontSize={12} 
                   tickLine={false} 
                   axisLine={false}
                   tickFormatter={(val) => `${val}`}
@@ -246,23 +246,23 @@ export default function MetaCapiHubPage() {
                 <Line 
                   type="monotone" 
                   dataKey="count" 
-                  stroke="#6366f1" 
+                  stroke="var(--crm-accent)" 
                   strokeWidth={3} 
-                  dot={{ r: 4, fill: '#6366f1', strokeWidth: 2, stroke: 'hsl(var(--background))' }}
-                  activeDot={{ r: 6, fill: '#6366f1', strokeWidth: 0 }}
+                  dot={{ r: 4, fill: 'var(--crm-accent)', strokeWidth: 2, stroke: 'hsl(var(--background))' }}
+                  activeDot={{ r: 6, fill: 'var(--crm-accent)', strokeWidth: 0 }}
                 />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm min-w-0 rounded-2xl flex flex-col">
+        <div className="col-span-3 bg-card border border-border shadow-sm min-w-0 rounded-2xl flex flex-col">
           <div className="p-5 pb-0">
-            <h3 className="text-[15px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-purple-500" />
+            <h3 className="text-[15px] font-bold text-foreground flex items-center gap-2">
+              <BarChart3 className="h-5 w-5 text-purple" />
               Events Breakdown
             </h3>
-            <p className="text-[13px] text-slate-500 mt-1">
+            <p className="text-[13px] text-text-secondary mt-1">
               Distribution of event types across all pixels.
             </p>
           </div>
@@ -277,7 +277,7 @@ export default function MetaCapiHubPage() {
                     type="category" 
                     stroke="currentColor" 
                     className="opacity-50"
-                    fontSize={11} 
+                    fontSize={12} 
                     tickLine={false} 
                     axisLine={false}
                     width={80}
@@ -294,7 +294,7 @@ export default function MetaCapiHubPage() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-50">
+              <div className="h-full flex flex-col items-center justify-center text-text-secondary opacity-50">
                 <BarChart3 className="h-12 w-12 mb-2" />
                 <p>No event data found</p>
               </div>
@@ -304,19 +304,19 @@ export default function MetaCapiHubPage() {
       </div>
 
       <Tabs defaultValue="tester" className="w-full">
-        <TabsList className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-          <TabsTrigger value="tester" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm data-[state=active]:text-slate-900 dark:data-[state=active]:text-white transition-all">
+        <TabsList className="bg-muted p-1 rounded-xl">
+          <TabsTrigger value="tester" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">
             <Terminal className="h-4 w-4" />
             Testing Console
           </TabsTrigger>
-          <TabsTrigger value="pixels" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm data-[state=active]:text-slate-900 dark:data-[state=active]:text-white transition-all">
+          <TabsTrigger value="pixels" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">
             <Settings className="h-4 w-4" />
             Manage Pixels
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="tester" className="mt-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden">
+          <div className="bg-card border border-border shadow-sm rounded-2xl overflow-hidden">
             <PixelTestConsole 
               pixels={pixels} 
               adAccounts={adAccounts} 
@@ -327,23 +327,23 @@ export default function MetaCapiHubPage() {
         </TabsContent>
 
         <TabsContent value="pixels" className="mt-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl flex flex-col">
-            <div className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="bg-card border border-border shadow-sm rounded-2xl flex flex-col">
+            <div className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border ">
               <div>
-                <h3 className="text-[15px] font-bold text-slate-900 dark:text-white">Active Meta Pixels</h3>
-                <p className="text-[13px] text-slate-500 mt-1">
+                <h3 className="text-[15px] font-bold text-foreground ">Active Meta Pixels</h3>
+                <p className="text-[13px] text-text-secondary mt-1">
                   Toggle pixels to enable or disable server-side tracking for specific lead sources.
                 </p>
               </div>
-              <Button onClick={() => setShowManualPixelDialog(true)} className="bg-primary hover:bg-primary/90 text-white shrink-0 rounded-lg font-semibold shadow-sm h-9 px-4">
+              <Button onClick={() => setShowManualPixelDialog(true)} className="bg-primary hover:bg-brand-hover text-white shrink-0 rounded-lg font-semibold shadow-sm h-9 px-4">
                 <Plus className="h-4 w-4 mr-2" />
                 Add Pixel
               </Button>
             </div>
             <div className="p-5">
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto bg-slate-50 dark:bg-slate-950/50">
+              <div className="rounded-xl border border-border overflow-x-auto bg-muted ">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
+                  <thead className="bg-muted text-text-secondary font-bold uppercase tracking-wider text-xs border-b border-border ">
                     <tr>
                       <th className="px-4 py-3">Pixel Name</th>
                       <th className="px-4 py-3">Pixel ID</th>
@@ -352,10 +352,10 @@ export default function MetaCapiHubPage() {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                  <tbody className="divide-y divide-border bg-card ">
                     {pixels.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground italic">
+                        <td colSpan={5} className="px-4 py-8 text-center text-text-secondary ">
                           No pixels found. Click "Add Pixel" to configure one manually.
                         </td>
                       </tr>
@@ -363,10 +363,10 @@ export default function MetaCapiHubPage() {
                       pixels.map((pixel) => (
                         <tr key={pixel.id} className="hover:bg-accent/50 transition-colors">
                           <td className="px-4 py-4 font-semibold">{pixel.name}</td>
-                          <td className="px-4 py-4 font-mono text-muted-foreground">{pixel.pixel_id}</td>
-                          <td className="px-4 py-4 text-muted-foreground">{pixel.ad_account_id}</td>
+                          <td className="px-4 py-4 font-mono text-text-secondary">{pixel.pixel_id}</td>
+                          <td className="px-4 py-4 text-text-secondary">{pixel.ad_account_id}</td>
                           <td className="px-4 py-4">
-                            <span className={cn("text-[11px] font-bold tracking-wider px-2 py-1 rounded-md", pixel.is_active ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-500 border border-emerald-200 dark:border-emerald-800/50" : "bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700")}>
+                            <span className={cn("text-xs font-bold tracking-wider px-2 py-1 rounded-md", pixel.is_active ? "bg-success-bg text-success border border-success-border " : "bg-muted text-text-secondary border border-border ")}>
                               {pixel.is_active ? 'ACTIVE' : 'INACTIVE'}
                             </span>
                           </td>
@@ -375,10 +375,10 @@ export default function MetaCapiHubPage() {
                               variant="outline" 
                               size="sm"
                               className={cn(
-                                "h-8 px-3 rounded-lg text-xs font-semibold shadow-sm",
+ "h-8 px-3 rounded-lg text-xs font-semibold shadow-sm",
                                 pixel.is_active 
-                                  ? "text-slate-500 hover:text-rose-600 hover:bg-rose-50 border-slate-200 hover:border-rose-200"
-                                  : "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 border-emerald-200"
+                                  ? "text-text-secondary hover:text-destructive hover:bg-destructive-bg border-border hover:border-destructive-border"
+                                  : "text-success hover:text-success hover:bg-success-bg border-success-border"
                               )}
                               onClick={async () => {
                                 try {

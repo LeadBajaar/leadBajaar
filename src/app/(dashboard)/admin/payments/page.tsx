@@ -157,31 +157,31 @@ export default function PaymentsPage() {
         />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="mb-6 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] w-full justify-start h-auto p-1 overflow-x-auto no-scrollbar">
+          <TabsList className="mb-6 bg-card border border-border w-full justify-start h-auto p-1 overflow-x-auto no-scrollbar">
             <TabsTrigger 
               value="pending"
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-[var(--crm-text-primary)] data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-text-secondary hover:text-foreground data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-foreground data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
             >
               <Clock className="w-4 h-4" />
               Pending Approvals
             </TabsTrigger>
             <TabsTrigger 
               value="all"
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-[var(--crm-text-primary)] data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-text-secondary hover:text-foreground data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-foreground data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
             >
               <CreditCard className="w-4 h-4" />
               All Payments
             </TabsTrigger>
             <TabsTrigger 
               value="coupons"
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-[var(--crm-text-primary)] data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-text-secondary hover:text-foreground data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-foreground data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
             >
               <Tag className="w-4 h-4" />
               Coupons
             </TabsTrigger>
             <TabsTrigger 
               value="settings"
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-[var(--crm-text-primary)] data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-text-secondary hover:text-foreground data-[state=active]:bg-[var(--crm-surface-active)] data-[state=active]:text-foreground data-[state=active]:font-bold data-[state=active]:shadow-sm transition-all"
             >
               <Settings className="w-4 h-4" />
               Settings
@@ -189,7 +189,7 @@ export default function PaymentsPage() {
           </TabsList>
 
           <TabsContent value="pending" className="mt-0 outline-none">
-            <Card className="border-none shadow-sm bg-[var(--crm-surface-1)] rounded-xl ring-1 ring-[var(--crm-border)] overflow-hidden">
+            <Card className="border-none shadow-sm bg-card rounded-xl ring-1 ring-border overflow-hidden">
               <CardHeader className="p-4 sm:p-6">
                 <CardTitle>Payments Awaiting Approval</CardTitle>
                 <CardDescription>Accounts will be fully activated upon your approval.</CardDescription>
@@ -197,16 +197,16 @@ export default function PaymentsPage() {
               <CardContent className="p-0 sm:p-6 sm:pt-0">
                 {isPendingLoading ? (
                   <div className="flex items-center justify-center p-8">
-                    <Loader2 className="h-8 w-8 animate-spin text-[var(--crm-text-secondary)]" />
+                    <Loader2 className="h-8 w-8 animate-spin text-text-secondary" />
                   </div>
                 ) : pendingPayments.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center p-8 text-center text-[var(--crm-text-secondary)]">
-                    <CheckCircle className="h-12 w-12 mb-4 text-emerald-500 opacity-50" />
+                  <div className="flex flex-col items-center justify-center p-8 text-center text-text-secondary">
+                    <CheckCircle className="h-12 w-12 mb-4 text-success opacity-50" />
                     <p>No pending payments right now.</p>
                     <p className="text-sm">All caught up!</p>
                   </div>
                 ) : (
-                  <div className="border-y sm:border border-x-0 border-[var(--crm-border)] sm:rounded-md overflow-x-auto no-scrollbar">
+                  <div className="border-y sm:border border-x-0 border-border sm:rounded-md overflow-x-auto no-scrollbar">
                     <Table>
                       <TableHeader className="bg-[var(--crm-surface-active)]">
                         <TableRow>
@@ -227,7 +227,7 @@ export default function PaymentsPage() {
                             <TableCell className="font-medium whitespace-nowrap">
                               {p.company?.name || 'Unknown'}
                               {p.company?.status === 'Temporary Active' && (
-                                <Badge variant="outline" className="ml-2 text-amber-500 border-amber-500/20 bg-amber-50">
+                                <Badge variant="outline" className="ml-2 text-warning border-warning bg-warning-bg">
                                   Temp Active
                                 </Badge>
                               )}
@@ -242,12 +242,12 @@ export default function PaymentsPage() {
                                 size="sm"
                                 onClick={() => confirmApprove(p.id, p.company?.name || 'Unknown', p.amount)}
                                 disabled={isApproving === p.id}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                                className="bg-success hover:bg-success text-white"
                               >
                                 {isApproving === p.id ? (
                                   <Loader2 className="h-4 w-4 animate-spin" />
                                 ) : (
-                                  'Approve'
+ 'Approve'
                                 )}
                               </Button>
                             </TableCell>
@@ -257,8 +257,8 @@ export default function PaymentsPage() {
                     </Table>
                     
                     {pendingMeta && pendingMeta.last_page > 1 && (
-                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-[var(--crm-border)]">
-                        <p className="text-sm text-[var(--crm-text-secondary)] text-center sm:text-left">
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-border">
+                        <p className="text-sm text-text-secondary text-center sm:text-left">
                           Showing {pendingMeta.from} to {pendingMeta.to} of {pendingMeta.total} entries
                         </p>
                         <Pagination className="justify-end mx-0 w-auto">
@@ -318,7 +318,7 @@ export default function PaymentsPage() {
           </TabsContent>
 
           <TabsContent value="all" className="mt-0 outline-none">
-            <Card className="border-none shadow-sm bg-[var(--crm-surface-1)] rounded-xl ring-1 ring-[var(--crm-border)] overflow-hidden">
+            <Card className="border-none shadow-sm bg-card rounded-xl ring-1 ring-border overflow-hidden">
               <CardHeader className="p-4 sm:p-6">
                 <CardTitle>Billing History</CardTitle>
                 <CardDescription>A comprehensive log of all payment transactions.</CardDescription>
@@ -326,15 +326,15 @@ export default function PaymentsPage() {
               <CardContent className="p-0 sm:p-6 sm:pt-0">
                 {isAllLoading ? (
                   <div className="flex items-center justify-center p-8">
-                    <Loader2 className="h-8 w-8 animate-spin text-[var(--crm-text-secondary)]" />
+                    <Loader2 className="h-8 w-8 animate-spin text-text-secondary" />
                   </div>
                 ) : allPayments.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center p-8 text-center text-[var(--crm-text-secondary)]">
-                    <CheckCircle className="h-12 w-12 mb-4 text-[var(--crm-text-secondary)] opacity-50" />
+                  <div className="flex flex-col items-center justify-center p-8 text-center text-text-secondary">
+                    <CheckCircle className="h-12 w-12 mb-4 text-text-secondary opacity-50" />
                     <p>No billing history found.</p>
                   </div>
                 ) : (
-                  <div className="border-y sm:border border-x-0 border-[var(--crm-border)] sm:rounded-md overflow-x-auto no-scrollbar">
+                  <div className="border-y sm:border border-x-0 border-border sm:rounded-md overflow-x-auto no-scrollbar">
                     <Table>
                       <TableHeader className="bg-[var(--crm-surface-active)]">
                         <TableRow>
@@ -360,19 +360,19 @@ export default function PaymentsPage() {
                                 {p.type || 'Standard'}
                               </Badge>
                             </TableCell>
-                            <TableCell className="font-semibold text-[var(--crm-text-primary)] whitespace-nowrap">
+                            <TableCell className="font-semibold text-foreground whitespace-nowrap">
                               ₹{p.amount}
                             </TableCell>
                             <TableCell className="whitespace-nowrap">
                               {p.status === 'pending' ? (
-                                <Badge variant="outline" className="text-amber-500 border-amber-500/20 bg-amber-50">Pending</Badge>
+                                <Badge variant="outline" className="text-warning border-warning bg-warning-bg">Pending</Badge>
                               ) : p.status === 'approved' ? (
-                                <Badge variant="outline" className="text-emerald-500 border-green-500/20 bg-green-50">Approved</Badge>
+                                <Badge variant="outline" className="text-success border-success bg-success-bg">Approved</Badge>
                               ) : (
                                 <Badge variant="outline">{p.status || 'Success'}</Badge>
                               )}
                             </TableCell>
-                            <TableCell className="text-[var(--crm-text-secondary)] text-sm whitespace-nowrap">
+                            <TableCell className="text-text-secondary text-sm whitespace-nowrap">
                               {p.processor ? p.processor.name : 'System'}
                             </TableCell>
                           </TableRow>
@@ -381,8 +381,8 @@ export default function PaymentsPage() {
                     </Table>
                     
                     {allMeta && allMeta.last_page > 1 && (
-                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-[var(--crm-border)]">
-                        <p className="text-sm text-[var(--crm-text-secondary)] text-center sm:text-left">
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t border-border">
+                        <p className="text-sm text-text-secondary text-center sm:text-left">
                           Showing {allMeta.from} to {allMeta.to} of {allMeta.total} entries
                         </p>
                         <Pagination className="justify-end mx-0 w-auto">

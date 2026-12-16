@@ -52,6 +52,7 @@ const PaginationLink = ({
         variant: isActive ? "outline" : "ghost",
         size,
       }),
+      isActive && "border-selected bg-selected text-selected-foreground hover:bg-selected hover:text-selected-foreground",
       className
     )}
     {...props}

@@ -82,19 +82,19 @@ export function MetaDataCompliancePanel({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-6">
+    <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-xs space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/90 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border ">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-2xs">
+            <div className="h-8 w-8 rounded-lg bg-success-bg border border-success-border flex items-center justify-center text-success shadow-2xs">
               <ShieldCheck className="h-4 w-4" />
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
+            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight">
               Data Privacy, Compliance &amp; Deletion
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal">
+          <p className="text-xs sm:text-sm text-text-secondary font-normal">
             Manage data retention, Meta App Platform compliance, and account disconnection.
           </p>
         </div>
@@ -104,9 +104,9 @@ export function MetaDataCompliancePanel({
           size="sm"
           onClick={handleRefreshClick}
           disabled={isRefreshing}
-          className="h-9 text-xs px-3.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-semibold shrink-0 shadow-2xs"
+          className="h-9 text-xs px-3.5 rounded-lg border-border bg-card hover:bg-muted text-foreground font-semibold shrink-0 shadow-2xs"
         >
-          <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefreshing ? "animate-spin text-blue-600" : "text-slate-500 dark:text-slate-400"}`} />
+          <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefreshing ? "animate-spin text-info" : "text-text-secondary "}`} />
           Refresh Connection Health
         </Button>
       </div>
@@ -114,11 +114,11 @@ export function MetaDataCompliancePanel({
       {/* Compliance Information & Actions */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
         {/* Left: Meta Platform Terms Card */}
-        <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-3 shadow-2xs">
-          <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+        <div className="p-5 rounded-2xl border border-border bg-muted space-y-3 shadow-2xs">
+          <h4 className="text-sm font-semibold text-foreground ">
             Meta Data Rights &amp; Privacy Policy
           </h4>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
+          <p className="text-text-secondary text-xs sm:text-sm font-normal leading-relaxed">
             LeadBajaar processes lead data received from Facebook Lead Ads strictly in accordance with Meta Platform Terms. Tokens and personal data are encrypted at rest. Lead submissions are retained only as long as required for CRM processing.
           </p>
           <div className="pt-2 flex items-center gap-3 text-xs font-semibold">
@@ -126,16 +126,16 @@ export function MetaDataCompliancePanel({
               href="https://leadbajaar.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              className="text-info hover:underline inline-flex items-center gap-1"
             >
               Privacy Policy <ExternalLink className="h-3 w-3" />
             </a>
-            <span className="text-slate-300">·</span>
+            <span className="text-text-tertiary">·</span>
             <a
               href="https://developers.facebook.com/terms"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              className="text-info hover:underline inline-flex items-center gap-1"
             >
               Meta Terms <ExternalLink className="h-3 w-3" />
             </a>
@@ -143,12 +143,12 @@ export function MetaDataCompliancePanel({
         </div>
 
         {/* Right: Data Control Actions */}
-        <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="p-5 rounded-2xl border border-border bg-muted flex flex-col justify-between space-y-4 shadow-2xs">
           <div className="space-y-1.5">
-            <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h4 className="text-sm font-semibold text-foreground ">
               User Data Deletion &amp; Revocation
             </h4>
-            <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-normal leading-relaxed">
+            <p className="text-text-secondary text-xs sm:text-sm font-normal leading-relaxed">
               You can trigger a verified Meta data deletion callback or revoke all Facebook permissions and disconnect this CRM integration at any time.
             </p>
           </div>
@@ -158,9 +158,9 @@ export function MetaDataCompliancePanel({
               variant="outline"
               size="sm"
               onClick={() => setIsDeletionDialogOpen(true)}
-              className="h-9 text-xs px-3.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-slate-700 dark:text-white shadow-2xs"
+              className="h-9 text-xs px-3.5 rounded-lg border-border bg-card hover:bg-muted font-semibold text-foreground shadow-2xs"
             >
-              <Trash2 className="h-3.5 w-3.5 mr-1.5 text-slate-500 dark:text-slate-400" />
+              <Trash2 className="h-3.5 w-3.5 mr-1.5 text-text-secondary " />
               Request Data Deletion
             </Button>
 
@@ -168,7 +168,7 @@ export function MetaDataCompliancePanel({
               variant="outline"
               size="sm"
               onClick={() => setIsDisconnectDialogOpen(true)}
-              className="h-9 text-xs px-3.5 rounded-lg text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900 bg-rose-50/60 hover:bg-rose-100 font-semibold shadow-2xs"
+              className="h-9 text-xs px-3.5 rounded-lg text-destructive border border-destructive-border bg-destructive-bg hover:bg-destructive-bg font-semibold shadow-2xs"
             >
               <Unlink className="h-3.5 w-3.5 mr-1.5" />
               Disconnect Integration
@@ -179,13 +179,13 @@ export function MetaDataCompliancePanel({
 
       {/* Confirmation Code Notice if deletion was requested */}
       {confirmationCode && (
-        <div className="p-4 rounded-xl border border-emerald-400 bg-emerald-100 text-xs text-emerald-950 font-bold flex items-center justify-between shadow-xs">
+        <div className="p-4 rounded-xl border border-success-border bg-success-bg text-xs text-success font-bold flex items-center justify-between shadow-xs">
           <span>Deletion Request Active: Confirmation Code <strong>{confirmationCode}</strong></span>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setConfirmationCode(null)}
-            className="h-7 text-xs px-2.5 text-emerald-900 hover:bg-emerald-200 font-bold"
+            className="h-7 text-xs px-2.5 text-success hover:bg-success-bg font-bold"
           >
             Dismiss
           </Button>
@@ -194,15 +194,15 @@ export function MetaDataCompliancePanel({
 
       {/* Data Deletion Dialog */}
       <Dialog open={isDeletionDialogOpen} onOpenChange={setIsDeletionDialogOpen}>
-        <DialogContent className="sm:max-w-md bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
+        <DialogContent className="sm:max-w-md bg-card border-border ">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-950 dark:text-white">Request Data Deletion</DialogTitle>
-            <DialogDescription className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+            <DialogTitle className="text-base font-bold text-foreground ">Request Data Deletion</DialogTitle>
+            <DialogDescription className="text-xs text-foreground font-medium">
               This initiates a formal Meta GDPR Data Deletion Callback request. All synced Meta tokens, forms metadata, and leads will be purged according to policy.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="py-2 text-xs text-slate-800 dark:text-slate-200 font-semibold space-y-2">
+          <div className="py-2 text-xs text-foreground font-semibold space-y-2">
             <p>Are you sure you want to proceed with requesting permanent data deletion?</p>
           </div>
 
@@ -212,16 +212,16 @@ export function MetaDataCompliancePanel({
               size="sm"
               onClick={() => setIsDeletionDialogOpen(false)}
               disabled={isDeleting}
-              className="text-xs h-9 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold"
+              className="text-xs h-9 border-border text-foreground font-bold"
             >
               Cancel
             </Button>
             <Button
-              variant="destructive"
+              variant="danger"
               size="sm"
               onClick={handleConfirmDeletion}
               disabled={isDeleting}
-              className="text-xs h-9 bg-rose-600 hover:bg-rose-700 text-white font-bold"
+              className="text-xs h-9 text-white font-bold"
             >
               {isDeleting && <Loader2 className="h-3.5 w-3.5 animate-spin mr-1.5" />}
               Confirm Deletion Request
@@ -232,17 +232,17 @@ export function MetaDataCompliancePanel({
 
       {/* Disconnect Dialog */}
       <Dialog open={isDisconnectDialogOpen} onOpenChange={setIsDisconnectDialogOpen}>
-        <DialogContent className="sm:max-w-md bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700">
+        <DialogContent className="sm:max-w-md bg-card border-border ">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-slate-950 dark:text-white">Disconnect Meta Integration</DialogTitle>
-            <DialogDescription className="text-xs text-slate-700 dark:text-slate-300 font-medium">
+            <DialogTitle className="text-base font-bold text-foreground ">Disconnect Meta Integration</DialogTitle>
+            <DialogDescription className="text-xs text-foreground font-medium">
               Disconnecting will revoke the Meta access token, stop incoming webhooks, and deactivate lead ads synchronization.
             </DialogDescription>
           </DialogHeader>
 
           <div className="py-2 text-xs space-y-2">
-            <div className="p-3.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-bold flex items-start gap-2">
-              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-800" />
+            <div className="p-3.5 rounded-lg bg-warning-bg border border-warning-border text-warning font-bold flex items-start gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-warning" />
               <span>You can reconnect at any time. Existing leads previously saved in your CRM will remain untouched.</span>
             </div>
           </div>
@@ -253,16 +253,16 @@ export function MetaDataCompliancePanel({
               size="sm"
               onClick={() => setIsDisconnectDialogOpen(false)}
               disabled={isDisconnecting}
-              className="text-xs h-9 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold"
+              className="text-xs h-9 border-border text-foreground font-bold"
             >
               Cancel
             </Button>
             <Button
-              variant="destructive"
+              variant="danger"
               size="sm"
               onClick={handleConfirmDisconnect}
               disabled={isDisconnecting}
-              className="text-xs h-9 bg-rose-600 hover:bg-rose-700 text-white font-bold"
+              className="text-xs h-9 text-white font-bold"
             >
               {isDisconnecting && <Loader2 className="h-3.5 w-3.5 animate-spin mr-1.5" />}
               Disconnect Account

@@ -125,17 +125,17 @@ export default function AdminChatbotTemplatesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Manage Chatbot Templates</h1>
-          <p className="text-sm text-slate-500">Add, edit, or remove Evolution Chatbot flow templates.</p>
+          <p className="text-sm text-text-secondary">Add, edit, or remove Evolution Chatbot flow templates.</p>
         </div>
-        <Button onClick={() => router.push("/admin/chatbot-templates/builder/new")} className="bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white">
+        <Button onClick={() => router.push("/admin/chatbot-templates/builder/new")} className="bg-primary hover:bg-primary-hover text-white">
           <Plus className="w-4 h-4 mr-2" />
           New Template Flow
         </Button>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-card border rounded-xl overflow-hidden shadow-sm">
         <Table>
-          <TableHeader className="bg-slate-50 dark:bg-slate-800/50">
+          <TableHeader className="bg-muted ">
             <TableRow>
               <TableHead>Template Name</TableHead>
               <TableHead>Trigger</TableHead>
@@ -148,12 +148,12 @@ export default function AdminChatbotTemplatesPage() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={5} className="h-32 text-center">
-                  <Loader2 className="w-6 h-6 animate-spin mx-auto text-slate-400" />
+                  <Loader2 className="w-6 h-6 animate-spin mx-auto text-text-tertiary" />
                 </TableCell>
               </TableRow>
             ) : templates.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="h-32 text-center text-slate-500">
+                <TableCell colSpan={5} className="h-32 text-center text-text-secondary">
                   No templates found. Create one to get started.
                 </TableCell>
               </TableRow>
@@ -162,25 +162,25 @@ export default function AdminChatbotTemplatesPage() {
                 <TableRow key={tpl.id}>
                   <TableCell>
                     <div className="font-semibold text-sm">{tpl.name}</div>
-                    <div className="text-xs text-slate-500 line-clamp-1 max-w-[300px]">{tpl.description}</div>
+                    <div className="text-xs text-text-secondary line-clamp-1 max-w-[300px]">{tpl.description}</div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="font-mono text-[10px]">{tpl.trigger}</Badge>
+                    <Badge variant="outline" className="font-mono text-xs">{tpl.trigger}</Badge>
                   </TableCell>
                   <TableCell className="capitalize text-xs">{tpl.category}</TableCell>
                   <TableCell>
-                    <Badge variant="secondary" className="text-[10px]">{tpl.badge}</Badge>
+                    <Badge variant="secondary" className="text-xs">{tpl.badge}</Badge>
                   </TableCell>
                   <TableCell className="text-right space-x-2">
                     <Button variant="outline" size="sm" onClick={() => router.push(`/admin/chatbot-templates/builder/${tpl.id}`)} className="h-8">
-                      <Sliders className="w-3.5 h-3.5 mr-2 text-indigo-500" />
+                      <Sliders className="w-3.5 h-3.5 mr-2 text-brand" />
                       Edit Flow
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => handleOpenModal(tpl)} title="Edit Settings">
-                      <Settings className="w-4 h-4 text-slate-500" />
+                      <Settings className="w-4 h-4 text-text-secondary" />
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => handleDelete(tpl.id)} title="Delete">
-                      <Trash2 className="w-4 h-4 text-rose-500" />
+                      <Trash2 className="w-4 h-4 text-destructive" />
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -219,7 +219,7 @@ export default function AdminChatbotTemplatesPage() {
             <div className="space-y-1">
               <Label>Category</Label>
               <select 
-                className="w-full flex h-9 rounded-md border border-slate-200 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-950 dark:border-slate-800 dark:focus-visible:ring-slate-300"
+                className="w-full flex h-9 rounded-md border border-border bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none "
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
               >
@@ -252,7 +252,7 @@ export default function AdminChatbotTemplatesPage() {
             <div className="space-y-1">
               <Label>Icon Name</Label>
               <select 
-                className="w-full flex h-9 rounded-md border border-slate-200 bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-950 dark:border-slate-800 dark:focus-visible:ring-slate-300"
+                className="w-full flex h-9 rounded-md border border-border bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none "
                 value={formData.icon}
                 onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
               >
@@ -269,7 +269,7 @@ export default function AdminChatbotTemplatesPage() {
 
           <div className="flex justify-end gap-3 pt-4 border-t">
             <Button variant="outline" onClick={() => setIsModalOpen(false)}>Cancel</Button>
-            <Button onClick={handleSave} className="bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white">
+            <Button onClick={handleSave} className="bg-primary hover:bg-primary-hover text-white">
               Save Template
             </Button>
           </div>

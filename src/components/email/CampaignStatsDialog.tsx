@@ -104,24 +104,24 @@ export function CampaignStatsDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[820px] w-full max-h-[92vh] overflow-y-auto rounded-2xl p-6 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-2xl">
-        <DialogHeader className="space-y-1 text-left pb-4 border-b border-gray-100 dark:border-slate-800">
+      <DialogContent className="max-w-[820px] w-full max-h-[92vh] overflow-y-auto rounded-2xl p-6 bg-card border border-border shadow-2xl">
+        <DialogHeader className="space-y-1 text-left pb-4 border-b border-border ">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 border border-purple-100 dark:border-purple-900/50">
+              <span className="p-2.5 rounded-xl bg-purple-bg text-purple border border-purple ">
                 <BarChart3 className="h-5 w-5" />
               </span>
               <div>
-                <DialogTitle className="text-xl font-black text-slate-900 dark:text-white satoshi-heading">
+                <DialogTitle className="text-xl font-bold text-foreground satoshi-heading">
                   Campaign Telemetry & Recipient Analytics
                 </DialogTitle>
-                <DialogDescription className="text-xs text-slate-500 font-medium">
+                <DialogDescription className="text-xs text-text-secondary font-medium">
                   {campaign?.name || "Campaign Analytics"}
                 </DialogDescription>
               </div>
             </div>
 
-            <Badge className="capitalize text-[10px] font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border-none">
+            <Badge className="capitalize text-xs font-extrabold px-3 py-1 rounded-full bg-muted text-foreground border-none">
               Status: {campaign?.status || "draft"}
             </Badge>
           </div>
@@ -129,28 +129,28 @@ export function CampaignStatsDialog({
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-16 space-y-3">
-            <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
-            <p className="text-xs font-semibold text-slate-400">Loading recipient telemetry and event traces...</p>
+            <Loader2 className="h-8 w-8 animate-spin text-purple" />
+            <p className="text-xs font-semibold text-text-tertiary">Loading recipient telemetry and event traces...</p>
           </div>
         ) : (
           <div className="space-y-6 pt-3">
             {/* Metadata bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-muted border border-border text-xs">
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Subject</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Subject</span>
+                <span className="font-semibold text-foreground truncate block">
                   {campaign?.subject || "No subject"}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Template</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Template</span>
+                <span className="font-semibold text-foreground truncate block">
                   {campaign?.template?.name || "Default Template"}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Created</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider block">Created</span>
+                <span className="font-semibold text-foreground block">
                   {campaign?.created_at ? format(new Date(campaign.created_at), "MMM d, yyyy") : "-"}
                 </span>
               </div>
@@ -158,88 +158,88 @@ export function CampaignStatsDialog({
 
             {/* Metrics 4-Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-4 rounded-xl border border-blue-200/60 bg-blue-50/50 dark:bg-blue-950/20">
-                <div className="flex items-center gap-1.5 text-blue-600 mb-1">
+              <div className="p-4 rounded-xl border border-info-border bg-info-bg ">
+                <div className="flex items-center gap-1.5 text-info mb-1">
                   <Send className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Dispatched</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Dispatched</span>
                 </div>
-                <div className="text-2xl font-black text-slate-900 dark:text-white">
+                <div className="text-2xl font-bold text-foreground ">
                   {sentCount}
                 </div>
-                <div className="text-[10px] text-slate-500 font-semibold mt-0.5">
+                <div className="text-xs text-text-secondary font-semibold mt-0.5">
                   of {totalRecipients} queued
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-emerald-200/60 bg-emerald-50/50 dark:bg-emerald-950/20">
-                <div className="flex items-center gap-1.5 text-emerald-600 mb-1">
+              <div className="p-4 rounded-xl border border-success-border bg-success-bg ">
+                <div className="flex items-center gap-1.5 text-success mb-1">
                   <Eye className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Opened</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Opened</span>
                 </div>
-                <div className="text-2xl font-black text-slate-900 dark:text-white">
+                <div className="text-2xl font-bold text-foreground ">
                   {openedCount}
                 </div>
-                <div className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold mt-0.5">
+                <div className="text-xs text-success font-bold mt-0.5">
                   {openRate}% Open Rate
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-indigo-200/60 bg-indigo-50/50 dark:bg-indigo-950/20">
-                <div className="flex items-center gap-1.5 text-indigo-600 mb-1">
+              <div className="p-4 rounded-xl border border-brand-soft bg-brand-soft ">
+                <div className="flex items-center gap-1.5 text-brand mb-1">
                   <MousePointerClick className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Clicked</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Clicked</span>
                 </div>
-                <div className="text-2xl font-black text-slate-900 dark:text-white">
+                <div className="text-2xl font-bold text-foreground ">
                   {clickedCount}
                 </div>
-                <div className="text-[10px] text-indigo-700 dark:text-indigo-400 font-bold mt-0.5">
+                <div className="text-xs text-brand font-bold mt-0.5">
                   {clickRate}% Click-to-Open
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/50 dark:bg-rose-950/20">
-                <div className="flex items-center gap-1.5 text-rose-600 mb-1">
+              <div className="p-4 rounded-xl border border-destructive-border bg-destructive-bg ">
+                <div className="flex items-center gap-1.5 text-destructive mb-1">
                   <AlertTriangle className="h-3.5 w-3.5" />
-                  <span className="text-[11px] font-bold uppercase tracking-wider">Bounced</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Bounced</span>
                 </div>
-                <div className="text-2xl font-black text-slate-900 dark:text-white">
+                <div className="text-2xl font-bold text-foreground ">
                   {bouncedCount}
                 </div>
-                <div className="text-[10px] text-rose-700 dark:text-rose-400 font-bold mt-0.5">
+                <div className="text-xs text-destructive font-bold mt-0.5">
                   {sentCount > 0 ? ((bouncedCount / sentCount) * 100).toFixed(1) : 0}% Bounce Rate
                 </div>
               </div>
             </div>
 
             {/* Device Demographics Strip */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-gray-200/80 dark:border-slate-700 shadow-2xs space-y-3">
+            <div className="p-4 rounded-2xl bg-card border border-border shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                     📱 Reader Device Breakdown
                   </span>
-                  <span className="text-[11px] text-slate-400">({totalDeviceEvents} total interactions)</span>
+                  <span className="text-xs text-text-tertiary">({totalDeviceEvents} total interactions)</span>
                 </div>
                 
                 <div className="flex items-center gap-4 text-xs font-bold">
-                  <span className="flex items-center gap-1.5 text-indigo-600">
+                  <span className="flex items-center gap-1.5 text-brand">
                     <Smartphone className="h-3.5 w-3.5" /> Mobile: {mobilePct}% ({mobileCount})
                   </span>
-                  <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                  <span className="flex items-center gap-1.5 text-text-tertiary ">
                     <Monitor className="h-3.5 w-3.5" /> Desktop: {desktopPct}% ({desktopCount})
                   </span>
                 </div>
               </div>
 
               {/* Progress Bar */}
-              <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden flex">
+              <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden flex">
                 <div 
                   style={{ width: `${totalDeviceEvents > 0 ? mobilePct : 50}%` }} 
-                  className="bg-indigo-600 h-full transition-all duration-500" 
+                  className="bg-brand h-full transition-all duration-500" 
                 />
                 <div 
                   style={{ width: `${totalDeviceEvents > 0 ? desktopPct : 50}%` }} 
-                  className="bg-slate-400 h-full transition-all duration-500" 
+                  className="bg-text-secondary h-full transition-all duration-500" 
                 />
               </div>
             </div>
@@ -248,33 +248,33 @@ export function CampaignStatsDialog({
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <Users className="h-4 w-4 text-[#2A3ED6]" /> Recipient Activity Logs
+                  <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                    <Users className="h-4 w-4 text-brand" /> Recipient Activity Logs
                   </h4>
-                  <p className="text-[11px] text-slate-500 font-medium">
+                  <p className="text-xs text-text-secondary font-medium">
                     Inspect individual lead delivery status, open counts, and click telemetry.
                   </p>
                 </div>
 
                 <div className="relative w-full sm:w-64">
-                  <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary" />
                   <Input
                     placeholder="Search recipient email..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-8 pl-8 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700"
+                    className="h-8 pl-8 text-xs rounded-xl bg-muted border-border "
                   />
                 </div>
               </div>
 
               {recipientLogs.length === 0 ? (
-                <div className="p-8 text-center rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 text-xs text-slate-400 font-medium">
+                <div className="p-8 text-center rounded-xl bg-muted border border-border text-xs text-text-tertiary font-medium">
                   No individual recipient logs found for this campaign yet.
                 </div>
               ) : (
-                <div className="rounded-xl border border-gray-200/80 dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-900 max-h-64 overflow-y-auto">
+                <div className="rounded-xl border border-border overflow-hidden bg-card max-h-64 overflow-y-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 dark:bg-slate-800 text-[10px] font-bold text-slate-500 uppercase tracking-wider border-b border-gray-200/80 dark:border-slate-700 sticky top-0 z-10">
+                    <thead className="bg-muted text-xs font-bold text-text-secondary uppercase tracking-wider border-b border-border sticky top-0 z-10">
                       <tr>
                         <th className="py-2.5 px-3">Recipient</th>
                         <th className="py-2.5 px-3">Status</th>
@@ -284,15 +284,15 @@ export function CampaignStatsDialog({
                         <th className="py-2.5 px-3">Last Event</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-border ">
                       {filteredLogs.map((log) => {
                         const hasOpened = (log.open_count || 0) > 0;
                         const hasClicked = (log.click_count || 0) > 0;
 
                         return (
-                          <tr key={log.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/50 transition-colors">
-                            <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-[10px] text-slate-600 font-bold shrink-0">
+                          <tr key={log.id} className="hover:bg-muted transition-colors">
+                            <td className="py-2.5 px-3 font-semibold text-foreground flex items-center gap-1.5">
+                              <span className="w-5 h-5 rounded-full bg-muted flex items-center justify-center text-xs text-text-secondary font-bold shrink-0">
                                 {log.recipient_email?.charAt(0).toUpperCase()}
                               </span>
                               <span className="truncate max-w-[180px]">{log.recipient_email}</span>
@@ -300,47 +300,47 @@ export function CampaignStatsDialog({
 
                             <td className="py-2.5 px-3">
                               <span className={cn(
-                                "px-2 py-0.5 rounded-full text-[10px] font-extrabold capitalize border",
-                                hasClicked && "bg-indigo-50 text-indigo-700 border-indigo-200",
-                                !hasClicked && hasOpened && "bg-emerald-50 text-emerald-700 border-emerald-200",
-                                !hasClicked && !hasOpened && log.status === "sent" && "bg-blue-50 text-blue-700 border-blue-200",
-                                log.status === "failed" && "bg-rose-50 text-rose-700 border-rose-200",
-                                log.status === "queued" && "bg-slate-100 text-slate-600 border-slate-200"
+ "px-2 py-0.5 rounded-full text-xs font-extrabold capitalize border",
+                                hasClicked && "bg-brand-soft text-brand border-brand-soft",
+                                !hasClicked && hasOpened && "bg-success-bg text-success border-success-border",
+                                !hasClicked && !hasOpened && log.status === "sent" && "bg-info-bg text-info border-info-border",
+                                log.status === "failed" && "bg-destructive-bg text-destructive border-destructive-border",
+                                log.status === "queued" && "bg-muted text-text-secondary border-border"
                               )}>
                                 {hasClicked ? "Clicked" : hasOpened ? "Opened" : log.status || "Delivered"}
                               </span>
                             </td>
 
                             <td className="py-2.5 px-3">
-                              <span className={cn("font-bold", hasOpened ? "text-emerald-600" : "text-slate-400")}>
+                              <span className={cn("font-bold", hasOpened ? "text-success" : "text-text-tertiary")}>
                                 {log.open_count || 0}x
                               </span>
                             </td>
 
                             <td className="py-2.5 px-3">
-                              <span className={cn("font-bold", hasClicked ? "text-indigo-600" : "text-slate-400")}>
+                              <span className={cn("font-bold", hasClicked ? "text-brand" : "text-text-tertiary")}>
                                 {log.click_count || 0}x
                               </span>
                             </td>
 
-                            <td className="py-2.5 px-3 text-slate-500 font-medium">
+                            <td className="py-2.5 px-3 text-text-secondary font-medium">
                               {log.device ? (
-                                <span className="flex items-center gap-1 text-[11px]">
-                                  {log.device === "Mobile" ? <Smartphone className="h-3 w-3 text-indigo-500" /> : <Monitor className="h-3 w-3 text-slate-500" />}
+                                <span className="flex items-center gap-1 text-xs">
+                                  {log.device === "Mobile" ? <Smartphone className="h-3 w-3 text-brand" /> : <Monitor className="h-3 w-3 text-text-secondary" />}
                                   {log.device}
                                 </span>
                               ) : (
-                                <span className="text-slate-400">-</span>
+                                <span className="text-text-tertiary">-</span>
                               )}
                             </td>
 
-                            <td className="py-2.5 px-3 text-slate-500 font-medium">
+                            <td className="py-2.5 px-3 text-text-secondary font-medium">
                               {log.last_event?.time ? (
-                                <span className="text-[11px] block truncate max-w-[140px]" title={log.last_event.url || ""}>
+                                <span className="text-xs block truncate max-w-[140px]" title={log.last_event.url || ""}>
                                   {formatDistanceToNow(new Date(log.last_event.time), { addSuffix: true })}
                                 </span>
                               ) : (
-                                <span className="text-slate-400 text-[11px]">Awaiting read</span>
+                                <span className="text-text-tertiary text-xs">Awaiting read</span>
                               )}
                             </td>
                           </tr>
@@ -353,8 +353,8 @@ export function CampaignStatsDialog({
             </div>
 
             {/* Smart Telemetry Banner */}
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 text-[11px] text-slate-500 leading-relaxed flex items-start gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-xl bg-muted border border-border text-xs text-text-secondary leading-relaxed flex items-start gap-2">
+              <ShieldCheck className="h-4 w-4 text-success shrink-0 mt-0.5" />
               <span>
                 <strong>CRM Integrated Telemetry:</strong> Every email open and link click is also automatically recorded onto the lead's CRM Timeline and triggers Meta CAPI conversion attribution.
               </span>
@@ -362,11 +362,11 @@ export function CampaignStatsDialog({
           </div>
         )}
 
-        <div className="flex justify-end pt-4 border-t border-gray-100 dark:border-slate-800">
+        <div className="flex justify-end pt-4 border-t border-border ">
           <Button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="h-10 px-5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs"
+            className="h-10 px-5 rounded-xl bg-shell-bg text-white font-bold text-xs"
           >
             Close
           </Button>

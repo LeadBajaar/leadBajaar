@@ -129,7 +129,7 @@ function NavigationProgressBarContent() {
         className="h-[2.5px] w-full transition-all duration-200 ease-out shadow-[0_0_12px_rgba(254,69,72,0.85)]"
         style={{
           width: `${progress}%`,
-          background: 'linear-gradient(90deg, #FE4548 0%, #FF6E54 50%, #FFA07A 100%)',
+          background: 'var(--crm-coral-500)',
         }}
       />
     </div>

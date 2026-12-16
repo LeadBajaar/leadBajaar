@@ -18,13 +18,13 @@ export function SkeletonDashboard({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-3", className)} role="status" aria-label="Loading dashboard">
       {/* Today Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-5 shadow-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 rounded-[var(--r-sm)] border border-border bg-card p-5 shadow-sm">
         {[0, 1, 2].map((i) => (
           <div
             key={i}
             className={cn(
-              "flex flex-col gap-2 px-0 sm:px-5",
-              i > 0 && "sm:border-l sm:border-[var(--crm-border)]"
+ "flex flex-col gap-2 px-0 sm:px-5",
+              i > 0 && "sm:border-l sm:border-border"
             )}
           >
             <Block className="h-[10px] w-24" />
@@ -43,7 +43,7 @@ export function SkeletonDashboard({ className }: { className?: string }) {
 
       {/* Pipeline + activity row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="flex flex-col gap-3 rounded-[var(--r-sm)] border border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-3 shadow-sm">
+        <div className="flex flex-col gap-3 rounded-[var(--r-sm)] border border-border bg-card p-3 shadow-sm">
           <Block className="h-4 w-32" />
           <Block className="h-6 w-full" />
           <Block className="h-2.5 w-40" />

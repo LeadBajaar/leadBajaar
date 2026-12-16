@@ -51,32 +51,32 @@ export const QuestionSummary = ({ question, index, onEdit, onRemove }: Props) =>
       ref={setNodeRef}
       style={style}
       className={cn(
-        "bg-[var(--crm-surface-1)]  border border-[var(--crm-border)]  rounded-xl shadow-sm transition-all duration-200 group flex items-center gap-4 p-3 pr-4",
-        isDragging && "opacity-50 scale-[0.98] shadow-lg border-[var(--crm-accent)]"
+ "bg-card  border border-border  rounded-xl shadow-sm transition-all duration-200 group flex items-center gap-4 p-3 pr-4",
+        isDragging && "opacity-50 scale-[0.98] shadow-lg border-brand"
       )}
     >
       <div 
         {...attributes} 
         {...listeners} 
-        className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-[var(--crm-surface-3)] transition-colors text-[var(--crm-text-secondary)]"
+        className="cursor-grab active:cursor-grabbing p-1.5 rounded-lg hover:bg-secondary transition-colors text-text-secondary"
       >
         <GripVertical className="h-4 w-4" />
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-0.5">
-          <span className="text-xs font-bold text-[var(--crm-text-primary)] truncate max-w-[300px]">
+          <span className="text-xs font-bold text-foreground truncate max-w-[300px]">
             {question.question || 'Untitled Question'}
           </span>
-          {question.required && <span className="text-red-500 text-[10px] font-black">*</span>}
+          {question.required && <span className="text-destructive text-xs font-bold">*</span>}
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 text-[10px] font-bold text-[var(--crm-text-secondary)] uppercase tracking-widest">
+          <div className="flex items-center gap-1 text-xs font-bold text-text-secondary uppercase tracking-widest">
             {getTypeIcon(question.type)}
             {question.type}
           </div>
           {question.description && (
-            <span className="text-[10px] text-[var(--crm-text-secondary)] font-medium truncate">• {question.description}</span>
+            <span className="text-xs text-text-secondary font-medium truncate">• {question.description}</span>
           )}
         </div>
       </div>
@@ -86,7 +86,7 @@ export const QuestionSummary = ({ question, index, onEdit, onRemove }: Props) =>
           variant="ghost"
           size="icon"
           onClick={() => onEdit(index)}
-          className="h-8 w-8 text-[var(--crm-text-secondary)] hover:text-[var(--crm-accent)] hover:bg-[var(--crm-accent-soft)] rounded-lg transition-all"
+          className="h-8 w-8 text-text-secondary hover:text-brand hover:bg-brand-soft rounded-lg transition-all"
         >
           <Edit2 className="h-3.5 w-3.5" />
         </Button>
@@ -95,7 +95,7 @@ export const QuestionSummary = ({ question, index, onEdit, onRemove }: Props) =>
             variant="ghost"
             size="icon"
             onClick={() => onRemove(index)}
-            className="h-8 w-8 text-[var(--crm-text-secondary)] hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+            className="h-8 w-8 text-text-secondary hover:text-destructive hover:bg-destructive-bg rounded-lg transition-all"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>

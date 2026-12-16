@@ -1,5 +1,6 @@
 'use client';
 
+import { StatCard } from '@/components/ui/stat-card'
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -83,10 +84,10 @@ export default function ErrorMonitoringPage() {
   );
 
   const getStatusColor = (message: string) => {
-    if (message.includes('Crash')) return 'bg-red-500/10 text-red-600 border-red-500/20';
-    if (message.includes('422') || message.includes('Validation')) return 'bg-orange-500/10 text-orange-600 border-orange-500/20';
-    if (message.includes('401')) return 'bg-purple-500/10 text-purple-600 border-purple-500/20';
-    return 'bg-blue-500/10 text-primary border-primary/20';
+    if (message.includes('Crash')) return 'bg-destructive-bg text-destructive border-destructive-border';
+    if (message.includes('422') || message.includes('Validation')) return 'bg-warning-bg text-warning border-warning-border';
+    if (message.includes('401')) return 'bg-purple-bg text-purple border-purple-bg';
+    return 'bg-info-bg text-info border-info-border';
   };
 
   return (
@@ -96,22 +97,22 @@ export default function ErrorMonitoringPage() {
         <PageHeader
           title="Error Monitoring"
           description="Live tracking and analysis of application-wide errors and crashes."
-          icon={<ShieldAlert className="h-6 w-6 text-red-600" />}
+          icon={<ShieldAlert className="h-6 w-6 text-destructive" />}
           actions={
             <div className="flex items-center gap-3 w-full md:w-auto">
               <Button 
                 variant="outline" 
                 onClick={fetchLogs} 
-                className="flex-1 md:flex-none border-[var(--crm-border)] h-11"
+                className="flex-1 md:flex-none border-border h-11"
                 disabled={isLoading}
               >
                 <RefreshCcw className={`h-4 w-4 mr-2 ${isLoading ? 'animate-spin' : ''}`} />
                 Refresh
               </Button>
               <Button 
-                variant="destructive" 
+                variant="danger" 
                 onClick={clearLogs} 
-                className="flex-1 md:flex-none h-11 bg-red-600 hover:bg-red-700 shadow-lg shadow-red-600/20"
+                className="flex-1 md:flex-none h-11 shadow-lg "
               >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Clear Logs
@@ -121,82 +122,27 @@ export default function ErrorMonitoringPage() {
         />
 
         {/* Stats Summary Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-          <Card className="border-none shadow-sm bg-[var(--crm-surface-1)]">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-red-500/10 flex items-center justify-center">
-                  <AlertCircle className="h-6 w-6 text-red-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--crm-text-secondary)]">Total Errors</p>
-                  <p className="text-3xl font-bold text-[var(--crm-text-primary)]">{logs.length}</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="border-none shadow-sm bg-[var(--crm-surface-1)]">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-orange-500/10 flex items-center justify-center">
-                  <Database className="h-6 w-6 text-orange-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--crm-text-secondary)]">API Failures</p>
-                  <p className="text-3xl font-bold text-[var(--crm-text-primary)]">
-                    {logs.filter(l => l.message.includes('API')).length}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-none shadow-sm bg-[var(--crm-surface-1)]">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-purple-500/10 flex items-center justify-center">
-                  <Terminal className="h-6 w-6 text-purple-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--crm-text-secondary)]">Client Crashes</p>
-                  <p className="text-3xl font-bold text-[var(--crm-text-primary)]">
-                    {logs.filter(l => l.message.includes('Crash')).length}
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-none shadow-sm bg-[var(--crm-surface-1)]">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-2xl bg-blue-500/10 flex items-center justify-center">
-                  <Clock className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--crm-text-secondary)]">Environment</p>
-                  <p className="text-3xl font-bold text-[var(--crm-text-primary)] uppercase">local</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <StatCard label="Total Errors" tone="danger" icon={AlertCircle} value={logs.length} hint="In the current log session" />
+          <StatCard label="API Failures" tone="warning" icon={Database} value={logs.filter(l => l.message.includes('API')).length} hint="Failed API calls" />
+          <StatCard label="Client Crashes" tone="purple" icon={Terminal} value={logs.filter(l => l.message.includes('Crash')).length} hint="Front-end exceptions" />
+          <StatCard label="Environment" tone="info" icon={Clock} value={<span className="uppercase">local</span>} hint="Where errors are captured" />
         </div>
 
         {/* Main Log Table */}
-        <Card className="border-none shadow-xl bg-[var(--crm-surface-1)] overflow-hidden">
-          <CardHeader className="border-b border-[var(--crm-border)] flex flex-row items-center justify-between bg-[var(--crm-surface-2)] px-6 py-5">
+        <Card className="overflow-hidden">
+          <CardHeader className="border-b border-border flex flex-row items-center justify-between px-6 py-4">
             <div>
-              <CardTitle className="text-xl font-bold flex items-center gap-2 text-slate-800">
-                <Terminal className="h-5 w-5 text-primary" />
+              <CardTitle className="text-sm font-semibold flex items-center gap-2 text-foreground">
+                <Terminal className="h-4 w-4 text-brand" />
                 Recent Logs
               </CardTitle>
             </div>
             <div className="relative w-64 md:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--crm-text-secondary)]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input 
                 placeholder="Filter logs..." 
-                className="pl-10 h-10 bg-[var(--crm-surface-1)] border-[var(--crm-border)] rounded-lg shadow-inner"
+                className="pl-10 h-9 rounded-lg"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -206,25 +152,27 @@ export default function ErrorMonitoringPage() {
             {isLoading ? (
               <div className="flex flex-col items-center justify-center py-20 space-y-4">
                 <RefreshCcw className="h-12 w-12 text-primary animate-spin opacity-20" />
-                <p className="text-[var(--crm-text-secondary)] font-medium animate-pulse">Streaming error logs...</p>
+                <p className="text-text-secondary font-medium animate-pulse">Streaming error logs...</p>
               </div>
             ) : filteredLogs.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-24 space-y-4 bg-[var(--crm-surface-2)]">
-                <CheckCircle2 className="h-16 w-16 text-emerald-500/40" />
+              <div className="flex flex-col items-center justify-center py-20 space-y-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-success-bg">
+                  <CheckCircle2 className="h-7 w-7 text-success" />
+                </div>
                 <div className="text-center">
-                  <p className="text-xl font-bold text-[var(--crm-text-primary)]">Clean Slate!</p>
-                  <p className="text-[var(--crm-text-secondary)]">No errors detected in the current log session.</p>
+                  <p className="text-base font-semibold text-foreground">Clean slate</p>
+                  <p className="text-sm text-text-secondary">No errors detected in the current log session.</p>
                 </div>
               </div>
             ) : (
               <div className="overflow-x-auto no-scrollbar">
                 <Table>
-                  <TableHeader className="bg-[var(--crm-surface-2)]">
-                    <TableRow className="border-[var(--crm-border)] hover:bg-transparent">
+                  <TableHeader className="bg-muted">
+                    <TableRow className="border-border hover:bg-transparent">
                       <TableHead className="w-10"></TableHead>
-                      <TableHead className="w-[200px] font-bold text-[var(--crm-text-secondary)] uppercase text-[11px] tracking-wider">Timestamp</TableHead>
-                      <TableHead className="w-[150px] font-bold text-[var(--crm-text-secondary)] uppercase text-[11px] tracking-wider text-center">Severity</TableHead>
-                      <TableHead className="font-bold text-[var(--crm-text-secondary)] uppercase text-[11px] tracking-wider">Exception / Message</TableHead>
+                      <TableHead className="w-[200px] font-bold text-text-secondary uppercase text-xs tracking-wider">Timestamp</TableHead>
+                      <TableHead className="w-[150px] font-bold text-text-secondary uppercase text-xs tracking-wider text-center">Severity</TableHead>
+                      <TableHead className="font-bold text-text-secondary uppercase text-xs tracking-wider">Exception / Message</TableHead>
                       <TableHead className="w-10 text-right"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -234,15 +182,15 @@ export default function ErrorMonitoringPage() {
                         <TableRow 
                           className={`
                             group cursor-pointer transition-colors
-                            ${expandedLog === index ? 'bg-[var(--crm-accent-soft)]/30' : 'hover:bg-[var(--crm-surface-3)]'}
-                            border-[var(--crm-border)]
-                          `}
+                            ${expandedLog === index ? 'bg-brand-soft' : 'hover:bg-secondary'}
+                            border-border
+ `}
                           onClick={() => setExpandedLog(expandedLog === index ? null : index)}
                         >
                           <TableCell className="text-center">
-                             {expandedLog === index ? <ChevronDown className="h-4 w-4 text-[var(--crm-accent)]" /> : <ChevronRight className="h-4 w-4 text-[var(--crm-text-secondary)] group-hover:text-[var(--crm-text-secondary)]" />}
+                             {expandedLog === index ? <ChevronDown className="h-4 w-4 text-brand" /> : <ChevronRight className="h-4 w-4 text-text-secondary group-hover:text-text-secondary" />}
                           </TableCell>
-                          <TableCell className="font-mono text-xs text-[var(--crm-text-secondary)]">
+                          <TableCell className="font-mono text-xs text-text-secondary">
                             {log.time}
                           </TableCell>
                           <TableCell className="text-center">
@@ -251,11 +199,11 @@ export default function ErrorMonitoringPage() {
                             </Badge>
                           </TableCell>
                           <TableCell className="py-4">
-                            <div className="font-bold text-slate-800 line-clamp-1 group-hover:text-[var(--crm-accent)]:text-indigo-400 transition-colors">
+                            <div className="font-bold text-foreground line-clamp-1 group-hover:text-brand:text-brand transition-colors">
                               {log.message}
                             </div>
                             {log.details?.ip && (
-                              <div className="text-[10px] text-[var(--crm-text-secondary)] font-mono mt-1 flex items-center gap-1.5">
+                              <div className="text-xs text-text-secondary font-mono mt-1 flex items-center gap-1.5">
                                 <RefreshCcw className="h-3 w-3" />
                                 IP: {log.details.ip}
                               </div>
@@ -268,43 +216,43 @@ export default function ErrorMonitoringPage() {
                         
                         {/* Expandable Technical Details */}
                         {expandedLog === index && (
-                          <TableRow className="bg-[var(--crm-surface-2)] border-none">
+                          <TableRow className="bg-muted border-none">
                             <TableCell colSpan={5} className="p-0">
                               <div className="p-6 space-y-5 animate-in slide-in-from-top-2 duration-200">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                   <div className="space-y-3">
-                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--crm-surface-3)]/50 w-fit">
-                                      <Terminal className="h-4 w-4 text-[var(--crm-text-secondary)]" />
-                                      <span className="text-[11px] font-bold text-[var(--crm-text-primary)] uppercase tracking-widest">Metadata</span>
+                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary w-fit">
+                                      <Terminal className="h-4 w-4 text-text-secondary" />
+                                      <span className="text-xs font-bold text-foreground uppercase tracking-widest">Metadata</span>
                                     </div>
-                                    <pre className="p-5 rounded-2xl bg-[var(--crm-surface-1)] border border-[var(--crm-border)] text-[12px] leading-relaxed overflow-x-auto shadow-inner text-[var(--crm-text-primary)] font-mono">
+                                    <pre className="p-5 rounded-2xl bg-card border border-border text-[12px] leading-relaxed overflow-x-auto shadow-inner text-foreground font-mono">
                                       {JSON.stringify(log.details?.data || { no_data: true }, null, 2)}
                                     </pre>
                                   </div>
                                   <div className="space-y-3">
-                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--crm-surface-3)]/50 w-fit">
-                                      <Code className="h-4 w-4 text-[var(--crm-text-secondary)]" />
-                                      <span className="text-[11px] font-bold text-[var(--crm-text-primary)] uppercase tracking-widest">System Context</span>
+                                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary w-fit">
+                                      <Code className="h-4 w-4 text-text-secondary" />
+                                      <span className="text-xs font-bold text-foreground uppercase tracking-widest">System Context</span>
                                     </div>
                                     <div className="grid grid-cols-2 gap-3">
-                                       <div className="p-4 rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
-                                          <p className="text-[10px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider mb-1">Environment</p>
-                                          <p className="font-mono text-sm font-bold text-[var(--crm-accent)]">{log.env}</p>
+                                       <div className="p-4 rounded-2xl border border-border bg-card">
+                                          <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">Environment</p>
+                                          <p className="font-mono text-sm font-bold text-brand">{log.env}</p>
                                        </div>
-                                       <div className="p-4 rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
-                                          <p className="text-[10px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider mb-1">User IP</p>
-                                          <p className="font-mono text-sm font-bold text-[var(--crm-accent)]">{log.details?.ip || 'N/A'}</p>
+                                       <div className="p-4 rounded-2xl border border-border bg-card">
+                                          <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">User IP</p>
+                                          <p className="font-mono text-sm font-bold text-brand">{log.details?.ip || 'N/A'}</p>
                                        </div>
                                        {log.details?.data?.status && (
-                                         <div className="p-4 rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
-                                            <p className="text-[10px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider mb-1">HTTP Status</p>
-                                            <p className="font-mono text-sm font-bold text-red-600">{log.details.data.status}</p>
+                                         <div className="p-4 rounded-2xl border border-border bg-card">
+                                            <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">HTTP Status</p>
+                                            <p className="font-mono text-sm font-bold text-destructive">{log.details.data.status}</p>
                                          </div>
                                        )}
                                        {log.details?.data?.time && (
-                                         <div className="p-4 rounded-2xl border border-[var(--crm-border)] bg-[var(--crm-surface-1)]">
-                                            <p className="text-[10px] text-[var(--crm-text-secondary)] uppercase font-bold tracking-wider mb-1">Client Time</p>
-                                            <p className="font-mono text-[11px] font-bold text-indigo-400 line-clamp-1">{log.details.data.time}</p>
+                                         <div className="p-4 rounded-2xl border border-border bg-card">
+                                            <p className="text-xs text-text-secondary uppercase font-bold tracking-wider mb-1">Client Time</p>
+                                            <p className="font-mono text-xs font-bold text-brand line-clamp-1">{log.details.data.time}</p>
                                          </div>
                                        )}
                                     </div>
@@ -321,9 +269,9 @@ export default function ErrorMonitoringPage() {
               </div>
             )}
           </CardContent>
-          <div className="px-6 py-4 bg-[var(--crm-surface-2)] border-t border-[var(--crm-border)] text-[11px] font-bold text-[var(--crm-text-secondary)] flex items-center justify-between uppercase tracking-widest">
+          <div className="px-6 py-3 border-t border-border text-xs text-text-secondary flex items-center justify-between">
              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <div className="h-2 w-2 rounded-full bg-success animate-pulse"></div>
                 Live monitoring active
              </div>
              <div>

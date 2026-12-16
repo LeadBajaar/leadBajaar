@@ -32,14 +32,14 @@ export default function FinanceLayout({ children }: { children: React.ReactNode 
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Finance sub-header */}
-      <div className="sticky top-0 z-30 border-b bg-card/80 backdrop-blur-sm">
+      <div className="sticky top-0 z-30 border-b bg-card backdrop-blur-sm">
         <div className="px-4 sm:px-6 py-0">
           <div className="flex items-center gap-2 mb-3 pt-4">
-            <div className="h-7 w-7 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+            <div className="h-7 w-7 rounded-lg bg-success-bg flex items-center justify-center">
+              <DollarSign className="h-4 w-4 text-success" />
             </div>
             <h1 className="text-base font-semibold text-foreground">Finance</h1>
-            <span className="text-xs text-muted-foreground ml-1">Super Admin</span>
+            <span className="text-xs text-text-secondary ml-1">Super Admin</span>
           </div>
           <nav className="flex gap-1 overflow-x-auto no-scrollbar pb-1">
             {financeNav.map((item) => {
@@ -49,10 +49,10 @@ export default function FinanceLayout({ children }: { children: React.ReactNode 
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-t-lg border-b-2 transition-all',
+ 'flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-t-lg border-b-2 transition-all',
                     isActive
-                      ? 'border-emerald-500 text-emerald-600 bg-emerald-50/50 dark:bg-emerald-950/30'
-                      : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-accent/50'
+                      ? 'border-success text-success bg-success-bg '
+                      : 'border-transparent text-text-secondary hover:text-foreground hover:bg-accent/50'
                   )}
                 >
                   <item.icon className="h-4 w-4" />

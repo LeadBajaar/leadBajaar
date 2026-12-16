@@ -30,7 +30,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
-import { ChatbotNode, ChatbotEdge, MessageNodeData, FlowNodeData, ConditionNodeData } from '@/types/nodes'
+import { ChatbotNode, ChatbotEdge, MessageNodeData, FlowNodeData, ConditionNodeData, AiNodeData } from '@/types/nodes'
 import {
   PlusCircle,
   ArrowLeft,
@@ -61,11 +61,13 @@ import api from '@/lib/api/client'
 import MessageNode from '@/components/reactflow/MessageNode'
 import ConditionNode from '@/components/reactflow/ConditionNode'
 import FlowNode from '@/components/reactflow/FlowNode'
+import AiNode from '@/components/reactflow/AiNode'
 
 const nodeTypes: NodeTypes = {
   message: MessageNode,
   condition: ConditionNode,
   flow: FlowNode,
+  ai: AiNode,
 }
 
 const initialNodes: ChatbotNode[] = [
@@ -183,17 +185,17 @@ const NodeProperties = memo(({
     return (
       <div className="flex flex-col h-full space-y-4">
         {/* Node Tabs */}
-        <div role="tablist" aria-label="Node editor panels" className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl">
+        <div role="tablist" aria-label="Node editor panels" className="flex items-center gap-1 p-1 bg-muted rounded-xl">
           <button /* TODO: Segment Control */
             role="tab"
             aria-selected={activeTab === 'config'}
             aria-controls="node-panel-config"
             onClick={() => setActiveTab('config')}
             className={cn(
-              'flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer',
+ 'flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer',
               activeTab === 'config'
-                ? 'bg-white dark:bg-[#10182D] text-slate-900 dark:text-white shadow-2xs'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-card text-foreground shadow-2xs'
+                : 'text-text-secondary hover:text-foreground '
             )}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -205,10 +207,10 @@ const NodeProperties = memo(({
             aria-controls="node-panel-preview"
             onClick={() => setActiveTab('preview')}
             className={cn(
-              'flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer',
+ 'flex-1 flex items-center justify-center gap-1.5 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer',
               activeTab === 'preview'
-                ? 'bg-white dark:bg-[#10182D] text-crm-btn-primary dark:text-indigo-400 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-card text-brand shadow-2xs'
+                : 'text-text-secondary hover:text-foreground '
             )}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -219,27 +221,27 @@ const NodeProperties = memo(({
         {activeTab === 'config' ? (
           <div className="space-y-4 flex-1">
             <div>
-              <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                 Step Title
               </Label>
               <Input
                 value={data.label || ''}
                 onChange={(e) => onChange({ ...data, label: e.target.value })}
                 placeholder="e.g. Welcome Greeting"
-                className="mt-1 h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+                className="mt-1 h-9 text-xs rounded-xl bg-muted border-border "
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                   Media Attachment (Optional)
                 </Label>
                 {data.media_url && (
                   <button
                     type="button"
                     onClick={() => onChange({ ...data, media_url: undefined })}
-                    className="text-[10px] font-semibold text-red-500 hover:text-red-600 transition-colors flex items-center gap-1"
+                    className="text-xs font-semibold text-destructive hover:text-destructive transition-colors flex items-center gap-1"
                   >
                     <X className="w-3 h-3" />
                     Remove Media
@@ -252,7 +254,7 @@ const NodeProperties = memo(({
                   value={data.media_url || ''}
                   onChange={(e) => onChange({ ...data, media_url: e.target.value })}
                   placeholder="https://... or upload to R2"
-                  className="h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex-1"
+                  className="h-9 text-xs rounded-xl bg-muted border-border flex-1"
                 />
 
                 <input
@@ -269,13 +271,13 @@ const NodeProperties = memo(({
                   size="sm"
                   disabled={isUploadingMedia}
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-9 px-2.5 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold gap-1.5 shrink-0 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-2xs"
+                  className="h-9 px-2.5 rounded-xl border-border bg-card text-xs font-semibold gap-1.5 shrink-0 hover:bg-muted shadow-2xs"
                   title="Upload to Cloudflare R2"
                 >
                   {isUploadingMedia ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-crm-btn-primary dark:text-indigo-400" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-brand " />
                   ) : (
-                    <Upload className="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
+                    <Upload className="w-3.5 h-3.5 text-text-tertiary " />
                   )}
                   <span>{isUploadingMedia ? 'Uploading...' : 'Upload'}</span>
                 </Button>
@@ -284,7 +286,7 @@ const NodeProperties = memo(({
                   <select
                     value={data.media_type || 'image'}
                     onChange={(e) => onChange({ ...data, media_type: e.target.value as any })}
-                    className="h-9 w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2 outline-none font-medium text-slate-700 dark:text-slate-300"
+                    className="h-9 w-full text-xs rounded-xl bg-muted border border-border px-2 outline-none font-medium text-foreground "
                   >
                     <option value="image">Image</option>
                     <option value="video">Video</option>
@@ -297,10 +299,10 @@ const NodeProperties = memo(({
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
                   Message Copy
                 </Label>
-                <span className="text-[10px] text-slate-400 font-mono">
+                <span className="text-xs text-text-tertiary font-mono">
                   {content.length} chars
                 </span>
               </div>
@@ -308,13 +310,13 @@ const NodeProperties = memo(({
                 value={content}
                 onChange={(e) => onChange({ ...data, content: e.target.value })}
                 placeholder="Type the message sent to the WhatsApp user..."
-                className="h-36 text-xs leading-relaxed rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 custom-scrollbar resize-none"
+                className="h-36 text-xs leading-relaxed rounded-xl bg-muted border-border custom-scrollbar resize-none"
               />
             </div>
 
             {/* Helper Tokens */}
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">
                 Quick Insert Helpers
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -322,7 +324,7 @@ const NodeProperties = memo(({
                   variant="outline"
                   type="button"
                   onClick={() => insertVariable('{{name}}')}
-                  className="px-2 py-1 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold hover:bg-slate-100 transition-colors h-auto w-auto"
+                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-xs font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
                 >
                   + &#123;&#123;name&#125;&#125;
                 </Button>
@@ -330,16 +332,16 @@ const NodeProperties = memo(({
                   variant="outline"
                   type="button"
                   onClick={() => insertVariable('[Hi|Hello|Hey]')}
-                  className="px-2 py-1 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[10.5px] font-mono font-bold hover:bg-slate-100 transition-colors h-auto w-auto"
+                  className="px-2 py-1 rounded-md bg-muted text-foreground border border-border text-xs font-mono font-bold hover:bg-muted transition-colors h-auto w-auto"
                 >
                   + Spintax
                 </Button>
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-500 space-y-1 mt-2">
-              <div className="flex items-center gap-1 font-bold text-slate-700 dark:text-slate-300">
-                <Info className="w-3.5 h-3.5 text-slate-400" />
+            <div className="text-xs text-text-secondary space-y-1 mt-2">
+              <div className="flex items-center gap-1 font-bold text-foreground ">
+                <Info className="w-3.5 h-3.5 text-text-tertiary" />
                 <span>Message Tips</span>
               </div>
               <p className="leading-snug">
@@ -347,12 +349,12 @@ const NodeProperties = memo(({
               </p>
             </div>
 
-            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 mt-auto">
+            <div className="pt-3 border-t border-border mt-auto">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => onDelete(node.id)}
-                className="w-full text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-rose-200 dark:border-rose-900/40 h-9 rounded-xl"
+                className="w-full text-xs font-bold text-destructive hover:bg-destructive-bg border-destructive-border h-9 rounded-xl"
               >
                 <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Delete Message Step
               </Button>
@@ -361,22 +363,22 @@ const NodeProperties = memo(({
         ) : (
           /* Live WhatsApp Bubble Preview */
           <div className="space-y-3">
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-text-secondary font-medium">
               <Smartphone className="w-3.5 h-3.5" />
               <span>Recipient View Simulator</span>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#E5DDD5] dark:bg-[#0B141A] border border-slate-300 dark:border-slate-800 shadow-inner flex flex-col justify-end min-h-[220px]">
-              <div className="max-w-[90%] bg-white dark:bg-[#202C33] text-slate-800 dark:text-slate-100 p-3 rounded-lg rounded-tl-sm shadow-sm text-xs whitespace-pre-wrap leading-relaxed space-y-1">
+            <div className="p-4 rounded-lg bg-[#E5DDD5] border border-border shadow-inner flex flex-col justify-end min-h-[220px]">
+              <div className="max-w-[90%] bg-card text-foreground p-3 rounded-lg rounded-tl-sm shadow-sm text-xs whitespace-pre-wrap leading-relaxed space-y-1">
                 {data.media_url && (
-                  <div className="mb-2 w-full rounded-md overflow-hidden bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
+                  <div className="mb-2 w-full rounded-md overflow-hidden bg-muted flex items-center justify-center">
                     {data.media_type === 'video' ? (
                       <video src={data.media_url} controls className="w-full h-auto max-h-[160px] object-cover" />
                     ) : data.media_type === 'audio' ? (
                       <audio src={data.media_url} controls className="w-full h-8" />
                     ) : data.media_type === 'document' ? (
                       <a href={data.media_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 w-full justify-center">
-                        <span className="font-medium underline text-xs text-blue-500">Download Document</span>
+                        <span className="font-medium underline text-xs text-info">Download Document</span>
                       </a>
                     ) : (
                       <img src={data.media_url} alt="Media message" className="w-full h-auto max-h-[160px] object-cover" loading="lazy" />
@@ -384,14 +386,14 @@ const NodeProperties = memo(({
                   </div>
                 )}
                 {simulatedPreview && <p>{simulatedPreview}</p>}
-                <div className="text-[9px] text-slate-400 dark:text-slate-500 text-right flex items-center justify-end gap-1 font-mono">
+                <div className="text-xs text-text-tertiary text-right flex items-center justify-end gap-1 font-mono">
                   <span>10:45 AM</span>
-                  <Check className="w-3 h-3 text-blue-500" />
+                  <Check className="w-3 h-3 text-info" />
                 </div>
               </div>
             </div>
 
-            <p className="text-[10.5px] text-slate-400 italic text-center">
+            <p className="text-xs text-text-tertiary text-center">
               Spintax and &#123;&#123;name&#125;&#125; variables are evaluated live when sent by Evolution engine.
             </p>
           </div>
@@ -405,29 +407,29 @@ const NodeProperties = memo(({
     return (
       <div className="space-y-4">
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Flow Trigger Keyword
           </Label>
           <Input
             value={data.trigger || ''}
             onChange={(e) => onChange({ ...data, trigger: e.target.value })}
             placeholder="e.g. hello, quote, or *"
-            className="mt-1 h-9 text-xs rounded-xl font-mono font-bold bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+            className="mt-1 h-9 text-xs rounded-xl font-mono font-bold bg-muted border-border "
           />
-          <p className="text-[11px] text-slate-400 mt-1">
-            Type an exact keyword or <code className="bg-slate-200 dark:bg-slate-800 px-1 py-0.5 rounded text-[10px] font-bold">*</code> for all inbound messages.
+          <p className="text-xs text-text-tertiary mt-1">
+            Type an exact keyword or <code className="bg-secondary px-1 py-0.5 rounded text-xs font-bold">*</code> for all inbound messages.
           </p>
         </div>
 
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Flow Notes
           </Label>
           <Textarea
             value={data.content || ''}
             onChange={(e) => onChange({ ...data, content: e.target.value })}
             placeholder="Description for this trigger..."
-            className="mt-1 h-24 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 resize-none"
+            className="mt-1 h-24 text-xs rounded-xl bg-muted border-border resize-none"
           />
         </div>
       </div>
@@ -439,35 +441,35 @@ const NodeProperties = memo(({
     return (
       <div className="space-y-4">
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Condition Label
           </Label>
           <Input
             value={data.label || ''}
             onChange={(e) => onChange({ ...data, label: e.target.value })}
             placeholder="e.g. Check Service Choice"
-            className="mt-1 h-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+            className="mt-1 h-9 text-xs rounded-xl bg-muted border-border "
           />
         </div>
 
         <div>
-          <Label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
             Matching Expression / Keyword
           </Label>
           <Input
             value={data.condition || ''}
             onChange={(e) => onChange({ ...data, condition: e.target.value })}
             placeholder="e.g. 1 or yes"
-            className="mt-1 h-9 text-xs font-mono font-bold rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+            className="mt-1 h-9 text-xs font-mono font-bold rounded-xl bg-muted border-border "
           />
         </div>
 
-        <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 mt-auto">
+        <div className="pt-3 border-t border-border mt-auto">
           <Button
             variant="outline"
             size="sm"
             onClick={() => onDelete(node.id)}
-            className="w-full text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-rose-200 dark:border-rose-900/40 h-9 rounded-xl"
+            className="w-full text-xs font-bold text-destructive hover:bg-destructive-bg border-destructive-border h-9 rounded-xl"
           >
             <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Delete Branch Node
           </Button>
@@ -476,8 +478,135 @@ const NodeProperties = memo(({
     )
   }
 
+  if (node.type === 'ai') {
+    const data = node.data as AiNodeData
+    return (
+      <div className="space-y-4">
+        {/* Tab switcher: Config vs Preview */}
+        <div className="flex bg-muted p-0.5 rounded-xl border border-border ">
+          <button
+            onClick={() => setActiveTab('config')}
+            className={cn(
+ "flex-1 py-1.5 text-xs font-bold rounded-lg transition-all",
+              activeTab === 'config'
+                ? "bg-card text-purple shadow-sm"
+                : "text-text-tertiary hover:text-foreground "
+            )}
+          >
+            Config
+          </button>
+          <button
+            onClick={() => setActiveTab('preview')}
+            className={cn(
+ "flex-1 py-1.5 text-xs font-bold rounded-lg transition-all",
+              activeTab === 'preview'
+                ? "bg-card text-purple shadow-sm"
+                : "text-text-tertiary hover:text-foreground "
+            )}
+          >
+            Preview
+          </button>
+        </div>
+
+        {activeTab === 'config' ? (
+          <div className="space-y-4">
+            <div>
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                AI Node Label
+              </Label>
+              <Input
+                value={data.label || ''}
+                onChange={(e) => onChange({ ...data, label: e.target.value })}
+                placeholder="e.g. Sales & FAQ Assistant"
+                className="mt-1 h-9 text-xs rounded-xl bg-muted border-border "
+              />
+            </div>
+
+            <div>
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
+                <span>System Instructions / Persona</span>
+                <span className="text-xs text-purple font-normal">Supports {'{{name}}'}</span>
+              </Label>
+              <Textarea
+                value={data.system_prompt || data.prompt || ''}
+                onChange={(e) => onChange({ ...data, system_prompt: e.target.value, prompt: e.target.value })}
+                placeholder="You are an intelligent assistant for LeadBajaar. Answer the user courteously and concisely in 2-3 sentences based on your business context."
+                className="mt-1 h-28 text-xs rounded-xl bg-muted border-border resize-none font-mono"
+              />
+            </div>
+
+            <div>
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center justify-between">
+                <span>Business Knowledge / FAQs</span>
+                <span className="text-xs text-brand font-normal">Context</span>
+              </Label>
+              <Textarea
+                value={data.knowledge_base || ''}
+                onChange={(e) => onChange({ ...data, knowledge_base: e.target.value })}
+                placeholder="Paste product details, pricing tiers, business hours, or policies that the AI should use to answer inquiries..."
+                className="mt-1 h-24 text-xs rounded-xl bg-muted border-border resize-none"
+              />
+            </div>
+
+            <div>
+              <Label className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                Fallback Message (On Timeout / Error)
+              </Label>
+              <Input
+                value={data.fallback_message || ''}
+                onChange={(e) => onChange({ ...data, fallback_message: e.target.value })}
+                placeholder="e.g. Thanks for reaching out! A representative will connect with you shortly."
+                className="mt-1 h-9 text-xs rounded-xl bg-muted border-border "
+              />
+            </div>
+
+            <div className="pt-3 border-t border-border mt-auto">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => onDelete(node.id)}
+                className="w-full text-xs font-bold text-destructive hover:bg-destructive-bg border-destructive-border h-9 rounded-xl"
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1.5" /> Delete AI Agent Node
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="p-3 bg-purple-bg rounded-xl border border-purple text-xs text-purple space-y-1">
+              <p className="font-semibold flex items-center gap-1.5 mb-1">
+                <Sparkles className="w-3.5 h-3.5" /> Multi-Turn AI Agent Execution
+              </p>
+              <p>When a user reaches this node, the AI Agent conducts the conversation across multiple turns using your prompt and business context.</p>
+              <p className="text-xs text-purple pt-1 border-t border-purple ">
+                <strong>Next Step Trigger:</strong> To advance to connected subsequent nodes once the conversation finishes, instruct your prompt: <em>"Output FLOW_COMPLETED when the goal is achieved."</em>
+              </p>
+            </div>
+
+            <div className="bg-[#EFEAE2] p-4 rounded-xl border border-border space-y-2">
+              <div className="text-xs text-center text-text-secondary my-1 font-sans">
+                WhatsApp Preview
+              </div>
+              <div className="bg-card p-3 rounded-2xl rounded-tl-sm shadow-sm max-w-[85%] space-y-1">
+                <div className="flex items-center gap-1 text-xs text-purple font-bold">
+                  <Sparkles className="w-3 h-3" /> AI Generated Reply
+                </div>
+                <p className="text-xs text-foreground leading-relaxed">
+                  {data.system_prompt
+                    ? `[AI replies intelligently according to your prompt: "${data.system_prompt.slice(0, 80)}..."]`
+                    : "Hello! Based on your query, here is the information from our catalog..."}
+                </p>
+                <div className="text-xs text-right text-text-tertiary">10:00 AM</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
-    <div className="text-xs text-slate-400 italic py-8 text-center">
+    <div className="text-xs text-text-tertiary py-8 text-center">
       Click on any node in the canvas to configure its content and logic.
     </div>
   )
@@ -593,6 +722,13 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
       data:
         type === 'message'
           ? ({ label: 'New Message', content: 'Type your message...', messageType: 'text' } as MessageNodeData)
+          : type === 'ai'
+          ? ({
+              label: 'AI Agent',
+              content: 'Intelligent AI Reply',
+              system_prompt: 'You are a helpful assistant for LeadBajaar. Answer the user courteously and concisely in 2-3 sentences based on your business context.',
+              fallback_message: 'Thanks for reaching out! A representative will connect with you shortly.',
+            } as AiNodeData)
           : type === 'condition'
           ? ({ label: 'Branch Condition', condition: '1' } as ConditionNodeData)
           : ({ label: 'New Step', content: '' } as FlowNodeData),
@@ -639,20 +775,20 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
 
   if (isLoading) {
     return (
-      <div className="flex h-[calc(100vh-4rem)] items-center justify-center bg-slate-50 dark:bg-[var(--crm-bg)]">
+      <div className="flex h-[calc(100vh-4rem)] items-center justify-center bg-muted dark:bg-[var(--crm-bg)]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="animate-spin h-8 w-8 text-crm-btn-primary dark:text-indigo-400" />
-          <p className="text-xs font-semibold text-slate-500">Loading flow canvas...</p>
+          <Loader2 className="animate-spin h-8 w-8 text-brand " />
+          <p className="text-xs font-semibold text-text-secondary">Loading flow canvas...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] bg-slate-50 dark:bg-[var(--crm-bg)] overflow-hidden">
+    <div className="flex flex-col h-[calc(100vh-4rem)] bg-muted dark:bg-[var(--crm-bg)] overflow-hidden">
       
       {/* Top Header Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between px-4 py-3 bg-white dark:bg-[#10182D] border-b border-slate-200 dark:border-slate-800 shrink-0 gap-3 z-20">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between px-4 py-3 bg-card border-b border-border shrink-0 gap-3 z-20">
         
         {/* Left: Back + Flow Title & Trigger */}
         <div className="flex items-center gap-3 min-w-0">
@@ -660,7 +796,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             variant="ghost"
             size="icon"
             onClick={() => router.push(mode === 'template' ? '/admin/chatbot-templates' : '/evolution/chatbot')}
-            className="h-9 w-9 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white shrink-0 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="h-9 w-9 rounded-full text-text-secondary hover:text-foreground shrink-0 hover:bg-muted "
             title="Back"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -670,16 +806,16 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             <Input
               value={flowName}
               onChange={(e) => setFlowName(e.target.value)}
-              className="w-[180px] sm:w-[240px] font-bold text-sm h-9 rounded-md bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-slate-200 dark:hover:border-slate-700 focus:bg-white dark:focus:bg-slate-900 px-3 focus-visible:ring-1 focus-visible:ring-crm-btn-primary transition-all"
+              className="w-[180px] sm:w-[240px] font-bold text-sm h-9 rounded-md bg-transparent border-transparent hover:bg-muted hover:border-border focus:bg-card px-3  focus-visible:ring-brand transition-all"
               placeholder="Flow Name"
             />
-            <div className="hidden sm:flex items-center gap-2 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-800 text-xs shrink-0 transition-colors hover:border-slate-300 dark:hover:border-slate-700">
-              <Zap className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Trigger:</span>
+            <div className="hidden sm:flex items-center gap-2 bg-muted px-3 py-1.5 rounded-md border border-border text-xs shrink-0 transition-colors hover:border-border ">
+              <Zap className="w-3.5 h-3.5 text-warning shrink-0" />
+              <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Trigger:</span>
               <Input
                 value={flowTrigger}
                 onChange={(e) => setFlowTrigger(e.target.value)}
-                className="w-[120px] h-6 text-[11px] font-mono font-bold border-transparent hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-950 px-2 rounded-sm focus-visible:ring-1 focus-visible:ring-crm-btn-primary transition-all"
+                className="w-[120px] h-6 text-xs font-mono font-bold border-transparent hover:border-border bg-card px-2 rounded-sm  focus-visible:ring-brand transition-all"
                 placeholder="keyword"
               />
             </div>
@@ -692,9 +828,9 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             variant="outline"
             size="sm"
             onClick={() => setIsTemplateModalOpen(true)}
-            className="h-9 px-3 text-xs font-bold rounded-md border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-850"
+            className="h-9 px-3 text-xs font-bold rounded-md border-border hover:bg-muted "
           >
-            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-crm-btn-primary dark:text-indigo-400" />
+            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-brand " />
             <span>Templates</span>
           </Button>
 
@@ -703,16 +839,16 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             variant="outline"
             size="icon"
             onClick={() => setIsSidebarOpen(true)}
-            className="md:hidden h-9 w-9 rounded-xl border-slate-200 dark:border-slate-800"
+            className="md:hidden h-9 w-9 rounded-xl border-border "
             aria-label="Open node properties"
           >
-            <PanelRight className="h-4 w-4 text-slate-500" />
+            <PanelRight className="h-4 w-4 text-text-secondary" />
           </Button>
 
           <Button
             onClick={handleSave}
             disabled={isSaving}
-            className="bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white dark:bg-indigo-600 dark:hover:bg-indigo-700 rounded-md h-9 px-4 text-xs font-bold transition-all cursor-pointer active:scale-95"
+            className="bg-primary hover:bg-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all cursor-pointer active:scale-95"
           >
             {isSaving ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1.5" /> : <Save className="h-3.5 w-3.5 mr-1.5" />}
             Save Flow
@@ -725,6 +861,36 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
         
         {/* ReactFlow Visual Canvas */}
         <div className="flex-1 h-full relative">
+          {/* Quick Add Floating Dock */}
+          <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-card backdrop-blur-md p-1.5 rounded-2xl shadow-md border border-border ">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => addNode('message')}
+              className="h-8 px-2.5 text-xs font-bold text-foreground hover:bg-muted rounded-xl"
+            >
+              <MessageSquare className="w-3.5 h-3.5 mr-1.5 text-brand " />
+              Message
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => addNode('ai')}
+              className="h-8 px-2.5 text-xs font-bold text-white bg-purple   rounded-xl shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+              AI Agent
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => addNode('condition')}
+              className="h-8 px-2.5 text-xs font-bold text-foreground hover:bg-muted rounded-xl"
+            >
+              <GitBranch className="w-3.5 h-3.5 mr-1.5 text-warning" />
+              Branch
+            </Button>
+          </div>
+
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -746,32 +912,32 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             }}
           >
             <Background variant={BackgroundVariant.Dots} gap={16} size={1} color="#94A3B8" className="opacity-40" />
-            <Controls className="!bg-white dark:!bg-[#10182D] !border !border-slate-200 dark:!border-slate-800 !rounded-xl !shadow-sm overflow-hidden" />
+            <Controls className="!bg-card dark:!bg-shell-bg !border !border-border dark:!border-border !rounded-xl !shadow-sm overflow-hidden" />
             <MiniMap
-              className="!bg-white dark:!bg-[#10182D] !border !border-slate-200 dark:!border-slate-800 !rounded-2xl overflow-hidden !shadow-sm"
+              className="!bg-card dark:!bg-shell-bg !border !border-border dark:!border-border !rounded-2xl overflow-hidden !shadow-sm"
               nodeColor={() => '#1e2d6b'}
             />
           </ReactFlow>
         </div>
 
         {/* Right Properties Inspector Sidebar — desktop only */}
-        <div className="hidden md:flex w-[320px] sm:w-[350px] flex-col border-l border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#10182D] shrink-0 z-10">
+        <div className="hidden md:flex w-[320px] sm:w-[350px] flex-col border-l border-border bg-card shrink-0 z-10">
           {/* Drawer Header */}
-          <div className="p-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+          <div className="p-4 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-[#1e2d6b]/10 dark:bg-indigo-500/15 flex items-center justify-center text-crm-btn-primary dark:text-indigo-400">
+              <div className="w-6 h-6 rounded-lg bg-brand-soft flex items-center justify-center text-brand ">
                 <Sliders className="w-3.5 h-3.5" />
               </div>
-              <h3 className="font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-white">
+              <h3 className="font-bold text-xs uppercase tracking-wider text-foreground ">
                 {selectedNode ? selectedNode.data?.label || selectedNode.type : selectedEdge ? 'Connection Properties' : 'Canvas Properties'}
               </h3>
             </div>
             {selectedNode ? (
-              <Badge variant="outline" className="text-[10px] font-mono capitalize">
+              <Badge variant="outline" className="text-xs font-mono capitalize">
                 {selectedNode.type}
               </Badge>
             ) : selectedEdge ? (
-              <Badge variant="outline" className="text-[10px] font-mono capitalize">
+              <Badge variant="outline" className="text-xs font-mono capitalize">
                 Edge
               </Badge>
             ) : null}
@@ -799,24 +965,24 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
             ) : selectedEdge ? (
               <div className="flex flex-col h-full space-y-4">
                 <div className="flex flex-col items-center text-center py-8 px-4 space-y-3">
-                  <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-500">
+                  <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center text-text-secondary">
                     <GitBranch className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Connection Selected</h4>
-                    <p className="text-xs text-slate-500">
+                    <h4 className="text-sm font-bold text-foreground ">Connection Selected</h4>
+                    <p className="text-xs text-text-secondary">
                       This line connects two steps in your flow.
                     </p>
                   </div>
                 </div>
-                <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div className="mt-auto pt-4 border-t border-border ">
                   <Button
                     variant="outline"
                     onClick={() => {
                       setEdges((eds) => eds.filter((e) => e.id !== selectedEdge.id))
                       setSelectedEdge(null)
                     }}
-                    className="w-full text-xs font-bold text-rose-600 hover:bg-rose-50 hover:border-rose-200 dark:hover:bg-rose-950/30 rounded-md"
+                    className="w-full text-xs font-bold text-destructive hover:bg-destructive-bg hover:border-destructive-border rounded-md"
                   >
                     <Trash2 className="w-3.5 h-3.5 mr-2" />
                     Delete Connection
@@ -824,23 +990,40 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center h-full text-center py-12 px-4 space-y-3 text-slate-400">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400">
+              <div className="flex flex-col items-center justify-center h-full text-center py-12 px-4 space-y-3 text-text-tertiary">
+                <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center text-text-tertiary">
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">No Node Selected</h4>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <h4 className="text-xs font-bold text-foreground ">No Node Selected</h4>
+                  <p className="text-xs text-text-tertiary leading-relaxed">
                     Click any node on the canvas to edit message copy, preview WhatsApp bubbles, or add a new step below.
                   </p>
                 </div>
-                <Button
-                  onClick={() => addNode('message')}
-                  className="mt-4 bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all"
-                >
-                  <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
-                  + Message Step
-                </Button>
+                <div className="flex flex-col gap-2 w-full max-w-[210px] mt-4">
+                  <Button
+                    onClick={() => addNode('message')}
+                    className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                  >
+                    <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
+                    + Message Step
+                  </Button>
+                  <Button
+                    onClick={() => addNode('ai')}
+                    className="w-full bg-purple   text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                    + AI Agent Node
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => addNode('condition')}
+                    className="w-full border-border text-foreground rounded-xl h-9 text-xs font-bold hover:bg-muted transition-all"
+                  >
+                    <GitBranch className="w-3.5 h-3.5 mr-1.5 text-warning" />
+                    + Branch Condition
+                  </Button>
+                </div>
               </div>
             )}
           </div>
@@ -848,10 +1031,10 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
 
         {/* Mobile Sidebar Drawer */}
         <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-          <SheetContent side="right" className="w-[320px] sm:w-[350px] p-0 flex flex-col bg-white dark:bg-[#10182D] border-l border-slate-200/80 dark:border-slate-800">
-            <SheetHeader className="p-4 border-b border-slate-100 dark:border-slate-800/80 flex-row items-center justify-between space-y-0">
+          <SheetContent side="right" className="w-[320px] sm:w-[350px] p-0 flex flex-col bg-card border-l border-border ">
+            <SheetHeader className="p-4 border-b border-border flex-row items-center justify-between space-y-0">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-[#1e2d6b]/10 dark:bg-indigo-500/15 flex items-center justify-center text-crm-btn-primary dark:text-indigo-400">
+                <div className="w-6 h-6 rounded-lg bg-brand-soft flex items-center justify-center text-brand ">
                   <Sliders className="w-3.5 h-3.5" />
                 </div>
                 <SheetTitle className="text-xs uppercase tracking-wider font-bold">
@@ -859,7 +1042,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                 </SheetTitle>
               </div>
               {selectedNode && (
-                <Badge variant="outline" className="text-[10px] font-mono capitalize">
+                <Badge variant="outline" className="text-xs font-mono capitalize">
                   {selectedNode.type}
                 </Badge>
               )}
@@ -886,17 +1069,17 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
               ) : selectedEdge ? (
                 <div className="flex flex-col h-full space-y-4 px-4 py-6">
                   <div className="flex flex-col items-center text-center py-8 space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-500">
+                    <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center text-text-secondary">
                       <GitBranch className="w-6 h-6" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Connection Selected</h4>
-                      <p className="text-xs text-slate-500">
+                      <h4 className="text-sm font-bold text-foreground ">Connection Selected</h4>
+                      <p className="text-xs text-text-secondary">
                         This line connects two steps in your flow.
                       </p>
                     </div>
                   </div>
-                  <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+                  <div className="mt-auto pt-4 border-t border-border ">
                     <Button
                       variant="outline"
                       onClick={() => {
@@ -904,7 +1087,7 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                         setSelectedEdge(null)
                         setIsSidebarOpen(false)
                       }}
-                      className="w-full text-xs font-bold text-rose-600 hover:bg-rose-50 hover:border-rose-200 dark:hover:bg-rose-950/30 rounded-md"
+                      className="w-full text-xs font-bold text-destructive hover:bg-destructive-bg hover:border-destructive-border rounded-md"
                     >
                       <Trash2 className="w-3.5 h-3.5 mr-2" />
                       Delete Connection
@@ -912,26 +1095,49 @@ export default function EvolutionFlowBuilder({ flowId, isNew, mode = 'user', onS
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center h-full text-center py-12 px-4 space-y-3 text-slate-400">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400">
+                <div className="flex flex-col items-center justify-center h-full text-center py-12 px-4 space-y-3 text-text-tertiary">
+                  <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center text-text-tertiary">
                     <MessageSquare className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">No Node Selected</h4>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                    <h4 className="text-xs font-bold text-foreground ">No Node Selected</h4>
+                    <p className="text-xs text-text-tertiary leading-relaxed">
                       Tap any node on the canvas to edit its properties or add a new step.
                     </p>
                   </div>
-                  <Button
-                    onClick={() => {
-                      addNode('message')
-                      setIsSidebarOpen(false)
-                    }}
-                    className="mt-4 bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white rounded-md h-9 px-4 text-xs font-bold transition-all"
-                  >
-                    <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
-                    + Message Step
-                  </Button>
+                  <div className="flex flex-col gap-2 w-full max-w-[210px] mt-4">
+                    <Button
+                      onClick={() => {
+                        addNode('message')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full bg-primary hover:bg-primary-hover text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                    >
+                      <PlusCircle className="w-3.5 h-3.5 mr-1.5" />
+                      + Message Step
+                    </Button>
+                    <Button
+                      onClick={() => {
+                        addNode('ai')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full bg-purple   text-white rounded-xl h-9 text-xs font-bold transition-all shadow-sm"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                      + AI Agent Node
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        addNode('condition')
+                        setIsSidebarOpen(false)
+                      }}
+                      className="w-full border-border text-foreground rounded-xl h-9 text-xs font-bold hover:bg-muted transition-all"
+                    >
+                      <GitBranch className="w-3.5 h-3.5 mr-1.5 text-warning" />
+                      + Branch Condition
+                    </Button>
+                  </div>
                 </div>
               )}
             </div>

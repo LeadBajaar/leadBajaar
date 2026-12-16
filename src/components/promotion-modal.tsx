@@ -118,7 +118,7 @@ export function PromotionModal({ notifications, onClose, onMarkAsRead }: Promoti
                   size="sm"
                   onClick={handleSnooze}
                   disabled={isSnoozing}
-                  className="bg-transparent hover:bg-white/10 transition-colors"
+                  className="bg-transparent hover:bg-card transition-colors"
                   style={{ color: secondaryTextColor, borderColor: `${secondaryTextColor}33` }}
                 >
                   Remind me later
@@ -128,7 +128,7 @@ export function PromotionModal({ notifications, onClose, onMarkAsRead }: Promoti
                 variant="outline"
                 size="sm"
                 onClick={handleGotIt}
-                className="bg-transparent hover:bg-white/10 transition-colors"
+                className="bg-transparent hover:bg-card transition-colors"
                 style={{ color: secondaryTextColor, borderColor: `${secondaryTextColor}33` }}
               >
                 Got it
@@ -144,8 +144,8 @@ export function PromotionModal({ notifications, onClose, onMarkAsRead }: Promoti
               <div 
                 key={idx} 
                 className={cn(
-                  "h-2 w-2 rounded-full transition-all",
-                  idx === currentIndex ? "bg-white w-4" : "bg-white/30"
+ "h-2 w-2 rounded-full transition-all",
+                  idx === currentIndex ? "bg-card w-4" : "bg-card"
                 )}
                 aria-label={`Announcement ${idx + 1} of ${notifications.length}`}
               />

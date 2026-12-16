@@ -28,10 +28,10 @@ const FilterChip = ({
   <button
     onClick={onClick}
     className={cn(
-      "h-9 px-3.5 rounded-full text-[12px] font-medium whitespace-nowrap border transition-colors",
+ "h-9 px-3.5 rounded-full text-[12px] font-medium whitespace-nowrap border transition-colors",
       active
-        ? "bg-[var(--crm-accent)] text-white border-[var(--crm-accent)]"
-        : "bg-[var(--crm-surface-2)] text-[var(--crm-text-secondary)] border-[var(--crm-border)]"
+        ? "bg-primary text-white border-brand"
+        : "bg-muted text-text-secondary border-border"
     )}
   >
     {children}
@@ -39,7 +39,7 @@ const FilterChip = ({
 )
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <div className="text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--crm-text-tertiary)] mb-2">
+  <div className="text-xs font-semibold tracking-[0.06em] uppercase text-text-tertiary mb-2">
     {children}
   </div>
 )
@@ -92,28 +92,28 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="fixed !top-auto !bottom-0 !left-0 !right-0 !translate-x-0 !translate-y-0 w-full sm:w-full rounded-t-3xl rounded-b-none border-t border-[var(--crm-border)] bg-[var(--crm-surface-1)] p-0 m-0 max-w-none max-h-[85vh] flex flex-col slide-in-from-bottom-[100%] duration-300 [&>button.absolute]:hidden"
+        className="fixed !top-auto !bottom-0 !left-0 !right-0 !translate-x-0 !translate-y-0 w-full sm:w-full rounded-t-3xl rounded-b-none border-t border-border bg-card p-0 m-0 max-w-none max-h-[85vh] flex flex-col slide-in-from-bottom-[100%] duration-300 [&>button.absolute]:hidden"
       >
         <DialogTitle className="sr-only">Filters</DialogTitle>
         <DialogDescription className="sr-only">Filter leads list</DialogDescription>
 
-        <div className="flex-none pt-3 pb-2 px-4 border-b border-[var(--crm-border)]">
-          <div className="w-12 h-1.5 bg-[var(--crm-surface-3)] rounded-full mx-auto mb-4" />
+        <div className="flex-none pt-3 pb-2 px-4 border-b border-border">
+          <div className="w-12 h-1.5 bg-secondary rounded-full mx-auto mb-4" />
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="h-5 w-5 text-[var(--crm-text-secondary)]" />
-              <h3 className="text-lg font-semibold text-[var(--crm-text-primary)]">
+              <Filter className="h-5 w-5 text-text-secondary" />
+              <h3 className="text-lg font-semibold text-foreground">
                 Filters
               </h3>
               {activeCount > 0 && (
-                <span className="h-5 min-w-5 px-1.5 rounded-full bg-[var(--crm-accent)] text-white text-[11px] font-bold flex items-center justify-center">
+                <span className="h-5 min-w-5 px-1.5 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                   {activeCount}
                 </span>
               )}
             </div>
             <Button variant="ghost" size="icon" onClick={() => handleOpenChange(false)} className="h-8 w-8 rounded-full">
-              <X className="h-5 w-5 text-[var(--crm-text-tertiary)]" />
+              <X className="h-5 w-5 text-text-tertiary" />
             </Button>
           </div>
         </div>
@@ -180,7 +180,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
                     active={filters.webhookId === wh.id || (!!wh.uuid && filters.webhookId === wh.uuid)}
                     onClick={() =>
                       handleFilterChange(
-                        'webhookId',
+ 'webhookId',
                         (filters.webhookId === wh.id || (!!wh.uuid && filters.webhookId === wh.uuid)) ? 'all' : wh.id
                       )
                     }
@@ -231,35 +231,35 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
             </div>
             <div className="flex gap-2 mt-2.5">
               <div className="flex-1">
-                <div className="text-[11px] text-[var(--crm-text-tertiary)] mb-1">From</div>
+                <div className="text-xs text-text-tertiary mb-1">From</div>
                 <input
                   type="date"
                   value={filters.createdAt?.from ? format(filters.createdAt.from, 'yyyy-MM-dd') : ''}
                   onChange={(e) =>
                     handleFilterChange(
-                      'createdAt',
+ 'createdAt',
                       e.target.value
                         ? { from: startOfDay(new Date(e.target.value)), to: filters.createdAt?.to }
                         : filters.createdAt?.to ? { from: undefined, to: filters.createdAt.to } : undefined
                     )
                   }
-                  className="w-full h-11 rounded-xl border border-[var(--crm-border)] bg-[var(--crm-surface-2)] px-3 text-[14px] text-[var(--crm-text-primary)]"
+                  className="w-full h-11 rounded-xl border border-border bg-muted px-3 text-[14px] text-foreground"
                 />
               </div>
               <div className="flex-1">
-                <div className="text-[11px] text-[var(--crm-text-tertiary)] mb-1">To</div>
+                <div className="text-xs text-text-tertiary mb-1">To</div>
                 <input
                   type="date"
                   value={filters.createdAt?.to ? format(filters.createdAt.to, 'yyyy-MM-dd') : ''}
                   onChange={(e) =>
                     handleFilterChange(
-                      'createdAt',
+ 'createdAt',
                       e.target.value
                         ? { from: filters.createdAt?.from, to: endOfDay(new Date(e.target.value)) }
                         : filters.createdAt?.from ? { from: filters.createdAt.from, to: undefined } : undefined
                     )
                   }
-                  className="w-full h-11 rounded-xl border border-[var(--crm-border)] bg-[var(--crm-surface-2)] px-3 text-[14px] text-[var(--crm-text-primary)]"
+                  className="w-full h-11 rounded-xl border border-border bg-muted px-3 text-[14px] text-foreground"
                 />
               </div>
             </div>
@@ -267,10 +267,10 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
 
         </div>
 
-        <div className="flex-none p-4 pt-3 border-t border-[var(--crm-border)] flex gap-3 bg-[var(--crm-surface-1)]">
+        <div className="flex-none p-4 pt-3 border-t border-border flex gap-3 bg-card">
           <Button
             variant="outline"
-            className="flex-1 h-12 rounded-full text-[var(--crm-text-primary)] border-[var(--crm-border)] font-medium"
+            className="flex-1 h-12 rounded-full text-foreground border-border font-medium"
             onClick={() => {
               clearFilters();
               handleOpenChange(false);
@@ -279,7 +279,7 @@ export const MobileFilterBottomSheet: React.FC<MobileFilterBottomSheetProps> = (
             Clear All
           </Button>
           <Button
-            className="flex-1 h-12 rounded-full bg-[var(--crm-accent)] hover:opacity-90 text-white font-medium"
+            className="flex-1 h-12 rounded-full bg-primary hover:opacity-90 text-white font-medium"
             onClick={() => handleOpenChange(false)}
           >
             Apply Filters

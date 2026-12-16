@@ -22,7 +22,7 @@ export function TopBannerNotification({ notifications, onClose, onMarkAsRead }: 
     onClose()
   }
 
-  const bgColor = data.bg_color || '#1e2d6b'
+  const bgColor = data.bg_color || 'var(--crm-shell-bg)'
   const textColor = data.text_color || '#ffffff'
   const primaryColor = data.primary_color || '#ffffff'
 
@@ -48,7 +48,7 @@ export function TopBannerNotification({ notifications, onClose, onMarkAsRead }: 
       
       <button 
         onClick={handleClose}
-        className="absolute right-4 p-1 hover:bg-white/10 rounded-full transition-colors focus:outline-none"
+        className="absolute right-4 p-1 hover:bg-white/20 rounded-full transition-colors focus:outline-none"
         aria-label="Close"
       >
         <X className="h-4 w-4" style={{ color: textColor }} />

@@ -50,7 +50,7 @@ export default function FacebookAuthPage() {
         <div className="text-center p-6 space-y-2">
           <Loader2 className="h-6 w-6 animate-spin mx-auto text-primary" />
           <h2 className="text-base font-semibold text-foreground">Finalizing Meta Connection...</h2>
-          <p className="text-xs text-muted-foreground">Please wait, this window will close automatically.</p>
+          <p className="text-xs text-text-secondary">Please wait, this window will close automatically.</p>
         </div>
       </div>
     );

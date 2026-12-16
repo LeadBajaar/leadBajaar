@@ -9,6 +9,8 @@ interface UseLeadsBulkActionsProps {
   handleError: (error: any, options?: any) => void;
   setShowStageChange: (show: boolean) => void;
   setSelectedStage: (stage: string | null) => void;
+  stageType: (name: string) => 'open' | 'won' | 'lost';
+  askLostReason: (stage: string, subject?: string) => Promise<string | null>;
 }
 
 export function useLeadsBulkActions({
@@ -18,7 +20,9 @@ export function useLeadsBulkActions({
   setCurrentPage,
   handleError,
   setShowStageChange,
-  setSelectedStage
+  setSelectedStage,
+  stageType,
+  askLostReason
 }: UseLeadsBulkActionsProps) {
 
   const handleBulkDelete = async () => {
@@ -37,7 +41,14 @@ export function useLeadsBulkActions({
 
   const handleBulkStageChange = async (newStage: string) => {
     try {
-      await bulkUpdateLeadStage(selectedLeads, newStage);
+      let reason: string | undefined;
+      if (stageType(newStage) === 'lost') {
+        setShowStageChange(false);
+        const answer = await askLostReason(newStage, `${selectedLeads.length} lead${selectedLeads.length === 1 ? '' : 's'}`);
+        if (!answer) return;
+        reason = answer;
+      }
+      await bulkUpdateLeadStage(selectedLeads, newStage, reason);
       setCurrentPage(1);
       await fetchLeads();
       setSelectedLeads([]);

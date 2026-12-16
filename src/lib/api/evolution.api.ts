@@ -5,8 +5,12 @@ export const evolutionApi = {
     const response = await api.get('/evolution/accounts');
     return response.data;
   },
-  createAccount: async (phoneNumber: string): Promise<any> => {
-    const response = await api.post('/evolution/accounts', { phone_number: phoneNumber });
+  createAccount: async (phoneNumber: string, settings?: { save_chats: boolean }): Promise<any> => {
+    const response = await api.post('/evolution/accounts', { phone_number: phoneNumber, ...settings });
+    return response.data;
+  },
+  updateAccount: async (instanceName: string, settings: { save_chats: boolean }): Promise<any> => {
+    const response = await api.patch(`/evolution/accounts/${instanceName}`, settings);
     return response.data;
   },
   connectInstance: async (instanceName: string): Promise<any> => {
@@ -73,6 +77,63 @@ export const evolutionApi = {
   toggleBot: async (conversationId: number | string, isBotActive?: boolean): Promise<any> => {
     const payload = isBotActive !== undefined ? { is_bot_active: isBotActive } : {};
     const response = await api.post(`/evolution/inbox/conversations/${conversationId}/toggle-bot`, payload);
+    return response.data;
+  },
+  // AI Chatbot Settings
+  getAiSettings: async (): Promise<any> => {
+    const response = await api.get('/evolution/ai/settings');
+    return response.data;
+  },
+  updateAiSettings: async (settings: {
+    enabled: boolean;
+    provider?: string;
+    model?: string;
+    language?: string;
+    max_tokens?: number;
+    system_prompt?: string;
+    mode?: 'auto' | 'draft';
+    exclude_groups?: boolean;
+    excluded_chats?: string[];
+    max_replies_per_day?: number;
+    business_hours?: { enabled: boolean; timezone?: string; start?: string; end?: string; days?: number[] };
+    after_hours_message?: string | null;
+  }): Promise<any> => {
+    const response = await api.post('/evolution/ai/settings', settings);
+    return response.data;
+  },
+  // AI Knowledge Base
+  getKnowledgeBase: async (): Promise<any> => {
+    const response = await api.get('/evolution/ai/knowledge-base');
+    return response.data;
+  },
+  createKnowledgeBaseEntry: async (entry: { title: string; content: string; source_type?: string }): Promise<any> => {
+    const response = await api.post('/evolution/ai/knowledge-base', entry);
+    return response.data;
+  },
+  updateKnowledgeBaseEntry: async (id: number, entry: Partial<{ title: string; content: string; is_active: boolean }>): Promise<any> => {
+    const response = await api.put(`/evolution/ai/knowledge-base/${id}`, entry);
+    return response.data;
+  },
+  deleteKnowledgeBaseEntry: async (id: number): Promise<any> => {
+    const response = await api.delete(`/evolution/ai/knowledge-base/${id}`);
+    return response.data;
+  },
+  // Replies the AI wrote in draft mode, waiting for a person
+  getAiDrafts: async (conversationId?: number | string): Promise<{ id: number; evolution_conversation_id: number; reply: string; created_at: string }[]> => {
+    const response = await api.get('/evolution/ai/drafts', { params: conversationId ? { conversation_id: conversationId } : {} });
+    return response.data?.data ?? [];
+  },
+  approveAiDraft: async (id: number, reply: string): Promise<any> => {
+    const response = await api.post(`/evolution/ai/drafts/${id}/approve`, { reply });
+    return response.data;
+  },
+  dismissAiDraft: async (id: number): Promise<any> => {
+    const response = await api.delete(`/evolution/ai/drafts/${id}`);
+    return response.data;
+  },
+  // AI Audit Logs
+  getAiLogs: async (page: number = 1): Promise<any> => {
+    const response = await api.get('/evolution/ai/logs', { params: { page } });
     return response.data;
   }
 };

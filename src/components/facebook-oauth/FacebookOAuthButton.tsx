@@ -121,8 +121,8 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
       // Open OAuth popup
       const popup = window.open(
         data.auth_url,
-        'facebook-oauth',
-        'width=600,height=700,scrollbars=yes,resizable=yes'
+ 'facebook-oauth',
+ 'width=600,height=700,scrollbars=yes,resizable=yes'
       )
 
       if (!popup) {
@@ -253,17 +253,17 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
 
   if (hasConnectedServices) {
     return (
-      <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between p-3 border border-[var(--crm-border)] rounded-xl gap-3 bg-[var(--crm-surface-1)] shadow-sm", className)}>
+      <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between p-3 border border-border rounded-xl gap-3 bg-card shadow-sm", className)}>
         <div className="flex items-center gap-3">
-          <div className="p-1.5 rounded-lg bg-blue-500/10">
+          <div className="p-1.5 rounded-lg bg-info-bg">
             <Facebook className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h3 className="text-[13px] font-medium text-[var(--crm-text-primary)] flex items-center gap-1.5">
+            <h3 className="text-[13px] font-medium text-foreground flex items-center gap-1.5">
               Meta Services Connected
-              <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-success" />
             </h3>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] mt-0.5">
+            <p className="text-xs text-text-secondary mt-0.5">
               {connectedServices.length} {connectedServices.length === 1 ? 'service' : 'services'} synced successfully
             </p>
           </div>
@@ -274,7 +274,7 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
             size="sm"
             onClick={handleRefreshToken}
             disabled={isRefreshing}
-            className="flex-1 sm:flex-none h-7 text-[11px] px-3"
+            className="flex-1 sm:flex-none h-7 text-xs px-3"
           >
             {isRefreshing ? <Loader2 className="h-3 w-3 animate-spin mr-1.5" /> : <RefreshCw className="h-3 w-3 mr-1.5" />}
             Refresh
@@ -284,8 +284,8 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
             size="sm"
             onClick={handleConnect}
             disabled={isConnecting}
-            className="flex-1 sm:flex-none h-7 text-[11px] px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
-            style={{ backgroundColor: '#1877F2', color: 'white' }}
+            className="flex-1 sm:flex-none h-7 text-xs px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
+            style={{ backgroundColor: 'var(--crm-facebook)', color: 'white' }}
           >
             {isConnecting ? (
               <Loader2 className="h-3 w-3 animate-spin mr-1.5" />
@@ -300,14 +300,14 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
   }
 
   return (
-    <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between p-3 border border-[var(--crm-border)] rounded-xl gap-3 bg-[var(--crm-surface-1)] shadow-sm", className)}>
+    <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between p-3 border border-border rounded-xl gap-3 bg-card shadow-sm", className)}>
       <div className="flex items-center gap-3">
-        <div className="p-1.5 rounded-lg bg-blue-500/10">
+        <div className="p-1.5 rounded-lg bg-info-bg">
           <Facebook className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h3 className="text-[13px] font-medium text-[var(--crm-text-primary)]">Facebook & Meta Services</h3>
-          <p className="text-[11px] text-[var(--crm-text-secondary)] mt-0.5">
+          <h3 className="text-[13px] font-medium text-foreground">Facebook & Meta Services</h3>
+          <p className="text-xs text-text-secondary mt-0.5">
             Connect pages, WhatsApp accounts, and other Meta services
           </p>
         </div>
@@ -317,8 +317,8 @@ export function FacebookOAuthButton({ onConnect, className }: FacebookOAuthButto
           onClick={handleConnect}
           disabled={isConnecting}
           size="sm"
-          className="flex-1 sm:flex-none h-7 text-[11px] px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
-          style={{ backgroundColor: '#1877F2', color: 'white' }}
+          className="flex-1 sm:flex-none h-7 text-xs px-3 !bg-[#1877F2] hover:!bg-[#1877F2]/90 !text-white border-0"
+          style={{ backgroundColor: 'var(--crm-facebook)', color: 'white' }}
         >
           {isConnecting ? (
             <Loader2 className="h-3 w-3 animate-spin mr-1.5" />

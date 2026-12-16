@@ -25,6 +25,7 @@ import { WebhookConfigDialog } from "@/components/integrations/WebhookConfigDial
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/page-header/PageHeader";
 import { useUser } from "@/contexts/UserContext";
+import { BACKEND_ORIGIN } from '@/lib/config'
 
 interface WebhookConfig {
   id: string;
@@ -269,8 +270,7 @@ export default function WebhooksPage() {
   };
 
   const handleCopyInboundUrl = (uuid: string, id: string) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://api.leadbajaar.com";
-    const apiUrl = origin.includes("localhost") ? "http://localhost:8000" : "https://api.leadbajaar.com";
+    const apiUrl = BACKEND_ORIGIN;
     const fullUrl = `${apiUrl}/api/webhooks/incoming/${uuid || ""}`;
     navigator.clipboard.writeText(fullUrl);
     setCopiedUrlMap((prev) => ({ ...prev, [id]: true }));
@@ -283,7 +283,7 @@ export default function WebhooksPage() {
   if (isLoading) {
     return (
       <div className="flex flex-1 min-h-[350px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-600 dark:text-indigo-400" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand " />
       </div>
     );
   }
@@ -295,7 +295,7 @@ export default function WebhooksPage() {
         title="Webhooks"
         description="Configure incoming and outgoing webhook endpoints. Track and filter all leads directly in your CRM Leads page."
         icon={
-          <div className="h-10 w-10 rounded-xl bg-indigo-600/10 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-900 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+          <div className="h-10 w-10 rounded-xl bg-brand-soft border border-brand-soft flex items-center justify-center text-brand ">
             <Webhook className="h-5 w-5" />
           </div>
         }
@@ -307,7 +307,7 @@ export default function WebhooksPage() {
                 setSelectedWebhookId(null);
                 setShowNewWebhookDialog(true);
               }}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs cursor-pointer font-semibold h-9 px-4 text-xs"
+              className="bg-primary hover:bg-primary text-white rounded-xl shadow-xs cursor-pointer font-semibold h-9 px-4 text-xs"
             >
               <Plus className="h-4 w-4 mr-1.5" />
               Add Webhook Endpoint
@@ -319,15 +319,15 @@ export default function WebhooksPage() {
       {/* ── Content: Webhook Endpoints List ────────────────────────────────────── */}
       <div className="w-full">
         {webhooks.length === 0 ? (
-          <div className="text-center py-16 px-4 text-[var(--crm-text-secondary)] border border-[var(--crm-border)] rounded-2xl bg-[var(--crm-surface-1)] space-y-4">
-            <div className="h-14 w-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900 mx-auto flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+          <div className="text-center py-16 px-4 text-text-secondary border border-border rounded-2xl bg-card space-y-4">
+            <div className="h-14 w-14 rounded-2xl bg-brand-soft border border-brand-soft mx-auto flex items-center justify-center text-brand ">
               <Webhook className="h-7 w-7" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-foreground ">
                 No Webhook Endpoints Configured Yet
               </h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <p className="text-xs text-text-secondary max-w-sm mx-auto">
                 Create a webhook endpoint to receive leads from websites, Zapier, n8n, Make, or custom apps. You can filter all resulting leads directly on your CRM Leads page.
               </p>
             </div>
@@ -337,38 +337,37 @@ export default function WebhooksPage() {
                 setSelectedWebhookId(null);
                 setShowNewWebhookDialog(true);
               }}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs cursor-pointer"
+              className="bg-primary hover:bg-primary text-white rounded-xl text-xs cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               Create First Webhook
             </Button>
           </div>
         ) : (
-          <div className="border border-[var(--crm-border)] rounded-2xl bg-[var(--crm-surface-1)] overflow-hidden divide-y divide-[var(--crm-border)] shadow-xs">
+          <div className="border border-border rounded-2xl bg-card overflow-hidden divide-y divide-[var(--crm-border)] shadow-xs">
             {webhooks.map((webhook) => {
-              const origin = typeof window !== "undefined" ? window.location.origin : "https://api.leadbajaar.com";
-              const apiUrl = origin.includes("localhost") ? "http://localhost:8000" : "https://api.leadbajaar.com";
+              const apiUrl = BACKEND_ORIGIN;
               const inboundUrl = `${apiUrl}/api/webhooks/incoming/${webhook.uuid || ""}`;
 
               return (
                 <div
                   key={webhook.id}
-                  className="group flex flex-col md:flex-row items-start md:items-center justify-between p-5 hover:bg-[var(--crm-surface-2)] transition-colors gap-4"
+                  className="group flex flex-col md:flex-row items-start md:items-center justify-between p-5 hover:bg-muted transition-colors gap-4"
                 >
                   <div className="flex items-start gap-4 flex-1 min-w-0">
-                    <div className="h-11 w-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center shrink-0 border border-indigo-100 dark:border-indigo-900/60 text-indigo-600 dark:text-indigo-400 shadow-2xs">
+                    <div className="h-11 w-11 rounded-2xl bg-brand-soft flex items-center justify-center shrink-0 border border-brand-soft text-brand shadow-2xs">
                       <Webhook className="h-5 w-5" />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center gap-2.5 flex-wrap">
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 className="text-sm font-bold text-foreground ">
                           {webhook.name}
                         </h3>
                         <span className={cn(
-                          "text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border",
+ "text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border",
                           webhook.isActive
-                            ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800"
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700"
+                            ? "bg-success-bg text-success border-success-border "
+                            : "bg-muted text-text-secondary border-border "
                         )}>
                           {webhook.isActive ? "Active" : "Inactive"}
                         </span>
@@ -376,7 +375,7 @@ export default function WebhooksPage() {
                           {webhook.events.map((event) => (
                             <span
                               key={event}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                              className="text-xs font-mono px-2 py-0.5 rounded-md bg-muted text-text-tertiary border border-border "
                             >
                               {event}
                             </span>
@@ -386,22 +385,22 @@ export default function WebhooksPage() {
 
                       {/* Inbound URL Bar */}
                       <div className="flex items-center gap-2 max-w-xl">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+                        <span className="text-xs font-bold uppercase tracking-wider text-text-tertiary shrink-0">
                           Inbound URL:
                         </span>
-                        <code className="text-xs font-mono bg-white dark:bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 truncate select-all flex-1">
+                        <code className="text-xs font-mono bg-card px-2.5 py-1 rounded-lg border border-border text-foreground truncate select-all flex-1">
                           {inboundUrl}
                         </code>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-7 px-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 shrink-0 cursor-pointer"
+                          className="h-7 px-2 text-xs font-semibold text-brand hover:bg-brand-soft shrink-0 cursor-pointer"
                           onClick={() => handleCopyInboundUrl(webhook.uuid || "", webhook.id)}
                         >
                           {copiedUrlMap[webhook.id] ? (
                             <>
-                              <Check className="h-3 w-3 text-emerald-600 mr-1" />
-                              <span className="text-emerald-600">Copied</span>
+                              <Check className="h-3 w-3 text-success mr-1" />
+                              <span className="text-success">Copied</span>
                             </>
                           ) : (
                             <>
@@ -413,8 +412,8 @@ export default function WebhooksPage() {
                       </div>
 
                       {webhook.url && (
-                        <div className="text-[11px] font-mono text-slate-500 flex items-center gap-1.5 truncate">
-                          <span className="text-slate-400">Outbound URL:</span>
+                        <div className="text-xs font-mono text-text-secondary flex items-center gap-1.5 truncate">
+                          <span className="text-text-tertiary">Outbound URL:</span>
                           <span className="truncate">{webhook.url}</span>
                         </div>
                       )}
@@ -429,13 +428,13 @@ export default function WebhooksPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => router.push(`/leads?webhookId=${webhook.id}`)}
-                          className="h-8 px-3 rounded-xl text-xs font-semibold text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 cursor-pointer shadow-2xs"
+                          className="h-8 px-3 rounded-xl text-xs font-semibold text-brand border-brand-soft hover:bg-brand-soft cursor-pointer shadow-2xs"
                         >
-                          <Users className="h-3.5 w-3.5 mr-1.5 text-indigo-500" />
+                          <Users className="h-3.5 w-3.5 mr-1.5 text-brand" />
                           View Leads
                         </Button>
 
-                        <div className="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 hidden sm:block" />
+                        <div className="h-5 w-[1px] bg-secondary hidden sm:block" />
                       </>
                     )}
 
@@ -456,14 +455,14 @@ export default function WebhooksPage() {
                           setSelectedWebhookId(webhook.id);
                           setShowNewWebhookDialog(true);
                         }}
-                        className="h-8 w-8 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                        className="h-8 w-8 rounded-lg text-text-secondary hover:text-foreground hover:bg-muted cursor-pointer"
                       >
                         <Settings className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-8 w-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                        className="h-8 w-8 rounded-lg text-text-tertiary hover:text-destructive hover:bg-destructive-bg cursor-pointer"
                         onClick={() => {
                           if (confirm("Are you sure you want to delete this webhook endpoint?")) {
                             deleteWebhook(webhook.id);

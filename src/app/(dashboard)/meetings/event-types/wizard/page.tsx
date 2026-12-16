@@ -143,17 +143,17 @@ const ChoiceRow = <T,>({
     type="button"
     onClick={onClick}
     className={cn(
-      'w-full flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all h-auto',
+ 'w-full flex items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all h-auto',
       selected
-        ? 'border-[var(--crm-accent)] bg-[var(--crm-accent-soft)] hover:bg-[var(--crm-accent-soft)] hover:text-[var(--crm-accent)]'
-        : 'border-[var(--crm-border)] bg-[var(--crm-surface-1)] hover:border-[var(--crm-accent)]/50 hover:bg-transparent'
+        ? 'border-brand bg-brand-soft hover:bg-brand-soft hover:text-brand'
+        : 'border-border bg-card hover:border-brand-soft hover:bg-transparent'
     )}
   >
     <div className="flex-1 min-w-0">
-      <p className={cn('text-sm font-semibold', selected ? 'text-[var(--crm-accent)]' : 'text-[var(--crm-text-primary)]')}>{option.label}</p>
-      {option.sublabel && <p className="text-xs text-[var(--crm-text-secondary)] mt-0.5">{option.sublabel}</p>}
+      <p className={cn('text-sm font-semibold', selected ? 'text-brand' : 'text-foreground')}>{option.label}</p>
+      {option.sublabel && <p className="text-xs text-text-secondary mt-0.5">{option.sublabel}</p>}
     </div>
-    {selected && <Check className="h-5 w-5 text-[var(--crm-accent)] shrink-0" />}
+    {selected && <Check className="h-5 w-5 text-brand shrink-0" />}
   </Button>
 )
 
@@ -260,10 +260,10 @@ export default function EventTypeWizardPage() {
                   key={day}
                   onClick={() => toggleDay(day)}
                   className={cn(
-                    'h-11 rounded-xl border text-sm font-semibold transition-all w-auto p-0',
+ 'h-11 rounded-xl border text-sm font-semibold transition-all w-auto p-0',
                     selected
-                      ? 'bg-[var(--crm-accent)] border-[var(--crm-accent)] text-white hover:bg-[var(--crm-accent)] hover:text-white'
-                      : 'border-[var(--crm-border)] text-[var(--crm-text-secondary)] hover:border-[var(--crm-accent)]/50 hover:bg-transparent'
+                      ? 'bg-primary border-brand text-white hover:bg-primary hover:text-white'
+                      : 'border-border text-text-secondary hover:border-brand-soft hover:bg-transparent'
                   )}
                 >
                   {DAY_LABELS[day]}
@@ -326,28 +326,28 @@ export default function EventTypeWizardPage() {
             variant="outline"
             size="icon"
             onClick={goBack}
-            className="h-9 w-9 shrink-0 border-[var(--crm-border)] bg-[var(--crm-surface-2)] rounded-full hover:bg-[var(--crm-surface-3)]"
+            className="h-9 w-9 shrink-0 border-border bg-muted rounded-full hover:bg-secondary"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <div className="flex-1 h-1.5 rounded-full bg-[var(--crm-surface-3)] overflow-hidden">
+          <div className="flex-1 h-1.5 rounded-full bg-secondary overflow-hidden">
             <div
-              className="h-full bg-[var(--crm-accent)] rounded-full transition-all duration-300"
+              className="h-full bg-brand rounded-full transition-all duration-300"
               style={{ width: `${((currentStepIndex + 1) / visibleSteps.length) * 100}%` }}
             />
           </div>
           <Button variant="ghost"
             type="button"
             onClick={() => router.push('/meetings/event-types/new')}
-            className="text-xs font-semibold text-[var(--crm-text-secondary)] hover:text-[var(--crm-text-primary)] shrink-0 h-auto w-auto p-0 hover:bg-transparent"
+            className="text-xs font-semibold text-text-secondary hover:text-foreground shrink-0 h-auto w-auto p-0 hover:bg-transparent"
           >
             Skip
           </Button>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto">
-          <h1 className="text-2xl font-bold text-[var(--crm-text-primary)] mb-1">{STEP_META[stepId].title}</h1>
-          {STEP_META[stepId].subtitle && <p className="text-sm text-[var(--crm-text-secondary)] mb-6">{STEP_META[stepId].subtitle}</p>}
+          <h1 className="text-2xl font-bold text-foreground mb-1">{STEP_META[stepId].title}</h1>
+          {STEP_META[stepId].subtitle && <p className="text-sm text-text-secondary mb-6">{STEP_META[stepId].subtitle}</p>}
           {!STEP_META[stepId].subtitle && <div className="mb-6" />}
 
           <div className="flex flex-col gap-2.5 pb-8">
@@ -356,7 +356,7 @@ export default function EventTypeWizardPage() {
         </div>
 
         {needsContinueButton && (
-          <div className="pt-4 border-t border-[var(--crm-border)]">
+          <div className="pt-4 border-t border-border">
             <Button
               className="w-full h-11 bg-[var(--lb-navy)] hover:opacity-90 text-white font-semibold rounded-xl"
               onClick={advance}

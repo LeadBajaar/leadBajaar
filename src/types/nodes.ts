@@ -60,6 +60,13 @@ export interface FlowNodeData extends BaseNodeData {
   description?: string
 }
 
+export interface AiNodeData extends BaseNodeData {
+  system_prompt?: string
+  prompt?: string
+  knowledge_base?: string
+  fallback_message?: string
+}
+
 export interface TriggerConfig {
   type: string
   value: string
@@ -83,6 +90,7 @@ export type NodeData =
   | ApiNodeData 
   | FunctionNodeData
   | FlowNodeData
+  | AiNodeData
 
 export type ChatbotNode = Node<NodeData>
 

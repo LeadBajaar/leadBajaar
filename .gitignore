@@ -45,3 +45,13 @@ next-env.d.ts
 .env.development.local
 .env.test.local
 .env.production.local
+
+# isolated check builds
+/.next-check/
+
+# Test artifacts
+/playwright-report/
+/test-results/
+
+# Generated from /docs by scripts/build-docs.mjs
+/src/lib/docs.generated.ts

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { API_BASE_URL } from '@/lib/config'
 
 export async function POST() {
   try {
@@ -10,7 +11,7 @@ export async function POST() {
     }
 
     // Call your backend API to remove the stored tokens
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/calendar/google/disconnect`, {
+    const response = await fetch(`${API_BASE_URL}/calendar/google/disconnect`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${session.accessToken}`,

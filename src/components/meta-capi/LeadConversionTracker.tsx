@@ -135,8 +135,8 @@ export function LeadConversionTracker() {
       toast({
         title: "Conversion Events Sent",
         description: result.success ? 
-          `Successfully sent ${result.events_received} conversion events!` : 
-          "Failed to send conversion events",
+ `Successfully sent ${result.events_received} conversion events!` : 
+ "Failed to send conversion events",
         variant: result.success ? "default" : "destructive"
       })
 
@@ -169,14 +169,14 @@ export function LeadConversionTracker() {
 
   const getStageColor = (stage: string) => {
     const colors: { [key: string]: string } = {
-      'New': 'bg-blue-100 text-blue-800',
-      'Qualified': 'bg-green-100 text-green-800',
-      'Proposal': 'bg-yellow-100 text-yellow-800',
-      'Negotiation': 'bg-orange-100 text-orange-800',
-      'Closed Won': 'bg-purple-100 text-purple-800',
-      'Closed Lost': 'bg-red-100 text-red-800'
+ 'New': 'bg-info-bg text-info',
+ 'Qualified': 'bg-success-bg text-success',
+ 'Proposal': 'bg-warning-bg text-warning',
+ 'Negotiation': 'bg-warning-bg text-warning',
+ 'Closed Won': 'bg-purple-bg text-purple',
+ 'Closed Lost': 'bg-destructive-bg text-destructive'
     }
-    return colors[stage] || 'bg-gray-100 text-gray-800'
+    return colors[stage] || 'bg-muted text-foreground'
   }
 
   if (isLoading) {
@@ -198,7 +198,7 @@ export function LeadConversionTracker() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Target className="h-6 w-6 text-red-600" />
+              <Target className="h-6 w-6 text-destructive" />
               <CardTitle>Lead Conversion Tracking</CardTitle>
             </div>
             <div className="flex items-center space-x-2">
@@ -283,7 +283,7 @@ export function LeadConversionTracker() {
                   >
                     {selectedLeads.length === leads.length ? 'Deselect All' : 'Select All'}
                   </Button>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-text-secondary">
                     {selectedLeads.length} of {leads.length} leads selected
                   </span>
                 </div>
@@ -312,7 +312,7 @@ export function LeadConversionTracker() {
       <Card>
         <CardHeader>
           <div className="flex items-center space-x-2">
-            <BarChart3 className="h-6 w-6 text-green-600" />
+            <BarChart3 className="h-6 w-6 text-success" />
             <CardTitle>Leads ({leads.length})</CardTitle>
           </div>
           <CardDescription>
@@ -334,10 +334,10 @@ export function LeadConversionTracker() {
                 <div
                   key={lead.id}
                   className={cn(
-                    "flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors",
+ "flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors",
                     selectedLeads.includes(lead.id) 
-                      ? "bg-blue-50 border-blue-200" 
-                      : "hover:bg-gray-50"
+                      ? "bg-info-bg border-info-border" 
+                      : "hover:bg-muted"
                   )}
                   onClick={() => handleSelectLead(lead.id)}
                 >
@@ -355,7 +355,7 @@ export function LeadConversionTracker() {
                           {lead.stage}
                         </Badge>
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-text-secondary">
                         {lead.email} • {lead.source} • {new Date(lead.created_at).toLocaleDateString()}
                       </div>
                     </div>
@@ -376,12 +376,12 @@ export function LeadConversionTracker() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center space-x-2">
-              <CheckCircle2 className="h-5 w-5 text-green-600" />
+              <CheckCircle2 className="h-5 w-5 text-success" />
               <span>Tracking Results</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <Alert className={trackingResults.success ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}>
+            <Alert className={trackingResults.success ? "border-success-border bg-success-bg" : "border-destructive-border bg-destructive-bg"}>
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
                 <pre className="text-xs overflow-auto">

@@ -64,6 +64,7 @@ export interface Lead {
     name: string;
   } | null;
   new_note?: string;
+  expected_close?: string | null;
 }
 
 export interface LeadsResponse {

@@ -7,6 +7,7 @@ export interface User {
   email: string;
   avatar_url?: string;
   phone?: string;
+  phone_number?: string;
   bio?: string;
   company_name?: string;
   role: UserRole;

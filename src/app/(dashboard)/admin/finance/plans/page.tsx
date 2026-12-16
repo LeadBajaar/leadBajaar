@@ -85,14 +85,14 @@ export default function PlansPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-black">{fmt(plan.price)}<span className="text-sm font-normal text-muted-foreground">/mo</span></p>
+              <p className="text-3xl font-bold">{fmt(plan.price)}<span className="text-sm font-normal text-text-secondary">/mo</span></p>
               <div className="mt-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div className="flex items-center gap-2 text-xs text-text-secondary">
                   <Clock className="h-3 w-3" />
                   <span>Last Changed: {plan.last_price_change ? new Date(plan.last_price_change).toLocaleDateString() : 'Never'}</span>
                 </div>
                 {plan.previous_price && (
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2 text-xs text-text-secondary">
                     <History className="h-3 w-3" />
                     <span>Previous: {fmt(plan.previous_price)}</span>
                   </div>
@@ -116,7 +116,7 @@ export default function PlansPage() {
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b bg-muted/30 text-muted-foreground">
+                <tr className="border-b bg-muted text-text-secondary">
                   <th className="p-3 text-left font-medium">Plan</th>
                   <th className="p-3 text-right font-medium">Old Price</th>
                   <th className="p-3 text-right font-medium">New Price</th>
@@ -127,15 +127,15 @@ export default function PlansPage() {
               </thead>
               <tbody>
                 {history.length === 0 ? (
-                  <tr><td colSpan={6} className="p-8 text-center text-muted-foreground">No pricing history recorded</td></tr>
+                  <tr><td colSpan={6} className="p-8 text-center text-text-secondary">No pricing history recorded</td></tr>
                 ) : history.map((h: any) => (
-                  <tr key={h.id} className="border-b hover:bg-muted/10 transition-colors">
+                  <tr key={h.id} className="border-b hover:bg-muted transition-colors">
                     <td className="p-3 font-bold capitalize">{h.plan_name}</td>
-                    <td className="p-3 text-right text-muted-foreground line-through">{fmt(h.old_price)}</td>
-                    <td className="p-3 text-right font-bold text-emerald-600">{fmt(h.new_price)}</td>
-                    <td className="p-3 text-center text-xs text-muted-foreground">{new Date(h.changed_at).toLocaleString()}</td>
+                    <td className="p-3 text-right text-text-secondary line-through">{fmt(h.old_price)}</td>
+                    <td className="p-3 text-right font-bold text-success">{fmt(h.new_price)}</td>
+                    <td className="p-3 text-center text-xs text-text-secondary">{new Date(h.changed_at).toLocaleString()}</td>
                     <td className="p-3 text-xs">{h.changed_by?.name || 'System'}</td>
-                    <td className="p-3 text-xs text-muted-foreground max-w-xs truncate">{h.notes || '—'}</td>
+                    <td className="p-3 text-xs text-text-secondary max-w-xs truncate">{h.notes || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -159,14 +159,14 @@ export default function PlansPage() {
               <Label className="text-xs">Reason for Change</Label>
               <Input placeholder="Market adjustment, new features, etc." value={notes} onChange={e => setNotes(e.target.value)} />
             </div>
-            <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 text-[10px] text-amber-800 dark:text-amber-300">
+            <div className="p-3 rounded-lg bg-warning-bg border border-warning-border text-xs text-warning ">
               <p className="font-bold flex items-center gap-1 mb-1"><Settings className="h-3 w-3" /> IMPORTANT</p>
               Updating the price will only affect NEW subscriptions. Existing users will continue on their current billing until manual renewal or migration.
             </div>
           </div>
           <DialogFooter>
             <Button variant="ghost" size="sm" onClick={() => setShowEdit(false)}>Cancel</Button>
-            <Button size="sm" onClick={handleUpdate} className="bg-primary hover:bg-primary/90 text-white gap-2">
+            <Button size="sm" onClick={handleUpdate} className="bg-primary hover:bg-brand-hover text-white gap-2">
               <Save className="h-3.5 w-3.5" /> Save New Price
             </Button>
           </DialogFooter>

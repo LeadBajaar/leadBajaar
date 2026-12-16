@@ -2,12 +2,10 @@ import axios from 'axios';
 import { clearSession } from '../auth';
 import { parseError } from '@/utils/errorParser';
 import { logger } from '@/utils/logger';
+import { API_BASE_URL } from '../config';
 
-// const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
-export const API_BASE_URL = 'https://api.leadbajaar.com/api'
-// export const API_BASE_URL = 'http://localhost:8000/api'
-// export const WHATSAPP_BASE_URL = 'http://localhost:3000/api'
-export const WHATSAPP_BASE_URL = 'https://wp.leadbajaar.com/api'
+// The address is decided once, in src/lib/config.ts. Re-exported so existing imports keep working.
+export { API_BASE_URL }
 
 // Export both httpClient and api
 export const httpClient = {

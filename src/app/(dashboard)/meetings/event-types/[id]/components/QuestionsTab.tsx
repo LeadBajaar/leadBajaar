@@ -96,8 +96,8 @@ export const QuestionsTab = ({
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-wider mb-0.5">Booking Questions</h3>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium tracking-tight">Gather information from your invitees before meetings.</p>
+            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-0.5">Booking Questions</h3>
+            <p className="text-xs text-text-secondary font-medium tracking-tight">Gather information from your invitees before meetings.</p>
           </div>
           {editingIndex === null && (
             <Button 
@@ -135,9 +135,9 @@ export const QuestionsTab = ({
               </div>
 
               {eventType.questions.length === 0 && editingIndex === null && (
-                <div className="flex flex-col items-center justify-center py-8 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl">
-                  <p className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-widest mb-1">No Booking Questions</p>
-                  <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium mb-4">Add your first question to collect data.</p>
+                <div className="flex flex-col items-center justify-center py-8 bg-card border border-border rounded-xl">
+                  <p className="text-sm font-bold text-foreground uppercase tracking-widest mb-1">No Booking Questions</p>
+                  <p className="text-xs text-text-secondary font-medium mb-4">Add your first question to collect data.</p>
                   <Button 
                     onClick={handleStartAdd}
                     variant="outline"

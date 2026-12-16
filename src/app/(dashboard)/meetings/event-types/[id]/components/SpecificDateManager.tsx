@@ -34,8 +34,8 @@ interface Props {
   onSlotsChange: (slots: SpecificDateSlot[]) => void
 }
 
-const labelStyle = "text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5 block"
-const inputStyle = "h-10 text-sm bg-[var(--crm-surface-2)]  border-[var(--crm-border)]  focus:bg-[var(--crm-surface-1)] transition-all rounded-lg no-scrollbar text-[var(--crm-text-primary)] "
+const labelStyle = "text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5 block"
+const inputStyle = "h-10 text-sm bg-muted  border-border  focus:bg-card transition-all rounded-lg no-scrollbar text-foreground "
 
 export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
   const [isAdding, setIsAdding] = useState(false)
@@ -149,16 +149,16 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <div>
-          <Label className="text-[11px] font-black uppercase tracking-widest text-[var(--crm-text-primary)] mb-0 leading-none">Date Overrides</Label>
-          <p className="text-xs text-[var(--crm-text-secondary)] mt-1">Give a specific date different hours — overrides the weekly schedule for that date only.</p>
+          <Label className="text-xs font-bold uppercase tracking-widest text-foreground mb-0 leading-none">Date Overrides</Label>
+          <p className="text-xs text-text-secondary mt-1">Give a specific date different hours — overrides the weekly schedule for that date only.</p>
         </div>
         <Button 
           onClick={addSlot} 
           variant="outline"
           disabled={isAdding}
           className={cn(
-            "w-full sm:w-auto h-9 sm:h-8 px-4 sm:px-3.5 gap-2 transition-all shadow-sm shrink-0",
-            isAdding && "bg-emerald-50 text-emerald-600 border-emerald-200"
+ "w-full sm:w-auto h-9 sm:h-8 px-4 sm:px-3.5 gap-2 transition-all shadow-sm shrink-0",
+            isAdding && "bg-success-bg text-success border-success-border"
           )}
         >
           {isAdding ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
@@ -169,13 +169,13 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
       <div className="space-y-4">
         {slots.map((slot) => (
           <div key={slot.id} className="relative group/slot">
-            <Card className="border-[var(--crm-border)] shadow-sm rounded-xl overflow-hidden bg-[var(--crm-surface-1)] transition-all hover:border-primary/10 relative">
+            <Card className="border-border shadow-sm rounded-xl overflow-hidden bg-card transition-all hover:border-brand-soft relative">
               <div className="absolute top-4 right-4 z-10">
                 <Button
                   variant="ghost"
                   size="icon"
                   onClick={() => removeSlot(slot.id)}
-                  className="text-red-500 hover:text-red-600 hover:bg-red-50 h-8 w-8 rounded-lg transition-all"
+                  className="text-destructive hover:text-destructive hover:bg-destructive-bg h-8 w-8 rounded-lg transition-all"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -211,13 +211,13 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-5 border-t border-[var(--crm-border)]">
+                <div className="space-y-3 pt-5 border-t border-border">
                   <div className="flex justify-between items-center">
-                    <Label className="text-[10px] font-black uppercase tracking-[0.1em] text-[var(--crm-text-secondary)] mb-0">Break Sequences</Label>
+                    <Label className="text-xs font-bold uppercase tracking-[0.1em] text-text-secondary mb-0">Break Sequences</Label>
                     <button 
                       type="button"
                       onClick={() => addBreak(slot.id)} 
-                      className="text-[9px] font-black uppercase tracking-widest text-[var(--crm-accent)] hover:underline flex items-center gap-1"
+                      className="text-xs font-bold uppercase tracking-widest text-brand hover:underline flex items-center gap-1"
                     >
                       <Plus className="h-2.5 w-2.5" />
                       Add Break
@@ -228,14 +228,14 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
                     {slot.breaks?.map((breakItem) => (
                       <Dialog key={breakItem.id}>
                         <DialogTrigger asChild>
-                          <div className="group/break flex items-center justify-between p-3 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-lg cursor-pointer hover:border-emerald-400 transition-all shadow-sm">
+                          <div className="group/break flex items-center justify-between p-3 bg-card border border-border rounded-lg cursor-pointer hover:border-success-border transition-all shadow-sm">
                             <div className="flex items-center gap-3">
-                              <div className="h-7 w-7 bg-[var(--crm-surface-2)] rounded-md flex items-center justify-center border border-[var(--crm-border)]">
-                                <Clock className="h-3 w-3 text-[var(--crm-text-secondary)]" />
+                              <div className="h-7 w-7 bg-muted rounded-md flex items-center justify-center border border-border">
+                                <Clock className="h-3 w-3 text-text-secondary" />
                               </div>
                               <div>
-                                <p className="text-[11px] font-bold text-[var(--crm-text-primary)] uppercase tracking-tight leading-none">{breakItem.label}</p>
-                                <p className="text-[9px] font-bold text-emerald-500 uppercase tracking-widest mt-1">
+                                <p className="text-xs font-bold text-foreground uppercase tracking-tight leading-none">{breakItem.label}</p>
+                                <p className="text-xs font-bold text-success uppercase tracking-widest mt-1">
                                   {formatTo12Hour(breakItem.startTime)} — {formatTo12Hour(breakItem.endTime)}
                                 </p>
                               </div>
@@ -243,7 +243,7 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
                             <Button 
                               variant="ghost" 
                               size="icon"
-                              className="h-7 w-7 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-md transition-all sm:opacity-0 sm:group-hover/break:opacity-100"
+                              className="h-7 w-7 text-text-tertiary hover:text-text-tertiary hover:bg-destructive-bg rounded-md transition-all sm:opacity-0 sm:group-hover/break:opacity-100"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 removeBreak(slot.id, breakItem.id)
@@ -254,8 +254,8 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
                           </div>
                         </DialogTrigger>
                         <DialogContent className="rounded-xl border-none shadow-2xl p-0 overflow-hidden max-w-sm">
-                          <DialogHeader className="p-5 bg-[var(--crm-surface-2)] border-b border-[var(--crm-border)]">
-                            <DialogTitle className="text-[11px] font-black uppercase tracking-widest text-[var(--crm-text-primary)]">Edit {breakItem.label} ({formatTo12Hour(breakItem.startTime)} — {formatTo12Hour(breakItem.endTime)})</DialogTitle>
+                          <DialogHeader className="p-5 bg-muted border-b border-border">
+                            <DialogTitle className="text-xs font-bold uppercase tracking-widest text-foreground">Edit {breakItem.label} ({formatTo12Hour(breakItem.startTime)} — {formatTo12Hour(breakItem.endTime)})</DialogTitle>
                           </DialogHeader>
                           <div className="p-6 space-y-6">
                             <div className="space-y-1.5">
@@ -296,16 +296,16 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
                               </div>
                             </div>
                           </div>
-                          <DialogFooter className="p-5 bg-[var(--crm-surface-2)] border-t border-[var(--crm-border)]">
-                            <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 rounded-lg text-xs uppercase tracking-widest">Save Sequence</Button>
+                          <DialogFooter className="p-5 bg-muted border-t border-border">
+                            <Button className="w-full bg-success hover:bg-success text-white font-bold h-10 rounded-lg text-xs uppercase tracking-widest">Save Sequence</Button>
                           </DialogFooter>
                         </DialogContent>
                       </Dialog>
                     ))}
                     {(!slot.breaks || slot.breaks.length === 0) && (
-                      <div className="flex flex-col items-center justify-center py-4 border-2 border-dashed border-[var(--crm-border)] rounded-lg bg-[var(--crm-surface-3)]">
-                        <Clock className="h-5 w-5 text-slate-200 mb-1" />
-                        <p className="text-[9px] font-black uppercase tracking-widest text-slate-300">No Breaks Active</p>
+                      <div className="flex flex-col items-center justify-center py-4 border-2 border-dashed border-border rounded-lg bg-secondary">
+                        <Clock className="h-5 w-5 text-text-tertiary mb-1" />
+                        <p className="text-xs font-bold uppercase tracking-widest text-text-tertiary">No Breaks Active</p>
                       </div>
                     )}
                   </div>
@@ -317,14 +317,14 @@ export const SpecificDateManager = ({ slots, onSlotsChange }: Props) => {
         <div ref={slotsEndRef} className="h-1 w-full shrink-0" />
 
         {slots.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-8 bg-[var(--crm-surface-1)] border border-[var(--crm-border)] rounded-xl">
-            <p className="text-sm font-bold text-[var(--crm-text-primary)] uppercase tracking-widest mb-1">No Specific Dates</p>
-            <p className="text-[11px] text-[var(--crm-text-secondary)] font-medium mb-4">Add fixed date availability.</p>
+          <div className="flex flex-col items-center justify-center py-8 bg-card border border-border rounded-xl">
+            <p className="text-sm font-bold text-foreground uppercase tracking-widest mb-1">No Specific Dates</p>
+            <p className="text-xs text-text-secondary font-medium mb-4">Add fixed date availability.</p>
             <Button 
               onClick={addSlot} 
               variant="outline"
               disabled={isAdding}
-              className={cn("gap-2 h-9 text-xs", isAdding && "bg-emerald-50 text-emerald-600 border-emerald-200")}
+              className={cn("gap-2 h-9 text-xs", isAdding && "bg-success-bg text-success border-success-border")}
             >
               {isAdding ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
               {isAdding ? "Added" : "Add Specific Date"}

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface UnifiedIntegrationDialogProps {
   isOpen: boolean;
@@ -63,16 +64,16 @@ export function UnifiedIntegrationDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] h-[80vh] flex flex-col p-0 overflow-hidden border-none shadow-2xl dark:bg-slate-900">
-        <div className="bg-slate-900 dark:bg-slate-950 p-6 text-white flex-none">
+      <DialogContent className="sm:max-w-[700px] h-[80vh] flex flex-col p-0 overflow-hidden border-none shadow-2xl ">
+        <div className="bg-shell-bg p-6 text-white flex-none">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-3">
-              <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
-                <Settings className="h-4 w-4 text-indigo-400" />
+              <div className="h-8 w-8 rounded-lg bg-brand-soft flex items-center justify-center">
+                <Settings className="h-4 w-4 text-brand" />
               </div>
               {selectedIntegration?.name} Configuration
             </DialogTitle>
-            <DialogDescription className="text-slate-400 text-sm">
+            <DialogDescription className="text-text-tertiary text-sm">
               Configure your credentials and settings for this integration.
             </DialogDescription>
           </DialogHeader>
@@ -82,25 +83,25 @@ export function UnifiedIntegrationDialog({
           <div className="space-y-6">
             {selectedIntegrationId === "whatsapp" ? (
               <div className="grid gap-4">
-                <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 space-y-4 mb-2">
+                <div className="p-4 bg-brand-soft rounded-xl border border-brand-soft space-y-4 mb-2">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-bold uppercase text-primary flex items-center gap-2 tracking-wider">
                       <Globe className="h-3.5 w-3.5" /> WhatsApp Webhook
                       Configuration
                     </Label>
-                    <Badge className="bg-blue-500/10 text-primary border-primary/20 text-[10px]">
+                    <Badge className="bg-info-bg text-primary border-brand-soft text-xs">
                       Meta Dashboard Setup
                     </Badge>
                   </div>
 
                   <div className="space-y-3 pt-2">
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-muted-foreground uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Cloud API Webhook URL
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
-                          {`https://api.leadbajaar.com/api/webhook/whatsapp?id=${currentUserId}`}
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
+                          {`${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${currentUserId}`}
                         </code>
                         <Button
                           variant="outline"
@@ -108,7 +109,7 @@ export function UnifiedIntegrationDialog({
                           className="shrink-0 h-9 w-9"
                           onClick={() => {
                             navigator.clipboard.writeText(
-                              `https://api.leadbajaar.com/api/webhook/whatsapp?id=${currentUserId}`
+ `${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${currentUserId}`
                             );
                             toast.success("Webhook URL Copied!");
                           }}
@@ -119,11 +120,11 @@ export function UnifiedIntegrationDialog({
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-muted-foreground uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Verify Token
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
                           123abc
                         </code>
                         <Button
@@ -142,10 +143,10 @@ export function UnifiedIntegrationDialog({
                   </div>
 
                   <div className="flex items-start gap-2 pt-1">
-                    <div className="h-5 w-5 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="h-5 w-5 rounded-full bg-info-bg flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="h-3 w-3 text-primary" />
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       Copy these values into your Meta Developer Dashboard under{" "}
                       <strong>WhatsApp → Configuration</strong> to enable
                       messaging features.
@@ -165,11 +166,11 @@ export function UnifiedIntegrationDialog({
                       })
                     }
                     className={cn(
-                      configErrors.phoneNumberId && "border-red-500"
+                      configErrors.phoneNumberId && "border-destructive"
                     )}
                   />
                   {configErrors.phoneNumberId && (
-                    <p className="text-xs text-red-500">
+                    <p className="text-xs text-destructive">
                       {configErrors.phoneNumberId}
                     </p>
                   )}
@@ -185,10 +186,10 @@ export function UnifiedIntegrationDialog({
                         wabaId: e.target.value,
                       })
                     }
-                    className={cn(configErrors.wabaId && "border-red-500")}
+                    className={cn(configErrors.wabaId && "border-destructive")}
                   />
                   {configErrors.wabaId && (
-                    <p className="text-xs text-red-500">{configErrors.wabaId}</p>
+                    <p className="text-xs text-destructive">{configErrors.wabaId}</p>
                   )}
                 </div>
                 <div className="space-y-2">
@@ -203,10 +204,10 @@ export function UnifiedIntegrationDialog({
                         accessToken: e.target.value,
                       })
                     }
-                    className={cn(configErrors.accessToken && "border-red-500")}
+                    className={cn(configErrors.accessToken && "border-destructive")}
                   />
                   {configErrors.accessToken && (
-                    <p className="text-xs text-red-500">
+                    <p className="text-xs text-destructive">
                       {configErrors.accessToken}
                     </p>
                   )}
@@ -230,25 +231,25 @@ export function UnifiedIntegrationDialog({
             ) : selectedIntegrationId === "leadform" ||
               selectedIntegrationId === "facebook" ? (
               <div className="grid gap-4">
-                <div className="p-4 bg-primary/5 rounded-xl border border-primary/10 space-y-4 mb-2">
+                <div className="p-4 bg-brand-soft rounded-xl border border-brand-soft space-y-4 mb-2">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-bold uppercase text-primary flex items-center gap-2 tracking-wider">
                       <Globe className="h-3.5 w-3.5" /> Facebook Lead Form
                       Webhook
                     </Label>
-                    <Badge className="bg-blue-500/10 text-primary border-primary/20 text-[10px]">
+                    <Badge className="bg-info-bg text-primary border-brand-soft text-xs">
                       Meta Dashboard Setup
                     </Badge>
                   </div>
 
                   <div className="space-y-3 pt-2">
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-muted-foreground uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Webhook URL
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
-                          {`https://api.leadbajaar.com/api/webhook/leadform?id=${currentUserId}`}
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
+                          {`${PUBLIC_API_BASE_URL}/webhook/leadform?id=${currentUserId}`}
                         </code>
                         <Button
                           variant="outline"
@@ -256,7 +257,7 @@ export function UnifiedIntegrationDialog({
                           className="shrink-0 h-9 w-9"
                           onClick={() => {
                             navigator.clipboard.writeText(
-                              `https://api.leadbajaar.com/api/webhook/leadform?id=${currentUserId}`
+ `${PUBLIC_API_BASE_URL}/webhook/leadform?id=${currentUserId}`
                             );
                             toast.success("Lead Form URL Copied!");
                           }}
@@ -267,11 +268,11 @@ export function UnifiedIntegrationDialog({
                     </div>
 
                     <div className="space-y-2">
-                      <Label className="text-[10px] text-muted-foreground uppercase font-bold ml-1">
+                      <Label className="text-xs text-text-secondary uppercase font-bold ml-1">
                         Verify Token
                       </Label>
                       <div className="flex items-center gap-2">
-                        <code className="text-[11px] p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
+                        <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono shadow-sm">
                           123abc
                         </code>
                         <Button
@@ -290,10 +291,10 @@ export function UnifiedIntegrationDialog({
                   </div>
 
                   <div className="flex items-start gap-2 pt-1">
-                    <div className="h-5 w-5 rounded-full bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="h-5 w-5 rounded-full bg-info-bg flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="h-3 w-3 text-primary" />
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       Copy these values into your Meta Developer Dashboard under{" "}
                       <strong>Webhooks → Leadgen</strong> to enable real-time
                       lead capture.
@@ -313,11 +314,11 @@ export function UnifiedIntegrationDialog({
                       })
                     }
                     className={cn(
-                      configErrors.leadFormName && "border-red-500"
+                      configErrors.leadFormName && "border-destructive"
                     )}
                   />
                   {configErrors.leadFormName && (
-                    <p className="text-xs text-red-500">
+                    <p className="text-xs text-destructive">
                       {configErrors.leadFormName}
                     </p>
                   )}
@@ -333,7 +334,7 @@ export function UnifiedIntegrationDialog({
                         pageId: e.target.value,
                       })
                     }
-                    className={cn(configErrors.pageId && "border-red-500")}
+                    className={cn(configErrors.pageId && "border-destructive")}
                   />
                 </div>
                 <div className="space-y-2">
@@ -347,7 +348,7 @@ export function UnifiedIntegrationDialog({
                         formId: e.target.value,
                       })
                     }
-                    className={cn(configErrors.formId && "border-red-500")}
+                    className={cn(configErrors.formId && "border-destructive")}
                   />
                 </div>
                 <div className="space-y-2">
@@ -362,7 +363,7 @@ export function UnifiedIntegrationDialog({
                         accessToken: e.target.value,
                       })
                     }
-                    className={cn(configErrors.fbAccessToken && "border-red-500")}
+                    className={cn(configErrors.fbAccessToken && "border-destructive")}
                   />
                 </div>
               </div>
@@ -411,7 +412,7 @@ export function UnifiedIntegrationDialog({
               </div>
             ) : (
               <div className="grid gap-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-text-secondary">
                   Standard configuration for this service.
                 </p>
                 <div className="space-y-2">
@@ -423,23 +424,23 @@ export function UnifiedIntegrationDialog({
           </div>
         </div>
 
-        <DialogFooter className="flex-none p-6 bg-slate-50 dark:bg-slate-800/50 border-t dark:border-slate-800">
+        <DialogFooter className="flex-none p-6 bg-muted border-t ">
           <Button
             variant="ghost"
-            className="rounded-xl font-bold dark:text-slate-400"
+            className="rounded-xl font-bold "
             onClick={() => onOpenChange(false)}
           >
             Cancel
           </Button>
           <Button
-            className="rounded-xl bg-primary hover:bg-primary/90 font-bold px-8 shadow-lg shadow-primary/20 dark:shadow-none"
+            className="rounded-xl bg-primary hover:bg-brand-hover font-bold px-8 shadow-lg shadow-primary/20 dark:shadow-none"
             onClick={onSave}
             disabled={isConnecting}
           >
             {isConnecting ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
-              "Save Configuration"
+ "Save Configuration"
             )}
           </Button>
         </DialogFooter>

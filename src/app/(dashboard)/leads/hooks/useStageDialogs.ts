@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { LucideIcon } from 'lucide-react';
-import { updateLeadStage, createPayment, createStage, updateStage, deleteStage, syncDefaultStages } from '@/lib/api';
+import { updateLead, updateLeadStage, createPayment, createStage, updateStage, deleteStage, syncDefaultStages, addSalesPipeline } from '@/lib/api';
+import { useLostReason } from '../components/dialogs/LostReasonDialog';
 import { Lead, defaultStages, iconMapping } from '../types';
 import { Stage as ApiStage } from '@/lib/api/types/stages.types';
 
@@ -12,7 +13,7 @@ interface UseStageDialogsProps {
   handleError: (error: any, options?: any) => void;
   editingLead: Lead | null;
   setEditingLead: (lead: Lead | null) => void;
-  stages: Record<string, { color: string; icon: LucideIcon; id?: number }>;
+  stages: Record<string, { color: string; icon: LucideIcon; id?: number; type?: 'open' | 'won' | 'lost' }>;
 }
 
 export function useStageDialogs({
@@ -24,7 +25,19 @@ export function useStageDialogs({
   setEditingLead,
   stages
 }: UseStageDialogsProps) {
+  const lost = useLostReason();
+
+  /** What a stage means: open, won or lost. Older stages are recognised by name until a type is set. */
+  const stageType = (name: string): 'open' | 'won' | 'lost' => {
+    const known = stages[name]?.type;
+    if (known && known !== 'open') return known;
+    if (known === 'open') return 'open';
+    return ['Deal Closed', 'Closed Won', 'Deal Won'].includes(name) ? 'won' : 'open';
+  };
+
   // Stage Manager State
+  const [newStageType, setNewStageType] = useState<'open' | 'won' | 'lost'>('open');
+  const [editedStageType, setEditedStageType] = useState<'open' | 'won' | 'lost'>('open');
   const [showStageManager, setShowStageManager] = useState(false);
   const [newStageName, setNewStageName] = useState('');
   const [selectedColor, setSelectedColor] = useState('blue');
@@ -38,7 +51,13 @@ export function useStageDialogs({
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
 
   // Deal Value State
-  const [showDealValue, setShowDealValue] = useState(false);
+  const [showDealValue, setDealValueOpen] = useState(false);
+  // Set only while a stage change is waiting for its deal value.
+  const [closingStage, setClosingStage] = useState<string | null>(null);
+  const setShowDealValue = (open: boolean) => {
+    if (!open) setClosingStage(null);
+    setDealValueOpen(open);
+  };
   const [dealValueAmount, setDealValueAmount] = useState('');
   const [recordInitialPayment, setRecordInitialPayment] = useState(false);
   const [initialPaymentAmount, setInitialPaymentAmount] = useState('');
@@ -46,6 +65,7 @@ export function useStageDialogs({
   const [isSavingDealValue, setIsSavingDealValue] = useState(false);
 
   const handleDealValueClick = (lead: Lead) => {
+    setClosingStage(null);
     setEditingLead(lead);
     setShowDealValue(true);
   }
@@ -57,7 +77,9 @@ export function useStageDialogs({
     try {
       const amount = parseFloat(dealValueAmount);
 
-      await updateLeadStage(editingLead.id, 'Deal Closed', amount);
+      // Saving a value on its own never moves the lead to another stage.
+      if (closingStage) await updateLeadStage(editingLead.id, closingStage, amount);
+      else await updateLead(editingLead.id, { deal_value: amount });
 
       if (recordInitialPayment && initialPaymentAmount) {
         await createPayment({
@@ -71,7 +93,8 @@ export function useStageDialogs({
 
       await fetchLeads()
 
-      toast.success(recordInitialPayment ? "Deal closed and payment recorded!" : "Deal closed successfully");
+      const saved = closingStage ? "Deal closed" : "Deal value saved";
+      toast.success(recordInitialPayment ? `${saved} and payment recorded` : saved);
       setShowDealValue(false);
       setEditingLead(null);
       setDealValueAmount('');
@@ -89,11 +112,26 @@ export function useStageDialogs({
     if (typeof leadId !== 'number') return;
 
     try {
-      if (newStage === 'Deal Closed' || newStage === 'Closed Won') {
-        const lead = leads.find(l => l.id === leadId);
-        if (lead && lead.stage !== 'Deal Closed' && lead.stage !== 'Closed Won') {
+      const lead = leads.find(l => l.id === leadId);
+
+      // A lost stage needs a reason before anything is saved.
+      if (stageType(newStage) === 'lost' && lead?.stage !== newStage) {
+        setShowStageChange(false);
+        const reason = await lost.ask(newStage, lead?.name);
+        if (!reason) return;
+        await updateLeadStage(leadId, newStage, undefined, reason);
+        await fetchLeads();
+        setEditingLead(null);
+        setSelectedStage(null);
+        toast.success("Lead marked as lost");
+        return;
+      }
+
+      if (stageType(newStage) === 'won') {
+        if (lead && stageType(lead.stage) !== 'won') {
           setEditingLead(lead || null);
           setShowStageChange(false);
+          setClosingStage(newStage);
           setShowDealValue(true);
           return;
         }
@@ -118,12 +156,14 @@ export function useStageDialogs({
       try {
         await createStage({
           name: newStageName,
+          type: newStageType,
           color: selectedColor,
           icon: selectedIcon,
           order: Object.keys(stages).length + 1
         });
         await fetchStagesData();
         setNewStageName('')
+        setNewStageType('open')
         toast.success("Stage created successfully")
       } catch (error) {
         console.error('Failed to create stage:', error);
@@ -135,7 +175,8 @@ export function useStageDialogs({
   const handleEditStage = (stageName: string) => {
     setEditingStage(stageName)
     setEditedStageName(stageName)
-    setEditedStageColor(stages[stageName].color.split(' ')[0].replace('bg-', '').replace('-100', ''))
+    setEditedStageType(stages[stageName].type ?? 'open')
+    setEditedStageColor(stages[stageName].color.split(' ')[0].replace('bg-', '').replace(/-\d+$/, ''))
   }
 
   const handleUpdateStage = async () => {
@@ -146,6 +187,7 @@ export function useStageDialogs({
       try {
         await updateStage(stageConfig.id, {
           name: editedStageName,
+          type: editedStageType,
           color: editedStageColor,
         });
         await fetchStagesData();
@@ -175,6 +217,16 @@ export function useStageDialogs({
     }
   }
 
+  const handleAddSalesPipeline = async () => {
+    try {
+      const { added } = await addSalesPipeline();
+      await fetchStagesData();
+      toast.success(added.length ? `Added ${added.length} stages: ${added.join(', ')}` : 'You already have every recommended stage');
+    } catch (error) {
+      toast.error('Failed to add the recommended stages');
+    }
+  }
+
   const handleSyncDefaultStages = async () => {
     try {
       await syncDefaultStages();
@@ -187,6 +239,12 @@ export function useStageDialogs({
   }
 
   return {
+    stageType,
+    lostDialog: lost.dialog,
+    askLostReason: lost.ask,
+    newStageType, setNewStageType,
+    editedStageType, setEditedStageType,
+    handleAddSalesPipeline,
     showStageManager, setShowStageManager,
     newStageName, setNewStageName,
     selectedColor, setSelectedColor,

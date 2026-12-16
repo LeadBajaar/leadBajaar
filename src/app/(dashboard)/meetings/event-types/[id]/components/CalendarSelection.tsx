@@ -34,7 +34,7 @@ export const CalendarSelection = ({ type, isConnected }: Props) => {
       setError(null)
       
       const data = await fetchWithErrorHandling<Calendar[]>(
-        `/api/calendar/calendars?type=${type}`
+ `/api/calendar/calendars?type=${type}`
       )
       setCalendars(data)
     } catch (error) {
@@ -137,7 +137,7 @@ export const CalendarSelection = ({ type, isConnected }: Props) => {
                 >
                   {calendar.name}
                   {calendar.primary && (
-                    <span className="ml-2 text-xs text-muted-foreground">
+                    <span className="ml-2 text-xs text-text-secondary">
                       (Primary)
                     </span>
                   )}

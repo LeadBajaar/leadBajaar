@@ -15,23 +15,23 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "flex flex-col mb-6",
+ "flex flex-col mb-5",
         className
       )}
     >
       {breadcrumbs && <div className="mb-2">{breadcrumbs}</div>}
       
-      <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-6">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2.5">
             {icon && <div className="shrink-0">{icon}</div>}
-            <h1 className="text-[28px] font-extrabold text-[var(--crm-text-primary)] tracking-tight satoshi-heading flex items-center gap-2 whitespace-nowrap leading-tight">
+            <h1 className="text-page-title text-foreground flex items-center gap-2 whitespace-nowrap">
               <span className="truncate">{title}</span>
               {badge && <div className="shrink-0">{badge}</div>}
             </h1>
           </div>
           {description && (
-            <p className="text-[13px] font-semibold text-slate-500">
+            <p className="text-body-lg font-medium text-text-secondary">
               {description}
             </p>
           )}

@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils'
 import { RoleGuard } from '@/components/RoleGuard'
 import { PageHeader } from '@/components/page-header/PageHeader'
 import { getAnalyticsData } from '@/lib/api'
+import { PipelineSection } from './PipelineSection'
 import { getAgentColor } from '@/utils/agentColors'
 
 // ─── Stat Card ─────────────────────────────────────────────────────────────────
@@ -38,23 +39,23 @@ function StatCard({
 }) {
   const isUp = trend === 'up'
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+    <div className="bg-card border border-border rounded-2xl p-5 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{title}</p>
-          <p className="text-2xl font-bold font-heading text-slate-900 dark:text-white mt-1 tabular-nums">{value}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-normal">{sub}</p>
+          <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">{title}</p>
+          <p className="text-2xl font-bold font-heading text-foreground mt-1 tabular-nums">{value}</p>
+          <p className="text-xs text-text-secondary mt-0.5 font-normal">{sub}</p>
         </div>
         <div className={cn('flex h-10 w-10 items-center justify-center rounded-full text-white shadow-xs shrink-0', gradient)}>
           <Icon className="h-5 w-5" />
         </div>
       </div>
       <div className={cn(
-        'mt-3 flex items-center gap-1.5 text-xs font-semibold',
-        isUp ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500'
+ 'mt-3 flex items-center gap-1.5 text-xs font-semibold',
+        isUp ? 'text-success ' : 'text-destructive'
       )}>
         {isUp ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
-        <span>{trendValue}</span> <span className="text-slate-400 font-normal">vs last month</span>
+        <span>{trendValue}</span> <span className="text-text-tertiary font-normal">vs last month</span>
       </div>
     </div>
   )
@@ -65,13 +66,13 @@ function StatCard({
 function LeadsTooltip({ active, payload, label }: TooltipProps<number, string>) {
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-xl bg-[var(--crm-surface-1)] border border-[var(--crm-border)] shadow-lg p-3 text-xs">
-      <p className="font-semibold text-[var(--crm-text-primary)] mb-2">{label}</p>
+    <div className="rounded-xl bg-card border border-border shadow-lg p-3 text-xs">
+      <p className="font-semibold text-foreground mb-2">{label}</p>
       {payload.map((p) => (
         <div key={p.name} className="flex items-center gap-2 py-0.5">
           <span className="inline-block h-2 w-2 rounded-full" style={{ background: p.color }} />
-          <span className="text-[var(--crm-text-secondary)] capitalize">{p.name}:</span>
-          <span className="font-semibold text-slate-800">{p.value}</span>
+          <span className="text-text-secondary capitalize">{p.name}:</span>
+          <span className="font-semibold text-foreground">{p.value}</span>
         </div>
       ))}
     </div>
@@ -81,9 +82,9 @@ function LeadsTooltip({ active, payload, label }: TooltipProps<number, string>) 
 function RevenueTooltip({ active, payload, label }: TooltipProps<number, string>) {
   if (!active || !payload?.length) return null
   return (
-    <div className="rounded-xl bg-[var(--crm-surface-1)] border border-[var(--crm-border)] shadow-lg p-3 text-xs">
-      <p className="font-semibold text-[var(--crm-text-primary)] mb-1">{label}</p>
-      <p className="text-[var(--crm-accent)] font-bold">₹{((payload[0]?.value as number) / 1000).toFixed(0)}K</p>
+    <div className="rounded-xl bg-card border border-border shadow-lg p-3 text-xs">
+      <p className="font-semibold text-foreground mb-1">{label}</p>
+      <p className="text-brand font-bold">₹{((payload[0]?.value as number) / 1000).toFixed(0)}K</p>
     </div>
   )
 }
@@ -130,7 +131,7 @@ export default function AnalyticsPage() {
     return (
       <RoleGuard allowedFeatures={['analytics']}>
         <div className="flex h-screen items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--crm-accent)]"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
         </div>
       </RoleGuard>
     )
@@ -144,19 +145,19 @@ export default function AnalyticsPage() {
       <PageHeader
         title="Analytics & Reports"
         description="Track revenue performance and conversion metrics across your pipeline"
-        icon={<BarChart2 className="h-6 w-6 text-[var(--crm-accent)]" />}
+        icon={<BarChart2 className="h-6 w-6 text-brand" />}
         actions={
-          <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 w-full sm:w-auto overflow-x-auto no-scrollbar shrink-0 border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center gap-1.5 bg-muted rounded-xl p-1 w-full sm:w-auto overflow-x-auto no-scrollbar shrink-0 border border-border ">
             {PERIODS.map(p => (
               // TODO: Migrate raw button to shared <Button> component later (complex styling)
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
                 className={cn(
-                  'px-3.5 py-1.5 rounded-lg text-xs font-semibold font-heading transition-all cursor-pointer',
+ 'px-3.5 py-1.5 rounded-lg text-xs font-semibold font-heading transition-all cursor-pointer',
                   period === p
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-card text-foreground shadow-xs'
+                    : 'text-text-secondary hover:text-foreground '
                 )}
               >
                 {p}
@@ -174,7 +175,7 @@ export default function AnalyticsPage() {
           sub="Across all channels"
           trend="up" trendValue="+18.4%"
           icon={Users}
-          gradient="bg-blue-600"
+          gradient="bg-info"
         />
         <StatCard
           title="Converted"
@@ -182,7 +183,7 @@ export default function AnalyticsPage() {
           sub="Won deals"
           trend="up" trendValue="+22.1%"
           icon={Target}
-          gradient="bg-emerald-600"
+          gradient="bg-success"
         />
         <StatCard
           title="Conv. Rate"
@@ -190,7 +191,7 @@ export default function AnalyticsPage() {
           sub="Lead-to-close ratio"
           trend="up" trendValue="+3.2%"
           icon={Activity}
-          gradient="bg-purple-600"
+          gradient="bg-purple"
         />
         <StatCard
           title="Total Revenue"
@@ -198,7 +199,7 @@ export default function AnalyticsPage() {
           sub="Cumulative deal value"
           trend="up" trendValue="+31.6%"
           icon={DollarSign}
-          gradient="bg-amber-500"
+          gradient="bg-warning"
         />
       </div>
 
@@ -206,33 +207,33 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Lead Volume Chart */}
-        <Card className="lg:col-span-2 bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="lg:col-span-2 bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-sm font-semibold text-slate-800">Lead Volume</CardTitle>
-                <CardDescription className="text-xs text-[var(--crm-text-secondary)] mt-0.5">Monthly leads, converted & lost</CardDescription>
+                <CardTitle className="text-sm font-semibold text-foreground">Lead Volume</CardTitle>
+                <CardDescription className="text-xs text-text-secondary mt-0.5">Monthly leads, converted & lost</CardDescription>
               </div>
-              <Badge className="bg-[var(--crm-accent-soft)] text-[var(--crm-accent)] border-indigo-100 text-xs">12 months</Badge>
+              <Badge className="bg-brand-soft text-brand border-brand-soft text-xs">12 months</Badge>
             </div>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={activeMonthlyLeads} barGap={2} barCategoryGap="28%">
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={28} />
-                <Tooltip content={<LeadsTooltip />} cursor={{ fill: '#f8fafc' }} />
-                <Bar dataKey="leads" name="Leads" fill="#6366f1" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="converted" name="Converted" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="lost" name="Lost" fill="#f87171" radius={[4, 4, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28} />
+                <Tooltip content={<LeadsTooltip />} cursor={{ fill: 'var(--crm-surface-2)' }} />
+                <Bar dataKey="leads" name="Leads" fill="var(--crm-accent)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="converted" name="Converted" fill="var(--crm-green)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="lost" name="Lost" fill="var(--crm-red)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
             <div className="flex items-center gap-5 mt-2 pl-7">
-              {[['Leads', '#6366f1'], ['Converted', '#10b981'], ['Lost', '#f87171']].map(([label, color]) => (
+              {[['Leads', 'var(--crm-accent)'], ['Converted', 'var(--crm-green)'], ['Lost', 'var(--crm-red)']].map(([label, color]) => (
                 <div key={label} className="flex items-center gap-1.5">
                   <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: color }} />
-                  <span className="text-xs text-[var(--crm-text-secondary)]">{label}</span>
+                  <span className="text-xs text-text-secondary">{label}</span>
                 </div>
               ))}
             </div>
@@ -240,27 +241,27 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Revenue Trend */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Revenue Trend</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Cumulative deal value (₹)</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Revenue Trend</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Cumulative deal value (₹)</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={activeMonthlyLeads}>
                 <defs>
                   <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--crm-purple)" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="var(--crm-purple)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={32}
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={32}
                   tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
                 <Tooltip content={<RevenueTooltip />} />
                 <Area type="monotone" dataKey="revenue" name="Revenue"
-                  stroke="#8b5cf6" strokeWidth={2.5} fill="url(#revGrad)" dot={false} />
+                  stroke="var(--crm-purple)" strokeWidth={2.5} fill="url(#revGrad)" dot={false} />
               </AreaChart>
             </ResponsiveContainer>
           </CardContent>
@@ -271,37 +272,37 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Conversion Rate */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Conversion Rate</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Actual vs 45% target</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Conversion Rate</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Actual vs 45% target</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={activeConversionRateData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={28}
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={28}
                   tickFormatter={(v) => `${v}%`} domain={[35, 58]} />
                 <Tooltip
                   formatter={(v: number, n) => [`${v}%`, n === 'rate' ? 'Actual' : 'Target']}
-                  contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 11 }}
+                  contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                 />
-                <Line type="monotone" dataKey="target" stroke="#e2e8f0" strokeWidth={2}
+                <Line type="monotone" dataKey="target" stroke="var(--crm-border)" strokeWidth={2}
                   strokeDasharray="5 5" dot={false} name="target" />
-                <Line type="monotone" dataKey="rate" stroke="#6366f1" strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#6366f1', strokeWidth: 0 }}
-                  activeDot={{ r: 5, fill: '#6366f1' }} name="rate" />
+                <Line type="monotone" dataKey="rate" stroke="var(--crm-accent)" strokeWidth={2.5}
+                  dot={{ r: 3, fill: 'var(--crm-accent)', strokeWidth: 0 }}
+                  activeDot={{ r: 5, fill: 'var(--crm-accent)' }} name="rate" />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
         {/* Lead Sources Pie */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Lead Sources</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Where leads come from</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Lead Sources</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Where leads come from</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <div className="flex items-center gap-3">
@@ -315,7 +316,7 @@ export default function AnalyticsPage() {
                   </Pie>
                   <Tooltip
                     formatter={(v: number) => [v, 'Leads']}
-                    contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 11 }}
+                    contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -327,9 +328,9 @@ export default function AnalyticsPage() {
                     <div key={s.name} className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full inline-block" style={{ background: s.color }} />
-                        <span className="text-xs text-[var(--crm-text-secondary)]">{s.name}</span>
+                        <span className="text-xs text-text-secondary">{s.name}</span>
                       </div>
-                      <span className="text-xs font-semibold text-[var(--crm-text-primary)]">{pct}%</span>
+                      <span className="text-xs font-semibold text-foreground">{pct}%</span>
                     </div>
                   )
                 })}
@@ -339,10 +340,10 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Pipeline Stage Funnel */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Pipeline Stages</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Leads by current stage</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Pipeline Stages</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Leads by current stage</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <div className="space-y-2 mt-1">
@@ -351,13 +352,13 @@ export default function AnalyticsPage() {
                 const pct = max > 0 ? (s.count / max) * 100 : 0
                 return (
                   <div key={s.stage} className="flex items-center gap-2">
-                    <span className="text-xs text-[var(--crm-text-secondary)] w-20 shrink-0">{s.stage}</span>
-                    <div className="flex-1 h-5 bg-[var(--crm-surface-3)] rounded-full overflow-hidden">
+                    <span className="text-xs text-text-secondary w-20 shrink-0">{s.stage}</span>
+                    <div className="flex-1 h-5 bg-secondary rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500 flex items-center justify-end pr-2"
                         style={{ width: `${pct}%`, background: s.color }}
                       >
-                        <span className="text-[10px] text-white font-bold">{s.count}</span>
+                        <span className="text-xs text-white font-bold">{s.count}</span>
                       </div>
                     </div>
                   </div>
@@ -372,44 +373,44 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         {/* Weekly Activity */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Weekly Activity</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Calls, emails & meetings per day</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Weekly Activity</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Calls, emails & meetings per day</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={activeWeeklyActivity} barGap={2}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={24} />
-                <Tooltip content={<LeadsTooltip />} cursor={{ fill: '#f8fafc' }} />
-                <Bar dataKey="calls" name="Calls" fill="#6366f1" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="emails" name="Emails" fill="#8b5cf6" radius={[3, 3, 0, 0]} />
-                <Bar dataKey="meetings" name="Meetings" fill="#06b6d4" radius={[3, 3, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" vertical={false} />
+                <XAxis dataKey="day" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={24} />
+                <Tooltip content={<LeadsTooltip />} cursor={{ fill: 'var(--crm-surface-2)' }} />
+                <Bar dataKey="calls" name="Calls" fill="var(--crm-accent)" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="emails" name="Emails" fill="var(--crm-purple)" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="meetings" name="Meetings" fill="var(--crm-cyan)" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
         {/* Deal Value Distribution */}
-        <Card className="bg-[var(--crm-surface-1)] border-[var(--crm-border)] shadow-sm">
+        <Card className="bg-card border-border shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-slate-800">Deal Value Distribution</CardTitle>
-            <CardDescription className="text-xs text-[var(--crm-text-secondary)]">Leads by deal size bracket</CardDescription>
+            <CardTitle className="text-sm font-semibold text-foreground">Deal Value Distribution</CardTitle>
+            <CardDescription className="text-xs text-text-secondary">Leads by deal size bracket</CardDescription>
           </CardHeader>
           <CardContent className="pt-0">
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={activeDealValueRanges} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                <YAxis dataKey="range" type="category" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={60} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--crm-border)" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="range" type="category" tick={{ fontSize: 12, fill: 'var(--crm-text-tertiary)' }} axisLine={false} tickLine={false} width={60} />
                 <Tooltip
                   formatter={(v: number) => [v, 'Leads']}
-                  contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 11 }}
-                  cursor={{ fill: '#f8fafc' }}
+                  contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }}
+                  cursor={{ fill: 'var(--crm-surface-2)' }}
                 />
-                <Bar dataKey="count" fill="#6366f1" radius={[0, 4, 4, 0]}>
+                <Bar dataKey="count" fill="var(--crm-accent)" radius={[0, 4, 4, 0]}>
                   {activeDealValueRanges.map((_: any, i: number) => (
                     <Cell key={i} fill={`hsl(${239 + i * 12}, ${70 - i * 4}%, ${55 + i * 3}%)`} />
                   ))}
@@ -420,10 +421,10 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Top Performers */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5">
-          <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h3 className="text-sm font-bold font-heading text-slate-900 dark:text-white">Top Closers</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">Best sales representatives this period</p>
+        <div className="bg-card rounded-2xl border border-border shadow-sm p-5">
+          <div className="pb-3 border-b border-border ">
+            <h3 className="text-sm font-bold font-heading text-foreground ">Top Closers</h3>
+            <p className="text-xs text-text-secondary font-normal">Best sales representatives this period</p>
           </div>
           <div className="space-y-3.5 mt-4">
             {activeTopPerformers.map((rep: any, i: number) => {
@@ -439,15 +440,15 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold font-heading text-slate-900 dark:text-slate-100 truncate">{rep.name}</p>
-                      <span className="text-xs font-bold font-heading text-emerald-600 dark:text-emerald-400 shrink-0 ml-2 tabular-nums">{convPct}%</span>
+                      <p className="text-xs font-semibold font-heading text-foreground truncate">{rep.name}</p>
+                      <span className="text-xs font-bold font-heading text-success shrink-0 ml-2 tabular-nums">{convPct}%</span>
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">{rep.leads} leads</span>
-                      <span className="text-[10px] text-slate-300 dark:text-slate-700">·</span>
-                      <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium tabular-nums">₹{(rep.revenue / 1000).toFixed(0)}K</span>
+                      <span className="text-xs text-text-secondary font-normal">{rep.leads} leads</span>
+                      <span className="text-xs text-text-tertiary ">·</span>
+                      <span className="text-xs text-text-tertiary font-medium tabular-nums">₹{(rep.revenue / 1000).toFixed(0)}K</span>
                     </div>
-                    <div className="mt-1.5 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="mt-1.5 h-1.5 bg-muted rounded-full overflow-hidden">
                       <div 
                         className="h-full rounded-full transition-all duration-500" 
                         style={{ width: `${convPct}%`, backgroundColor: colors.bg }} 
@@ -461,6 +462,7 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
+      <PipelineSection />
     </div>
     </RoleGuard>
   )

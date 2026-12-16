@@ -27,32 +27,32 @@ function Calendar({
         nav: "absolute top-1 left-0 right-0 flex justify-between px-1 pointer-events-none z-10",
         button_previous: cn(
           buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 pointer-events-auto"
+ "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 pointer-events-auto"
         ),
         button_next: cn(
           buttonVariants({ variant: "outline" }),
-          "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 pointer-events-auto"
+ "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 pointer-events-auto"
         ),
         month_grid: "w-full border-collapse space-y-1",
         weekdays: "grid grid-cols-7 mb-1",
         weekday:
-          "text-muted-foreground rounded-md font-normal text-[0.8rem] text-center w-9",
+ "text-muted-foreground rounded-md font-normal text-[0.8rem] text-center w-9",
         week: "grid grid-cols-7 w-full mt-2",
         day: cn(
           buttonVariants({ variant: "ghost" }),
-          "h-9 w-9 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-full"
+ "h-9 w-9 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-full"
         ),
         day_button: "h-9 w-9 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-full",
-        range_start: "day-range-start bg-primary text-primary-foreground font-semibold",
-        range_end: "day-range-end bg-primary text-primary-foreground font-semibold",
+        range_start: "day-range-start bg-selected text-selected-foreground font-semibold",
+        range_end: "day-range-end bg-selected text-selected-foreground font-semibold",
         selected:
-          "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground font-semibold",
+ "bg-selected text-selected-foreground hover:bg-selected hover:text-selected-foreground focus:bg-selected focus:text-selected-foreground font-semibold",
         today: "bg-accent text-accent-foreground",
         outside:
-          "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
+ "day-outside text-muted-foreground opacity-50 aria-selected:bg-accent/50 aria-selected:text-muted-foreground aria-selected:opacity-30",
         disabled: "text-muted-foreground opacity-50",
         range_middle:
-          "aria-selected:bg-accent aria-selected:text-accent-foreground font-medium",
+ "aria-selected:bg-accent aria-selected:text-accent-foreground font-medium",
         hidden: "invisible",
         ...classNames,
       }}

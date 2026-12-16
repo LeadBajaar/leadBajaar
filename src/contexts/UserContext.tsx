@@ -18,6 +18,8 @@ interface UserContextType {
   hasAddon: (addonKey: string) => boolean
 }
 
+const USER_CACHE_KEY = 'lb_user_cache_v1'
+
 const UserContext = createContext<UserContextType | undefined>(undefined)
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
@@ -25,10 +27,26 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    // Show the last known user straight away (stale-while-revalidate) so the app
+    // shell does not sit on a full-screen loader waiting for /user on every load.
+    // The cache is tied to the token it was saved with, so another login never sees it.
+    const token = localStorage.getItem('token')
+    try {
+      const raw = localStorage.getItem(USER_CACHE_KEY)
+      const cached = raw ? JSON.parse(raw) : null
+      if (cached?.user && token && cached.token === token) {
+        setUser(cached.user)
+        setIsLoading(false)
+      }
+    } catch { /* unreadable cache: fall through to the network */ }
+
     const fetchUser = async () => {
       try {
         const data = await getUser()
         setUser(data)
+        try {
+          localStorage.setItem(USER_CACHE_KEY, JSON.stringify({ token: localStorage.getItem('token'), user: data }))
+        } catch { /* storage full or blocked */ }
       } catch (error) {
         logger.error('Failed to fetch user', error)
       } finally {

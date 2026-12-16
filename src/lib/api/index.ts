@@ -2,7 +2,10 @@ export * from './client';
 export * from './auth.api';
 export * from './types';
 export * from './leads.api';
+export * from './lead-detail.api';
 export * from './stages.api';
+export * from './deals.api';
+export * from './pipeline.api';
 export * from './integrations.api';
 export * from './messages.api';
 export * from './bookings.api';
@@ -14,6 +17,7 @@ export * from './subscription.api';
 export * from './team.api';
 export * from './admin.api';
 export * from './evolution.api';
+export * from './copilot.api';
 export * from './tutorial.api';
 
 import api from './client';

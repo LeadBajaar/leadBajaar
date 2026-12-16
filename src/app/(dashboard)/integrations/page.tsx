@@ -643,8 +643,8 @@ export default function IntegrationsPage() {
         {/* Meta Expired Alert */}
         {metaConnectionStatus && metaConnectionStatus.connected === false &&
           metaConnectionStatus.status !== 'deletion_pending' && (
-          <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-orange-300 bg-orange-50 dark:bg-orange-950/30 px-4 py-3 text-sm">
-            <div className="flex items-center gap-2 text-orange-800 dark:text-orange-300">
+          <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-warning-border bg-warning-bg px-4 py-3 text-sm">
+            <div className="flex items-center gap-2 text-warning ">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>
                 <strong>Your Facebook connection has expired.</strong> Reconnect to continue receiving leads and ad data.
@@ -654,7 +654,7 @@ export default function IntegrationsPage() {
               variant="default"
               onClick={handleReconnectMeta}
               disabled={isReconnecting}
-              className="shrink-0 rounded-xl bg-orange-500 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-50 transition-colors h-auto w-auto"
+              className="shrink-0 rounded-xl bg-warning px-3.5 py-1.5 text-xs font-bold text-white hover:bg-warning disabled:opacity-50 transition-colors h-auto w-auto"
             >
               {isReconnecting ? 'Connecting...' : 'Reconnect'}
             </Button>
@@ -664,22 +664,22 @@ export default function IntegrationsPage() {
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight font-['Satoshi']">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
               Integrations
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">
+            <p className="text-xs sm:text-sm text-text-secondary mt-1 font-medium">
               Connect your favorite tools and automate your workflow
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <div className="relative w-full sm:w-72 md:w-80">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-tertiary" />
               <Input
                 placeholder="Search integrations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10 bg-white dark:bg-[#10182D] border-slate-200 dark:border-slate-800 rounded-xl text-xs shadow-2xs focus-visible:border-blue-500"
+                className="pl-10 h-10 bg-card border-border rounded-xl text-xs shadow-2xs focus-visible:border-info"
               />
             </div>
           </div>
@@ -689,14 +689,14 @@ export default function IntegrationsPage() {
         {filteredPopular.length > 0 && (
           <div className="mb-10">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-foreground ">
                 Popular Integrations
               </h2>
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="outline" size="icon"
                   onClick={() => scrollPopular("left")}
-                  className="w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-all shadow-2xs p-0"
+                  className="w-7 h-7 rounded-full border border-border bg-card flex items-center justify-center text-text-secondary hover:text-foreground transition-all shadow-2xs p-0"
                   title="Scroll left"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -704,7 +704,7 @@ export default function IntegrationsPage() {
                 <Button
                   variant="outline" size="icon"
                   onClick={() => scrollPopular("right")}
-                  className="w-7 h-7 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-all shadow-2xs p-0"
+                  className="w-7 h-7 rounded-full border border-border bg-card flex items-center justify-center text-text-secondary hover:text-foreground transition-all shadow-2xs p-0"
                   title="Scroll right"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -721,7 +721,7 @@ export default function IntegrationsPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-[#10182D] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 p-5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200"
+                  className="bg-card rounded-2xl border border-border p-5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-border transition-all duration-200"
                 >
                   <div>
                     <div className="flex items-start justify-between">
@@ -731,7 +731,7 @@ export default function IntegrationsPage() {
 
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 h-auto w-auto rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                          <Button variant="ghost" size="icon" className="text-text-tertiary hover:text-foreground p-1.5 h-auto w-auto rounded-lg hover:bg-muted transition-colors">
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -742,7 +742,7 @@ export default function IntegrationsPage() {
                           {isConnected && (
                             <DropdownMenuItem
                               onClick={() => handleDeactivateRequest(item.id)}
-                              className="text-red-600"
+                              className="text-destructive"
                             >
                               Disconnect
                             </DropdownMenuItem>
@@ -754,18 +754,18 @@ export default function IntegrationsPage() {
                       </DropdownMenu>
                     </div>
 
-                    <h3 className="text-[15px] font-bold text-slate-900 dark:text-white mt-3.5 leading-snug">
+                    <h3 className="text-[15px] font-bold text-foreground mt-3.5 leading-snug">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2 min-h-[34px]">
+                    <p className="text-xs text-text-secondary mt-1 leading-relaxed line-clamp-2 min-h-[34px]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                  <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between">
                     {isConnected ? (
-                      <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                      <div className="flex items-center gap-1.5 text-success text-xs font-semibold">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                         <span>Connected</span>
                       </div>
                     ) : (
@@ -776,7 +776,7 @@ export default function IntegrationsPage() {
                       <Button
                         variant="outline"
                         onClick={() => handleIntegrationCardAction(item)}
-                        className="text-slate-700 dark:text-slate-200 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold h-auto w-auto transition-colors"
+                        className="text-foreground bg-muted hover:bg-muted border border-border px-3.5 py-1.5 rounded-lg text-xs font-semibold h-auto w-auto transition-colors"
                       >
                         Manage
                       </Button>
@@ -784,7 +784,7 @@ export default function IntegrationsPage() {
                       <Button
                         variant="outline"
                         onClick={() => handleIntegrationCardAction(item)}
-                        className="text-blue-600 dark:text-blue-400 bg-blue-50/70 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-800/60 px-3.5 py-1.5 rounded-lg text-xs font-bold h-auto w-auto transition-colors"
+                        className="text-info bg-info-bg hover:bg-info-bg border border-info-border px-3.5 py-1.5 rounded-lg text-xs font-bold h-auto w-auto transition-colors"
                       >
                         Connect +
                       </Button>
@@ -799,7 +799,7 @@ export default function IntegrationsPage() {
 
         {/* ── All Integrations ────────────────────────────────────────────── */}
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3.5">
+          <h2 className="text-base sm:text-lg font-bold text-foreground mb-3.5">
             All Integrations
           </h2>
 
@@ -812,10 +812,10 @@ export default function IntegrationsPage() {
                   key={tab.id}
                   onClick={() => setActiveCategory(tab.id)}
                   className={cn(
-                    "px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-all cursor-pointer",
+ "px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-all cursor-pointer",
                     isActive
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-xs"
-                      : "bg-white dark:bg-[#10182D] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
+                      ? "bg-shell-bg text-white font-bold shadow-xs"
+                      : "bg-card text-text-secondary border border-border hover:bg-muted font-medium"
                   )}
                 >
                   {tab.id === "all" ? "All" : tab.label}
@@ -831,7 +831,7 @@ export default function IntegrationsPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-[#10182D] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 p-5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200"
+                  className="bg-card rounded-2xl border border-border p-5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-border transition-all duration-200"
                 >
                   <div>
                     <div className="flex items-start justify-between">
@@ -841,7 +841,7 @@ export default function IntegrationsPage() {
 
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 h-auto w-auto rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                          <Button variant="ghost" size="icon" className="text-text-tertiary hover:text-foreground p-1.5 h-auto w-auto rounded-lg hover:bg-muted transition-colors">
                             <MoreVertical className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>
@@ -852,7 +852,7 @@ export default function IntegrationsPage() {
                           {isConnected && (
                             <DropdownMenuItem
                               onClick={() => handleDeactivateRequest(item.id)}
-                              className="text-red-600"
+                              className="text-destructive"
                             >
                               Disconnect
                             </DropdownMenuItem>
@@ -864,18 +864,18 @@ export default function IntegrationsPage() {
                       </DropdownMenu>
                     </div>
 
-                    <h3 className="text-[15px] font-bold text-slate-900 dark:text-white mt-3.5 leading-snug">
+                    <h3 className="text-[15px] font-bold text-foreground mt-3.5 leading-snug">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2 min-h-[34px]">
+                    <p className="text-xs text-text-secondary mt-1 leading-relaxed line-clamp-2 min-h-[34px]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                  <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between">
                     {isConnected ? (
-                      <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                      <div className="flex items-center gap-1.5 text-success text-xs font-semibold">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                         <span>Connected</span>
                       </div>
                     ) : (
@@ -886,7 +886,7 @@ export default function IntegrationsPage() {
                       <Button
                         variant="outline"
                         onClick={() => handleIntegrationCardAction(item)}
-                        className="text-slate-700 dark:text-slate-200 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-semibold h-auto w-auto transition-colors"
+                        className="text-foreground bg-muted hover:bg-muted border border-border px-3.5 py-1.5 rounded-lg text-xs font-semibold h-auto w-auto transition-colors"
                       >
                         Manage
                       </Button>
@@ -894,7 +894,7 @@ export default function IntegrationsPage() {
                       <Button
                         variant="outline"
                         onClick={() => handleIntegrationCardAction(item)}
-                        className="text-blue-600 dark:text-blue-400 bg-blue-50/70 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/50 border border-blue-200/80 dark:border-blue-800/60 px-3.5 py-1.5 rounded-lg text-xs font-bold h-auto w-auto transition-colors"
+                        className="text-info bg-info-bg hover:bg-info-bg border border-info-border px-3.5 py-1.5 rounded-lg text-xs font-bold h-auto w-auto transition-colors"
                       >
                         Connect +
                       </Button>
@@ -907,23 +907,23 @@ export default function IntegrationsPage() {
         </div>
 
         {/* ── Missing an Integration Banner ────────────────────────────────── */}
-        <div className="mt-10 mb-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+        <div className="mt-10 mb-4 rounded-2xl bg-muted border border-border p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
           <div className="flex items-center gap-4 text-left w-full sm:w-auto">
-            <div className="w-11 h-11 rounded-xl bg-blue-100/80 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-info-bg text-info flex items-center justify-center shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-bold text-foreground ">
                 Missing an integration?
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-text-secondary mt-0.5">
                 We&apos;re always adding new integrations. Tell us which one you need.
               </p>
             </div>
           </div>
           <Button
             onClick={() => setShowRequestModal(true)}
-            className="bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs shrink-0 cursor-pointer h-auto"
+            className="bg-shell-bg hover:bg-shell-bg text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-xs shrink-0 cursor-pointer h-auto"
           >
             Request Integration
           </Button>
@@ -941,14 +941,14 @@ export default function IntegrationsPage() {
                 Enable and configure {integrationToConfirm?.name} integration for your CRM workspace.
               </DialogDescription>
             </DialogHeader>
-            <div className="py-4 text-xs text-slate-500">
+            <div className="py-4 text-xs text-text-secondary">
               {integrationToConfirm?.description}
             </div>
             <DialogFooter>
               <Button variant="ghost" onClick={() => setIntegrationToConfirm(null)} disabled={isConnecting}>
                 Cancel
               </Button>
-              <Button onClick={handleConfirmConnect} disabled={isConnecting} className="bg-[#FE4548] hover:bg-[#FE4548]/90 text-white font-bold">
+              <Button onClick={handleConfirmConnect} disabled={isConnecting} className="bg-primary hover:bg-primary text-white font-bold">
                 {isConnecting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
                 Yes, Connect
               </Button>
@@ -967,7 +967,7 @@ export default function IntegrationsPage() {
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div>
-                <Label htmlFor="tool-name" className="text-xs font-bold text-slate-700 dark:text-slate-300">Tool or Service Name</Label>
+                <Label htmlFor="tool-name" className="text-xs font-bold text-foreground ">Tool or Service Name</Label>
                 <Input
                   id="tool-name"
                   placeholder="e.g. HubSpot, Shopify, Notion..."
@@ -977,14 +977,14 @@ export default function IntegrationsPage() {
                 />
               </div>
               <div>
-                <Label htmlFor="use-case" className="text-xs font-bold text-slate-700 dark:text-slate-300">How would you use it?</Label>
+                <Label htmlFor="use-case" className="text-xs font-bold text-foreground ">How would you use it?</Label>
                 <textarea
                   id="use-case"
                   rows={3}
                   placeholder="Describe your workflow or what data needs to sync..."
                   value={requestUseCase}
                   onChange={(e) => setRequestUseCase(e.target.value)}
-                  className="mt-1 w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none"
+                  className="mt-1 w-full p-2.5 rounded-xl border border-border bg-card text-xs   focus:border-info outline-none"
                 />
               </div>
             </div>
@@ -1003,7 +1003,7 @@ export default function IntegrationsPage() {
                   setRequestToolName("");
                   setRequestUseCase("");
                 }}
-                className="bg-[#FE4548] hover:bg-[#FE4548]/90 text-white font-bold"
+                className="bg-primary hover:bg-primary text-white font-bold"
               >
                 <Send className="h-3.5 w-3.5 mr-1.5" /> Submit Request
               </Button>

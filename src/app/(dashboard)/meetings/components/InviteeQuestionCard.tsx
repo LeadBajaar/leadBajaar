@@ -25,7 +25,7 @@ const ANSWER_TYPES: { value: Question['type']; label: string }[] = [
 const HAS_OPTIONS = new Set(['radio', 'checkbox', 'dropdown'])
 
 const FieldError = () => (
-  <p className="flex items-center gap-1.5 text-xs text-red-600 mt-1">
+  <p className="flex items-center gap-1.5 text-xs text-destructive mt-1">
     <AlertTriangle className="h-3 w-3 shrink-0" />
     This field is required
   </p>
@@ -69,7 +69,7 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
       ref={setNodeRef}
       style={style}
       className={cn(
-        'border border-[var(--crm-border)] rounded-lg p-3.5 bg-[var(--crm-surface-1)]',
+ 'border border-border rounded-lg p-3.5 bg-card',
         isDragging && 'opacity-60 shadow-lg'
       )}
     >
@@ -79,14 +79,14 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
             type="button"
             {...attributes}
             {...listeners}
-            className="cursor-grab active:cursor-grabbing text-[var(--crm-text-secondary)] touch-none p-0 h-auto w-auto"
+            className="cursor-grab active:cursor-grabbing text-text-secondary touch-none p-0 h-auto w-auto"
           >
             <GripVertical className="h-4 w-4" />
           </Button>
-          <span className="text-sm font-semibold text-[var(--crm-text-primary)]">Question {(displayIndex ?? index) + 1}</span>
+          <span className="text-sm font-semibold text-foreground">Question {(displayIndex ?? index) + 1}</span>
         </div>
         {!question.isLocked && (
-          <Button variant="ghost" type="button" onClick={() => removeQuestion(index)} className="text-[var(--crm-text-secondary)] hover:text-red-500 p-0 h-auto w-auto">
+          <Button variant="ghost" type="button" onClick={() => removeQuestion(index)} className="text-text-secondary hover:text-destructive p-0 h-auto w-auto">
             <Trash2 className="h-4 w-4" />
           </Button>
         )}
@@ -99,26 +99,26 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
         placeholder="Type your question"
         rows={2}
         className={cn(
-          'w-full text-sm bg-[var(--crm-surface-1)] border rounded-md px-3 py-2 resize-none focus:outline-none disabled:opacity-60',
-          questionEmpty ? 'border-red-400 focus:border-red-500' : 'border-[var(--crm-border)] focus:border-[var(--crm-accent)]'
+ 'w-full text-sm bg-card border rounded-md px-3 py-2 resize-none focus:outline-none disabled:opacity-60',
+          questionEmpty ? 'border-destructive-border focus:border-destructive' : 'border-border focus:border-brand'
         )}
       />
       {questionEmpty && <FieldError />}
 
-      <label className="flex items-center gap-2 mt-2.5 mb-3 text-sm text-[var(--crm-text-primary)] cursor-pointer">
+      <label className="flex items-center gap-2 mt-2.5 mb-3 text-sm text-foreground cursor-pointer">
         <input
           type="checkbox"
           checked={question.required}
           disabled={question.isLocked}
           onChange={(e) => updateQuestion(index, 'required', e.target.checked)}
-          className="h-3.5 w-3.5 rounded border-[var(--crm-border)] accent-[var(--crm-accent)]"
+          className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-accent)]"
         />
         Required
       </label>
 
-      <p className="text-sm text-[var(--crm-text-primary)] mb-1.5">Answer Type</p>
+      <p className="text-sm text-foreground mb-1.5">Answer Type</p>
       <Select value={question.type} onValueChange={(v) => updateQuestion(index, 'type', v)} disabled={question.isLocked}>
-        <SelectTrigger className="h-9 text-sm bg-[var(--crm-surface-2)] border-[var(--crm-border)] rounded-md mb-3.5">
+        <SelectTrigger className="h-9 text-sm bg-muted border-border rounded-md mb-3.5">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="rounded-xl">
@@ -143,7 +143,7 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
                   onDragEnd={() => setDraggingOption(null)}
                   className={cn('flex items-start gap-2', draggingOption === optionIndex && 'opacity-50')}
                 >
-                  <span className="text-[var(--crm-text-secondary)] cursor-grab active:cursor-grabbing mt-2.5 shrink-0">
+                  <span className="text-text-secondary cursor-grab active:cursor-grabbing mt-2.5 shrink-0">
                     <GripVertical className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -153,13 +153,13 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
                       onChange={(e) => updateOption(optionIndex, e.target.value)}
                       placeholder={`Option ${optionIndex + 1}`}
                       className={cn(
-                        'w-full h-9 text-sm bg-[var(--crm-surface-1)] border rounded-md px-3 focus:outline-none',
-                        optionEmpty ? 'border-red-400 focus:border-red-500' : 'border-[var(--crm-border)] focus:border-[var(--crm-accent)]'
+ 'w-full h-9 text-sm bg-card border rounded-md px-3 focus:outline-none',
+                        optionEmpty ? 'border-destructive-border focus:border-destructive' : 'border-border focus:border-brand'
                       )}
                     />
                     {optionEmpty && <FieldError />}
                   </div>
-                  <Button variant="ghost" type="button" onClick={() => removeOption(optionIndex)} className="text-[var(--crm-text-secondary)] hover:text-red-500 mt-1.5 shrink-0 p-0 h-auto w-auto">
+                  <Button variant="ghost" type="button" onClick={() => removeOption(optionIndex)} className="text-text-secondary hover:text-destructive mt-1.5 shrink-0 p-0 h-auto w-auto">
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>
@@ -167,17 +167,17 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
             })}
           </div>
 
-          <Button variant="ghost" type="button" onClick={addOption} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--crm-accent)] mb-3 p-0 h-auto w-auto hover:bg-transparent">
+          <Button variant="ghost" type="button" onClick={addOption} className="inline-flex items-center gap-1 text-sm font-semibold text-brand mb-3 p-0 h-auto w-auto hover:bg-transparent">
             <Plus className="h-3.5 w-3.5" /> Add another
           </Button>
 
           {question.type !== 'dropdown' && (
-            <label className="flex items-center gap-2 mb-1 text-sm text-[var(--crm-text-primary)] cursor-pointer">
+            <label className="flex items-center gap-2 mb-1 text-sm text-foreground cursor-pointer">
               <input
                 type="checkbox"
                 checked={question.allowOther || false}
                 onChange={(e) => updateQuestion(index, 'allowOther', e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-[var(--crm-border)] accent-[var(--crm-accent)]"
+                className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-accent)]"
               />
               Include &quot;other&quot; option
             </label>
@@ -186,13 +186,13 @@ export const InviteeQuestionCard = ({ question, index, displayIndex, updateQuest
       )}
 
       <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--crm-text-primary)]">Status</p>
+        <p className="text-sm text-foreground">Status</p>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-[var(--crm-text-secondary)]">{question.active === false ? 'Off' : 'On'}</span>
+          <span className="text-sm text-text-secondary">{question.active === false ? 'Off' : 'On'}</span>
           <Switch
             checked={question.active !== false}
             onCheckedChange={(checked) => updateQuestion(index, 'active', checked)}
-            className="data-[state=checked]:bg-[var(--crm-accent)]"
+            className="data-[state=checked]:bg-brand"
           />
         </div>
       </div>

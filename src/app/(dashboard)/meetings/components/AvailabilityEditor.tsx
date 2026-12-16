@@ -68,7 +68,7 @@ interface AvailabilityEditorProps {
   onChange: (field: string, value: any) => void
 }
 
-const rowInputStyle = 'h-8 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-350 dark:border-slate-750 rounded-md px-2.5 w-[104px] text-slate-800 dark:text-slate-100 shadow-sm'
+const rowInputStyle = 'h-8 text-xs font-semibold bg-card border border-border rounded-md px-2.5 w-[104px] text-foreground shadow-sm'
 
 export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorProps) => {
   const [editingRange, setEditingRange] = useState(false)
@@ -126,15 +126,15 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
   return (
     <div>
       {/* Date-range + minimum notice — compact summary, click a value to edit inline */}
-      <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--crm-text-secondary)] mb-1.5">Date-range</p>
-      <p className="text-sm text-[var(--crm-text-primary)] leading-relaxed mb-2">
+      <p className="text-xs font-bold uppercase tracking-wider text-text-secondary mb-1.5">Date-range</p>
+      <p className="text-sm text-foreground leading-relaxed mb-2">
         Invitees can schedule{' '}
-        <Button variant="link" type="button" onClick={() => setEditingRange(v => !v)} className="inline-flex items-center gap-0.5 font-semibold text-[var(--crm-accent)] underline decoration-dotted underline-offset-2 p-0 h-auto">
+        <Button variant="link" type="button" onClick={() => setEditingRange(v => !v)} className="inline-flex items-center gap-0.5 font-semibold text-brand underline decoration-dotted underline-offset-2 p-0 h-auto">
           {scheduling.dateRange} days
           <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', editingRange && 'rotate-180')} />
         </Button>{' '}
         into the future with at least{' '}
-        <Button variant="link" type="button" onClick={() => setEditingNotice(v => !v)} className="inline-flex items-center gap-0.5 font-semibold text-[var(--crm-accent)] underline decoration-dotted underline-offset-2 p-0 h-auto">
+        <Button variant="link" type="button" onClick={() => setEditingNotice(v => !v)} className="inline-flex items-center gap-0.5 font-semibold text-brand underline decoration-dotted underline-offset-2 p-0 h-auto">
           {scheduling.minimumNotice} hours
           <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', editingNotice && 'rotate-180')} />
         </Button>{' '}
@@ -142,26 +142,26 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
       </p>
 
       {editingRange && (
-        <div className="flex items-center gap-2 mb-2 p-2 bg-[var(--crm-surface-2)] rounded-lg border border-[var(--crm-border)]">
+        <div className="flex items-center gap-2 mb-2 p-2 bg-muted rounded-lg border border-border">
           <Input
             type="number" min="1"
             value={scheduling.dateRange}
             onChange={(e) => onChange('dateRange', parseInt(e.target.value) || 1)}
-            className="h-8 w-20 text-xs bg-[var(--crm-surface-1)]"
+            className="h-8 w-20 text-xs bg-card"
           />
-          <span className="text-xs text-[var(--crm-text-secondary)]">calendar days into the future</span>
+          <span className="text-xs text-text-secondary">calendar days into the future</span>
           <Button size="sm" variant="ghost" className="h-7 text-xs ml-auto" onClick={() => setEditingRange(false)}>Done</Button>
         </div>
       )}
       {editingNotice && (
-        <div className="flex items-center gap-2 mb-3 p-2 bg-[var(--crm-surface-2)] rounded-lg border border-[var(--crm-border)]">
+        <div className="flex items-center gap-2 mb-3 p-2 bg-muted rounded-lg border border-border">
           <Input
             type="number" min="0"
             value={scheduling.minimumNotice}
             onChange={(e) => onChange('minimumNotice', parseInt(e.target.value) || 0)}
-            className="h-8 w-20 text-xs bg-[var(--crm-surface-1)]"
+            className="h-8 w-20 text-xs bg-card"
           />
-          <span className="text-xs text-[var(--crm-text-secondary)]">hours of an event start time</span>
+          <span className="text-xs text-text-secondary">hours of an event start time</span>
           <Button size="sm" variant="ghost" className="h-7 text-xs ml-auto" onClick={() => setEditingNotice(false)}>Done</Button>
         </div>
       )}
@@ -171,18 +171,18 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
           label doesn't change any data, it just switches between a read-only summary
           (with a pencil to jump into editing) and the directly-editable rows. */}
       <div className="relative mt-4 mb-3">
-        <span className="text-sm text-[var(--crm-text-secondary)] mr-1.5">Schedule:</span>
+        <span className="text-sm text-text-secondary mr-1.5">Schedule:</span>
         <Button
           variant="ghost"
           type="button"
           onClick={() => setScheduleDropdownOpen(v => !v)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--crm-accent)] p-0 h-auto hover:bg-transparent hover:text-[var(--crm-accent)]"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand p-0 h-auto hover:bg-transparent hover:text-brand"
         >
           {scheduleOption === 'default' ? 'Working hours (Default)' : 'Custom'}
           <ChevronUp className={cn('h-4 w-4 transition-transform', !scheduleDropdownOpen && 'rotate-180')} />
         </Button>
         {scheduleDropdownOpen && (
-          <div className="absolute left-0 top-full mt-1 z-20 w-56 rounded-lg border border-[var(--crm-border)] bg-[var(--crm-surface-1)] shadow-lg p-1">
+          <div className="absolute left-0 top-full mt-1 z-20 w-56 rounded-lg border border-border bg-card shadow-lg p-1">
             {([
               { value: 'default', label: 'Working hours (Default)' },
               { value: 'custom', label: 'Custom schedule' },
@@ -192,10 +192,10 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                 key={opt.value}
                 type="button"
                 onClick={() => { setScheduleOption(opt.value); setScheduleDropdownOpen(false) }}
-                className="w-full flex items-center justify-between px-2.5 py-2 text-xs rounded-md hover:bg-[var(--crm-surface-2)] text-[var(--crm-text-primary)] h-auto"
+                className="w-full flex items-center justify-between px-2.5 py-2 text-xs rounded-md hover:bg-muted text-foreground h-auto"
               >
                 {opt.label}
-                {scheduleOption === opt.value && <Check className="h-3.5 w-3.5 text-[var(--crm-accent)]" />}
+                {scheduleOption === opt.value && <Check className="h-3.5 w-3.5 text-brand" />}
               </Button>
             ))}
           </div>
@@ -203,9 +203,9 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
       </div>
 
       {scheduleOption === 'default' ? (
-        <div className="rounded-xl border border-[var(--crm-border)] overflow-hidden">
+        <div className="rounded-xl border border-border overflow-hidden">
           <div className="flex items-start justify-between gap-3 p-4">
-            <p className="text-sm text-[var(--crm-text-secondary)] leading-relaxed">
+            <p className="text-sm text-text-secondary leading-relaxed">
               This event type uses the weekly and custom hours saved on the schedule
             </p>
             <Button
@@ -213,15 +213,15 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               type="button"
               onClick={() => setScheduleOption('custom')}
               title="Edit hours"
-              className="text-[var(--crm-text-secondary)] hover:text-[var(--crm-accent)] shrink-0 h-auto w-auto p-0"
+              className="text-text-secondary hover:text-brand shrink-0 h-auto w-auto p-0"
             >
               <Pencil className="h-4 w-4" />
             </Button>
           </div>
-          <div className="border-t border-[var(--crm-border)] p-4 bg-[var(--crm-surface-2)]">
+          <div className="border-t border-border p-4 bg-muted">
             <div className="flex items-center gap-1.5 mb-3">
-              <RefreshCw className="h-4 w-4 text-[var(--crm-text-primary)]" />
-              <p className="text-sm font-semibold text-[var(--crm-text-primary)]">Weekly hours</p>
+              <RefreshCw className="h-4 w-4 text-foreground" />
+              <p className="text-sm font-semibold text-foreground">Weekly hours</p>
             </div>
             <div className="space-y-2.5">
               {DAY_ORDER.map(day => {
@@ -229,17 +229,17 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                 return (
                   <div key={day} className="flex items-center gap-3">
                     <div className={cn(
-                      'h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0',
-                      ranges.length > 0 ? 'bg-[#FE4548] text-white font-extrabold shadow-sm' : 'bg-[var(--crm-surface-3)] text-[var(--crm-text-tertiary)]'
+ 'h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0',
+                      ranges.length > 0 ? 'bg-primary text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
                     )}>
                       {DAY_LETTERS[day]}
                     </div>
                     {ranges.length === 0 ? (
-                      <span className="text-sm text-[var(--crm-text-tertiary)]">Unavailable</span>
+                      <span className="text-sm text-text-tertiary">Unavailable</span>
                     ) : (
                       <div className="space-y-1">
                         {ranges.map(r => (
-                          <p key={r.id} className="text-sm text-[var(--crm-text-primary)]">
+                          <p key={r.id} className="text-sm text-foreground">
                             {formatTo12Hour(r.startTime)}&nbsp;&nbsp;-&nbsp;&nbsp;{formatTo12Hour(r.endTime)}
                           </p>
                         ))}
@@ -250,15 +250,15 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               })}
             </div>
 
-            <p className="text-sm text-[var(--crm-text-primary)] mt-4">{scheduling.timezone || 'UTC'}</p>
+            <p className="text-sm text-foreground mt-4">{scheduling.timezone || 'UTC'}</p>
 
             <div className="flex items-center gap-1.5 mt-4 mb-3">
-              <CalendarDays className="h-4 w-4 text-[var(--crm-text-primary)]" />
-              <p className="text-sm font-semibold text-[var(--crm-text-primary)]">Date-specific hours</p>
+              <CalendarDays className="h-4 w-4 text-foreground" />
+              <p className="text-sm font-semibold text-foreground">Date-specific hours</p>
             </div>
 
             {sortedOverrides.length === 0 ? (
-              <p className="text-sm text-[var(--crm-text-tertiary)]">No date-specific hours set.</p>
+              <p className="text-sm text-text-tertiary">No date-specific hours set.</p>
             ) : (
               Object.entries(
                 sortedOverrides.reduce<Record<string, SpecificDate[]>>((acc, o) => {
@@ -269,14 +269,14 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                 }, {})
               ).map(([year, dates]) => (
                 <div key={year}>
-                  <p className="text-xs text-[var(--crm-text-tertiary)] mb-1">{year}</p>
+                  <p className="text-xs text-text-tertiary mb-1">{year}</p>
                   {dates.map(o => (
-                    <div key={o.id} className="border-t border-[var(--crm-border)] py-2.5">
-                      <p className="text-sm font-semibold text-[var(--crm-text-primary)]">
+                    <div key={o.id} className="border-t border-border py-2.5">
+                      <p className="text-sm font-semibold text-foreground">
                         {new Date(o.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                       </p>
                       {o.ranges.map(r => (
-                        <p key={r.id} className="text-sm text-[var(--crm-text-secondary)]">
+                        <p key={r.id} className="text-sm text-text-secondary">
                           {formatTo12Hour(r.startTime)} – {formatTo12Hour(r.endTime)}
                         </p>
                       ))}
@@ -290,10 +290,10 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
       ) : (
         <>
           <div className="flex items-center gap-1.5 mb-1">
-            <RefreshCw className="h-4 w-4 text-[var(--crm-text-primary)]" />
-            <p className="text-sm font-semibold text-[var(--crm-text-primary)]">Weekly hours</p>
+            <RefreshCw className="h-4 w-4 text-foreground" />
+            <p className="text-sm font-semibold text-foreground">Weekly hours</p>
           </div>
-          <p className="text-sm text-[var(--crm-accent)] mb-4">Set when you are available for meetings</p>
+          <p className="text-sm text-brand mb-4">Set when you are available for meetings</p>
 
           <div className="space-y-3">
             {DAY_ORDER.map(day => {
@@ -301,19 +301,19 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               return (
                 <div key={day} className="flex items-start gap-2">
                   <div className={cn(
-                    'h-7 w-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5',
-                    ranges.length > 0 ? 'bg-[#FE4548] text-white font-extrabold shadow-sm' : 'bg-[var(--crm-surface-3)] text-[var(--crm-text-tertiary)]'
+ 'h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5',
+                    ranges.length > 0 ? 'bg-primary text-white font-extrabold shadow-sm' : 'bg-secondary text-text-tertiary'
                   )}>
                     {DAY_LETTERS[day]}
                   </div>
                   {ranges.length === 0 ? (
                     <div className="flex-1 flex items-center gap-2 h-7">
-                      <span className="text-sm text-[var(--crm-text-tertiary)]">Unavailable</span>
+                      <span className="text-sm text-text-tertiary">Unavailable</span>
                       <Button
                         variant="ghost" size="icon"
                         type="button"
                         onClick={() => addRange(day)}
-                        className="h-5 w-5 rounded-full border-2 border-[var(--crm-text-tertiary)]/50 flex items-center justify-center text-[var(--crm-text-secondary)] hover:border-[var(--crm-accent)] hover:text-[var(--crm-accent)] p-0"
+                        className="h-5 w-5 rounded-full border-2 border-[var(--crm-text-tertiary)]/50 flex items-center justify-center text-text-secondary hover:border-brand hover:text-brand p-0"
                       >
                         <Plus className="h-3 w-3" />
                       </Button>
@@ -327,20 +327,20 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                             onChange={(v) => updateRange(day, range.id, 'startTime', v)}
                             className={rowInputStyle}
                           />
-                          <span className="text-[var(--crm-text-tertiary)] text-xs">–</span>
+                          <span className="text-text-tertiary text-xs">–</span>
                           <TimePickerInput
                             value={range.endTime}
                             onChange={(v) => updateRange(day, range.id, 'endTime', v)}
                             className={rowInputStyle}
                           />
-                          <Button variant="ghost" size="icon" type="button" onClick={() => removeRange(day, range.id)} className="text-[var(--crm-text-tertiary)] hover:text-red-500 shrink-0 h-auto w-auto p-0 hover:bg-transparent">
+                          <Button variant="ghost" size="icon" type="button" onClick={() => removeRange(day, range.id)} className="text-text-tertiary hover:text-destructive shrink-0 h-auto w-auto p-0 hover:bg-transparent">
                             <X className="h-3.5 w-3.5" />
                           </Button>
                           <Button
                             variant="ghost" size="icon"
                             type="button"
                             onClick={() => addRange(day)}
-                            className="h-5 w-5 rounded-full border-2 border-[var(--crm-text-tertiary)]/50 flex items-center justify-center text-[var(--crm-text-secondary)] hover:border-[var(--crm-accent)] hover:text-[var(--crm-accent)] shrink-0 p-0"
+                            className="h-5 w-5 rounded-full border-2 border-[var(--crm-text-tertiary)]/50 flex items-center justify-center text-text-secondary hover:border-brand hover:text-brand shrink-0 p-0"
                           >
                             <Plus className="h-3 w-3" />
                           </Button>
@@ -354,10 +354,10 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
           </div>
 
           <Select value={scheduling.timezone || 'UTC'} onValueChange={(v) => onChange('timezone', v)}>
-            <SelectTrigger className="h-7 w-fit gap-1.5 border-none shadow-none px-0 mt-4 text-sm text-[var(--crm-accent)] font-medium">
+            <SelectTrigger className="h-7 w-fit gap-1.5 border-none shadow-none px-0 mt-4 text-sm text-brand font-medium">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="rounded-xl max-h-[250px]">
+            <SelectContent className="rounded-xl [--select-max:250px]">
               {Array.from(new Set([...(typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : []), scheduling.timezone || 'UTC'])).map((tz) => (
                 <SelectItem key={tz} value={tz} className="text-xs">{tz}</SelectItem>
               ))}
@@ -367,23 +367,23 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
           <div className="flex items-start justify-between mt-4 mb-3">
             <div>
               <div className="flex items-center gap-1.5 mb-0.5">
-                <CalendarDays className="h-4 w-4 text-[var(--crm-text-primary)]" />
-                <p className="text-sm font-semibold text-[var(--crm-text-primary)]">Date-specific hours</p>
+                <CalendarDays className="h-4 w-4 text-foreground" />
+                <p className="text-sm font-semibold text-foreground">Date-specific hours</p>
               </div>
-              <p className="text-sm text-[var(--crm-accent)]">Adjust hours for specific days</p>
+              <p className="text-sm text-brand">Adjust hours for specific days</p>
             </div>
             <Button
               variant="outline"
               type="button"
               onClick={openOverrideModal}
-              className="inline-flex items-center gap-1 h-8 px-3 rounded-full border border-[var(--crm-border)] text-xs font-semibold text-[var(--crm-text-primary)] hover:bg-[var(--crm-surface-2)] shrink-0 w-auto"
+              className="inline-flex items-center gap-1 h-8 px-3 rounded-full border border-border text-xs font-semibold text-foreground hover:bg-muted shrink-0 w-auto"
             >
               <Plus className="h-3.5 w-3.5" /> Hours
             </Button>
           </div>
 
           {sortedOverrides.length === 0 ? (
-            <p className="text-xs text-[var(--crm-text-tertiary)]">No date-specific hours set.</p>
+            <p className="text-xs text-text-tertiary">No date-specific hours set.</p>
           ) : (
             Object.entries(
               sortedOverrides.reduce<Record<string, SpecificDate[]>>((acc, o) => {
@@ -394,21 +394,21 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               }, {})
             ).map(([year, dates]) => (
               <div key={year} className="mb-3 last:mb-0">
-                <p className="text-xs text-[var(--crm-text-tertiary)] mb-2">{year}</p>
+                <p className="text-xs text-text-tertiary mb-2">{year}</p>
                 <div className="space-y-2">
                   {dates.map(o => (
-                    <div key={o.id} className="flex items-center justify-between gap-3 bg-[var(--crm-surface-2)] rounded-lg px-3.5 py-3">
-                      <span className="text-sm font-semibold text-[var(--crm-text-primary)] shrink-0">
+                    <div key={o.id} className="flex items-center justify-between gap-3 bg-muted rounded-lg px-3.5 py-3">
+                      <span className="text-sm font-semibold text-foreground shrink-0">
                         {new Date(o.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                       </span>
                       <div className="flex-1 text-right space-y-0.5">
                         {o.ranges.map(r => (
-                          <p key={r.id} className="text-sm text-[var(--crm-text-primary)]">
+                          <p key={r.id} className="text-sm text-foreground">
                             {formatTo12Hour(r.startTime)} – {formatTo12Hour(r.endTime)}
                           </p>
                         ))}
                       </div>
-                      <Button variant="ghost" size="icon" type="button" onClick={() => removeOverrideDate(o.date)} className="text-[var(--crm-text-tertiary)] hover:text-red-500 shrink-0 h-auto w-auto p-0 hover:bg-transparent">
+                      <Button variant="ghost" size="icon" type="button" onClick={() => removeOverrideDate(o.date)} className="text-text-tertiary hover:text-destructive shrink-0 h-auto w-auto p-0 hover:bg-transparent">
                         <X className="h-4 w-4" />
                       </Button>
                     </div>
@@ -430,14 +430,14 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
 
           <div className="px-5 pt-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-semibold text-[var(--crm-text-primary)]">
+              <p className="text-sm font-semibold text-foreground">
                 {calendarMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
               </p>
               <div className="flex items-center gap-3">
-                <Button variant="ghost" size="icon" type="button" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))} className="text-[var(--crm-text-secondary)] hover:text-[var(--crm-accent)] h-auto w-auto p-0 hover:bg-transparent">
+                <Button variant="ghost" size="icon" type="button" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() - 1, 1))} className="text-text-secondary hover:text-brand h-auto w-auto p-0 hover:bg-transparent">
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
-                <Button variant="ghost" size="icon" type="button" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))} className="text-[var(--crm-text-secondary)] hover:text-[var(--crm-accent)] h-auto w-auto p-0 hover:bg-transparent">
+                <Button variant="ghost" size="icon" type="button" onClick={() => setCalendarMonth(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))} className="text-text-secondary hover:text-brand h-auto w-auto p-0 hover:bg-transparent">
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>
@@ -445,7 +445,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
 
             <div className="grid grid-cols-7 mb-2">
               {WEEKDAY_LABELS.map(w => (
-                <div key={w} className="text-center text-[10px] font-semibold text-[var(--crm-text-tertiary)]">{w}</div>
+                <div key={w} className="text-center text-xs font-semibold text-text-tertiary">{w}</div>
               ))}
             </div>
 
@@ -461,23 +461,23 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                       type="button"
                       onClick={() => toggleCalendarDate(key)}
                       className={cn(
-                        'h-9 w-9 rounded-full flex items-center justify-center text-sm font-medium transition-colors',
-                        selected ? 'bg-[#FE4548] text-white font-bold shadow-sm' : 'bg-[var(--crm-accent-soft)] text-[#FE4548] hover:bg-[var(--crm-accent-soft)]/70'
+ 'h-9 w-9 rounded-full flex items-center justify-center text-sm font-medium transition-colors',
+                        selected ? 'bg-primary text-white font-bold shadow-sm' : 'bg-brand-soft text-brand hover:bg-brand-soft'
                       )}
                     >
                       {day}
                     </button>
-                    <span className={cn('h-1 w-1 rounded-full mt-0.5', hasOverride ? 'bg-[#FE4548]' : 'bg-transparent')} />
+                    <span className={cn('h-1 w-1 rounded-full mt-0.5', hasOverride ? 'bg-brand' : 'bg-transparent')} />
                   </div>
                 )
               })}
             </div>
           </div>
 
-          <div className="border-t border-[var(--crm-border)] mt-4 p-5">
+          <div className="border-t border-border mt-4 p-5">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-base font-semibold text-[var(--crm-text-primary)]">What hours are you available?</p>
-              <Button variant="ghost" size="icon" type="button" onClick={addModalRange} className="text-[var(--crm-text-primary)] hover:text-[var(--crm-accent)] h-auto w-auto p-0 hover:bg-transparent">
+              <p className="text-base font-semibold text-foreground">What hours are you available?</p>
+              <Button variant="ghost" size="icon" type="button" onClick={addModalRange} className="text-foreground hover:text-brand h-auto w-auto p-0 hover:bg-transparent">
                 <Plus className="h-6 w-6" strokeWidth={2.5} />
               </Button>
             </div>
@@ -487,21 +487,21 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
                   <TimePickerInput
                     value={range.startTime}
                     onChange={(v) => updateModalRange(range.id, 'startTime', v)}
-                    className="h-11 text-base font-medium bg-[var(--crm-surface-1)] border border-[var(--crm-accent)]/30 rounded-lg px-3 w-[152px] text-[var(--crm-text-primary)]"
+                    className="h-11 text-base font-medium bg-card border border-brand-soft rounded-lg px-3 w-[152px] text-foreground"
                   />
-                  <span className="text-[var(--crm-text-tertiary)] text-base">-</span>
+                  <span className="text-text-tertiary text-base">-</span>
                   <TimePickerInput
                     value={range.endTime}
                     onChange={(v) => updateModalRange(range.id, 'endTime', v)}
-                    className="h-11 text-base font-medium bg-[var(--crm-surface-1)] border border-[var(--crm-accent)]/30 rounded-lg px-3 w-[152px] text-[var(--crm-text-primary)]"
+                    className="h-11 text-base font-medium bg-card border border-brand-soft rounded-lg px-3 w-[152px] text-foreground"
                   />
-                  <Button variant="ghost" size="icon" type="button" onClick={() => removeModalRange(range.id)} className="text-[var(--crm-text-secondary)] hover:text-red-500 shrink-0 h-auto w-auto p-0 hover:bg-transparent">
+                  <Button variant="ghost" size="icon" type="button" onClick={() => removeModalRange(range.id)} className="text-text-secondary hover:text-destructive shrink-0 h-auto w-auto p-0 hover:bg-transparent">
                     <X className="h-5 w-5" />
                   </Button>
                 </div>
               ))}
               {modalRanges.length === 0 && (
-                <p className="text-xs text-[var(--crm-text-tertiary)]">No hours — the selected date(s) will be marked unavailable.</p>
+                <p className="text-xs text-text-tertiary">No hours — the selected date(s) will be marked unavailable.</p>
               )}
             </div>
           </div>
@@ -512,7 +512,7 @@ export const AvailabilityEditor = ({ scheduling, onChange }: AvailabilityEditorP
               size="sm"
               disabled={selectedCalendarDates.length === 0}
               onClick={applyOverrides}
-              className="bg-[#FE4548] hover:bg-[#E03A3C] text-white disabled:opacity-40 font-extrabold rounded-full shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer px-4 h-8"
+              className="bg-primary hover:bg-primary-hover text-white disabled:opacity-40 font-extrabold rounded-full shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all cursor-pointer px-4 h-8"
             >
               Apply
             </Button>

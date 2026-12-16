@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth' // Ensure you have the correct path to your auth options
+import { API_BASE_URL } from '@/lib/config'
 
 export async function GET(req: Request) {
   try {
@@ -13,7 +14,7 @@ export async function GET(req: Request) {
     const type = searchParams.get('type') as 'google' | 'outlook' | 'apple'
     
     // Call Laravel backend API
-    const response = await fetch(`${process.env.NEXT_PUBLIC_LARAVEL_API_URL}/api/calendars`, {
+    const response = await fetch(`${API_BASE_URL}/calendars`, {
       headers: {
         'Authorization': `Bearer ${session.accessToken}`, // Ensure you have the correct token
         'Content-Type': 'application/json'
@@ -46,7 +47,7 @@ export async function PATCH(req: Request) {
     const { type, selectedCalendars } = await req.json()
 
     // Call Laravel backend API
-    const response = await fetch(`${process.env.NEXT_PUBLIC_LARAVEL_API_URL}/api/calendars`, {
+    const response = await fetch(`${API_BASE_URL}/calendars`, {
       method: 'PATCH',
       headers: {
         'Authorization': `Bearer ${session.accessToken}`, // Ensure you have the correct token

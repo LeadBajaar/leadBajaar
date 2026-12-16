@@ -21,7 +21,7 @@ export function Checkbox({ state, onChange }: {
 }) {
   return (
     <div className={`checkbox ${state}`} onClick={onChange}>
-      {state === 'checked'       && <i className="ti ti-check" style={{ fontSize: 11, color: '#fff' }} aria-hidden="true" />}
+      {state === 'checked'       && <i className="ti ti-check" style={{ fontSize: 12, color: '#fff' }} aria-hidden="true" />}
       {state === 'indeterminate' && <div className="checkbox-bar" />}
     </div>
   );
@@ -54,10 +54,10 @@ export function NoteInput({ onSave }: { onSave: (text: string) => void }) {
       <div className="note-toolbar">
         <div className="note-toolbar-actions">
           {[
-            ['ti-bold',   'bold'],
+            ['ti-bold', 'bold'],
             ['ti-italic', 'italic'],
-            ['ti-link',   'link'],
-            ['ti-at',     'mention'],
+            ['ti-link', 'link'],
+            ['ti-at', 'mention'],
           ].map(([icon, label]) => (
             <button key={label} className="btn-icon btn-icon-sm" aria-label={label}>
               <i className={`ti ${icon}`} aria-hidden="true" />

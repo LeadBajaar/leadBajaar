@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { API_BASE_URL } from '@/lib/config'
 
 export async function GET(
   request: Request,
@@ -11,7 +12,7 @@ export async function GET(
     
     // Call Laravel backend API
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_LARAVEL_API_URL}/api/event-types/${params.id}`,
+      `${API_BASE_URL}/event-types/${params.id}`,
       {
         headers: {
           'Authorization': `Bearer ${session?.accessToken}`,

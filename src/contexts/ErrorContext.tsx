@@ -66,17 +66,17 @@ export function ErrorProvider({ children }: { children: ReactNode }) {
         <DialogContent className="sm:max-w-[400px] p-6">
           <DialogHeader className="mb-0">
             <div className="flex flex-col items-center text-center">
-              <div className="h-16 w-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mb-4">
+              <div className="h-16 w-16 rounded-full bg-destructive-bg flex items-center justify-center mb-4">
                 {errorModal.message?.toLowerCase().includes('internet connection') ? (
-                  <WifiOff className="h-8 w-8 text-red-600 dark:text-red-400" />
+                  <WifiOff className="h-8 w-8 text-destructive " />
                 ) : (
-                  <AlertCircle className="h-8 w-8 text-red-600 dark:text-red-400" />
+                  <AlertCircle className="h-8 w-8 text-destructive " />
                 )}
               </div>
-              <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+              <DialogTitle className="text-xl font-bold text-foreground mb-2">
                 {errorModal.title}
               </DialogTitle>
-              <DialogDescription className="text-[15px] text-slate-600 dark:text-slate-300 leading-snug">
+              <DialogDescription className="text-[15px] text-text-tertiary leading-snug">
                 {errorModal.message}
               </DialogDescription>
             </div>
@@ -86,7 +86,7 @@ export function ErrorProvider({ children }: { children: ReactNode }) {
             <Button
               type="button"
               onClick={hideError}
-              className="px-8 bg-slate-900 hover:bg-slate-800 dark:bg-slate-50 dark:hover:bg-slate-200 dark:text-slate-900 text-white font-medium w-full sm:w-auto"
+              className="px-8 bg-shell-bg hover:bg-shell-bg text-white font-medium w-full sm:w-auto"
             >
               Okay
             </Button>

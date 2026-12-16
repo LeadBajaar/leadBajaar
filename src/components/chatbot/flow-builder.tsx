@@ -10,8 +10,8 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ChatbotNode, ChatbotEdge, MessageNodeData, TriggerConfig, NodeData, FlowNodeData, FunctionNodeData, BaseNodeData } from '@/types/nodes'
-import { Paperclip, Smile, X, PlusCircle, Tag, ArrowLeft, LayoutTemplate } from 'lucide-react'
+import { ChatbotNode, ChatbotEdge, MessageNodeData, TriggerConfig, NodeData, FlowNodeData, FunctionNodeData, BaseNodeData, AiNodeData } from '@/types/nodes'
+import { Paperclip, Smile, X, PlusCircle, Tag, ArrowLeft, LayoutTemplate, Sparkles } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
@@ -21,6 +21,7 @@ import ConditionNode from '@/components/reactflow/ConditionNode'
 import ApiNode from '@/components/reactflow/ApiNode'
 import FunctionNode from '@/components/reactflow/FunctionNode'
 import FlowNode from '@/components/reactflow/FlowNode'
+import AiNode from '@/components/reactflow/AiNode'
 import { ChatbotFlow, chatbotService } from '@/services/chatbot'
 import { useToast } from '@/components/ui/use-toast'
 import { integrationApi } from '@/lib/api'
@@ -46,21 +47,22 @@ const nodeTypes: NodeTypes = {
   api: ApiNode,
   function: FunctionNode,
   flow: FlowNode,
+  ai: AiNode,
 }
 
 const TRIGGER_TYPES = {
-  'message': 'Message Keywords',
-  'exact_match': 'Exact Match',
-  'button': 'Button Click',
-  'api': 'API Webhook',
-  'schedule': 'Schedule/Cron',
-  'event': 'System Event',
-  'regex': 'Regex Pattern',
-  'intent': 'AI Intent'
+ 'message': 'Message Keywords',
+ 'exact_match': 'Exact Match',
+ 'button': 'Button Click',
+ 'api': 'API Webhook',
+ 'schedule': 'Schedule/Cron',
+ 'event': 'System Event',
+ 'regex': 'Regex Pattern',
+ 'intent': 'AI Intent'
 } as const
 
 const PREDEFINED_FUNCTIONS = {
-  'save_name': {
+ 'save_name': {
     label: 'Save Name',
     description: 'Save user name to database',
     code: `
@@ -75,9 +77,9 @@ const PREDEFINED_FUNCTIONS = {
           return 'Failed to save name.';
         }
       }
-    `
+ `
   },
-  'save_email': {
+ 'save_email': {
     label: 'Save Email',
     description: 'Save user email to database',
     code: `
@@ -93,9 +95,9 @@ const PREDEFINED_FUNCTIONS = {
           return 'Failed to save email.';
         }
       }
-    `
+ `
   },
-  'save_phone': {
+ 'save_phone': {
     label: 'Save Phone',
     description: 'Save user phone number to database',
     code: `
@@ -110,9 +112,9 @@ const PREDEFINED_FUNCTIONS = {
           return 'Failed to save phone number.';
         }
       }
-    `
+ `
   },
-  'custom': {
+ 'custom': {
     label: 'Custom Function',
     description: 'Write your own custom function',
     code: ''
@@ -411,7 +413,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
         name: flowName || 'Untitled Flow',
         description: flowDescription || '',
         trigger: flowTrigger.type === 'message' ? flowTrigger.value :
-          `${flowTrigger.type}:${flowTrigger.value}`,
+ `${flowTrigger.type}:${flowTrigger.value}`,
         nodes,
         edges,
       }
@@ -520,9 +522,13 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
           y: centerY - 50
         },
         data: {
-          label: `New ${type}`,
+          label: type === 'ai' ? 'AI Agent' : `New ${type}`,
           content: '',
-          ...(type === 'flow' ? { trigger: 'message' } : {})
+          ...(type === 'flow' ? { trigger: 'message' } : {}),
+          ...(type === 'ai' ? {
+            system_prompt: 'You are a helpful assistant for LeadBajaar. Answer customer inquiries politely and concisely in 2-3 sentences based on your business context.',
+            fallback_message: 'Thanks for reaching out! A representative will connect with you shortly.'
+          } : {})
         } as any,
       }
       setNodes((nds) => [...nds, newNode])
@@ -531,13 +537,13 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
 
   if (!isMounted) {
     return (
-      <div className="flex flex-col h-screen bg-slate-50 dark:bg-slate-950 items-center justify-center">
+      <div className="flex flex-col h-screen bg-muted items-center justify-center">
         <div className="text-center animate-in fade-in zoom-in duration-500">
           <div className="relative h-16 w-16 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full border-4 border-slate-200 dark:border-slate-800 opacity-20"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-border opacity-20"></div>
             <div className="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
           </div>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">Initializing builder...</p>
+          <p className="text-text-secondary font-medium">Initializing builder...</p>
         </div>
       </div>
     )
@@ -545,7 +551,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-3 sm:p-4 border-b shrink-0 bg-white dark:bg-slate-900 z-50">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-3 sm:p-4 border-b shrink-0 bg-card z-50">
         <Button variant="ghost" size="sm" onClick={() => router.push('/chatbot')}>
           <ArrowLeft className="w-4 h-4 mr-2" /> Back
         </Button>
@@ -599,12 +605,12 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
             variant="outline"
             size="sm"
             onClick={() => setIsTemplateModalOpen(true)}
-            className="w-full sm:w-auto h-9 px-3 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-800"
+            className="w-full sm:w-auto h-9 px-3 text-xs font-semibold rounded-xl border-border "
           >
-            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-[#1e2d6b] dark:text-indigo-400" />
+            <LayoutTemplate className="h-3.5 w-3.5 mr-1.5 text-brand " />
             Templates
           </Button>
-          <Button onClick={saveFlow} disabled={isSaving} className="w-full sm:w-auto bg-crm-btn-primary hover:bg-crm-btn-primary-hover text-white dark:bg-indigo-600 dark:hover:bg-indigo-700 shadow-sm shadow-[#1e2d6b]/20 h-9 rounded-xl font-semibold transition-all">
+          <Button onClick={saveFlow} disabled={isSaving} className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white shadow-sm h-9 rounded-xl font-semibold transition-all">
             {isSaving ? 'Saving...' : 'Save Flow'}
           </Button>
         </div>
@@ -613,7 +619,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
       {loading ? (
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-border mx-auto"></div>
             <p className="mt-2">Loading flow...</p>
           </div>
         </div>
@@ -641,14 +647,14 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
           </div>
 
           <div className={cn(
-            "w-full lg:w-[350px] border-t lg:border-t-0 lg:border-l bg-slate-50 dark:bg-slate-900/50 backdrop-blur-md overflow-hidden flex flex-col shrink-0 transition-all duration-300",
+ "w-full lg:w-[350px] border-t lg:border-t-0 lg:border-l bg-muted backdrop-blur-md overflow-hidden flex flex-col shrink-0 transition-all duration-300",
             selectedNode ? "h-1/2 lg:h-full" : "h-0 lg:h-full lg:opacity-50"
           )}>
             <div className="p-4 flex flex-col h-full overflow-hidden">
               <Card className="flex-1 flex flex-col overflow-hidden border-none shadow-none bg-transparent">
                 <CardHeader className="p-0 pb-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-base uppercase tracking-wider text-slate-500 font-bold">Properties</CardTitle>
+                    <CardTitle className="text-base uppercase tracking-wider text-text-secondary font-bold">Properties</CardTitle>
                     {selectedNode && (
                       <Button variant="ghost" size="sm" onClick={() => setSelectedNodeId(null)} className="h-8 w-8 p-0">
                         <X className="h-4 w-4" />
@@ -659,18 +665,19 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                 <CardContent className="p-0 overflow-y-auto custom-scrollbar pr-2 flex-1">
                   <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 mb-6">
                     <Button onClick={() => addNode('flow')} variant="outline" size="sm" className="justify-start"><Tag className="w-4 h-4 mr-2 text-primary" /> Flow</Button>
-                    <Button onClick={() => addNode('message')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-emerald-500" /> Message</Button>
-                    <Button onClick={() => addNode('input')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-violet-500" /> Input</Button>
-                    <Button onClick={() => addNode('condition')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-amber-500" /> Condition</Button>
+                    <Button onClick={() => addNode('message')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-success" /> Message</Button>
+                    <Button onClick={() => addNode('ai')} variant="outline" size="sm" className="justify-start border-purple bg-purple-bg text-purple hover:bg-purple-bg "><Sparkles className="w-4 h-4 mr-2 text-purple" /> AI Agent</Button>
+                    <Button onClick={() => addNode('input')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-purple" /> Input</Button>
+                    <Button onClick={() => addNode('condition')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-warning" /> Condition</Button>
                     <Button onClick={() => addNode('api')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-primary" /> API</Button>
-                    <Button onClick={() => addNode('function')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-rose-500" /> Function</Button>
+                    <Button onClick={() => addNode('function')} variant="outline" size="sm" className="justify-start"><PlusCircle className="w-4 h-4 mr-2 text-destructive" /> Function</Button>
                   </div>
 
                   {selectedNode && (
                     <div className="space-y-4 border-t pt-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="h-2 w-2 rounded-full bg-primary/100" />
-                        <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase">Editing {selectedNode.type} Node</h3>
+                        <div className="h-2 w-2 rounded-full bg-brand-soft" />
+                        <h3 className="text-xs font-bold text-foreground uppercase">Editing {selectedNode.type} Node</h3>
                       </div>
 
                       {selectedNode.type === 'message' && (
@@ -706,9 +713,9 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                           </div>
 
                           {(selectedNode.data as MessageNodeData).messageType === 'cta_url' ? (
-                            <div className="space-y-4 bg-white dark:bg-slate-800 p-3 rounded-lg border">
+                            <div className="space-y-4 bg-card p-3 rounded-lg border">
                               <div>
-                                <Label className="text-[10px] uppercase font-bold text-slate-400">Header</Label>
+                                <Label className="text-xs uppercase font-bold text-text-tertiary">Header</Label>
                                 <Input
                                   value={(selectedNode.data as MessageNodeData).ctaUrl?.header || ''}
                                   onChange={(e) => updateNodeData(selectedNode.id, {
@@ -722,7 +729,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                 />
                               </div>
                               <div>
-                                <Label className="text-[10px] uppercase font-bold text-slate-400">Body</Label>
+                                <Label className="text-xs uppercase font-bold text-text-tertiary">Body</Label>
                                 <Textarea
                                   value={(selectedNode.data as MessageNodeData).ctaUrl?.body || ''}
                                   onChange={(e) => updateNodeData(selectedNode.id, {
@@ -737,7 +744,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                               </div>
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
-                                  <Label className="text-[10px] uppercase font-bold text-slate-400">Button Text</Label>
+                                  <Label className="text-xs uppercase font-bold text-text-tertiary">Button Text</Label>
                                   <Input
                                     value={(selectedNode.data as MessageNodeData).ctaUrl?.button?.display_text || ''}
                                     onChange={(e) => updateNodeData(selectedNode.id, {
@@ -753,7 +760,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                   />
                                 </div>
                                 <div>
-                                  <Label className="text-[10px] uppercase font-bold text-slate-400">URL</Label>
+                                  <Label className="text-xs uppercase font-bold text-text-tertiary">URL</Label>
                                   <Input
                                     value={(selectedNode.data as MessageNodeData).ctaUrl?.button?.url || ''}
                                     onChange={(e) => updateNodeData(selectedNode.id, {
@@ -797,6 +804,53 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                         />
                       </div>
 
+                      {selectedNode.type === 'ai' && (
+                        <div className="space-y-4">
+                          <div className="p-2.5 bg-purple-bg rounded-lg border border-purple text-xs text-purple ">
+                            <strong>Multi-Turn Chat:</strong> AI handles back-and-forth conversation. To advance to connected next steps when finished, end instructions with <em>"Output FLOW_COMPLETED when done."</em>
+                          </div>
+                          <div>
+                            <Label className="text-xs">System Instructions / Persona</Label>
+                            <Textarea
+                              value={(selectedNode.data as AiNodeData).system_prompt || (selectedNode.data as AiNodeData).prompt || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                system_prompt: e.target.value,
+                                prompt: e.target.value,
+                              })}
+                              placeholder="Describe how the AI should respond..."
+                              className="h-28 text-xs font-mono"
+                            />
+                          </div>
+
+                          <div>
+                            <Label className="text-xs">Business Knowledge / Context</Label>
+                            <Textarea
+                              value={(selectedNode.data as AiNodeData).knowledge_base || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                knowledge_base: e.target.value,
+                              })}
+                              placeholder="Add FAQs or company info for the AI..."
+                              className="h-24 text-xs"
+                            />
+                          </div>
+
+                          <div>
+                            <Label className="text-xs">Fallback Message</Label>
+                            <Input
+                              value={(selectedNode.data as AiNodeData).fallback_message || ''}
+                              onChange={(e) => updateNodeData(selectedNode.id, {
+                                ...(selectedNode.data as AiNodeData),
+                                fallback_message: e.target.value,
+                              })}
+                              placeholder="Fallback if AI fails..."
+                              className="h-8 text-xs"
+                            />
+                          </div>
+                        </div>
+                      )}
+
                       {selectedNode.type === 'flow' && (
                         <div>
                           <Label className="text-xs">Trigger</Label>
@@ -822,7 +876,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                         <div>
                           <Label className="text-xs">Buttons</Label>
                           {selectedNode.data.buttons?.map((button, index) => (
-                            <div key={button.id} className="flex flex-col gap-2 mt-2 border rounded-lg p-2 bg-slate-100 dark:bg-slate-800/50">
+                            <div key={button.id} className="flex flex-col gap-2 mt-2 border rounded-lg p-2 bg-muted ">
                               <Input
                                 value={button.text}
                                 onChange={(e) => {
@@ -850,7 +904,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                                   const buttons = selectedNode.data.buttons?.filter(b => b.id !== button.id) || [];
                                   updateNodeData(selectedNode.id, { buttons });
                                 }}
-                                className="h-7 text-[10px]"
+                                className="h-7 text-xs"
                               >
                                 Remove
                               </Button>
@@ -905,7 +959,7 @@ export default function FlowBuilder({ flowId, isNew = false, onSave }: FlowBuild
                               <Textarea
                                 value={(selectedNode.data as FunctionNodeData).functionBody || ''}
                                 onChange={(e) => updateNodeData(selectedNode.id, { functionBody: e.target.value })}
-                                className="min-h-[150px] font-mono text-[10px]"
+                                className="min-h-[150px] font-mono text-xs"
                               />
                             </div>
                           )}

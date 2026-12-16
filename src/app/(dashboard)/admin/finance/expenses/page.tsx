@@ -112,9 +112,9 @@ export default function ExpensesPage() {
       <PageHeader
         title="Expense Tracker"
         description="Log and manage all business expenses"
-        icon={<Receipt className="h-6 w-6 text-red-600" />}
+        icon={<Receipt className="h-6 w-6 text-destructive" />}
         actions={
-          <Button onClick={() => { resetForm(); setShowAdd(true) }} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2">
+          <Button onClick={() => { resetForm(); setShowAdd(true) }} className="bg-success hover:bg-success text-white gap-2">
             <Plus className="h-4 w-4" /> Add Expense
           </Button>
         }
@@ -124,31 +124,31 @@ export default function ExpensesPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card className="col-span-2">
           <CardContent className="pt-4 flex items-center gap-4">
-            <div className="h-12 w-12 rounded-xl bg-red-100 dark:bg-red-900/20 flex items-center justify-center">
-              <Receipt className="h-6 w-6 text-red-600" />
+            <div className="h-12 w-12 rounded-xl bg-destructive-bg flex items-center justify-center">
+              <Receipt className="h-6 w-6 text-destructive" />
             </div>
             <div>
-              <p className="text-xs text-muted-foreground uppercase font-medium">Total This Month</p>
-              <p className="text-2xl font-bold text-red-500">{fmt(monthlyTotal)}</p>
+              <p className="text-xs text-text-secondary uppercase font-medium">Total This Month</p>
+              <p className="text-2xl font-bold text-destructive">{fmt(monthlyTotal)}</p>
             </div>
           </CardContent>
         </Card>
         {(monthly?.by_category ?? []).slice(0, 2).map((cat: any) => (
           <Card key={cat.category}>
             <CardContent className="pt-4">
-              <p className="text-xs text-muted-foreground">{cat.category}</p>
+              <p className="text-xs text-text-secondary">{cat.category}</p>
               <p className="text-lg font-bold">{fmt(cat.total)}</p>
               {cat.budget && (
                 <div className="mt-2">
                   <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        (cat.total / cat.budget) > 1 ? 'bg-red-500' : (cat.total / cat.budget) > 0.9 ? 'bg-amber-500' : 'bg-emerald-500'
+                        (cat.total / cat.budget) > 1 ? 'bg-destructive' : (cat.total / cat.budget) > 0.9 ? 'bg-warning' : 'bg-success'
                       }`}
                       style={{ width: `${Math.min((cat.total / cat.budget) * 100, 100)}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">of {fmt(cat.budget)} budget</p>
+                  <p className="text-xs text-text-secondary mt-0.5">of {fmt(cat.budget)} budget</p>
                 </div>
               )}
             </CardContent>
@@ -157,10 +157,10 @@ export default function ExpensesPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-muted/50 p-1 rounded-lg w-fit">
+      <div className="flex gap-1 bg-muted p-1 rounded-lg w-fit">
         {(['list','daily','recurring'] as const).map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
-            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all capitalize ${activeTab === tab ? 'bg-background shadow text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
+            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all capitalize ${activeTab === tab ? 'bg-background shadow text-foreground' : 'text-text-secondary hover:text-foreground'}`}>
             {tab === 'recurring' ? 'Recurring' : tab === 'daily' ? 'Daily Log' : 'All Expenses'}
           </button>
         ))}
@@ -171,7 +171,7 @@ export default function ExpensesPage() {
           {/* Filters */}
           <div className="flex flex-wrap gap-3">
             <div className="relative flex-1 min-w-48">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input placeholder="Search vendor, description, ref..." className="pl-9 h-9"
                 value={search} onChange={e => setSearch(e.target.value)} />
             </div>
@@ -208,38 +208,38 @@ export default function ExpensesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b bg-muted/30">
-                      <th className="text-left p-3 font-medium text-muted-foreground">Date</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Description</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Category</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Vendor</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Amount</th>
-                      <th className="text-left p-3 font-medium text-muted-foreground">Mode</th>
-                      <th className="text-right p-3 font-medium text-muted-foreground">Actions</th>
+                    <tr className="border-b bg-muted">
+                      <th className="text-left p-3 font-medium text-text-secondary">Date</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Description</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Category</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Vendor</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Amount</th>
+                      <th className="text-left p-3 font-medium text-text-secondary">Mode</th>
+                      <th className="text-right p-3 font-medium text-text-secondary">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {loading ? [...Array(5)].map((_, i) => (
                       <tr key={i} className="border-b"><td colSpan={7} className="p-3"><Skeleton className="h-5 w-full" /></td></tr>
                     )) : expenses.length === 0 ? (
-                      <tr><td colSpan={7} className="p-8 text-center text-muted-foreground">No expenses found for this period</td></tr>
+                      <tr><td colSpan={7} className="p-8 text-center text-text-secondary">No expenses found for this period</td></tr>
                     ) : expenses.map((exp: any) => (
-                      <tr key={exp.id} className="border-b hover:bg-muted/20 transition-colors">
-                        <td className="p-3 text-muted-foreground text-xs whitespace-nowrap">{exp.expense_date}</td>
+                      <tr key={exp.id} className="border-b hover:bg-muted transition-colors">
+                        <td className="p-3 text-text-secondary text-xs whitespace-nowrap">{exp.expense_date}</td>
                         <td className="p-3 max-w-48">
                           <p className="font-medium truncate">{exp.description}</p>
-                          {exp.is_recurring && <Badge variant="outline" className="text-[10px] mt-0.5 text-amber-600 border-amber-300">Recurring</Badge>}
+                          {exp.is_recurring && <Badge variant="outline" className="text-xs mt-0.5 text-warning border-warning-border">Recurring</Badge>}
                         </td>
                         <td className="p-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-2 w-2 rounded-full" style={{ backgroundColor: exp.category?.color ?? '#6b7280' }} />
-                            <span className="text-xs text-muted-foreground">{exp.category?.name ?? '—'}</span>
+                            <div className="h-2 w-2 rounded-full" style={{ backgroundColor: exp.category?.color ?? 'var(--crm-text-tertiary)' }} />
+                            <span className="text-xs text-text-secondary">{exp.category?.name ?? '—'}</span>
                           </div>
                         </td>
-                        <td className="p-3 text-xs text-muted-foreground">{exp.vendor_name ?? '—'}</td>
-                        <td className="p-3 text-right font-semibold text-red-500">{fmt(exp.amount)}</td>
+                        <td className="p-3 text-xs text-text-secondary">{exp.vendor_name ?? '—'}</td>
+                        <td className="p-3 text-right font-semibold text-destructive">{fmt(exp.amount)}</td>
                         <td className="p-3">
-                          <Badge variant="outline" className="text-[10px] capitalize">{exp.paid_by?.replace('_',' ') ?? '—'}</Badge>
+                          <Badge variant="outline" className="text-xs capitalize">{exp.paid_by?.replace('_',' ') ?? '—'}</Badge>
                         </td>
                         <td className="p-3">
                           <div className="flex items-center justify-end gap-1">
@@ -253,7 +253,7 @@ export default function ExpensesPage() {
                                 </label>
                             }
                             <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => openEdit(exp)}><Pencil className="h-3.5 w-3.5" /></Button>
-                            <Button size="icon" variant="ghost" className="h-7 w-7 text-red-500" onClick={() => handleDelete(exp.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
+                            <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive" onClick={() => handleDelete(exp.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
                           </div>
                         </td>
                       </tr>
@@ -270,33 +270,33 @@ export default function ExpensesPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-sm font-semibold flex items-center gap-2">
-              <RotateCcw className="h-4 w-4 text-amber-500" /> Recurring Expenses
+              <RotateCcw className="h-4 w-4 text-warning" /> Recurring Expenses
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b bg-muted/30">
-                  <th className="text-left p-3 font-medium text-muted-foreground">Description</th>
-                  <th className="text-left p-3 font-medium text-muted-foreground">Cycle</th>
-                  <th className="text-left p-3 font-medium text-muted-foreground">Next Due</th>
-                  <th className="text-right p-3 font-medium text-muted-foreground">Amount</th>
+                <tr className="border-b bg-muted">
+                  <th className="text-left p-3 font-medium text-text-secondary">Description</th>
+                  <th className="text-left p-3 font-medium text-text-secondary">Cycle</th>
+                  <th className="text-left p-3 font-medium text-text-secondary">Next Due</th>
+                  <th className="text-right p-3 font-medium text-text-secondary">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 {recurring.length === 0 ? (
-                  <tr><td colSpan={4} className="p-8 text-center text-muted-foreground">No recurring expenses</td></tr>
+                  <tr><td colSpan={4} className="p-8 text-center text-text-secondary">No recurring expenses</td></tr>
                 ) : recurring.map((exp: any) => (
-                  <tr key={exp.id} className="border-b hover:bg-muted/20">
+                  <tr key={exp.id} className="border-b hover:bg-muted">
                     <td className="p-3 font-medium">{exp.description}</td>
-                    <td className="p-3"><Badge variant="outline" className="capitalize text-[10px]">{exp.recurring_cycle}</Badge></td>
+                    <td className="p-3"><Badge variant="outline" className="capitalize text-xs">{exp.recurring_cycle}</Badge></td>
                     <td className="p-3">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs ${exp.is_due_soon ? 'text-red-500 font-semibold' : 'text-muted-foreground'}`}>{exp.next_due_date}</span>
-                        {exp.is_due_soon && <AlertCircle className="h-3.5 w-3.5 text-red-500" />}
+                        <span className={`text-xs ${exp.is_due_soon ? 'text-destructive font-semibold' : 'text-text-secondary'}`}>{exp.next_due_date}</span>
+                        {exp.is_due_soon && <AlertCircle className="h-3.5 w-3.5 text-destructive" />}
                       </div>
                     </td>
-                    <td className="p-3 text-right font-semibold text-red-500">{fmt(exp.amount)}</td>
+                    <td className="p-3 text-right font-semibold text-destructive">{fmt(exp.amount)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -308,7 +308,7 @@ export default function ExpensesPage() {
       {activeTab === 'daily' && (
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Select a date to view daily expenses:</p>
+            <p className="text-sm text-text-secondary">Select a date to view daily expenses:</p>
             <Input type="date" className="mt-2 w-48" defaultValue={new Date().toISOString().split('T')[0]}
               onChange={async e => {
                 const res = await financeApi.getDailyExpenses(e.target.value)
@@ -422,7 +422,7 @@ export default function ExpensesPage() {
           </div>
           <DialogFooter>
             <Button variant="ghost" onClick={() => { resetForm(); setShowAdd(false) }}>Cancel</Button>
-            <Button onClick={handleSave} disabled={saving} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+            <Button onClick={handleSave} disabled={saving} className="bg-success hover:bg-success text-white">
               {saving ? 'Saving...' : editExpense ? 'Update Expense' : 'Add Expense'}
             </Button>
           </DialogFooter>
