@@ -12,7 +12,6 @@ import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import { getSession } from '@/lib/auth'
 import { me, companyApi } from '@/lib/api'
-import { BrandBackdrop } from '@/components/auth/AuthShell'
 
 /* ── Question data ─────────────────────────────────────────── */
 
@@ -171,9 +170,8 @@ export default function OnboardingPage() {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[320px_minmax(0,1fr)]">
       {/* Progress rail */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-shell-bg p-10 text-white lg:flex" style={{ backgroundImage: 'var(--crm-shell-gradient)' }}>
-        <BrandBackdrop />
-        <div className="relative z-10">
+      <aside className="hidden flex-col justify-between bg-[#1C1830] p-10 text-white lg:flex">
+        <div>
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-sm.png" alt="" className="h-9 w-9 rounded-lg" />
@@ -185,7 +183,7 @@ export default function OnboardingPage() {
                 <span>Setup progress</span><span className="tabular-nums text-white">{Math.round(((step - 1) / STEPS.length) * 100)}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full rounded-full bg-gradient-to-r from-[#FF6B6E] to-[#FE4548] transition-all duration-500" style={{ width: `${((step - 1) / STEPS.length) * 100}%` }} />
+                <div className="h-full rounded-full bg-[#FE4548] transition-all duration-500" style={{ width: `${((step - 1) / STEPS.length) * 100}%` }} />
               </div>
             </div>
           )}
@@ -206,7 +204,7 @@ export default function OnboardingPage() {
             })}
           </ol>
         </div>
-        <div className="relative z-10 border-l-2 border-[#FE4548] pl-4"><p className="text-sm font-medium text-white">From first lead to closed sale.</p><p className="mt-1 text-xs text-[#C9C6D6]/80">About 2 minutes. Your answers stay private to your workspace.</p></div>
+        <div className="border-l-2 border-[#FE4548] pl-4"><p className="text-sm font-medium text-white">From first lead to closed sale.</p><p className="mt-1 text-xs text-[#C9C6D6]/80">About 2 minutes. Your answers stay private to your workspace.</p></div>
       </aside>
 
       <div className="flex min-h-screen flex-col">
@@ -229,12 +227,12 @@ export default function OnboardingPage() {
         )}
 
         <main className="flex flex-1 items-center justify-center px-6 pb-12 pt-6 sm:px-12">
-          <div key={step} className={cn('w-full max-w-xl', step >= 1 && step <= 5 && 'rounded-2xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(20,16,40,0.04),0_12px_32px_-12px_rgba(20,16,40,0.12)] sm:p-9', anim)}>
+          <div key={step} className={cn('w-full max-w-xl', step >= 1 && step <= 5 && 'rounded-xl border border-border bg-card p-6 sm:p-9', anim)}>
             {/* Welcome */}
             {step === 0 && (
               <section className="text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <div className="relative mx-auto h-20 w-20"><span aria-hidden="true" className="absolute -inset-6 rounded-full bg-[#FE4548]/15 blur-2xl" /><img src="/logo-sm.png" alt="LeadBajaar" className="relative h-20 w-20 rounded-[22px] shadow-card" /></div>
+                <img src="/logo-sm.png" alt="LeadBajaar" className="mx-auto h-16 w-16 rounded-[18px]" />
                 <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Welcome to LeadBajaar</h1>
                 <p className="mx-auto mt-3 max-w-md text-base text-text-secondary">
                   Answer a few quick questions and we will set up your workspace around the way you sell.
