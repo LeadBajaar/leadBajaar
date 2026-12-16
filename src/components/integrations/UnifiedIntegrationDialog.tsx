@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface UnifiedIntegrationDialogProps {
   isOpen: boolean;
@@ -100,7 +101,7 @@ export function UnifiedIntegrationDialog({
                       </Label>
                       <div className="flex items-center gap-2">
                         <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
-                          {`https://api.leadbajaar.com/api/webhook/whatsapp?id=${currentUserId}`}
+                          {`${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${currentUserId}`}
                         </code>
                         <Button
                           variant="outline"
@@ -108,7 +109,7 @@ export function UnifiedIntegrationDialog({
                           className="shrink-0 h-9 w-9"
                           onClick={() => {
                             navigator.clipboard.writeText(
- `https://api.leadbajaar.com/api/webhook/whatsapp?id=${currentUserId}`
+ `${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${currentUserId}`
                             );
                             toast.success("Webhook URL Copied!");
                           }}
@@ -248,7 +249,7 @@ export function UnifiedIntegrationDialog({
                       </Label>
                       <div className="flex items-center gap-2">
                         <code className="text-xs p-2.5 bg-background border rounded-lg flex-1 font-mono break-all whitespace-normal shadow-sm">
-                          {`https://api.leadbajaar.com/api/webhook/leadform?id=${currentUserId}`}
+                          {`${PUBLIC_API_BASE_URL}/webhook/leadform?id=${currentUserId}`}
                         </code>
                         <Button
                           variant="outline"
@@ -256,7 +257,7 @@ export function UnifiedIntegrationDialog({
                           className="shrink-0 h-9 w-9"
                           onClick={() => {
                             navigator.clipboard.writeText(
- `https://api.leadbajaar.com/api/webhook/leadform?id=${currentUserId}`
+ `${PUBLIC_API_BASE_URL}/webhook/leadform?id=${currentUserId}`
                             );
                             toast.success("Lead Form URL Copied!");
                           }}

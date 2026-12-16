@@ -25,6 +25,7 @@ import { WebhookConfigDialog } from "@/components/integrations/WebhookConfigDial
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/page-header/PageHeader";
 import { useUser } from "@/contexts/UserContext";
+import { BACKEND_ORIGIN } from '@/lib/config'
 
 interface WebhookConfig {
   id: string;
@@ -269,8 +270,7 @@ export default function WebhooksPage() {
   };
 
   const handleCopyInboundUrl = (uuid: string, id: string) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://api.leadbajaar.com";
-    const apiUrl = origin.includes("localhost") ? "http://localhost:8000" : "https://api.leadbajaar.com";
+    const apiUrl = BACKEND_ORIGIN;
     const fullUrl = `${apiUrl}/api/webhooks/incoming/${uuid || ""}`;
     navigator.clipboard.writeText(fullUrl);
     setCopiedUrlMap((prev) => ({ ...prev, [id]: true }));
@@ -346,8 +346,7 @@ export default function WebhooksPage() {
         ) : (
           <div className="border border-border rounded-2xl bg-card overflow-hidden divide-y divide-[var(--crm-border)] shadow-xs">
             {webhooks.map((webhook) => {
-              const origin = typeof window !== "undefined" ? window.location.origin : "https://api.leadbajaar.com";
-              const apiUrl = origin.includes("localhost") ? "http://localhost:8000" : "https://api.leadbajaar.com";
+              const apiUrl = BACKEND_ORIGIN;
               const inboundUrl = `${apiUrl}/api/webhooks/incoming/${webhook.uuid || ""}`;
 
               return (

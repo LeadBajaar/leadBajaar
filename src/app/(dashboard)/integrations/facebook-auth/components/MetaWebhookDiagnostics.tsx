@@ -16,6 +16,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface MetaWebhookDiagnosticsProps {
   webhookUrl?: string;
@@ -25,7 +26,7 @@ interface MetaWebhookDiagnosticsProps {
 }
 
 export function MetaWebhookDiagnostics({
-  webhookUrl = "https://api.leadbajaar.com/api/meta/webhook",
+  webhookUrl = `${PUBLIC_API_BASE_URL}/meta/webhook`,
   verifyToken = "leadbajaar_verify_token_change_me_in_production",
   isPageSubscribed = true,
   pageName,

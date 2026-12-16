@@ -1,4 +1,5 @@
 import { ChatbotNode, ChatbotEdge } from '@/types/nodes'
+import { API_BASE_URL } from '@/lib/config'
 
 interface Flow {
   id: string
@@ -21,7 +22,7 @@ interface UpdateFlowInput extends Partial<CreateFlowInput> {
   edges?: ChatbotEdge[]
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
+const API_URL = API_BASE_URL
 
 export const chatbotService = {
   // Get all flows

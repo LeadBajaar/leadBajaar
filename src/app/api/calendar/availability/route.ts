@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { API_BASE_URL } from '@/lib/config'
 
 export async function GET(req: Request) {
   try {
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
 
     // Call Laravel backend API
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_LARAVEL_API_URL}/api/calendar/availability?start=${startTime}&end=${endTime}&timezone=${timezone}`,
+      `${API_BASE_URL}/calendar/availability?start=${startTime}&end=${endTime}&timezone=${timezone}`,
       {
         headers: {
           'Authorization': `Bearer ${session.accessToken}`,

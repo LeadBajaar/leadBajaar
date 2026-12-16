@@ -17,6 +17,7 @@ import {
 import { useToast } from '@/components/ui/use-toast'
 import { integrationApi } from '@/lib/api'
 import { CreatePixelModal } from './CreatePixelModal'
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface Pixel {
     id: number
@@ -223,7 +224,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
     fbq('track', eventName, Object.assign({}, customData, { event_id: eventId }));
     
     // Fire server-side CAPI event via LeadBajaar
-    fetch('https://api.leadbajaar.com/api/tracking/event', {
+    fetch('${PUBLIC_API_BASE_URL}/tracking/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

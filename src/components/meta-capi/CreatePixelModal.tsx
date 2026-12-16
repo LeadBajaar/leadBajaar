@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { useToast } from '@/components/ui/use-toast'
 import { integrationApi } from '@/lib/api'
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface AdAccount {
     id: string        // "act_1234567890"
@@ -118,7 +119,7 @@ export function CreatePixelModal({ open, onClose, adAccounts, onPixelCreated }: 
   window.lbTrack = function(eventName, userData, customData) {
     var eventId = 'lb_' + Math.random().toString(36).substr(2,9) + '_' + Date.now();
     fbq('track', eventName, Object.assign({}, customData, { event_id: eventId }));
-    fetch('https://api.leadbajaar.com/api/tracking/event', {
+    fetch('${PUBLIC_API_BASE_URL}/tracking/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

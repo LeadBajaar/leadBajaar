@@ -1,8 +1,10 @@
 import axios from 'axios'
+import { BACKEND_ORIGIN } from './config'
+
+const BACKEND_URL = BACKEND_ORIGIN
 
 const instance = axios.create({
-    // baseURL: process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000',
-    baseURL: 'http://localhost:8000',
+    baseURL: BACKEND_URL,
     headers: {
         'X-Requested-With': 'XMLHttpRequest',
         'Content-Type': 'application/json',
@@ -21,7 +23,7 @@ instance.interceptors.request.use(async function (config) {
 
     // If no token found, fetch it
     if (!token) {
-        await axios.get('http://localhost:8000/sanctum/csrf-cookie')
+        await axios.get(`${BACKEND_URL}/sanctum/csrf-cookie`)
         token = document.cookie
             .split('; ')
             .find(row => row.startsWith('XSRF-TOKEN='))

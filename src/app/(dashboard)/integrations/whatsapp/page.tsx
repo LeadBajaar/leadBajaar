@@ -22,6 +22,7 @@ import { TokenUpdateModal } from "@/components/ui/reconnection-modal"
 import { RoleGuard } from '@/components/RoleGuard'
 import { PageHeader } from "@/components/page-header/PageHeader"
 import { WHATSAPP_LANGUAGES_SORTED, WHATSAPP_LANGUAGE_CODES, getLanguageLabel } from '@/constants/whatsapp-languages'
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface WhatsAppAccount {
   id: number;
@@ -1344,14 +1345,14 @@ export default function WhatsAppManagementPage() {
                         <Label className="text-xs text-text-secondary uppercase font-bold ml-1">Webhook URL</Label>
                         <div className="flex items-center gap-2">
                           <code className="text-[12px] p-3 bg-card border border-border rounded-xl flex-1 font-mono break-all text-foreground shadow-sm">
-                            {`https://api.leadbajaar.com/api/webhook/whatsapp?id=${user?.id || 1}`}
+                            {`${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${user?.id || 1}`}
                           </code>
                           <Button
                             variant="outline"
                             size="icon"
                             className="shrink-0 h-11 w-11 rounded-xl bg-card border-border text-text-secondary hover:text-foreground"
                             onClick={() => {
-                              navigator.clipboard.writeText(`https://api.leadbajaar.com/api/webhook/whatsapp?id=${user?.id || 1}`);
+                              navigator.clipboard.writeText(`${PUBLIC_API_BASE_URL}/webhook/whatsapp?id=${user?.id || 1}`);
                               toast({ title: 'Copied!', description: 'Webhook URL copied to clipboard.' });
                             }}
                           >

@@ -42,6 +42,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 interface WebhookMapping {
   sourceField: string;
@@ -201,7 +202,7 @@ export function WebhookConfigDialog({
                   </div>
                   <div className="flex items-center gap-2">
                     <code className="text-xs p-2.5 bg-card border border-border rounded-xl flex-1 font-mono text-foreground break-all select-all shadow-2xs">
-                      {`https://api.leadbajaar.com/api/webhooks/incoming/${activeWebhook.uuid || ''}`}
+                      {`${PUBLIC_API_BASE_URL}/webhooks/incoming/${activeWebhook.uuid || ''}`}
                     </code>
                     <Button
                       variant="outline"
@@ -211,7 +212,7 @@ export function WebhookConfigDialog({
                           ? "bg-success-bg text-success border-success-border "
                           : "bg-card border-border hover:bg-muted text-foreground "
                       )}
-                      onClick={() => handleCopyUrl(`https://api.leadbajaar.com/api/webhooks/incoming/${activeWebhook.uuid || ''}`)}
+                      onClick={() => handleCopyUrl(`${PUBLIC_API_BASE_URL}/webhooks/incoming/${activeWebhook.uuid || ''}`)}
                     >
                       {copiedUrl ? (
                         <>

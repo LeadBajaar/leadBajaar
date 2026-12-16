@@ -22,6 +22,7 @@ import { useErrorHandler } from "@/utils/useErrorHandler";
 import { useUser } from "@/contexts/UserContext";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/page-header/PageHeader";
+import { PUBLIC_API_BASE_URL } from '@/lib/config'
 
 export default function FacebookLeadFormsPage() {
   const router = useRouter();
@@ -276,7 +277,7 @@ export default function FacebookLeadFormsPage() {
                   <div className="relative flex items-center group">
                     <input 
                       readOnly 
-                      value={`https://api.leadbajaar.com/api/webhook/leadform?id=${user?.id || 1}`}
+                      value={`${PUBLIC_API_BASE_URL}/webhook/leadform?id=${user?.id || 1}`}
                       className="w-full text-[13px] pl-4 pr-12 py-2.5 bg-muted border border-border rounded-xl font-mono text-foreground shadow-inner focus:outline-none "
                     />
                     <Button
@@ -284,7 +285,7 @@ export default function FacebookLeadFormsPage() {
                       size="icon"
                       className="absolute right-1.5 h-8 w-8 rounded-lg text-text-tertiary hover:text-foreground hover:bg-secondary transition-colors"
                       onClick={() => {
-                        navigator.clipboard.writeText(`https://api.leadbajaar.com/api/webhook/leadform?id=${user?.id || 1}`);
+                        navigator.clipboard.writeText(`${PUBLIC_API_BASE_URL}/webhook/leadform?id=${user?.id || 1}`);
                         toast.success("Webhook URL Copied!");
                       }}
                     >
