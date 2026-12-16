@@ -1,4 +1,4 @@
-import { Blocks, Bot, BotMessageSquare, Bug, Building2, CalendarCheck, CirclePlay, ClipboardList, Cloud, CreditCard, Facebook, FileInput, Gauge, Inbox, Landmark, LayoutDashboard, LayoutTemplate, LineChart, Mail, MailCheck, Megaphone, MessageCircle, MessagesSquare, Share2, ShieldCheck, Terminal, Users, UsersRound, Webhook, Workflow, Zap } from 'lucide-react'
+import { BookOpen, Blocks, Bot, BotMessageSquare, Bug, Building2, CalendarCheck, CirclePlay, ClipboardList, Cloud, CreditCard, Facebook, FileInput, Gauge, Inbox, Landmark, LayoutDashboard, LayoutTemplate, LineChart, Mail, MailCheck, Megaphone, MessageCircle, MessagesSquare, Share2, ShieldCheck, Terminal, Users, UsersRound, Webhook, Workflow, Zap } from 'lucide-react'
 import type { NavItemDef, NavSection } from './types'
 
 /** Pinned, ungrouped entries at the top of the sidebar. */
@@ -78,6 +78,7 @@ export const sidebarSections: NavSection[] = [
     items: [
       { name: 'Admin', href: '/admin', icon: ShieldCheck, roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin', exact: true },
       { name: 'Chatbot Templates', href: '/admin/chatbot-templates', icon: LayoutTemplate, roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin' },
+      { name: 'Docs', href: '/admin/docs', icon: BookOpen, roles: ['Super Admin'], types: ['super_admin'], feature: 'system_admin' },
       { name: 'Emails', href: '/admin/emails', icon: MailCheck, roles: ['Super Admin'], types: ['super_admin'], feature: 'email_logs' },
       { name: 'Error Logs', href: '/admin/errors', icon: Bug, roles: ['Super Admin'], types: ['super_admin'], feature: 'error_logs' },
       { name: 'Finance', href: '/admin/finance/dashboard', icon: Landmark, roles: ['Super Admin'], types: ['super_admin'], feature: 'finance_module' },

@@ -52,3 +52,6 @@ next-env.d.ts
 # Test artifacts
 /playwright-report/
 /test-results/
+
+# Generated from /docs by scripts/build-docs.mjs
+/src/lib/docs.generated.ts
