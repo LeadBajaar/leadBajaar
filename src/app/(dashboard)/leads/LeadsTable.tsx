@@ -28,7 +28,7 @@ import {
   MoreHorizontal
 } from 'lucide-react'
 import { cn } from "@/lib/utils"
-import { Lead, columns, temperatureConfig, sourceConfig, defaultStages } from './types'
+import { Lead, tableColumns as columns, temperatureConfig, sourceConfig, defaultStages } from './types'
 import { format } from 'date-fns'
 import { getAgentColor } from '@/utils/agentColors'
 import { useTheme } from 'next-themes'
@@ -217,8 +217,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent align="end" className="w-44">
                                     <DropdownMenuItem onClick={() => handleCallClick(lead)}><Phone className="mr-2 h-3.5 w-3.5" />Call</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleDealValueClick(lead)}><IndianRupee className="mr-2 h-3.5 w-3.5" />Deal value</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Edit lead</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Open & edit</DropdownMenuItem>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem onClick={() => handleDelete(lead)} className="text-destructive focus:text-destructive"><Trash className="mr-2 h-3.5 w-3.5" />Delete lead</DropdownMenuItem>
                                   </DropdownMenuContent>
@@ -285,9 +284,11 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               })()}
                             </div>
                           ) : column.id === 'stage' ? (
-                            <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
-                              {lead.stage}
-                            </Badge>
+                            <div className="flex items-center gap-1.5">
+                              <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
+                                {lead.stage}
+                              </Badge>
+                            </div>
                           ) : column.id === 'status' ? (
                             <TemperatureBadge status={lead.status} icon={(temperatureConfig as any)[lead.status]?.icon} />
                           ) : column.id === 'source' ? (
@@ -300,22 +301,14 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               <span className="font-medium">{lead.source || 'Direct'}</span>
                             </div>
                           ) : column.id === 'lastContact' ? (
-                            <span className="text-text-secondary text-xs tabular-nums font-normal">
-                              {lead.last_contact ? format(new Date(lead.last_contact), 'dd MMM, yy') : '-'}
-                            </span>
-                          ) : column.id === 'created_at' ? (
-                            <span className="text-text-secondary text-xs tabular-nums font-normal">
-                              {format(new Date(lead.created_at), 'dd MMM, yy | hh:mm a')}
-                            </span>
-                          ) : column.id === 'deal_value' ? (
-                            <div className="flex items-center gap-0.5 text-foreground font-semibold text-[13px] tabular-nums">
-                              <span className="text-xs text-text-tertiary font-normal">₹</span>
-                              <span>{Number(lead.deal_value || 0).toLocaleString('en-IN')}</span>
+                            <div className="flex flex-col leading-tight tabular-nums">
+                              <span className="text-xs text-foreground">{lead.last_contact ? format(new Date(lead.last_contact), 'dd MMM, yy') : 'No contact yet'}</span>
+                              <span className="text-xs text-text-tertiary">Added {format(new Date(lead.created_at), 'dd MMM, yy')}</span>
                             </div>
-                          ) : column.id === 'paid_amount' ? (
-                            <div className="flex items-center gap-0.5 text-success font-semibold text-[13px] tabular-nums">
-                              <span className="text-xs text-success font-normal">₹</span>
-                              <span>{Number(lead.paid_amount || 0).toLocaleString('en-IN')}</span>
+                          ) : column.id === 'deal_value' ? (
+                            <div className="flex flex-col leading-tight tabular-nums">
+                              <span className="text-[13px] font-semibold text-foreground">₹{Number(lead.deal_value || 0).toLocaleString('en-IN')}</span>
+                              {Number(lead.paid_amount) > 0 && <span className="text-xs text-success">₹{Number(lead.paid_amount).toLocaleString('en-IN')} paid</span>}
                             </div>
                           ) : column.id === 'notes' ? (
                             <TooltipProvider>

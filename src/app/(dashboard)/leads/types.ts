@@ -88,6 +88,18 @@ export const columns = [
   { id: 'actions', label: 'Actions' },
 ];
 
+/** Columns offered in the leads table. Related fields are combined into one column; the rest live in the lead drawer. */
+export const tableColumns = [
+  { id: 'name', label: 'Lead', icon: User },
+  { id: 'phone', label: 'Phone', icon: Phone },
+  { id: 'stage', label: 'Stage', icon: Tag },
+  { id: 'agent', label: 'Agent', icon: UserCheck },
+  { id: 'deal_value', label: 'Deal', icon: IndianRupee },
+  { id: 'lastContact', label: 'Activity', icon: CalendarIcon },
+  { id: 'notes', label: 'Notes', icon: MessageSquare },
+  { id: 'actions', label: 'Actions' },
+];
+
 export const temperatureConfig: Record<TemperatureType, { color: string; icon: LucideIcon }> = {
   'Hot': { color: 'bg-red-500 text-white font-extrabold border-none hover:bg-red-600', icon: Flame },
   'Warm': { color: 'bg-orange-500 text-white font-extrabold border-none hover:bg-orange-600', icon: ThermometerSun },

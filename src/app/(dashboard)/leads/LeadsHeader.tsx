@@ -3,7 +3,7 @@
 import React from 'react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { TableColumnToggle } from '@/components/ui/table-column-toggle'
-import { columns } from './types'
+import { tableColumns as columns } from './types'
 
 interface LeadsHeaderProps {
   visibleColumns: string[];

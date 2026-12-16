@@ -357,6 +357,8 @@ export default function LeadsPage() {
   };
 
 
+  const openLead = (lead: Lead) => setViewLeadId(lead.id)
+
   const handleEdit = (lead: Lead) => {
     setEditedLead({ ...lead });
     setEditingLead(lead);
@@ -725,12 +727,12 @@ export default function LeadsPage() {
               error={error}
               selectedLeads={selectedLeads}
               handleSelectLead={handleSelectLead}
-              handleEdit={handleEditLead}
+              handleEdit={openLead}
               handleDelete={handleDeleteLead}
               handleWhatsAppClick={handleWhatsAppClick}
               handleCallClick={handleCallClick}
-              handleDealValueClick={handleDealValueClick}
-              handleAssignAgentClick={handleAssignAgentClick}
+              handleDealValueClick={openLead}
+              handleAssignAgentClick={openLead}
               handleCardClick={(id) => router.push(`/leads/${id}`)}
               handleStageChange={handleStageChange}
               stages={stages}
@@ -767,11 +769,11 @@ export default function LeadsPage() {
             isLoading={isLoading}
             error={error}
             handleStageChange={handleStageChange}
-            handleEdit={handleEditLead}
+            handleEdit={openLead}
             handleWhatsAppClick={handleWhatsAppClick}
             handleCallClick={handleCallClick}
-            handleDealValueClick={handleDealValueClick}
-            handleAssignAgentClick={handleAssignAgentClick}
+            handleDealValueClick={openLead}
+            handleAssignAgentClick={openLead}
             handleDelete={handleDeleteLead}
             handleCardClick={(id) => router.push(`/leads/${id}`)}
           />
@@ -785,13 +787,13 @@ export default function LeadsPage() {
             selectedLeads={selectedLeads}
             handleSelectLead={handleSelectLead}
             handleSelectAll={handleSelectAll}
-            handleEdit={handleEditLead}
+            handleEdit={openLead}
             handleView={(l) => setViewLeadId(l.id)}
             handleDelete={handleDeleteLead}
             handleWhatsAppClick={handleWhatsAppClick}
             handleCallClick={handleCallClick}
-            handleDealValueClick={handleDealValueClick}
-            handleAssignAgentClick={handleAssignAgentClick}
+            handleDealValueClick={openLead}
+            handleAssignAgentClick={openLead}
             fetchLeads={fetchLeads}
             setError={setError}
             stages={stages}
@@ -816,7 +818,7 @@ export default function LeadsPage() {
         leadId={viewLeadId}
         onClose={() => setViewLeadId(null)}
         onChanged={fetchLeads}
-        onEdit={(l) => { setViewLeadId(null); handleEditLead(l as any) }}
+        teamMembers={teamMembers}
       />
 
       {dialogs.lostDialog}
