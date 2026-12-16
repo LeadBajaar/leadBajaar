@@ -16,13 +16,15 @@ import {
   ChevronLeft, X,
   Sparkles, Zap, ShieldCheck,
   Paperclip, Smile, ExternalLink, Trash2,
-  Bot, BotOff
+  Bot, BotOff, SlidersHorizontal
 } from 'lucide-react'
 import {
   evolutionApi
 } from '@/lib/api'
 import { format } from 'date-fns'
 import { RoleGuard } from '@/components/RoleGuard'
+import { AiDraftBar } from './AiDraftBar'
+import { AiControlsDialog } from './AiControlsDialog'
 import { toast } from 'sonner'
 import { getAgentColor } from '@/utils/agentColors'
 
@@ -71,6 +73,7 @@ interface Chat {
 }
 
 export default function LiveChatPage() {
+  const [aiControlsOpen, setAiControlsOpen] = useState(false)
   const [activeChat, setActiveChat] = useState<Chat | null>(null)
   const [message, setMessage] = useState('')
   const [chats, setChats] = useState<Chat[]>([])
@@ -631,6 +634,10 @@ export default function LiveChatPage() {
                           <Trash2 className="h-4 w-4 text-text-secondary group-hover:text-destructive" />
                         )}
                       </Button>
+                      <Button variant="outline" size="icon" onClick={() => setAiControlsOpen(true)} title="WhatsApp AI controls"
+                        className="h-9 w-9 rounded-[var(--r-md)] border-border hover:bg-muted">
+                        <SlidersHorizontal className="h-4 w-4 text-text-secondary" />
+                      </Button>
                       <Separator orientation="vertical" className="h-6 mx-1 bg-[var(--crm-border)]" />
                     </div>
                     <Button
@@ -896,6 +903,7 @@ export default function LiveChatPage() {
                   </ScrollArea>
 
                   {/* Input Area */}
+                  <AiDraftBar conversationId={activeChat.id} onSent={() => fetchChatMessages(activeChat.id, 1, false)} />
                   <div className="p-3 lg:p-4 bg-card border-t border-border">
                     {/* Attachment Preview */}
                     {selectedFile && (
@@ -1094,6 +1102,7 @@ export default function LiveChatPage() {
         </div>
         </div>
       </div>
+      <AiControlsDialog open={aiControlsOpen} onOpenChange={setAiControlsOpen} />
     </RoleGuard>
   )
 }

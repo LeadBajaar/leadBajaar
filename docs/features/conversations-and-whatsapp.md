@@ -19,6 +19,15 @@
 - Welcome automation for new leads through the chatbot.
 - Platform admin can publish chatbot templates for customers to start from.
 
+## AI replies on the device-linked number: controls
+Open **Live Chat → the sliders icon** in a conversation header.
+- **Send automatically or draft for approval.** In draft mode the AI writes the reply and it waits above the message box. Edit it if you like, then Send or Discard. A newer draft replaces an older unsent one.
+- **Ignore groups** (on by default) and a **never-answer list** of phone numbers.
+- **Replies per chat per day** cap (0 = no limit).
+- **Business hours** with days and time zone. Outside them the AI stays quiet, or sends an optional away message at most once every 12 hours per chat.
+- These apply to the AI branch only. Chatbot flows you build run as before.
+- The AI itself runs through an n8n webhook (`N8N_AI_WEBHOOK_URL`); with none set, the AI does nothing.
+
 ## Known gaps
 - The code audit flagged that chatbot save/toggle/duplicate used a mismatched service on one path (the API address work since centralised the service). Re-test the builder before demos.
 - The old personal WhatsApp bot was removed from the CRM.

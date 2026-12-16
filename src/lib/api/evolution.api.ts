@@ -91,6 +91,12 @@ export const evolutionApi = {
     language?: string;
     max_tokens?: number;
     system_prompt?: string;
+    mode?: 'auto' | 'draft';
+    exclude_groups?: boolean;
+    excluded_chats?: string[];
+    max_replies_per_day?: number;
+    business_hours?: { enabled: boolean; timezone?: string; start?: string; end?: string; days?: number[] };
+    after_hours_message?: string | null;
   }): Promise<any> => {
     const response = await api.post('/evolution/ai/settings', settings);
     return response.data;
@@ -110,6 +116,19 @@ export const evolutionApi = {
   },
   deleteKnowledgeBaseEntry: async (id: number): Promise<any> => {
     const response = await api.delete(`/evolution/ai/knowledge-base/${id}`);
+    return response.data;
+  },
+  // Replies the AI wrote in draft mode, waiting for a person
+  getAiDrafts: async (conversationId?: number | string): Promise<{ id: number; evolution_conversation_id: number; reply: string; created_at: string }[]> => {
+    const response = await api.get('/evolution/ai/drafts', { params: conversationId ? { conversation_id: conversationId } : {} });
+    return response.data?.data ?? [];
+  },
+  approveAiDraft: async (id: number, reply: string): Promise<any> => {
+    const response = await api.post(`/evolution/ai/drafts/${id}/approve`, { reply });
+    return response.data;
+  },
+  dismissAiDraft: async (id: number): Promise<any> => {
+    const response = await api.delete(`/evolution/ai/drafts/${id}`);
     return response.data;
   },
   // AI Audit Logs
