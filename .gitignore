@@ -48,3 +48,7 @@ next-env.d.ts
 
 # isolated check builds
 /.next-check/
+
+# Test artifacts
+/playwright-report/
+/test-results/

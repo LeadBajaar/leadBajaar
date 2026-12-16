@@ -1,0 +1,12 @@
+# Forms and lead capture
+
+| Method | Details |
+|---|---|
+| **LB Forms** | Builder with fields, styling and success message; embed code or share link; submissions list; creates a lead and can fire workflows |
+| **Facebook Lead Ads** | Connect Facebook, choose pages and forms; leads arrive by webhook and by scheduled sync. Layered recovery: recent (15 min), gap fill (hourly), comprehensive (daily), deep (weekly) |
+| **Webhooks / API** | Inbound webhook URL per company to push leads from other tools; outbound webhooks (HMAC-signed) for events |
+| **Import** | CSV and Excel with column mapping |
+| **Manual** | Add lead on web or mobile |
+
+## Reliability
+Synced leads are de-duplicated, Facebook tokens are encrypted and refreshed automatically, and health monitoring alerts on sync failures.
