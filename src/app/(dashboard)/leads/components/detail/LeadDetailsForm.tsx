@@ -39,6 +39,15 @@ function Field({ label, children, className }: { label: string; children: React.
   )
 }
 
+function Section({ title, cols = 'sm:grid-cols-2', children }: { title: string; cols?: string; children: React.ReactNode }) {
+  return (
+    <section className="space-y-3 border-t border-border pt-4 first:border-t-0 first:pt-0">
+      <h4 className="text-xs font-bold text-foreground">{title}</h4>
+      <div className={cn('grid grid-cols-1 gap-3', cols)}>{children}</div>
+    </section>
+  )
+}
+
 const inputCls = 'h-9 text-sm'
 
 /** The lead's own fields, edited in place. Saves only what changed. */
@@ -97,16 +106,38 @@ export function LeadDetailsForm({ lead, teamMembers, onSaved }: { lead: Lead; te
         {dirty && <span className="text-[11px] font-medium text-warning">Unsaved changes</span>}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <Section title="Basic details">
         <Field label="Name"><Input value={draft.name} onChange={ev('name')} className={inputCls} /></Field>
+        <Field label="Company"><Input value={draft.company} onChange={ev('company')} className={inputCls} /></Field>
+        <Field label="Profession"><Input value={draft.profession} onChange={ev('profession')} className={inputCls} /></Field>
+        <Field label="Source">
+          <Select value={draft.source} onValueChange={set('source')}>
+            <SelectTrigger className={inputCls}><SelectValue placeholder="Select" /></SelectTrigger>
+            <SelectContent>
+              {sources.map((s) => <SelectItem key={s} value={s} className="text-sm">{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field label="Temperature">
+          <Select value={draft.status} onValueChange={set('status')}>
+            <SelectTrigger className={inputCls}><SelectValue placeholder="Select" /></SelectTrigger>
+            <SelectContent>
+              {Object.keys(temperatureConfig).map((t) => <SelectItem key={t} value={t} className="text-sm">{t}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </Field>
+      </Section>
+
+      <Section title="Contact info">
         <Field label="Phone"><Input value={draft.phone} onChange={ev('phone')} inputMode="tel" className={inputCls} /></Field>
         <Field label="Email"><Input value={draft.email} onChange={ev('email')} type="email" className={inputCls} /></Field>
-        <Field label="Company"><Input value={draft.company} onChange={ev('company')} className={inputCls} /></Field>
-        <Field label="City"><Input value={draft.city} onChange={ev('city')} className={inputCls} /></Field>
-        <Field label="Profession"><Input value={draft.profession} onChange={ev('profession')} className={inputCls} /></Field>
-      </div>
+      </Section>
 
-      <div className="grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-3">
+      <Section title="Address">
+        <Field label="City"><Input value={draft.city} onChange={ev('city')} className={inputCls} /></Field>
+      </Section>
+
+      <Section title="Assignment">
         <Field label="Assigned agent">
           <Select value={draft.agent} onValueChange={set('agent')}>
             <SelectTrigger className={inputCls}><SelectValue placeholder="Unassigned" /></SelectTrigger>
@@ -128,29 +159,13 @@ export function LeadDetailsForm({ lead, teamMembers, onSaved }: { lead: Lead; te
             </SelectContent>
           </Select>
         </Field>
-        <Field label="Temperature">
-          <Select value={draft.status} onValueChange={set('status')}>
-            <SelectTrigger className={inputCls}><SelectValue placeholder="Select" /></SelectTrigger>
-            <SelectContent>
-              {Object.keys(temperatureConfig).map((t) => <SelectItem key={t} value={t} className="text-sm">{t}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field label="Source">
-          <Select value={draft.source} onValueChange={set('source')}>
-            <SelectTrigger className={inputCls}><SelectValue placeholder="Select" /></SelectTrigger>
-            <SelectContent>
-              {sources.map((s) => <SelectItem key={s} value={s} className="text-sm">{s}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </Field>
-      </div>
+      </Section>
 
-      <div className="grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-3">
+      <Section title="Deal & payment" cols="sm:grid-cols-3">
         <Field label="Deal value (₹)"><Input value={draft.deal_value} onChange={ev('deal_value')} type="number" min={0} placeholder="0" className={inputCls} /></Field>
         <Field label="Paid (₹)"><Input value={draft.paid_amount} onChange={ev('paid_amount')} type="number" min={0} placeholder="0" className={inputCls} /></Field>
         <Field label="Expected close"><Input value={draft.expected_close} onChange={ev('expected_close')} type="date" className={inputCls} /></Field>
-      </div>
+      </Section>
       {(Number(draft.deal_value) > 0 || Number(draft.paid_amount) > 0) && (
         <p className="flex items-center justify-between rounded-lg bg-muted px-3 py-2 text-xs">
           <span className="font-semibold uppercase tracking-wide text-text-secondary">Balance due</span>

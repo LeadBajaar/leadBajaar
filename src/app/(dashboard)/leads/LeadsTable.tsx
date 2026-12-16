@@ -208,7 +208,6 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                             <TooltipProvider>
                               <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
                                 {handleView && <IconAction icon={Eye} label="View details" tone="neutral" onClick={() => handleView(lead)} />}
-                                <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" onClick={() => handleWhatsAppClick(lead)} />
                                 <DropdownMenu>
                                   <DropdownMenuTrigger asChild>
                                     <button type="button" aria-label="More actions" className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-text-secondary transition-colors hover:bg-muted hover:text-foreground crm-focus-ring">
@@ -216,7 +215,6 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                     </button>
                                   </DropdownMenuTrigger>
                                   <DropdownMenuContent align="end" className="w-44">
-                                    <DropdownMenuItem onClick={() => handleCallClick(lead)}><Phone className="mr-2 h-3.5 w-3.5" />Call</DropdownMenuItem>
                                     <DropdownMenuItem onClick={() => handleEdit(lead)}><Pencil className="mr-2 h-3.5 w-3.5" />Open & edit</DropdownMenuItem>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem onClick={() => handleDelete(lead)} className="text-destructive focus:text-destructive"><Trash className="mr-2 h-3.5 w-3.5" />Delete lead</DropdownMenuItem>
@@ -277,11 +275,22 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 ) : null}
                               </span>
                               {(() => {
-                                const detail = [lead.company || lead.email, (lead as any).city, lead.source].filter(Boolean).join(' · ')
+                                const detail = [lead.company || lead.profession, (lead as any).city].filter(Boolean).join(' · ')
                                 return detail ? (
                                   <span className="mt-0.5 max-w-[260px] truncate text-xs font-normal leading-none text-text-secondary">{detail}</span>
                                 ) : null
                               })()}
+                              <TooltipProvider>
+                                <div className="mt-1 flex items-center gap-2">
+                                  <span className="text-xs tabular-nums text-text-secondary">{lead.phone || lead.email || 'No contact'}</span>
+                                  {lead.phone && (
+                                    <>
+                                      <IconAction icon={WhatsAppIcon} label="WhatsApp" tone="success" className="h-5 w-5" onClick={() => handleWhatsAppClick(lead)} />
+                                      <IconAction icon={Phone} label="Call" tone="info" className="h-5 w-5" onClick={() => handleCallClick(lead)} />
+                                    </>
+                                  )}
+                                </div>
+                              </TooltipProvider>
                             </div>
                           ) : column.id === 'stage' ? (
                             <div className="flex items-center gap-1.5">

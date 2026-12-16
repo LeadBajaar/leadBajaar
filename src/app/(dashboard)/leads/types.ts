@@ -91,10 +91,7 @@ export const columns = [
 /** Columns offered in the leads table. Related fields are combined into one column; the rest live in the lead drawer. */
 export const tableColumns = [
   { id: 'name', label: 'Lead', icon: User },
-  { id: 'phone', label: 'Phone', icon: Phone },
   { id: 'stage', label: 'Stage', icon: Tag },
-  { id: 'agent', label: 'Agent', icon: UserCheck },
-  { id: 'deal_value', label: 'Deal', icon: IndianRupee },
   { id: 'lastContact', label: 'Activity', icon: CalendarIcon },
   { id: 'notes', label: 'Notes', icon: MessageSquare },
   { id: 'actions', label: 'Actions' },
