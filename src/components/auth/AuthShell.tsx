@@ -19,7 +19,7 @@ function DashboardPreview() {
       src="/auth/dashboard-preview.png"
       alt=""
       className="h-full w-full object-contain object-center"
-      style={{ filter: 'drop-shadow(0 24px 40px rgba(8,2,24,0.55))' }}
+      style={{ filter: 'drop-shadow(0 20px 36px rgba(8,2,24,0.45))', transform: 'scale(1.14) translateY(2%)' }}
     />
   )
 }
@@ -60,8 +60,8 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
   return (
     <div className="grid min-h-screen bg-background lg:h-screen lg:grid-cols-[43%_minmax(0,1fr)] lg:overflow-hidden">
       <aside className="relative hidden min-h-0 flex-col overflow-hidden bg-[#1A0E33] px-14 py-8 text-white lg:flex" style={{ backgroundImage: 'linear-gradient(160deg, #2E1760 0%, #1A0E33 55%, #120A26 100%)' }}>
-        <div aria-hidden="true" className="absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#8B5CF6]/[0.10]" />
-        <div aria-hidden="true" className="absolute -bottom-44 -right-44 h-[320px] w-[320px] rounded-full" style={{ backgroundImage: 'linear-gradient(135deg, #C2268F 0%, #E5484D 100%)' }} />
+        <div aria-hidden="true" className="absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-white/[0.04]" />
+        <div aria-hidden="true" className="absolute -bottom-44 -right-44 h-[320px] w-[320px] rounded-full bg-[#E5484D]/[0.14]" />
 
         <Link href="/" className="relative flex w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +73,7 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium">
             <Zap className="h-4 w-4 fill-[#FE4548] text-[#FE4548]" aria-hidden="true" />CRM for Indian Businesses
           </p>
-          <h2 className="mt-[2.5vh] text-[clamp(34px,min(4.2vw,6.4vh),60px)] font-semibold leading-[1.08] tracking-[-0.02em]">
+          <h2 className="mt-[2vh] text-[clamp(32px,min(3.8vw,5.8vh),56px)] font-semibold leading-[1.08] tracking-[-0.02em]">
             From first lead<br />to <span className="relative inline-block text-[#FE4548]">
               closed sale.
               <svg aria-hidden="true" viewBox="0 0 300 14" className="absolute -bottom-3 left-[30%] w-[70%]" fill="none" stroke="#FE4548" strokeWidth="3" strokeLinecap="round">
@@ -81,12 +81,12 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
               </svg>
             </span>
           </h2>
-          <p className="mt-[3vh] max-w-[420px] text-lg leading-relaxed text-[#C9C3DA]">
+          <p className="mt-[2vh] max-w-[420px] text-base leading-relaxed text-[#C9C3DA]">
             Capture leads, follow up faster, automate communication and grow your business.
           </p>
         </div>
 
-        <div className="relative -mr-8 my-[2vh] min-h-0 flex-1"><DashboardPreview /></div>
+        <div className="relative my-[1vh] min-h-0 flex-1"><DashboardPreview /></div>
 
         <div className="relative flex items-center gap-5">
           {FEATURES.map(({ icon: Icon, text }) => (
@@ -103,8 +103,8 @@ export function AuthShell({ children, tab, onTab }: { children: ReactNode; tab?:
       </aside>
 
       <main className="relative flex min-h-0 flex-col overflow-hidden px-6 py-5 sm:px-12">
-        <div aria-hidden="true" className="absolute -right-28 -top-24 h-[300px] w-[300px] rounded-full bg-[#FE4548]/[0.06]" />
-        <div aria-hidden="true" className="absolute -bottom-40 -right-28 h-[340px] w-[340px] rounded-full bg-[#FE4548]/[0.07]" />
+        <div aria-hidden="true" className="absolute -right-28 -top-24 h-[300px] w-[300px] rounded-full bg-[#FE4548]/[0.035]" />
+        <div aria-hidden="true" className="absolute -bottom-40 -right-28 h-[340px] w-[340px] rounded-full bg-[#FE4548]/[0.04]" />
 
         <Link href="/" className="relative mb-6 flex w-fit items-center gap-2.5 lg:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
