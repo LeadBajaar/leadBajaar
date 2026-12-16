@@ -242,7 +242,7 @@
   --crm-shell-bg: #1C1830;
   /* One gradient painted on the whole app frame (behind the topbar AND the
      sidebar): deep plum top-left fading to graphite. Swap stops to re-theme. */
-  --crm-shell-gradient: none;
+  --crm-shell-gradient: linear-gradient(135deg, #2b1743 0%, #1c1932 38%, #15181f 100%);
   --r-shell: 24px;
   /* The one focus ring used by every text field */
   --crm-focus-ring: var(--crm-focus);
@@ -297,6 +297,7 @@
 
 .dark {
   --crm-bg: #12161C;
+  --crm-shell-gradient: linear-gradient(135deg, #1d1030 0%, #12101f 40%, var(--crm-bg) 100%);
   --crm-surface-1: #1A1F27;
   --crm-surface-2: #212731;
   --crm-surface-3: #272E39;
