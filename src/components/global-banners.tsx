@@ -21,6 +21,7 @@ export function GlobalBanners() {
 
     try {
       const notificationsResponse = await api.get('/notifications', {
+        params: { banner: 1 }, // only unread banners, no lead details
         timeout: 10000,
       })
       const allNotifications = notificationsResponse.data?.data || []
