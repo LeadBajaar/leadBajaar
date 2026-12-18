@@ -247,84 +247,104 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
               </div>
             </div>
 
-            {/* Canvas */}
+            {/* Canvas: the form exactly as visitors see it, with handles for editing */}
             <div className={`${panel === 'canvas' ? 'block' : 'hidden'} lg:block flex-1 min-w-0 overflow-y-auto p-4 md:p-8`} onClick={() => setActiveId(null)}>
-              <div className="max-w-xl mx-auto space-y-6" onClick={e => e.stopPropagation()}>
-                <div className="space-y-2 px-1">
-                  <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Form title" aria-label="Form title" className="text-2xl font-bold h-auto bg-transparent border-none px-0 shadow-none text-foreground tracking-tight placeholder:text-text-tertiary" />
-                  <Textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Say what this form is for…" aria-label="Form description" rows={2} className="resize-none bg-transparent border-none px-0 shadow-none text-[14px] text-text-secondary placeholder:text-text-tertiary min-h-[40px] leading-relaxed" />
+              <div className="relative mx-auto w-full max-w-[500px] overflow-hidden rounded-[20px] border border-border bg-card shadow-xl" onClick={e => e.stopPropagation()}>
+                <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: themeColor }} />
+
+                <div className="space-y-2 border-b border-border px-8 pb-6 pt-8">
+                  <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Form title" aria-label="Form title" className="h-auto border-0 bg-transparent px-0 text-xl font-bold leading-tight tracking-tight text-foreground shadow-none placeholder:text-text-tertiary focus-visible:ring-0" />
+                  <Textarea
+                    value={description}
+                    onChange={e => setDescription(e.target.value)}
+                    onInput={e => { e.currentTarget.style.height = 'auto'; e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px` }}
+                    placeholder="Say what this form is for…"
+                    aria-label="Form description"
+                    rows={1}
+                    className="min-h-0 resize-none border-0 bg-transparent px-0 py-0 text-[13px] leading-relaxed text-text-secondary shadow-none [field-sizing:content] placeholder:text-text-tertiary focus-visible:ring-0"
+                  />
                 </div>
 
-                <DragDropContext onDragEnd={reorder}>
-                  <Droppable droppableId="form-canvas">
-                    {drop => (
-                      <div {...drop.droppableProps} ref={drop.innerRef} className="space-y-3 pb-24">
-                        {fields.map((field, index) => (
-                          <Draggable key={field.id} draggableId={field.id} index={index}>
-                            {(drag, snap) => (
-                              <div
-                                ref={drag.innerRef}
-                                {...drag.draggableProps}
-                                onClick={() => { setActiveId(field.id); setPanel('settings') }}
-                                className={`relative bg-card border rounded-[10px] cursor-pointer transition-all ${activeId === field.id ? 'border-[var(--crm-primary)] shadow-md ring-1 ring-[var(--crm-primary)]/20' : 'border-border shadow-sm hover:border-[var(--crm-primary)]/50'} ${snap.isDragging ? 'shadow-xl z-50' : ''}`}
-                              >
-                                <div className="flex">
-                                  <div {...drag.dragHandleProps} aria-label="Drag to reorder" className="w-8 shrink-0 bg-muted border-r border-border rounded-l-[10px] flex items-center justify-center text-text-tertiary hover:bg-secondary">
-                                    <GripVertical className="h-4 w-4" />
-                                  </div>
-                                  <div className="flex-1 min-w-0 p-4">
-                                    <div className="flex items-start justify-between gap-2">
-                                      <div className="min-w-0 flex-1">
-                                        {isContent(field) ? (
-                                          field.type === 'divider' ? <hr className="my-2 border-border" /> : (
-                                            <p className={`whitespace-pre-wrap break-words ${field.align === 'center' ? 'text-center' : ''} ${field.type === 'heading' ? 'text-lg font-bold text-foreground' : field.type === 'subheading' ? 'text-[15px] font-semibold text-text-secondary' : 'text-[13px] text-text-secondary'}`}>
-                                              {field.label || <span className="text-text-tertiary">Empty {labelOf(field.type).toLowerCase()}</span>}
-                                            </p>
-                                          )
-                                        ) : (
-                                          <>
-                                            <Label className="font-semibold text-[13px] text-foreground cursor-pointer">
-                                              {field.label || <span className="text-text-tertiary">Untitled question</span>}
-                                              {field.required && <span className="text-[var(--crm-red)] ml-0.5">*</span>}
-                                            </Label>
-                                            <div className="mt-2.5">
-                                              {field.type === 'textarea' ? (
-                                                <Textarea disabled placeholder={field.placeholder || 'Long answer'} rows={2} className="bg-muted opacity-60 border-border text-[13px] min-h-[56px]" />
-                                              ) : hasChoices(field.type) && field.type !== 'select' ? (
-                                                <div className="space-y-2">
-                                                  {field.options?.map((o, i) => (
-                                                    <div key={i} className="flex items-center gap-2">
-                                                      <div className={`h-3.5 w-3.5 border border-border bg-muted ${field.type === 'radio' ? 'rounded-full' : 'rounded-[4px]'}`} />
-                                                      <span className="text-[13px] text-text-secondary">{o}</span>
-                                                    </div>
-                                                  ))}
-                                                </div>
-                                              ) : (
-                                                <Input disabled placeholder={field.placeholder || (field.type === 'select' ? 'Choose one' : 'Short answer')} className="bg-muted opacity-60 border-border h-9 text-[13px]" />
-                                              )}
+                <div className="px-8 pb-8 pt-5">
+                  <DragDropContext onDragEnd={reorder}>
+                    <Droppable droppableId="form-canvas">
+                      {drop => (
+                        <div {...drop.droppableProps} ref={drop.innerRef}>
+                          {fields.map((field, index) => {
+                            const selected = activeId === field.id
+                            return (
+                              <Draggable key={field.id} draggableId={field.id} index={index}>
+                                {(drag, snap) => (
+                                  <div
+                                    ref={drag.innerRef}
+                                    {...drag.draggableProps}
+                                    onClick={() => { setActiveId(field.id); setPanel('settings') }}
+                                    className={`group relative -mx-6 cursor-pointer rounded-xl px-6 py-3 ${field.type === 'heading' || field.type === 'subheading' ? 'pb-1' : ''} transition-shadow ${selected ? 'bg-[var(--crm-primary)]/[0.04] ring-2 ring-[var(--crm-primary)]/40' : 'hover:ring-1 hover:ring-border'} ${snap.isDragging ? 'z-50 bg-card shadow-xl ring-1 ring-border' : ''}`}
+                                  >
+                                    <div {...drag.dragHandleProps} aria-label="Drag to reorder" className={`absolute left-1 top-3 flex h-6 w-5 items-center justify-center rounded text-text-tertiary hover:text-foreground ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                                      <GripVertical className="h-4 w-4" />
+                                    </div>
+                                    <div className={`absolute right-1.5 top-1.5 z-10 flex gap-0.5 rounded-lg border border-border bg-card p-0.5 shadow-sm ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                                      <button onClick={e => { e.stopPropagation(); copy(field.id) }} aria-label="Duplicate" className="rounded-md p-1 text-text-tertiary hover:bg-muted hover:text-foreground"><Copy className="h-3.5 w-3.5" /></button>
+                                      <button onClick={e => { e.stopPropagation(); remove(field.id) }} aria-label="Remove" className="rounded-md p-1 text-text-tertiary hover:bg-[var(--crm-red-soft)] hover:text-[var(--crm-red)]"><X className="h-3.5 w-3.5" /></button>
+                                    </div>
+
+                                    {/* Everything below is drawn as the visitor sees it; clicks go to the row, not the controls. */}
+                                    <div className="pointer-events-none">
+                                      {isContent(field) ? (
+                                        field.type === 'divider' ? <hr className="my-2 border-border" /> : (
+                                          <p className={`whitespace-pre-wrap break-words ${field.align === 'center' ? 'text-center' : 'text-left'} ${field.type === 'heading' ? 'text-lg font-bold leading-snug tracking-tight text-foreground' : field.type === 'subheading' ? 'text-[15px] font-semibold leading-snug text-text-secondary' : 'text-[13px] leading-relaxed text-text-secondary'}`}>
+                                            {field.label || <span className="text-text-tertiary">Empty {labelOf(field.type).toLowerCase()}</span>}
+                                          </p>
+                                        )
+                                      ) : (
+                                        <div className="space-y-2">
+                                          <Label className="text-[13px] font-medium text-foreground">
+                                            {field.label || <span className="text-text-tertiary">Untitled question</span>}
+                                            {field.required && <span className="ml-1 text-[var(--crm-red)]">*</span>}
+                                          </Label>
+                                          {field.type === 'textarea' ? (
+                                            <Textarea readOnly tabIndex={-1} placeholder={field.placeholder || ''} className="min-h-[88px] resize-none rounded-[8px] border border-border bg-muted text-[13px]" />
+                                          ) : field.type === 'select' ? (
+                                            <div className="flex h-10 w-full items-center justify-between rounded-[8px] border border-border bg-muted px-3 text-[13px] text-text-tertiary">
+                                              {field.placeholder || 'Choose one'}<span aria-hidden>⌄</span>
                                             </div>
-                                            {field.help_text && <p className="mt-1.5 text-xs text-text-tertiary">{field.help_text}</p>}
-                                          </>
-                                        )}
-                                      </div>
-                                      <div className="flex shrink-0 items-center gap-0.5">
-                                        <button onClick={e => { e.stopPropagation(); copy(field.id) }} aria-label="Duplicate" className="p-1.5 rounded-md text-text-tertiary hover:bg-muted hover:text-foreground"><Copy className="h-3.5 w-3.5" /></button>
-                                        <button onClick={e => { e.stopPropagation(); remove(field.id) }} aria-label="Remove" className="p-1.5 rounded-md text-text-tertiary hover:bg-[var(--crm-red-soft)] hover:text-[var(--crm-red)]"><X className="h-3.5 w-3.5" /></button>
-                                      </div>
+                                          ) : field.type === 'radio' || field.type === 'checkbox' ? (
+                                            <div className="space-y-2.5 pt-1">
+                                              {field.options?.map((o, i) => (
+                                                <label key={i} className="flex items-center gap-2.5 text-[13px] text-foreground">
+                                                  <input type={field.type} readOnly tabIndex={-1} checked={false} onChange={() => {}} className="h-4 w-4" style={{ accentColor: themeColor }} />
+                                                  {o}
+                                                </label>
+                                              ))}
+                                            </div>
+                                          ) : (
+                                            <Input readOnly tabIndex={-1} type="text" placeholder={field.placeholder || ''} className="h-10 rounded-[8px] border border-border bg-muted text-[13px]" />
+                                          )}
+                                          {field.help_text && <p className="text-xs text-text-tertiary">{field.help_text}</p>}
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
-                                </div>
-                              </div>
-                            )}
-                          </Draggable>
-                        ))}
-                        {drop.placeholder}
-                      </div>
-                    )}
-                  </Droppable>
-                </DragDropContext>
-                {fields.length === 0 && <p className="rounded-xl border border-dashed border-border py-10 text-center text-[13px] text-text-tertiary">Your form is empty. Add a heading or a question.</p>}
+                                )}
+                              </Draggable>
+                            )
+                          })}
+                          {drop.placeholder}
+                        </div>
+                      )}
+                    </Droppable>
+                  </DragDropContext>
+
+                  {fields.length === 0 && <p className="rounded-xl border border-dashed border-border py-10 text-center text-[13px] text-text-tertiary">Your form is empty. Add a heading or a question.</p>}
+
+                  <div className="pointer-events-none pt-3">
+                    <div className="flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold text-white shadow-sm" style={{ backgroundColor: themeColor }}>{submitText.trim() || 'Submit'}</div>
+                    <p className="mt-6 text-center text-xs text-text-tertiary">Powered by LeadBajaar</p>
+                  </div>
+                </div>
               </div>
+              <div className="h-16" />
             </div>
 
             {/* Settings */}
