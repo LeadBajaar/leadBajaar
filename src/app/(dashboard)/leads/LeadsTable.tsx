@@ -31,7 +31,7 @@ import { Lead, tableColumns as columns, temperatureConfig, sourceConfig } from '
 import { format } from 'date-fns'
 import { getAgentColor } from '@/utils/agentColors'
 import { useTheme } from 'next-themes'
-import { StageCell, NotesCell } from './components/InlineCells'
+import { StageCell, NotesCell, type NotesPatch } from './components/InlineCells'
 
 interface LeadsTableProps {
   leads: Lead[];
@@ -52,7 +52,7 @@ interface LeadsTableProps {
   setError: (error: string | null) => void;
   stages: Record<string, any>;
   onStageChange: (lead: Lead, stage: string) => void;
-  onNotesChange: (lead: Lead, notes: string) => Promise<void>;
+  onNotesChanged: (lead: Lead, patch: NotesPatch) => void;
 }
 
 export const LeadsTableSkeleton = ({ columns, visibleColumns }: { columns: any[], visibleColumns: string[] }) => (
@@ -111,7 +111,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
   setError,
   stages,
   onStageChange,
-  onNotesChange
+  onNotesChanged
 }) => {
   const { theme, resolvedTheme } = useTheme()
   const isDark = resolvedTheme === 'dark' || theme === 'dark'
@@ -342,7 +342,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               {Number(lead.paid_amount) > 0 && <span className="text-xs text-success">₹{Number(lead.paid_amount).toLocaleString('en-IN')} paid</span>}
                             </div>
                           ) : column.id === 'notes' ? (
-                            <NotesCell notes={value} onSave={(text) => onNotesChange(lead, text)} />
+                            <NotesCell lead={lead} stages={stages} onChanged={(patch) => onNotesChanged(lead, patch)} />
                           ) : (
                             <span className="truncate max-w-[150px] inline-block font-semibold text-[13px] text-foreground">{value || '-'}</span>
                           )}

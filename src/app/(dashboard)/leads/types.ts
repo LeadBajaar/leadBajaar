@@ -31,6 +31,9 @@ export interface Lead {
     color?: string;
   } | null;
   new_note?: string;
+  /** The newest note and how many there are, sent with the list. */
+  latest_note?: { body: string; stage: string | null; created_at: string } | null;
+  notes_count?: number;
   expected_close?: string | null;
 }
 

@@ -1,6 +1,8 @@
 import api from './client';
 
-export interface LeadNoteItem { id: number; body: string; author: string | null; created_at: string }
+export interface LeadNoteItem { id: number; body: string; stage?: string | null; author: string | null; created_at: string }
+/** All notes of a lead, with the text kept in the lead itself before notes were listed one by one. */
+export interface LeadNotesList { notes: LeadNoteItem[]; earlier: string | null }
 export interface LeadTaskItem { id: number; title: string; due_date: string | null; completed_at: string | null }
 export interface LeadTagItem { id: number; name: string }
 export interface LeadActivityItem {
@@ -60,6 +62,7 @@ const base = (id: number) => `/leads/${id}`
 
 export const getLeadDetail = async (id: number): Promise<LeadDetail> => (await api.get<LeadDetail>(`${base(id)}/detail`)).data
 export const addLeadNote = async (id: number, body: string): Promise<LeadNoteItem> => (await api.post(`${base(id)}/notes`, { body })).data
+export const getLeadNotes = async (id: number): Promise<LeadNotesList> => (await api.get<LeadNotesList>(`${base(id)}/notes`)).data
 export const deleteLeadNote = async (id: number, noteId: number) => { await api.delete(`${base(id)}/notes/${noteId}`) }
 export const addLeadTask = async (id: number, title: string, due_date?: string | null): Promise<LeadTaskItem> =>
   (await api.post(`${base(id)}/tasks`, { title, due_date: due_date || null })).data

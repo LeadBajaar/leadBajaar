@@ -42,7 +42,6 @@ import {
   bulkDeleteLeads,
   bulkUpdateLeadStatus,
   bulkUpdateLeadStage,
-  updateLeadNotes,
   updateLeadStage,
   importLeads,
   exportLeads,
@@ -85,6 +84,7 @@ import { LeadsDialogsRenderer } from './components/dialogs/LeadsDialogsRenderer'
 import { useLeadsPageDialogs } from './hooks/useLeadsPageDialogs'
 import { useLeadsBulkActions } from './hooks/useLeadsBulkActions'
 import { BulkActionBar } from './components/BulkActionBar'
+import type { NotesPatch } from './components/InlineCells'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { useLeadsData } from './hooks/useLeadsData'
 import { parseCSVContent, prepareImportData } from '@/lib/leads/csv-import'
@@ -362,10 +362,8 @@ export default function LeadsPage() {
     if (stage !== lead.stage) handleStageChange(lead.id, stage);
   };
 
-  const handleInlineNotes = async (lead: Lead, notes: string) => {
-    const saved = await updateLeadNotes(lead.id, notes);
-    setLeads(current => current.map(l => (l.id === lead.id ? { ...l, notes: saved ?? undefined } : l)));
-    toast.success(saved ? 'Note saved' : 'Note cleared');
+  const handleNotesChanged = (lead: Lead, patch: NotesPatch) => {
+    setLeads(current => current.map(l => (l.id === lead.id ? { ...l, ...patch } : l)));
   };
 
   const handleDelete = (lead: Lead) => {
@@ -805,7 +803,7 @@ export default function LeadsPage() {
             setError={setError}
             stages={stages}
             onStageChange={handleInlineStage}
-            onNotesChange={handleInlineNotes}
+            onNotesChanged={handleNotesChanged}
           />
         )}
         {!isMobile && viewMode === 'table' && (
