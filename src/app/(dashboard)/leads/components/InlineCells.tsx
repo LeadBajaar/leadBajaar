@@ -61,7 +61,7 @@ export function StageCell({ stage, stages, onChange }: {
   )
 }
 
-const LIMIT = 5000
+const LIMIT = 60000
 
 /**
  * Notes, cut to two lines so every row keeps its height. Click to read all of it and edit it.
