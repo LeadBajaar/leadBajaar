@@ -60,6 +60,18 @@ export function CrmEventsSetup() {
 
   useEffect(() => { load() }, [load])
 
+  const changeMode = async (mode: 'focused' | 'all') => {
+    setSaving('mode')
+    try {
+      setData(await metaCrmApi.settings({ mode }))
+      toast.success(mode === 'focused' ? 'Only the funnel is sent' : 'Every stage is sent')
+    } catch (e: any) {
+      toast.error(e.message)
+    } finally {
+      setSaving(null)
+    }
+  }
+
   const change = async (key: 'enabled' | 'test_mode', value: boolean) => {
     setSaving(key)
     try {
@@ -151,7 +163,7 @@ export function CrmEventsSetup() {
             )}
           </Step>
 
-          <Step n={2} done={data.connected && data.enabled} title="Choose what is sent" hint="Each move to a stage is sent once, under the event name shown.">
+          <Step n={2} done={data.connected && data.enabled} title="Choose what is sent" hint="A lead is qualified when a meeting is booked. Meta is told once, however many times it is moved or rebooked.">
             <div className="mb-3 flex items-center justify-between rounded-xl border border-border px-4 py-3">
               <span className="text-sm font-semibold text-foreground">Send lead and stage changes</span>
               <Switch
@@ -161,6 +173,19 @@ export function CrmEventsSetup() {
                 aria-label="Send lead and stage changes to Meta"
               />
             </div>
+            <div className={cn('mb-3 grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted/40 p-1 text-sm font-semibold', !data.enabled && 'opacity-60')}>
+              {([['focused', 'Funnel only'], ['all', 'Every stage']] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  disabled={!data.connected || saving === 'mode'}
+                  onClick={() => data.mode !== value && changeMode(value)}
+                  className={cn('rounded-lg px-3 py-2 transition-colors', data.mode === value ? 'bg-card text-foreground shadow-sm' : 'text-text-secondary hover:text-foreground')}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <div className={cn('overflow-hidden rounded-xl border border-border', !data.enabled && 'opacity-60')}>
               <table className="w-full text-left text-sm">
                 <tbody className="divide-y divide-border">
@@ -169,12 +194,17 @@ export function CrmEventsSetup() {
                     <td className="px-1"><ArrowRight className="h-3.5 w-3.5 text-text-secondary" /></td>
                     <td className="px-4 py-2.5 font-mono text-[13px] font-semibold">{data.first_stage_event}</td>
                   </tr>
+                  <tr className="bg-muted/40">
+                    <td className="px-4 py-2.5 text-text-secondary">Meeting booked</td>
+                    <td className="px-1"><ArrowRight className="h-3.5 w-3.5 text-text-secondary" /></td>
+                    <td className="px-4 py-2.5"><span className="font-mono text-[13px] font-semibold">{data.meeting_event}</span> <span className="text-xs text-text-secondary">qualified</span></td>
+                  </tr>
                   {data.stages.map(s => (
                     <tr key={s.stage}>
                       <td className="px-4 py-2.5">{s.stage}</td>
                       <td className="px-1"><ArrowRight className="h-3.5 w-3.5 text-text-secondary" /></td>
                       <td className="px-4 py-2.5 font-mono text-[13px]">
-                        {s.event ?? <span className="font-sans text-text-secondary">{s.type === 'lost' ? 'Not sent (lost)' : 'Not sent (first stage)'}</span>}
+                        {s.event ?? <span className="font-sans text-text-secondary">{s.type === 'lost' ? 'Not sent (lost)' : data.mode === 'focused' ? 'Not sent' : 'Not sent (first stage)'}</span>}
                       </td>
                     </tr>
                   ))}

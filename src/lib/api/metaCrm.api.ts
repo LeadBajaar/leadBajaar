@@ -19,6 +19,9 @@ export interface CrmEventsOverview {
   test_event_code: string | null
   api_version: string
   first_stage_event: string
+  /** Sent once per lead when a meeting is booked. */
+  meeting_event: string
+  mode: 'focused' | 'all'
   /** `event` is null when that stage sends nothing (lost stages). */
   stages: { stage: string; type: 'open' | 'won' | 'lost'; event: string | null }[]
   counts: { sent: number; failed: number }
@@ -49,7 +52,7 @@ export const metaCrmApi = {
     }
   },
 
-  settings: async (data: { enabled?: boolean; test_mode?: boolean; test_event_code?: string }): Promise<CrmEventsOverview> => {
+  settings: async (data: { enabled?: boolean; test_mode?: boolean; mode?: 'focused' | 'all'; test_event_code?: string }): Promise<CrmEventsOverview> => {
     try {
       return (await api.post('/meta/crm-events/settings', data)).data
     } catch (e) {
