@@ -42,6 +42,7 @@ import {
   bulkDeleteLeads,
   bulkUpdateLeadStatus,
   bulkUpdateLeadStage,
+  updateLeadNotes,
   updateLeadStage,
   importLeads,
   exportLeads,
@@ -83,6 +84,8 @@ import { LeadsHeader } from './LeadsHeader'
 import { LeadsDialogsRenderer } from './components/dialogs/LeadsDialogsRenderer'
 import { useLeadsPageDialogs } from './hooks/useLeadsPageDialogs'
 import { useLeadsBulkActions } from './hooks/useLeadsBulkActions'
+import { BulkActionBar } from './components/BulkActionBar'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { useLeadsData } from './hooks/useLeadsData'
 import { parseCSVContent, prepareImportData } from '@/lib/leads/csv-import'
 import { LeadsFilters } from './LeadsFilters'
@@ -146,6 +149,7 @@ export default function LeadsPage() {
   const [stagesList, setStagesList] = useState<ApiStage[]>([]);
   const [viewLeadId, setViewLeadId] = useState<number | null>(null);
   const [selectedLeads, setSelectedLeads] = useState<number[]>([]);
+  const [showBulkDelete, setShowBulkDelete] = useState(false);
   const router = useRouter();
 
   // Notification and webhook links point here with ?id= or ?leadId=.
@@ -324,7 +328,7 @@ export default function LeadsPage() {
     handleBroadcast, extractVariables
   } = dialogs;
 
-  const { handleBulkDelete, handleBulkStageChange } = useLeadsBulkActions({
+  const { handleBulkDelete, handleBulkStageChange, handleBulkStatusChange } = useLeadsBulkActions({
     selectedLeads,
     setSelectedLeads,
     fetchLeads,
@@ -347,6 +351,22 @@ export default function LeadsPage() {
       setDealValueAmount(editingLead.deal_value?.toString() || '');
     }
   }, [showDealValue, editingLead]);
+
+  // Ticks belong to the rows on screen. Another page, filter or view would leave ticks on leads nobody can see,
+  // and Delete or Move would still act on them.
+  useEffect(() => {
+    if (!isMobile) setSelectedLeads([]);
+  }, [currentPage, itemsPerPage, viewMode, debouncedSearch, filters.status, filters.stage, filters.source, filters.webhookId, filters.dateRange, filters.createdAt]);
+
+  const handleInlineStage = (lead: Lead, stage: string) => {
+    if (stage !== lead.stage) handleStageChange(lead.id, stage);
+  };
+
+  const handleInlineNotes = async (lead: Lead, notes: string) => {
+    const saved = await updateLeadNotes(lead.id, notes);
+    setLeads(current => current.map(l => (l.id === lead.id ? { ...l, notes: saved ?? undefined } : l)));
+    toast.success(saved ? 'Note saved' : 'Note cleared');
+  };
 
   const handleDelete = (lead: Lead) => {
     setDeleteConfirmation({
@@ -666,31 +686,18 @@ export default function LeadsPage() {
 
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative">
         {leads.length > 0 && selectedLeads.length > 0 && !isMobile && (
-          <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 shadow-card animate-in fade-in slide-in-from-top-1 duration-300">
-            <div className="flex items-center gap-2.5 px-1">
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-white">
-                {selectedLeads.length}
-              </span>
-              <span className="text-body-lg font-semibold text-foreground">selected</span>
-              <button type="button" onClick={() => setSelectedLeads([])} className="text-body-md text-text-secondary hover:text-foreground hover:underline">
-                Clear
-              </button>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="subtle" size="sm" onClick={() => setShowBroadcastDialog(true)} className="gap-1.5">
-                <MessageCircle className="h-3.5 w-3.5 text-success" aria-hidden="true" /> Broadcast
-              </Button>
-              <Button variant="subtle" size="sm" onClick={() => { setEditingLead(null); setShowStageChange(true); }}>
-                Change stage
-              </Button>
-              <Button variant="subtle" size="sm" onClick={() => setShowExportDialog(true)} className="gap-1.5">
-                <FileDown className="h-3.5 w-3.5 text-info" aria-hidden="true" /> Export
-              </Button>
-              <Button variant="danger" size="sm" onClick={handleBulkDelete} className="gap-1.5">
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Delete
-              </Button>
-            </div>
-          </div>
+          <BulkActionBar
+            count={selectedLeads.length}
+            pageCount={leads.length}
+            stages={stages}
+            onClear={() => setSelectedLeads([])}
+            onSelectPage={() => setSelectedLeads(leads.map(lead => lead.id))}
+            onStage={handleBulkStageChange}
+            onTemperature={handleBulkStatusChange}
+            onBroadcast={() => setShowBroadcastDialog(true)}
+            onExport={() => setShowExportDialog(true)}
+            onDelete={() => setShowBulkDelete(true)}
+          />
         )}
 
         {isMobile ? (
@@ -797,6 +804,8 @@ export default function LeadsPage() {
             fetchLeads={fetchLeads}
             setError={setError}
             stages={stages}
+            onStageChange={handleInlineStage}
+            onNotesChange={handleInlineNotes}
           />
         )}
         {!isMobile && viewMode === 'table' && (
@@ -822,6 +831,23 @@ export default function LeadsPage() {
       />
 
       {dialogs.lostDialog}
+
+      <AlertDialog open={showBulkDelete} onOpenChange={setShowBulkDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete {selectedLeads.length} {selectedLeads.length === 1 ? 'lead' : 'leads'}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              They will be removed from your pipeline along with their notes, tasks and follow-ups.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setShowBulkDelete(false); handleBulkDelete(); }} className="bg-destructive text-destructive-foreground hover:opacity-90">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <LeadsDialogsRenderer
         dialogs={dialogs}
@@ -855,7 +881,7 @@ export default function LeadsPage() {
           onBroadcast={() => setShowBroadcastDialog(true)}
           onChangeStage={() => { setEditingLead(null); setShowStageChange(true); }}
           onExport={() => setShowExportDialog(true)}
-          onDelete={handleBulkDelete}
+          onDelete={() => setShowBulkDelete(true)}
         />
       )}
 

@@ -1,5 +1,5 @@
 import { toast } from 'sonner';
-import { bulkDeleteLeads, bulkUpdateLeadStage } from '@/lib/api';
+import { bulkDeleteLeads, bulkUpdateLeadStage, bulkUpdateLeadStatus } from '@/lib/api';
 
 interface UseLeadsBulkActionsProps {
   selectedLeads: number[];
@@ -25,15 +25,14 @@ export function useLeadsBulkActions({
   askLostReason
 }: UseLeadsBulkActionsProps) {
 
+  /** Deletes the ticked leads. Ask first: the page shows its own confirmation. */
   const handleBulkDelete = async () => {
-    if (!confirm('Are you sure you want to delete the selected leads?')) return;
-
     try {
       await bulkDeleteLeads(selectedLeads);
       setCurrentPage(1);
       await fetchLeads();
       setSelectedLeads([]);
-      toast.success("Leads deleted successfully");
+      toast.success(`${selectedLeads.length} ${selectedLeads.length === 1 ? 'lead' : 'leads'} deleted`);
     } catch (error: any) {
       handleError(error, { title: 'Batch Delete Failed' });
     }
@@ -54,13 +53,25 @@ export function useLeadsBulkActions({
       setSelectedLeads([]);
       setShowStageChange(false);
       setSelectedStage(null);
-      toast.success("Lead stages updated successfully");
+      toast.success(`${selectedLeads.length} ${selectedLeads.length === 1 ? 'lead' : 'leads'} moved to ${newStage}`);
+    } catch (error: any) {
+      handleError(error, { title: 'Bulk Update Failed' });
+    }
+  };
+
+  const handleBulkStatusChange = async (status: 'Hot' | 'Warm' | 'Cold') => {
+    try {
+      await bulkUpdateLeadStatus(selectedLeads, status);
+      await fetchLeads();
+      toast.success(`${selectedLeads.length} ${selectedLeads.length === 1 ? 'lead' : 'leads'} marked ${status}`);
+      setSelectedLeads([]);
     } catch (error: any) {
       handleError(error, { title: 'Bulk Update Failed' });
     }
   };
 
   return {
+    handleBulkStatusChange,
     handleBulkDelete,
     handleBulkStageChange
   };

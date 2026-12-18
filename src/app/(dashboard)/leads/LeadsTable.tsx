@@ -3,7 +3,6 @@
 import React from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
 import { WhatsAppIcon } from '@/components/ds'
 import { IconAction } from '@/components/ui/icon-action'
 import { TemperatureBadge } from '@/components/ui/temperature-badge'
@@ -28,10 +27,11 @@ import {
   MoreHorizontal
 } from 'lucide-react'
 import { cn } from "@/lib/utils"
-import { Lead, tableColumns as columns, temperatureConfig, sourceConfig, defaultStages } from './types'
+import { Lead, tableColumns as columns, temperatureConfig, sourceConfig } from './types'
 import { format } from 'date-fns'
 import { getAgentColor } from '@/utils/agentColors'
 import { useTheme } from 'next-themes'
+import { StageCell, NotesCell } from './components/InlineCells'
 
 interface LeadsTableProps {
   leads: Lead[];
@@ -51,6 +51,8 @@ interface LeadsTableProps {
   fetchLeads: () => void;
   setError: (error: string | null) => void;
   stages: Record<string, any>;
+  onStageChange: (lead: Lead, stage: string) => void;
+  onNotesChange: (lead: Lead, notes: string) => Promise<void>;
 }
 
 export const LeadsTableSkeleton = ({ columns, visibleColumns }: { columns: any[], visibleColumns: string[] }) => (
@@ -107,7 +109,9 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
   handleAssignAgentClick,
   fetchLeads,
   setError,
-  stages
+  stages,
+  onStageChange,
+  onNotesChange
 }) => {
   const { theme, resolvedTheme } = useTheme()
   const isDark = resolvedTheme === 'dark' || theme === 'dark'
@@ -155,8 +159,10 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
               <th className="sticky top-0 z-30 px-3 py-2 bg-muted border-b border-border w-10 text-left select-none backdrop-blur-sm">
                 <input
                   type="checkbox"
+                  aria-label="Select all leads on this page"
                   className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
                   checked={selectedLeads.length > 0 && selectedLeads.length === leads.length}
+                  ref={el => { if (el) el.indeterminate = selectedLeads.length > 0 && selectedLeads.length < leads.length }}
                   onChange={handleSelectAll}
                 />
               </th>
@@ -199,6 +205,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
                       checked={isSelected}
                       onChange={() => handleSelectLead(lead.id)}
+                      aria-label={`Select ${lead.name}`}
                     />
                   </td>
                   {columns
@@ -305,9 +312,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                             </TooltipProvider>
                           ) : column.id === 'stage' ? (
                             <div className="flex flex-col items-start gap-1">
-                              <Badge className={cn("border-none font-medium text-white text-xs", stages[lead.stage]?.color || (defaultStages as any)[lead.stage]?.color || 'bg-text-secondary')}>
-                                {lead.stage}
-                              </Badge>
+                              <StageCell stage={lead.stage} stages={stages} onChange={(s) => onStageChange(lead, s)} />
                               <span className="flex items-center gap-1.5 text-xs text-text-secondary">
                                 {lead.status && (
                                   <span className={cn('h-1.5 w-1.5 rounded-full', lead.status === 'Hot' ? 'bg-red-500' : lead.status === 'Warm' ? 'bg-orange-500' : 'bg-blue-500')} />
@@ -337,20 +342,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                               {Number(lead.paid_amount) > 0 && <span className="text-xs text-success">₹{Number(lead.paid_amount).toLocaleString('en-IN')} paid</span>}
                             </div>
                           ) : column.id === 'notes' ? (
-                            <TooltipProvider>
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <span className="truncate max-w-[200px] inline-block cursor-help text-text-secondary font-medium text-xs">
-                                    {value || '-'}
-                                  </span>
-                                </TooltipTrigger>
-                                {value && (
-                                  <TooltipContent className="max-w-[300px] p-3 text-xs leading-relaxed">
-                                    <p className="whitespace-pre-wrap font-normal">{value}</p>
-                                  </TooltipContent>
-                                )}
-                              </Tooltip>
-                            </TooltipProvider>
+                            <NotesCell notes={value} onSave={(text) => onNotesChange(lead, text)} />
                           ) : (
                             <span className="truncate max-w-[150px] inline-block font-semibold text-[13px] text-foreground">{value || '-'}</span>
                           )}
