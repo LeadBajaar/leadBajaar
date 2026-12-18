@@ -13,8 +13,17 @@ import { type Options, providerChoices } from '../automations/workflows'
 
 const EVENTS: { key: MeetingEvent; title: string }[] = [
   { key: 'booked', title: 'Booking confirmation' },
+  { key: 'reminder', title: 'Reminder before the meeting' },
   { key: 'rescheduled', title: 'Meeting rescheduled' },
   { key: 'cancelled', title: 'Meeting cancelled' },
+]
+
+const REMINDER_TIMES = [
+  { value: '15', label: '15 minutes before' },
+  { value: '30', label: '30 minutes before' },
+  { value: '60', label: '1 hour before' },
+  { value: '120', label: '2 hours before' },
+  { value: '1440', label: '1 day before' },
 ]
 
 const DATA = [...LEAD_DATA, ...MEETING_DATA]
@@ -65,7 +74,7 @@ export function MeetingMessages() {
     <section aria-label="Meeting messages to your leads" className="space-y-4 p-5 lg:p-6">
       <div className="space-y-1">
         <p className="font-bold text-foreground">Meeting messages to your leads</p>
-        <p className="text-xs leading-relaxed text-text-secondary">Sent automatically for every meeting. Add reminders and follow-ups in Automations.</p>
+        <p className="text-xs leading-relaxed text-text-secondary">Sent automatically for every meeting. The reminder is off until you switch it on; add other reminders and follow-ups in Automations.</p>
       </div>
 
       {anyWhatsApp && (
@@ -84,12 +93,24 @@ export function MeetingMessages() {
             <li key={key} className="space-y-3 p-3">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span className="w-full text-sm font-semibold text-foreground sm:w-auto sm:flex-1">{title}</span>
+                {key === 'reminder' && (
+                  <Toggle label="On" checked={!!message.enabled} onCheckedChange={(enabled) => change(key, { enabled })} />
+                )}
                 <Toggle label="Email" checked={message.email} onCheckedChange={(email) => change(key, { email })} />
                 <Toggle label="WhatsApp" checked={message.whatsapp} onCheckedChange={(whatsapp) => change(key, { whatsapp })} />
                 <Button variant="text" size="sm" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
                   {open === key ? 'Close' : 'Edit message'}
                 </Button>
               </div>
+              {key === 'reminder' && message.enabled && (
+                <Field label="Send the reminder">
+                  {({ id }) => <Dropdown id={id} placeholder="When" value={String(message.lead_minutes ?? 60)} options={REMINDER_TIMES}
+                    onChange={(v) => change(key, { lead_minutes: Number(v) })} />}
+                </Field>
+              )}
+              {key === 'reminder' && !message.enabled && (
+                <p className="text-xs text-text-secondary">Off. Leads get no reminder before their meeting until you switch this on.</p>
+              )}
               {/* A template channel cannot send without one, so it is asked for at once. */}
               {message.whatsapp && usesTemplate && (
                 <Field label={`WhatsApp template for ${title.toLowerCase()}`}>
