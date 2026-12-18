@@ -6,6 +6,7 @@ import { useParams, useSearchParams } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { FormView } from '@/components/lb-forms/FormView'
 import { PublicForm, publicFormsApi } from '@/lib/api/lbForms.api'
+import { accentOf, pageStyle } from '@/components/lb-forms/formStyle'
 
 export default function PublicFormPage() {
   const slug = useParams().slug as string
@@ -38,7 +39,7 @@ export default function PublicFormPage() {
   }
 
   return (
-    <div className={`min-h-screen flex flex-col items-center px-4 sm:px-6 ${embed ? 'py-2 bg-transparent' : 'py-10 sm:py-12 bg-[var(--crm-bg)]'}`}>
+    <div className={`min-h-screen flex flex-col items-center px-4 sm:px-6 ${embed ? 'py-2 bg-transparent' : 'py-10 sm:py-14'}`} style={embed ? undefined : pageStyle(accentOf(form.theme_color))}>
       <FormView form={form} slug={slug} embed={embed} />
     </div>
   )

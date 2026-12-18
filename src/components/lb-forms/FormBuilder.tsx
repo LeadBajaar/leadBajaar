@@ -4,7 +4,7 @@ import * as React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
-  AlertTriangle, AlignLeft, ArrowLeft, Calendar, CheckSquare, CircleDot, Copy, Eye, GripVertical, Hash, Heading1,
+  AlertTriangle, AlignLeft, ArrowLeft, Calendar, CheckSquare, ChevronDown, CircleDot, Copy, Eye, GripVertical, Hash, Heading1,
   Heading2, List, Loader2, Mail, Minus, Pencil, Phone, Plus, Settings, Text, Type, X,
 } from 'lucide-react'
 import { DragDropContext, Draggable, Droppable, DropResult } from '@hello-pangea/dnd'
@@ -14,7 +14,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { FormView } from '@/components/lb-forms/FormView'
+import { Content, FormView } from '@/components/lb-forms/FormView'
+import {
+  BUTTON, CARD, CONTROL, CONTROL_H, DESCRIPTION, HELP, LABEL, OPTION, OPTION_OFF, PAD_X, TITLE,
+  accentOf, accentVars, buttonStyle, headerWash, pageStyle,
+} from '@/components/lb-forms/formStyle'
 import { FieldType, FormField, LBForm, LBFormInput, LeadField, isContent } from '@/lib/api/lbForms.api'
 
 const QUESTIONS: { type: FieldType; icon: any; label: string }[] = [
@@ -36,7 +40,7 @@ const CONTENT: { type: FieldType; icon: any; label: string; text: string }[] = [
   { type: 'divider', icon: Minus, label: 'Divider', text: '' },
 ]
 
-const SWATCHES = ['#3b82f6', '#6d4ae0', '#e5484d', '#16a34a', '#f59e0b', '#0f172a']
+const SWATCHES = ['#E5484D', '#6d4ae0', '#3b82f6', '#16a34a', '#f59e0b', '#0f172a']
 const LEAD_FIELDS: { value: '' | LeadField; label: string }[] = [
   { value: '', label: 'Work it out automatically' },
   { value: 'name', label: 'Name' },
@@ -87,7 +91,7 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
   const [active, setActive] = useState(form?.active ?? true)
   const [autoCreateLead, setAutoCreateLead] = useState(form?.auto_create_lead ?? true)
   const [redirectUrl, setRedirectUrl] = useState(form?.redirect_url ?? '')
-  const [themeColor, setThemeColor] = useState(form?.theme_color && form.theme_color !== '#000000' ? form.theme_color : SWATCHES[0])
+  const [themeColor, setThemeColor] = useState(accentOf(form?.theme_color))
   const [submitText, setSubmitText] = useState(form?.submit_text ?? '')
   const [successMessage, setSuccessMessage] = useState(form?.success_message ?? '')
   const [fields, setFields] = useState<FormField[]>(form?.fields ?? START)
@@ -212,11 +216,9 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
 
       <div className="flex-1 flex overflow-hidden">
         {previewing ? (
-          <div className="flex-1 overflow-y-auto p-4 md:p-8">
-            <p className="mx-auto mb-4 max-w-[500px] text-center text-xs text-text-tertiary">Preview. This is how visitors see it. Nothing you type here is sent.</p>
-            <div className="mx-auto max-w-[500px] rounded-[20px] border border-border bg-card p-6 sm:p-8 shadow-lg">
-              <FormView form={preview} preview />
-            </div>
+          <div className="flex-1 overflow-y-auto p-4 md:p-8" style={pageStyle(themeColor)}>
+            <p className="mx-auto mb-4 max-w-[520px] text-center text-xs text-text-tertiary">Preview. This is how visitors see it. Nothing you type here is sent.</p>
+            <FormView form={preview} preview />
           </div>
         ) : (
           <>
@@ -248,12 +250,11 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
             </div>
 
             {/* Canvas: the form exactly as visitors see it, with handles for editing */}
-            <div className={`${panel === 'canvas' ? 'block' : 'hidden'} lg:block flex-1 min-w-0 overflow-y-auto p-4 md:p-8`} onClick={() => setActiveId(null)}>
-              <div className="relative mx-auto w-full max-w-[500px] overflow-hidden rounded-[20px] border border-border bg-card shadow-xl" onClick={e => e.stopPropagation()}>
-                <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: themeColor }} />
-
-                <div className="space-y-2 border-b border-border px-8 pb-6 pt-8">
-                  <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Form title" aria-label="Form title" className="h-auto border-0 bg-transparent px-0 text-xl font-bold leading-tight tracking-tight text-foreground shadow-none placeholder:text-text-tertiary focus-visible:ring-0" />
+            <div className={`${panel === 'canvas' ? 'block' : 'hidden'} lg:block flex-1 min-w-0 overflow-y-auto p-4 md:p-8`} style={pageStyle(themeColor)} onClick={() => setActiveId(null)}>
+              <div className={CARD} style={accentVars(themeColor)} onClick={e => e.stopPropagation()}>
+                <div className={`${PAD_X} pb-7 pt-9`} style={headerWash(themeColor)}>
+                  <span className="mb-5 block h-1 w-10 rounded-full" style={{ background: themeColor }} />
+                  <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Form title" aria-label="Form title" className={`h-auto border-0 bg-transparent px-0 py-0 shadow-none placeholder:text-text-tertiary focus-visible:ring-0 ${TITLE}`} />
                   <Textarea
                     value={description}
                     onChange={e => setDescription(e.target.value)}
@@ -261,11 +262,11 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
                     placeholder="Say what this form is for…"
                     aria-label="Form description"
                     rows={1}
-                    className="min-h-0 resize-none border-0 bg-transparent px-0 py-0 text-[13px] leading-relaxed text-text-secondary shadow-none [field-sizing:content] placeholder:text-text-tertiary focus-visible:ring-0"
+                    className={`min-h-0 resize-none border-0 bg-transparent px-0 py-0 shadow-none [field-sizing:content] placeholder:text-text-tertiary focus-visible:ring-0 ${DESCRIPTION}`}
                   />
                 </div>
 
-                <div className="px-8 pb-8 pt-5">
+                <div className={`${PAD_X} pb-9 pt-1`}>
                   <DragDropContext onDragEnd={reorder}>
                     <Droppable droppableId="form-canvas">
                       {drop => (
@@ -279,12 +280,12 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
                                     ref={drag.innerRef}
                                     {...drag.draggableProps}
                                     onClick={() => { setActiveId(field.id); setPanel('settings') }}
-                                    className={`group relative -mx-6 cursor-pointer rounded-xl px-6 py-3 ${field.type === 'heading' || field.type === 'subheading' ? 'pb-1' : ''} transition-shadow ${selected ? 'bg-[var(--crm-primary)]/[0.04] ring-2 ring-[var(--crm-primary)]/40' : 'hover:ring-1 hover:ring-border'} ${snap.isDragging ? 'z-50 bg-card shadow-xl ring-1 ring-border' : ''}`}
+                                    className={`group relative -mx-5 cursor-pointer rounded-2xl px-5 py-2.5 transition-shadow ${selected ? 'bg-[var(--crm-primary)]/[0.04] ring-2 ring-[var(--crm-primary)]/40' : 'hover:ring-1 hover:ring-border'} ${snap.isDragging ? 'z-50 bg-card shadow-xl ring-1 ring-border' : ''}`}
                                   >
-                                    <div {...drag.dragHandleProps} aria-label="Drag to reorder" className={`absolute left-1 top-3 flex h-6 w-5 items-center justify-center rounded text-text-tertiary hover:text-foreground ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                                    <div {...drag.dragHandleProps} aria-label="Drag to reorder" className={`absolute left-0.5 top-3 flex h-6 w-4 items-center justify-center rounded text-text-tertiary hover:text-foreground ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                                       <GripVertical className="h-4 w-4" />
                                     </div>
-                                    <div className={`absolute right-1.5 top-1.5 z-10 flex gap-0.5 rounded-lg border border-border bg-card p-0.5 shadow-sm ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                                    <div className={`absolute right-2 top-2 z-10 flex gap-0.5 rounded-lg border border-border bg-card p-0.5 shadow-sm ${selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                                       <button onClick={e => { e.stopPropagation(); copy(field.id) }} aria-label="Duplicate" className="rounded-md p-1 text-text-tertiary hover:bg-muted hover:text-foreground"><Copy className="h-3.5 w-3.5" /></button>
                                       <button onClick={e => { e.stopPropagation(); remove(field.id) }} aria-label="Remove" className="rounded-md p-1 text-text-tertiary hover:bg-[var(--crm-red-soft)] hover:text-[var(--crm-red)]"><X className="h-3.5 w-3.5" /></button>
                                     </div>
@@ -292,36 +293,32 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
                                     {/* Everything below is drawn as the visitor sees it; clicks go to the row, not the controls. */}
                                     <div className="pointer-events-none">
                                       {isContent(field) ? (
-                                        field.type === 'divider' ? <hr className="my-2 border-border" /> : (
-                                          <p className={`whitespace-pre-wrap break-words ${field.align === 'center' ? 'text-center' : 'text-left'} ${field.type === 'heading' ? 'text-lg font-bold leading-snug tracking-tight text-foreground' : field.type === 'subheading' ? 'text-[15px] font-semibold leading-snug text-text-secondary' : 'text-[13px] leading-relaxed text-text-secondary'}`}>
-                                            {field.label || <span className="text-text-tertiary">Empty {labelOf(field.type).toLowerCase()}</span>}
-                                          </p>
-                                        )
+                                        field.label || field.type === 'divider' ? <Content field={field} /> : <p className="text-[13px] text-text-tertiary">Empty {labelOf(field.type).toLowerCase()}</p>
                                       ) : (
                                         <div className="space-y-2">
-                                          <Label className="text-[13px] font-medium text-foreground">
+                                          <Label className={LABEL}>
                                             {field.label || <span className="text-text-tertiary">Untitled question</span>}
                                             {field.required && <span className="ml-1 text-[var(--crm-red)]">*</span>}
                                           </Label>
                                           {field.type === 'textarea' ? (
-                                            <Textarea readOnly tabIndex={-1} placeholder={field.placeholder || ''} className="min-h-[88px] resize-none rounded-[8px] border border-border bg-muted text-[13px]" />
+                                            <Textarea readOnly tabIndex={-1} placeholder={field.placeholder || ''} className={`min-h-[112px] resize-none px-4 py-3.5 ${CONTROL}`} />
                                           ) : field.type === 'select' ? (
-                                            <div className="flex h-10 w-full items-center justify-between rounded-[8px] border border-border bg-muted px-3 text-[13px] text-text-tertiary">
-                                              {field.placeholder || 'Choose one'}<span aria-hidden>⌄</span>
+                                            <div className={`flex items-center justify-between text-text-tertiary ${CONTROL_H} ${CONTROL}`}>
+                                              {field.placeholder || 'Choose one'}<ChevronDown className="h-4 w-4" />
                                             </div>
                                           ) : field.type === 'radio' || field.type === 'checkbox' ? (
-                                            <div className="space-y-2.5 pt-1">
+                                            <div className="space-y-2">
                                               {field.options?.map((o, i) => (
-                                                <label key={i} className="flex items-center gap-2.5 text-[13px] text-foreground">
+                                                <label key={i} className={`${OPTION} ${OPTION_OFF}`}>
                                                   <input type={field.type} readOnly tabIndex={-1} checked={false} onChange={() => {}} className="h-4 w-4" style={{ accentColor: themeColor }} />
                                                   {o}
                                                 </label>
                                               ))}
                                             </div>
                                           ) : (
-                                            <Input readOnly tabIndex={-1} type="text" placeholder={field.placeholder || ''} className="h-10 rounded-[8px] border border-border bg-muted text-[13px]" />
+                                            <Input readOnly tabIndex={-1} type="text" placeholder={field.placeholder || ''} className={`${CONTROL_H} ${CONTROL}`} />
                                           )}
-                                          {field.help_text && <p className="text-xs text-text-tertiary">{field.help_text}</p>}
+                                          {field.help_text && <p className={HELP}>{field.help_text}</p>}
                                         </div>
                                       )}
                                     </div>
@@ -336,11 +333,11 @@ export function FormBuilder({ form, onSave, onCancel }: Props) {
                     </Droppable>
                   </DragDropContext>
 
-                  {fields.length === 0 && <p className="rounded-xl border border-dashed border-border py-10 text-center text-[13px] text-text-tertiary">Your form is empty. Add a heading or a question.</p>}
+                  {fields.length === 0 && <p className="rounded-2xl border border-dashed border-border py-10 text-center text-[13px] text-text-tertiary">Your form is empty. Add a heading or a question.</p>}
 
-                  <div className="pointer-events-none pt-3">
-                    <div className="flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold text-white shadow-sm" style={{ backgroundColor: themeColor }}>{submitText.trim() || 'Submit'}</div>
-                    <p className="mt-6 text-center text-xs text-text-tertiary">Powered by LeadBajaar</p>
+                  <div className="pointer-events-none pt-5">
+                    <div className={BUTTON} style={buttonStyle(themeColor)}>{submitText.trim() || 'Submit'}</div>
+                    <p className="pt-4 text-center text-[11px] tracking-wide text-text-tertiary">Powered by <span className="font-semibold text-text-secondary">LeadBajaar</span></p>
                   </div>
                 </div>
               </div>

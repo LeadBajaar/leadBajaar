@@ -2,15 +2,15 @@
 
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { CheckCircle2, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { CheckCircle2, ChevronDown, Loader2 } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { FormField, PublicForm, isContent, publicFormsApi } from '@/lib/api/lbForms.api'
-
-const DEFAULT_COLOR = '#3b82f6'
-const CONTROL = 'text-[13px] bg-muted border border-border text-foreground focus:bg-card rounded-[8px] transition-colors'
+import {
+  BUTTON, CARD, CONTROL, CONTROL_H, DESCRIPTION, HELP, LABEL, OPTION, OPTION_OFF, OPTION_ON, PAD_X, TITLE,
+  accentOf, accentVars, buttonStyle, headerWash,
+} from './formStyle'
 
 type Answers = Record<string, string | string[]>
 
@@ -34,25 +34,26 @@ export function checkAnswers(fields: FormField[], answers: Answers): Record<stri
   return errors
 }
 
-function Content({ field }: { field: FormField }) {
+/** Words and dividers between the questions. */
+export function Content({ field }: { field: FormField }) {
   const align = field.align === 'center' ? 'text-center' : 'text-left'
-  if (field.type === 'divider') return <hr className="border-border" />
-  if (field.type === 'heading') return <h2 className={`-mb-2 text-lg font-bold text-foreground leading-snug tracking-tight ${align}`}>{field.label}</h2>
-  if (field.type === 'subheading') return <h3 className={`-mb-2 text-[15px] font-semibold text-text-secondary leading-snug ${align}`}>{field.label}</h3>
-  return <p className={`text-[13px] text-text-secondary leading-relaxed whitespace-pre-wrap ${align}`}>{field.label}</p>
+  if (field.type === 'divider') return <hr className="my-1 border-border" />
+  if (field.type === 'heading') return <h2 className={`pt-2 text-lg font-semibold leading-snug tracking-tight text-foreground ${align}`}>{field.label}</h2>
+  if (field.type === 'subheading') return <h3 className={`pt-1 text-[15px] font-semibold leading-snug text-text-secondary ${align}`}>{field.label}</h3>
+  return <p className={`text-[14px] leading-relaxed text-text-secondary whitespace-pre-wrap ${align}`}>{field.label}</p>
 }
 
 interface Props {
   form: PublicForm
   slug?: string
-  /** Inside another site: no page, no card. */
+  /** Inside another site: no card, no wash, so it sits on that page's background. */
   embed?: boolean
   /** In the builder: looks and checks like the real thing, sends nothing. */
   preview?: boolean
 }
 
 export function FormView({ form, slug, embed = false, preview = false }: Props) {
-  const color = form.theme_color && form.theme_color !== '#000000' ? form.theme_color : DEFAULT_COLOR
+  const color = accentOf(form.theme_color)
   const root = useRef<HTMLDivElement>(null)
   const [answers, setAnswers] = useState<Answers>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -108,69 +109,76 @@ export function FormView({ form, slug, embed = false, preview = false }: Props) 
     }
   }
 
-  const wrap = embed || preview ? '' : 'border border-border shadow-xl bg-card rounded-[20px] overflow-hidden'
+  const chrome = !embed
+  const frame = chrome ? CARD : 'mx-auto w-full max-w-[520px]'
 
   if (done) {
     return (
-      <div ref={root} className={`w-full max-w-[500px] mx-auto text-center py-12 px-6 ${embed || preview ? '' : 'border border-border bg-card shadow-xl rounded-2xl'}`} role="status">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border" style={{ backgroundColor: `${color}1a`, color, borderColor: `${color}4d` }}>
-          <CheckCircle2 className="h-6 w-6" />
+      <div ref={root} style={accentVars(color)} className={`${frame} px-8 py-14 text-center`} role="status">
+        <div className="relative mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full" style={{ backgroundColor: `${color}14`, color }}>
+          <span className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: color }} />
+          <CheckCircle2 className="relative h-8 w-8" />
         </div>
-        <h2 className="text-[17px] font-semibold text-foreground mb-2">Thank you</h2>
-        <p className="text-[13px] text-text-secondary whitespace-pre-wrap">{done.message || 'Your answers have been received.'}</p>
-        {done.redirect && <p className="mt-6 text-xs text-text-tertiary animate-pulse">Taking you on…</p>}
+        <h2 className="text-[22px] font-semibold tracking-tight text-foreground">Thank you</h2>
+        <p className="mx-auto mt-2 max-w-sm whitespace-pre-wrap text-[14.5px] leading-relaxed text-text-secondary">{done.message || 'Your answers have been received.'}</p>
+        {done.redirect && <p className="mt-6 animate-pulse text-xs text-text-tertiary">Taking you on…</p>}
       </div>
     )
   }
 
   return (
-    <div ref={root} className={`w-full max-w-[500px] mx-auto relative ${wrap}`}>
-      {!embed && !preview && <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: color }} />}
-
-      <div className={`${embed || preview ? 'px-1 pb-5' : 'px-8 pt-8 pb-6'} border-b border-border`}>
-        <h1 className="text-xl font-bold text-foreground leading-tight tracking-tight">{form.title}</h1>
-        {form.description && <p className="text-[13px] text-text-secondary mt-2 whitespace-pre-wrap leading-relaxed">{form.description}</p>}
+    <div ref={root} style={accentVars(color)} className={frame}>
+      <div className={chrome ? `${PAD_X} pb-7 pt-9` : 'pb-6'} style={chrome ? headerWash(color) : undefined}>
+        {chrome && <span className="mb-5 block h-1 w-10 rounded-full" style={{ background: color }} />}
+        <h1 className={TITLE}>{form.title}</h1>
+        {form.description && <p className={DESCRIPTION}>{form.description}</p>}
       </div>
 
-      <form onSubmit={submit} noValidate className={`${embed || preview ? 'px-1 pt-6' : 'px-8 pt-8'} pb-8 space-y-6`}>
+      <form onSubmit={submit} noValidate className={`${chrome ? `${PAD_X} pb-9 pt-1` : 'pb-2'} space-y-5`}>
         {form.fields.map(field => {
           if (isContent(field)) return <Content key={field.id} field={field} />
           const id = `lbf-${field.id}`
           const error = errors[field.id]
-          const invalid = error ? 'border-[var(--crm-red)]' : ''
+          const invalid = error ? 'border-[var(--crm-red)] [--crm-focus-ring:var(--crm-red)]' : ''
           const described = error ? `${id}-error` : field.help_text ? `${id}-help` : undefined
           const value = answers[field.id]
 
           return (
             <div key={field.id} className="space-y-2">
-              <Label htmlFor={id} className="text-[13px] font-medium text-foreground">
+              <Label htmlFor={id} className={LABEL}>
                 {field.label}
-                {field.required && <span className="text-[var(--crm-red)] ml-1" aria-hidden>*</span>}
+                {field.required && <span className="ml-1 text-[var(--crm-red)]" aria-hidden>*</span>}
               </Label>
 
               {field.type === 'textarea' ? (
-                <Textarea id={id} aria-invalid={!!error} aria-describedby={described} placeholder={field.placeholder || ''} className={`min-h-[88px] resize-y ${CONTROL} ${invalid}`} value={(value as string) || ''} onChange={e => set(field.id, e.target.value)} />
+                <Textarea id={id} aria-invalid={!!error} aria-describedby={described} placeholder={field.placeholder || ''} className={`min-h-[112px] resize-y px-4 py-3.5 ${CONTROL} ${invalid}`} value={(value as string) || ''} onChange={e => set(field.id, e.target.value)} />
               ) : field.type === 'select' ? (
-                <select id={id} aria-invalid={!!error} aria-describedby={described} className={`flex h-10 w-full px-3 ${CONTROL} ${invalid}`} value={(value as string) || ''} onChange={e => set(field.id, e.target.value)}>
-                  <option value="" disabled>{field.placeholder || 'Choose one'}</option>
-                  {field.options?.map((opt, i) => <option key={i} value={opt}>{opt}</option>)}
-                </select>
+                <div className="relative">
+                  <select id={id} aria-invalid={!!error} aria-describedby={described} className={`w-full appearance-none pr-11 ${CONTROL_H} ${CONTROL} ${invalid} ${value ? '' : 'text-text-tertiary'}`} value={(value as string) || ''} onChange={e => set(field.id, e.target.value)}>
+                    <option value="" disabled>{field.placeholder || 'Choose one'}</option>
+                    {field.options?.map((opt, i) => <option key={i} value={opt} className="text-foreground">{opt}</option>)}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-tertiary" />
+                </div>
               ) : field.type === 'radio' || field.type === 'checkbox' ? (
-                <div id={id} tabIndex={-1} role={field.type === 'radio' ? 'radiogroup' : 'group'} aria-labelledby={undefined} aria-describedby={described} className="space-y-2.5 pt-1 outline-none">
-                  {field.options?.map((opt, i) => (
-                    <label key={i} className="flex items-center gap-2.5 cursor-pointer text-[13px] text-foreground">
-                      <input
-                        type={field.type}
-                        name={field.id}
-                        value={opt}
-                        checked={field.type === 'radio' ? value === opt : ((value as string[]) || []).includes(opt)}
-                        onChange={e => (field.type === 'radio' ? set(field.id, opt) : toggle(field.id, opt, e.target.checked))}
-                        className="h-4 w-4 cursor-pointer"
-                        style={{ accentColor: color }}
-                      />
-                      {opt}
-                    </label>
-                  ))}
+                <div id={id} tabIndex={-1} role={field.type === 'radio' ? 'radiogroup' : 'group'} aria-describedby={described} className="space-y-2 outline-none">
+                  {field.options?.map((opt, i) => {
+                    const on = field.type === 'radio' ? value === opt : ((value as string[]) || []).includes(opt)
+                    return (
+                      <label key={i} className={`${OPTION} ${on ? OPTION_ON : OPTION_OFF}`}>
+                        <input
+                          type={field.type}
+                          name={field.id}
+                          value={opt}
+                          checked={on}
+                          onChange={e => (field.type === 'radio' ? set(field.id, opt) : toggle(field.id, opt, e.target.checked))}
+                          className="h-4 w-4 cursor-pointer"
+                          style={{ accentColor: color }}
+                        />
+                        {opt}
+                      </label>
+                    )
+                  })}
                 </div>
               ) : (
                 <Input
@@ -180,16 +188,16 @@ export function FormView({ form, slug, embed = false, preview = false }: Props) 
                   aria-invalid={!!error}
                   aria-describedby={described}
                   placeholder={field.placeholder || ''}
-                  className={`h-10 ${CONTROL} ${invalid}`}
+                  className={`${CONTROL_H} ${CONTROL} ${invalid}`}
                   value={(value as string) || ''}
                   onChange={e => set(field.id, e.target.value)}
                 />
               )}
 
               {error ? (
-                <p id={`${id}-error`} className="text-xs text-[var(--crm-red)]">{error}</p>
+                <p id={`${id}-error`} className="text-xs font-medium text-[var(--crm-red)]">{error}</p>
               ) : field.help_text ? (
-                <p id={`${id}-help`} className="text-xs text-text-tertiary">{field.help_text}</p>
+                <p id={`${id}-help`} className={HELP}>{field.help_text}</p>
               ) : null}
             </div>
           )
@@ -200,13 +208,15 @@ export function FormView({ form, slug, embed = false, preview = false }: Props) 
           <label>Leave this empty<input type="text" name="_hp" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label>
         </div>
 
-        {formError && <p role="alert" className="rounded-lg border border-[var(--crm-red)]/30 bg-[var(--crm-red-soft)] px-3 py-2 text-[13px] text-[var(--crm-red)]">{formError}</p>}
+        {formError && <p role="alert" className="rounded-xl border border-[var(--crm-red)]/25 bg-[var(--crm-red-soft)] px-4 py-3 text-[13px] text-[var(--crm-red)]">{formError}</p>}
 
-        <Button type="submit" disabled={sending} className="w-full h-11 text-[14px] font-semibold shadow-sm hover:opacity-90 border-none rounded-full" style={{ backgroundColor: color, color: '#fff' }}>
-          {sending ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Sending…</> : form.submit_text?.trim() || 'Submit'}
-        </Button>
+        <div className="pt-2">
+          <button type="submit" disabled={sending} className={BUTTON} style={buttonStyle(color)}>
+            {sending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sending…</> : form.submit_text?.trim() || 'Submit'}
+          </button>
+        </div>
 
-        <p className="text-center text-xs text-text-tertiary">Powered by LeadBajaar</p>
+        <p className="pt-1 text-center text-[11px] tracking-wide text-text-tertiary">Powered by <span className="font-semibold text-text-secondary">LeadBajaar</span></p>
       </form>
     </div>
   )
