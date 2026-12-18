@@ -42,6 +42,7 @@ import { PixelTestConsole } from '@/components/meta-capi/PixelTestConsole';
 import { ManualPixelDialog } from '@/components/meta-capi/ManualPixelDialog';
 import { useRouter } from 'next/navigation';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { CrmEventsSetup } from '@/components/meta-capi/CrmEventsSetup';
 
 interface CAPIMetrics {
   total_events: number;
@@ -137,6 +138,8 @@ export default function MetaCapiHubPage() {
           </Button>
         }
       />
+
+      <CrmEventsSetup />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Stat 1: Total Events */}
