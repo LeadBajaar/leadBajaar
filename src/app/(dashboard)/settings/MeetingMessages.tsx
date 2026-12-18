@@ -68,7 +68,7 @@ export function MeetingMessages() {
   }
 
   const usesTemplate = provider !== 'evolution'
-  const anyWhatsApp = Object.values(messages.events).some((m) => m.whatsapp)
+  const anyWhatsApp = Object.values(messages.events).some((m) => m?.whatsapp)
 
   return (
     <section aria-label="Meeting messages to your leads" className="space-y-4 p-5 lg:p-6">
@@ -85,7 +85,8 @@ export function MeetingMessages() {
       )}
 
       <ul className="divide-y divide-border rounded-lg border border-border">
-        {EVENTS.map(({ key, title }) => {
+        {/* A server that predates the reminder does not send it: the row is left out rather than failing. */}
+        {EVENTS.filter(({ key }) => messages.events[key]).map(({ key, title }) => {
           const message = messages.events[key]
           const template = provider === 'cloud' ? message.template_id : message.template_name
 
