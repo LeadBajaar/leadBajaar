@@ -89,7 +89,7 @@ Both apps listen for these and show the renewal screen.
 - Booking form answers are mapped to lead fields by matching question text (such as "phone", "email", "city"), so renaming a question can break mapping.
 - Times are stored in UTC. A legacy timezone cutover date (`app.timezone_cutover`, default 2026-06-16) makes older bookings convert differently; do not remove it without migrating old data.
 - Notifications: confirmation emails go to the guest if the company has email enabled, and to the owner if they opted in.
-- `meetings:send-reminders` (every 5 minutes) reminds hosts 30 minutes before. Messages to leads come from workflows.
+- `meetings:send-reminders` (every 5 minutes) emails hosts once a meeting is within 35 minutes (a failed send is retried), and, if the company switched it on in Settings → Meeting messages, reminds the lead at the chosen time (15 minutes to 1 day before). Other messages to leads come from workflows.
 - Google: only the refresh token is stored; an access token is requested for each use. Scopes are merged over time (calendar, contacts, and so on).
 
 ### Conversations
