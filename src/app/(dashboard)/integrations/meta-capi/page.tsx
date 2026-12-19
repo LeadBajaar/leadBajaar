@@ -42,6 +42,7 @@ import { PixelTestConsole } from '@/components/meta-capi/PixelTestConsole';
 import { ManualPixelDialog } from '@/components/meta-capi/ManualPixelDialog';
 import { useRouter } from 'next/navigation';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { CrmEventsSetup } from '@/components/meta-capi/CrmEventsSetup';
 
 interface CAPIMetrics {
@@ -64,6 +65,10 @@ interface ChartData {
 export default function MetaCapiHubPage() {
   const router = useRouter();
   const [pixels, setPixels] = useState<any[]>([]);
+  // Every saved connection, copies included, so a copy can be deleted. `pixels` has one per dataset.
+  const [connections, setConnections] = useState<any[]>([]);
+  const [toDelete, setToDelete] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [metrics, setMetrics] = useState<CAPIMetrics | null>(null);
   const [breakdown, setBreakdown] = useState<EventBreakdown[]>([]);
   const [chartData, setChartData] = useState<ChartData[]>([]);
@@ -102,6 +107,7 @@ export default function MetaCapiHubPage() {
         if (!kept || (!kept.is_active && p.is_active)) seen.set(p.pixel_id, p);
       });
       setPixels(Array.from(seen.values()));
+      setConnections(manualPixels);
       setMetrics(metricsRes.summary || null);
       setBreakdown(metricsRes.breakdown || []);
       setChartData(metricsRes.chart_data || []);
@@ -364,16 +370,21 @@ export default function MetaCapiHubPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border bg-card ">
-                    {pixels.length === 0 ? (
+                    {connections.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="px-4 py-8 text-center text-text-secondary ">
                           No pixels found. Click "Add Pixel" to configure one manually.
                         </td>
                       </tr>
                     ) : (
-                      pixels.map((pixel) => (
+                      connections.map((pixel) => (
                         <tr key={pixel.id} className="hover:bg-accent/50 transition-colors">
-                          <td className="px-4 py-4 font-semibold">{pixel.name}</td>
+                          <td className="px-4 py-4 font-semibold">
+                            {pixel.name}
+                            {connections.filter(c => c.pixel_id === pixel.pixel_id).length > 1 && (
+                              <span className="ml-2 rounded bg-warning-bg px-1.5 py-0.5 text-[10px] font-bold uppercase text-warning">Copy</span>
+                            )}
+                          </td>
                           <td className="px-4 py-4 font-mono text-text-secondary">{pixel.pixel_id}</td>
                           <td className="px-4 py-4 text-text-secondary">{pixel.ad_account_id}</td>
                           <td className="px-4 py-4">
@@ -404,6 +415,14 @@ export default function MetaCapiHubPage() {
                             >
                               {pixel.is_active ? 'Disable' : 'Enable'}
                             </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="ml-2 h-8 rounded-lg px-3 text-xs font-semibold text-destructive hover:bg-destructive-bg hover:text-destructive border-border hover:border-destructive-border"
+                              onClick={() => setToDelete(pixel)}
+                            >
+                              Delete
+                            </Button>
                           </td>
                         </tr>
                       ))
@@ -415,6 +434,44 @@ export default function MetaCapiHubPage() {
           </div>
         </TabsContent>
       </Tabs>
+
+      <AlertDialog open={!!toDelete} onOpenChange={(open) => !open && !deleting && setToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this connection?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {toDelete?.name} ({toDelete?.pixel_id}) will stop sending events to Meta. Your leads and the events already sent are not affected.
+              {connections.filter(c => c.pixel_id === toDelete?.pixel_id).length > 1
+                ? ' Another saved copy of this dataset stays, so events keep flowing.'
+                : ' You can connect it again at any time.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleting}
+              className="bg-destructive text-destructive-foreground hover:opacity-90"
+              onClick={async (e) => {
+                e.preventDefault();
+                setDeleting(true);
+                try {
+                  await integrationApi.deleteConversionApiConnection(toDelete.id);
+                  toast.success('Connection deleted');
+                  setToDelete(null);
+                  fetchData();
+                  setSetupKey(k => k + 1);
+                } catch (err: any) {
+                  toast.error(err.message);
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+            >
+              {deleting ? 'Deleting…' : 'Delete'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <ManualPixelDialog 
         open={showManualPixelDialog} 

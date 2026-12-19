@@ -723,6 +723,15 @@ export const integrationApi = {
     }
   },
 
+  /** Removes a saved Conversions API connection. */
+  deleteConversionApiConnection: async (integrationId: number): Promise<void> => {
+    try {
+      await api.delete(`/facebook/conversion-api/connections/${integrationId}`);
+    } catch (error: any) {
+      throw new Error(error.response?.data?.message || 'Failed to delete the connection');
+    }
+  },
+
   /** Switches a saved Conversions API connection on or off. */
   setConversionApiStatus: async (integrationId: number, isActive: boolean): Promise<any> => {
     try {
