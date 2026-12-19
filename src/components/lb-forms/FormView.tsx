@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { FormField, PublicForm, isContent, publicFormsApi } from '@/lib/api/lbForms.api'
+import { collectAttribution } from '@/lib/metaAttribution'
 import {
   BUTTON, CARD, CONTROL, CONTROL_H, DESCRIPTION, HELP, LABEL, OPTION, OPTION_OFF, OPTION_ON, PAD_X, TITLE,
   accentOf, accentVars, buttonStyle, headerWash,
@@ -98,7 +99,7 @@ export function FormView({ form, slug, embed = false, preview = false }: Props) 
     }
     setSending(true)
     try {
-      const result = await publicFormsApi.submit(slug!, { ...answers, _hp: trap })
+      const result = await publicFormsApi.submit(slug!, { ...answers, _hp: trap, _meta: collectAttribution(embed) })
       setDone({ message: result.success_message || form.success_message, redirect: result.redirect_url })
       if (result.redirect_url) setTimeout(() => { window.location.href = result.redirect_url! }, 2000)
     } catch (err: any) {

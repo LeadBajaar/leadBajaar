@@ -25,15 +25,29 @@ const publicUrl = (form: LBForm) => `${window.location.origin}/lb-f/${form.slug}
 /** Pasted into a website. The frame grows to fit the form, so it never scrolls on its own. */
 function embedCode(form: LBForm) {
   const id = `lbf-${form.slug}`
-  return `<iframe id="${id}" src="${publicUrl(form)}?embed=true" title="${form.title.replace(/"/g, '&quot;')}" loading="lazy"
+  // The script hands the page's ad click (fbclid, Meta pixel cookies) and address to the form, so a lead from an ad
+  // can be matched by Meta later. It does not read anything else.
+  return `<iframe id="${id}" title="${form.title.replace(/"/g, '&quot;')}" loading="lazy"
   style="width:100%;max-width:560px;min-height:480px;border:0;background:transparent"></iframe>
 <script>
-  window.addEventListener('message', function (e) {
-    var d = e.data;
-    if (e.origin === '${window.location.origin}' && d && d.type === 'lb-form-height' && d.slug === '${form.slug}') {
-      document.getElementById('${id}').style.height = d.height + 'px';
-    }
-  });
+  (function () {
+    var frame = document.getElementById('${id}');
+    function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+    var p = new URLSearchParams({
+      embed: 'true',
+      u: location.href.split(/[?#]/)[0],
+      fbclid: new URLSearchParams(location.search).get('fbclid') || '',
+      fbc: cookie('_fbc'),
+      fbp: cookie('_fbp')
+    });
+    frame.src = '${publicUrl(form)}?' + p.toString();
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (e.origin === '${window.location.origin}' && d && d.type === 'lb-form-height' && d.slug === '${form.slug}') {
+        frame.style.height = d.height + 'px';
+      }
+    });
+  })();
 </script>`
 }
 
