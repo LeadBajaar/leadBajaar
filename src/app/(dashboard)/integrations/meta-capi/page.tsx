@@ -95,7 +95,13 @@ export default function MetaCapiHubPage() {
         is_active: c.is_active !== false && c.is_configured
       }));
 
-      setPixels(manualPixels);
+      // The same dataset saved more than once shows as one row (an active copy wins), so a pick is never ambiguous.
+      const seen = new Map<string, any>();
+      manualPixels.forEach((p: any) => {
+        const kept = seen.get(p.pixel_id);
+        if (!kept || (!kept.is_active && p.is_active)) seen.set(p.pixel_id, p);
+      });
+      setPixels(Array.from(seen.values()));
       setMetrics(metricsRes.summary || null);
       setBreakdown(metricsRes.breakdown || []);
       setChartData(metricsRes.chart_data || []);
