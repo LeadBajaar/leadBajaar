@@ -160,7 +160,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                 <input
                   type="checkbox"
                   aria-label="Select all leads on this page"
-                  className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
+                  className="h-3.5 w-3.5 rounded border-border accent-slate-700  cursor-pointer"
                   checked={selectedLeads.length > 0 && selectedLeads.length === leads.length}
                   ref={el => { if (el) el.indeterminate = selectedLeads.length > 0 && selectedLeads.length < leads.length }}
                   onChange={handleSelectAll}
@@ -195,14 +195,14 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                   className={cn(
  "border-b border-border last:border-b-0 transition-colors",
                     isSelected 
-                      ? "bg-brand-soft" 
+                      ? "bg-muted/60" 
                       : "hover:bg-muted"
                   )}
                 >
                   <td className="px-3 py-2 w-10 text-left">
                     <input
                       type="checkbox"
-                      className="h-3.5 w-3.5 rounded border-border accent-[var(--crm-primary)]  cursor-pointer"
+                      className="h-3.5 w-3.5 rounded border-border accent-slate-700  cursor-pointer"
                       checked={isSelected}
                       onChange={() => handleSelectLead(lead.id)}
                       aria-label={`Select ${lead.name}`}

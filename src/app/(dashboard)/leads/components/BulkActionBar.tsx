@@ -35,13 +35,13 @@ export function BulkActionBar({
     <div
       role="toolbar"
       aria-label="Actions for selected leads"
-      className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-primary/25 bg-brand-soft px-3 py-2 shadow-card animate-in fade-in slide-in-from-top-1 duration-200"
+      className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-3 py-2 shadow-card animate-in fade-in slide-in-from-top-1 duration-200"
     >
       <div className="flex items-center gap-2.5 px-1">
-        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-white">{count}</span>
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-foreground px-1.5 text-xs font-semibold text-background">{count}</span>
         <span className="text-[13px] font-semibold text-foreground">{count === 1 ? 'lead' : 'leads'} selected</span>
         {count < pageCount && (
-          <button type="button" onClick={onSelectPage} className="text-xs font-medium text-primary hover:underline">
+          <button type="button" onClick={onSelectPage} className="text-xs font-medium text-text-secondary underline-offset-2 hover:text-foreground hover:underline">
             Select all {pageCount} on this page
           </button>
         )}
