@@ -71,6 +71,8 @@ export default function MetaCapiHubPage() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [adAccounts, setAdAccounts] = useState<any[]>([]);
   const [showManualPixelDialog, setShowManualPixelDialog] = useState(false);
+  // The setup panel above reads the same connection, so it reloads when the list below changes it.
+  const [setupKey, setSetupKey] = useState(0);
 
   useEffect(() => {
     fetchData();
@@ -80,7 +82,7 @@ export default function MetaCapiHubPage() {
     try {
       setLoading(true);
       const [configRes, metricsRes] = await Promise.all([
-        integrationApi.getConversionApiConfiguration(),
+        integrationApi.getConversionApiConfiguration(true),
         integrationApi.getMetaPixelRoiSummary(30)
       ]);
 
@@ -90,7 +92,7 @@ export default function MetaCapiHubPage() {
         pixel_id: c.pixel_id,
         name: c.page_name,
         ad_account_id: '',
-        is_active: c.is_configured
+        is_active: c.is_active !== false && c.is_configured
       }));
 
       setPixels(manualPixels);
@@ -139,7 +141,7 @@ export default function MetaCapiHubPage() {
         }
       />
 
-      <CrmEventsSetup />
+      <CrmEventsSetup key={setupKey} />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Stat 1: Total Events */}
@@ -321,7 +323,7 @@ export default function MetaCapiHubPage() {
         <TabsContent value="tester" className="mt-6">
           <div className="bg-card border border-border shadow-sm rounded-2xl overflow-hidden">
             <PixelTestConsole 
-              pixels={pixels} 
+              pixels={pixels.filter(p => p.is_active)} 
               adAccounts={adAccounts} 
               onRefreshPixels={fetchData} 
               isSyncingPixels={isSyncing} 
@@ -385,9 +387,10 @@ export default function MetaCapiHubPage() {
                               )}
                               onClick={async () => {
                                 try {
-                                  await integrationApi.updateMetaPixel(pixel.id, { is_active: !pixel.is_active });
+                                  await integrationApi.setConversionApiStatus(pixel.id, !pixel.is_active);
                                   toast.success(`Pixel ${pixel.is_active ? 'disabled' : 'enabled'}`);
                                   fetchData();
+                                  setSetupKey(k => k + 1);
                                 } catch (err: any) {
                                   toast.error(err.message);
                                 }
@@ -410,7 +413,7 @@ export default function MetaCapiHubPage() {
       <ManualPixelDialog 
         open={showManualPixelDialog} 
         onClose={() => setShowManualPixelDialog(false)} 
-        onSuccess={fetchData} 
+        onSuccess={() => { fetchData(); setSetupKey(k => k + 1); }} 
       />
     </div>
   );

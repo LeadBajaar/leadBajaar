@@ -693,9 +693,9 @@ export const integrationApi = {
     }
   },
 
-  getConversionApiConfiguration: async (): Promise<any> => {
+  getConversionApiConfiguration: async (includeInactive = false): Promise<any> => {
     try {
-      const response = await api.get('/facebook/conversion-api/configuration');
+      const response = await api.get('/facebook/conversion-api/configuration', { params: includeInactive ? { include_inactive: 1 } : undefined });
       return response.data;
     } catch (error: any) {
       const message = error.response?.data?.error || 'Failed to fetch Conversion API configuration';
@@ -719,6 +719,17 @@ export const integrationApi = {
       return response.data;
     } catch (error: any) {
       const message = error.response?.data?.error || 'Failed to fetch lead details';
+      throw new Error(message);
+    }
+  },
+
+  /** Switches a saved Conversions API connection on or off. */
+  setConversionApiStatus: async (integrationId: number, isActive: boolean): Promise<any> => {
+    try {
+      const response = await api.post('/facebook/conversion-api/status', { integration_id: integrationId, is_active: isActive });
+      return response.data;
+    } catch (error: any) {
+      const message = error.response?.data?.message || error.response?.data?.error || 'Failed to change the connection';
       throw new Error(message);
     }
   },
