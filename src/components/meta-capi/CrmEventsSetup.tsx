@@ -72,6 +72,19 @@ export function CrmEventsSetup() {
     }
   }
 
+  const saveFilter = async (body: { sources?: string[]; event_types?: number[] }) => {
+    setSaving('filter')
+    try {
+      setData(await metaCrmApi.settings(body))
+    } catch (e: any) {
+      toast.error(e.message)
+    } finally {
+      setSaving(null)
+    }
+  }
+
+  const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter(x => x !== item) : [...list, item])
+
   const change = async (key: 'enabled' | 'test_mode', value: boolean) => {
     setSaving(key)
     try {
@@ -185,6 +198,56 @@ export function CrmEventsSetup() {
                   {label}
                 </button>
               ))}
+            </div>
+            <div className={cn('mb-3 space-y-4 rounded-xl border border-border px-4 py-3', !data.enabled && 'opacity-60')}>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Lead sources</p>
+                <p className="mb-2 text-xs text-text-secondary">
+                  {data.sources.length ? 'Only leads from the sources you pick are sent.' : 'Leads from every source are sent. Pick sources to limit this, such as your Meta ads.'}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[...new Set([...data.available_sources, ...data.sources])].map(src => {
+                    const on = data.sources.some(s => s.toLowerCase() === src.toLowerCase())
+                    return (
+                      <button
+                        key={src}
+                        type="button"
+                        aria-pressed={on}
+                        disabled={!data.connected || saving === 'filter'}
+                        onClick={() => saveFilter({ sources: on ? data.sources.filter(s => s.toLowerCase() !== src.toLowerCase()) : [...data.sources, src] })}
+                        className={cn('rounded-full border px-3 py-1 text-xs font-medium transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border text-text-secondary hover:text-foreground')}
+                      >
+                        {src}
+                      </button>
+                    )
+                  })}
+                  {!data.available_sources.length && !data.sources.length && <span className="text-xs text-text-secondary">No leads yet.</span>}
+                </div>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Booking calendars</p>
+                <p className="mb-2 text-xs text-text-secondary">
+                  {data.event_types.length ? 'Only a meeting booked on these calendars marks a lead as qualified.' : 'A meeting booked on any calendar marks a lead as qualified. Pick calendars to limit this.'}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.available_calendars.map(cal => {
+                    const on = data.event_types.includes(cal.id)
+                    return (
+                      <button
+                        key={cal.id}
+                        type="button"
+                        aria-pressed={on}
+                        disabled={!data.connected || saving === 'filter'}
+                        onClick={() => saveFilter({ event_types: toggle(data.event_types, cal.id) })}
+                        className={cn('rounded-full border px-3 py-1 text-xs font-medium transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border text-text-secondary hover:text-foreground')}
+                      >
+                        {cal.title}
+                      </button>
+                    )
+                  })}
+                  {!data.available_calendars.length && <span className="text-xs text-text-secondary">No booking calendars yet.</span>}
+                </div>
+              </div>
             </div>
             <div className={cn('overflow-hidden rounded-xl border border-border', !data.enabled && 'opacity-60')}>
               <table className="w-full text-left text-sm">

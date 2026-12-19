@@ -22,6 +22,12 @@ export interface CrmEventsOverview {
   /** Sent once per lead when a meeting is booked. */
   meeting_event: string
   mode: 'focused' | 'all'
+  /** Only leads from these sources are reported. Empty: every source. */
+  sources: string[]
+  /** Only meetings booked on these calendars qualify a lead. Empty: every calendar. */
+  event_types: number[]
+  available_sources: string[]
+  available_calendars: { id: number; title: string }[]
   /** `event` is null when that stage sends nothing (lost stages). */
   stages: { stage: string; type: 'open' | 'won' | 'lost'; event: string | null }[]
   counts: { sent: number; failed: number }
@@ -52,7 +58,7 @@ export const metaCrmApi = {
     }
   },
 
-  settings: async (data: { enabled?: boolean; test_mode?: boolean; mode?: 'focused' | 'all'; test_event_code?: string }): Promise<CrmEventsOverview> => {
+  settings: async (data: { enabled?: boolean; test_mode?: boolean; mode?: 'focused' | 'all'; sources?: string[]; event_types?: number[]; test_event_code?: string }): Promise<CrmEventsOverview> => {
     try {
       return (await api.post('/meta/crm-events/settings', data)).data
     } catch (e) {
