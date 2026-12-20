@@ -16,7 +16,7 @@
 ## Chatbot flow builder
 - Visual builder for flows: messages, questions, buttons, branching, keyword triggers, hand-off to a human.
 - Separate builders for Cloud API and device-linked WhatsApp.
-- Welcome automation for new leads through the chatbot.
+- Welcome automation for new leads through the chatbot: an active flow with the trigger `@leadform` sends its first message to each new lead from a Facebook form or an inbound webhook. A Cloud API flow sends through the company's WhatsApp Business account; a flow built in the device (Evolution) builder sends its text from a connected Evolution number. If its own channel is not connected, a plain-text welcome uses the other one; a template needs the Cloud API. A lead who returns after 30 quiet days is welcomed again. Welcomes for other lead sources, and anything with conditions or waits, are built as workflows.
 - Platform admin can publish chatbot templates for customers to start from.
 
 ## AI replies on the device-linked number: controls

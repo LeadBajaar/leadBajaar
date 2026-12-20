@@ -19,6 +19,8 @@ An agent opens Leads, filters "my leads, new, today", works through them from th
 
 ## Notes
 - The list uses cached data for fast repeat visits and refreshes in the background.
+- **Edit in the table.** Click a lead's stage to change it (won and lost stages still ask for their details). Click the notes cell to read the lead's notes grouped by the stage they were written in, with author and time, and to add a note. The row keeps its height: the newest note shows on two lines with an ellipsis.
+- **Bulk actions.** Select leads to get a bar with Move to stage, Temperature, Broadcast, Export and Delete (with a confirmation). The selection clears when the page, filters or view change; "select all" covers the current page.
 
 ## Pipeline: stage types, history, deals and lost reasons
 

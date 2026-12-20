@@ -119,6 +119,8 @@ The central CRM record: a person or company that may buy.
 | `fb_page_id` | varchar (nullable) |
 | `fb_created_time` | datetime (nullable) |
 | `fb_lead_data` | text (nullable) |
+| `meta_fbc`, `meta_fbp`, `meta_ip`, `meta_user_agent` | ad click and browser details for web leads (nullable) |
+| `landing_url`, `lead_event_id` | page the lead came from and the id Meta uses to de-duplicate (nullable) |
 | `fb_ad_id` | varchar (nullable) |
 | `fb_adset_id` | varchar (nullable) |
 | `fb_campaign_id` | varchar (nullable) |
@@ -435,7 +437,7 @@ A device-linked WhatsApp connection (one per user).
 | `lb_form_submissions` | Every submission of a form. |
 | `lb_forms` | Forms built in LB Forms. |
 | `lead_activities` | Timeline of what happened to a lead. |
-| `lead_notes` | Notes on a lead. |
+| `lead_notes` | Notes on a lead (with the stage the lead was in when written). |
 | `lead_notifications` | In-app notifications feed (also used as the sync history log). |
 | `lead_tags` | Tags on a lead. |
 | `lead_tasks` | To-dos on a lead. |
@@ -449,6 +451,7 @@ A device-linked WhatsApp connection (one per user).
 | `meta_campaign_templates` | Reusable campaign setups. |
 | `meta_campaigns` | Campaigns synced from Meta. |
 | `meta_conversions` | Conversions attributed to leads. |
+| `meta_crm_events` | History of CRM events sent to Meta's Conversions API (name, stage, dataset, sent or failed, test or live). Also what keeps Lead and LeadQualified to one send per lead. |
 | `meta_events` | Browser/server events received. |
 | `meta_integrations` | Meta OAuth connection and tokens. |
 | `meta_lead_forms` | Lead forms on a page. |

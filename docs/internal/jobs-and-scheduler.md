@@ -48,6 +48,7 @@ Manual-only commands: `leads:merge-duplicates`, `leads:normalize-phone-numbers`,
 | `AdvanceWorkflowRun` | Run the next step of a workflow run |
 | `SendWhatsAppMessage` | Send one WhatsApp Cloud message (templates to leads) |
 | `SendMeetingMessage` | Send meeting notifications |
+| `SendLeadCapiEvent` | Send one CRM event (Lead, LeadQualified, Purchase, stage) to Meta's Conversions API; 5 tries with backoff, drops events older than about 6 days |
 | `SendAutomationEmailJob` | Send a workflow email; enforces the monthly quota |
 | `SendCampaignEmailJob` | Send one campaign email to one recipient |
 | `SendPushNotificationJob` | Send push to a user's devices |
