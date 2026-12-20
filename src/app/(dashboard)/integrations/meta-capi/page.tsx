@@ -138,8 +138,8 @@ export default function MetaCapiHubPage() {
   return (
     <div className="flex flex-col flex-1 gap-4 sm:gap-5">
       <PageHeader
-        title="Meta Conversions API Hub"
-        description="Monitor server-side events, verify tracking accuracy, and optimize your Meta Ad performance."
+        title="Meta Conversions API"
+        description="Tell Meta which leads turn into meetings and sales, so your ads find more of them."
         icon={<Zap className="h-6 w-6 text-primary" />}
         actions={
           <Button 
@@ -148,13 +148,23 @@ export default function MetaCapiHubPage() {
             className="bg-card border-border text-text-tertiary hover:text-foreground rounded-lg font-semibold h-9 px-4 shadow-sm"
           >
             <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-            Refresh Data
+            Refresh
           </Button>
         }
       />
 
-      <CrmEventsSetup key={setupKey} />
+      <Tabs defaultValue="setup" className="w-full">
+        <TabsList className="bg-muted p-1 rounded-xl">
+          <TabsTrigger value="setup" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Setup</TabsTrigger>
+          <TabsTrigger value="activity" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Activity</TabsTrigger>
+          <TabsTrigger value="advanced" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Advanced</TabsTrigger>
+        </TabsList>
 
+        <TabsContent value="setup" className="mt-6">
+          <CrmEventsSetup key={setupKey} />
+        </TabsContent>
+
+        <TabsContent value="activity" className="mt-6 flex flex-col gap-4 sm:gap-5">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Stat 1: Total Events */}
         <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
@@ -320,7 +330,10 @@ export default function MetaCapiHubPage() {
         </div>
       </div>
 
-      <Tabs defaultValue="tester" className="w-full">
+        </TabsContent>
+
+        <TabsContent value="advanced" className="mt-6">
+      <Tabs defaultValue="pixels" className="w-full">
         <TabsList className="bg-muted p-1 rounded-xl">
           <TabsTrigger value="tester" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">
             <Terminal className="h-4 w-4" />
@@ -432,6 +445,8 @@ export default function MetaCapiHubPage() {
               </div>
             </div>
           </div>
+        </TabsContent>
+      </Tabs>
         </TabsContent>
       </Tabs>
 

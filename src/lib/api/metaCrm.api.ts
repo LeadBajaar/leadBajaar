@@ -26,7 +26,8 @@ export interface CrmEventsOverview {
   sources: string[]
   /** Only meetings booked on these calendars qualify a lead. Empty: every calendar. */
   event_types: number[]
-  available_sources: string[]
+  /** Everything a lead can come from, built from the company's setup, not from its leads. */
+  available_sources: { value: string; label: string; group: string }[]
   available_calendars: { id: number; title: string }[]
   /** `event` is null when that stage sends nothing (lost stages). */
   stages: { stage: string; type: 'open' | 'won' | 'lost'; event: string | null }[]

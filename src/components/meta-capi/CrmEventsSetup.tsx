@@ -41,6 +41,8 @@ export function CrmEventsSetup() {
   const [data, setData] = useState<CrmEventsOverview | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [dialog, setDialog] = useState(false)
+  const [showFilters, setShowFilters] = useState(false)
+  const [showMap, setShowMap] = useState(false)
   const [code, setCode] = useState('')
   const [testing, setTesting] = useState(false)
   const [result, setResult] = useState<CrmTestResult | null>(null)
@@ -131,6 +133,13 @@ export function CrmEventsSetup() {
     return <div className="flex h-40 items-center justify-center rounded-2xl border border-border bg-card"><Loader2 className="h-5 w-5 animate-spin text-text-secondary" /></div>
   }
 
+  // An older server does not send the filter lists yet.
+  const sources = data.sources ?? []
+  const eventTypes = data.event_types ?? []
+  // Tolerate an older server that listed sources as plain strings.
+  const availableSources = (data.available_sources ?? []).map(o =>
+    typeof o === 'string' ? { value: o, label: o, group: 'Sources' } : o).filter(o => o?.value)
+  const calendars = data.available_calendars ?? []
   const live = data.connected && data.enabled && !data.test_mode
   const status = !data.connected ? 'Not connected' : !data.enabled ? 'Paused' : data.test_mode ? 'Test mode' : 'Live'
 
@@ -199,57 +208,89 @@ export function CrmEventsSetup() {
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={() => setShowFilters(v => !v)}
+              aria-expanded={showFilters}
+              className="mb-3 flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left hover:bg-muted/40"
+            >
+              <span>
+                <span className="block text-sm font-semibold text-foreground">Limit to certain sources or calendars</span>
+                <span className="block text-xs text-text-secondary">
+                  {sources.length ? `${sources.length} source${sources.length > 1 ? 's' : ''}` : 'All sources'} · {eventTypes.length ? `${eventTypes.length} calendar${eventTypes.length > 1 ? 's' : ''}` : 'All calendars'}
+                </span>
+              </span>
+              <ChevronDown className={cn('h-4 w-4 text-text-secondary transition-transform', showFilters && 'rotate-180')} />
+            </button>
+            {showFilters && (
             <div className={cn('mb-3 space-y-4 rounded-xl border border-border px-4 py-3', !data.enabled && 'opacity-60')}>
               <div>
                 <p className="text-sm font-semibold text-foreground">Lead sources</p>
                 <p className="mb-2 text-xs text-text-secondary">
-                  {data.sources.length ? 'Only leads from the sources you pick are sent.' : 'Leads from every source are sent. Pick sources to limit this, such as your Meta ads.'}
+                  {sources.length ? 'Only leads from the sources you pick are sent.' : 'Leads from every source are sent. Pick sources to limit this, such as your Meta ads.'}
                 </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[...new Set([...data.available_sources, ...data.sources])].map(src => {
-                    const on = data.sources.some(s => s.toLowerCase() === src.toLowerCase())
-                    return (
-                      <button
-                        key={src}
-                        type="button"
-                        aria-pressed={on}
-                        disabled={!data.connected || saving === 'filter'}
-                        onClick={() => saveFilter({ sources: on ? data.sources.filter(s => s.toLowerCase() !== src.toLowerCase()) : [...data.sources, src] })}
-                        className={cn('rounded-full border px-3 py-1 text-xs font-medium transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border text-text-secondary hover:text-foreground')}
-                      >
-                        {src}
-                      </button>
-                    )
-                  })}
-                  {!data.available_sources.length && !data.sources.length && <span className="text-xs text-text-secondary">No leads yet.</span>}
+                <div className="space-y-2.5">
+                  {[...new Set(availableSources.map(o => o.group))].map(group => (
+                    <div key={group}>
+                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">{group}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {availableSources.filter(o => o.group === group).map(opt => {
+                          const on = sources.some(s => s.toLowerCase() === opt.value.toLowerCase())
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              aria-pressed={on}
+                              disabled={!data.connected || saving === 'filter'}
+                              onClick={() => saveFilter({ sources: on ? sources.filter(s => s.toLowerCase() !== opt.value.toLowerCase()) : [...sources, opt.value] })}
+                              className={cn('rounded-full border px-3 py-1 text-xs font-medium transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border text-text-secondary hover:text-foreground')}
+                            >
+                              {opt.label}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
               <div>
                 <p className="text-sm font-semibold text-foreground">Booking calendars</p>
                 <p className="mb-2 text-xs text-text-secondary">
-                  {data.event_types.length ? 'Only a meeting booked on these calendars marks a lead as qualified.' : 'A meeting booked on any calendar marks a lead as qualified. Pick calendars to limit this.'}
+                  {eventTypes.length ? 'Only a meeting booked on these calendars marks a lead as qualified.' : 'A meeting booked on any calendar marks a lead as qualified. Pick calendars to limit this.'}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {data.available_calendars.map(cal => {
-                    const on = data.event_types.includes(cal.id)
+                  {calendars.map(cal => {
+                    const on = eventTypes.includes(cal.id)
                     return (
                       <button
                         key={cal.id}
                         type="button"
                         aria-pressed={on}
                         disabled={!data.connected || saving === 'filter'}
-                        onClick={() => saveFilter({ event_types: toggle(data.event_types, cal.id) })}
+                        onClick={() => saveFilter({ event_types: toggle(eventTypes, cal.id) })}
                         className={cn('rounded-full border px-3 py-1 text-xs font-medium transition-colors', on ? 'border-foreground bg-foreground text-background' : 'border-border text-text-secondary hover:text-foreground')}
                       >
                         {cal.title}
                       </button>
                     )
                   })}
-                  {!data.available_calendars.length && <span className="text-xs text-text-secondary">No booking calendars yet.</span>}
+                  {!calendars.length && <span className="text-xs text-text-secondary">No booking calendars yet.</span>}
                 </div>
               </div>
             </div>
-            <div className={cn('overflow-hidden rounded-xl border border-border', !data.enabled && 'opacity-60')}>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowMap(v => !v)}
+              aria-expanded={showMap}
+              className="flex w-full items-center justify-between rounded-xl border border-border px-4 py-3 text-left hover:bg-muted/40"
+            >
+              <span className="text-sm font-semibold text-foreground">What is sent for each stage</span>
+              <ChevronDown className={cn('h-4 w-4 text-text-secondary transition-transform', showMap && 'rotate-180')} />
+            </button>
+            {showMap && (
+            <div className={cn('mt-3 overflow-hidden rounded-xl border border-border', !data.enabled && 'opacity-60')}>
               <table className="w-full text-left text-sm">
                 <tbody className="divide-y divide-border">
                   <tr className="bg-muted/40">
@@ -274,6 +315,7 @@ export function CrmEventsSetup() {
                 </tbody>
               </table>
             </div>
+            )}
           </Step>
 
           <Step n={3} done={!!result?.success} title="Send a test event" hint="Open Events Manager → your dataset → Test events, and copy the code shown there.">
