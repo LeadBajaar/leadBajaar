@@ -1,5 +1,6 @@
 'use client'
 
+import { MediaPreview } from '@/components/messaging/MediaPreview'
 import { CAPTION_MAX, checkMedia, isSecureLink, MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/whatsappMedia'
 import { useState, useCallback, useEffect, memo, useMemo, useRef } from 'react'
 import {
@@ -305,6 +306,7 @@ const NodeProperties = memo(({
                   </select>
                 </div>
               </div>
+              <MediaPreview url={data.media_url} type={data.media_type} />
               {data.media_url && !isSecureLink(data.media_url) && (
                 <p className="text-xs font-medium text-destructive">The link must start with https:// or WhatsApp cannot fetch it.</p>
               )}

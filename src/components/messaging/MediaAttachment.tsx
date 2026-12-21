@@ -5,6 +5,7 @@ import { useRef, useState } from 'react'
 import { Paperclip, X } from 'lucide-react'
 import { Button, TextInput } from '@/components/ds'
 import api from '@/lib/api/client'
+import { MediaPreview } from './MediaPreview'
 import { checkMedia, isSecureLink, MEDIA_ACCEPT, MEDIA_HINT, type MediaKind } from '@/lib/whatsappMedia'
 
 export function MediaAttachment({ url, type, onChange, caption }: {
@@ -70,6 +71,7 @@ export function MediaAttachment({ url, type, onChange, caption }: {
           </select>
         </label>
       )}
+      <MediaPreview url={url} type={type} />
       {(problem || insecure) && <p role="alert" className="text-xs text-destructive">{problem ?? 'The link must start with https:// or WhatsApp cannot fetch it.'}</p>}
       <p className="text-xs text-text-secondary">{MEDIA_HINT}.</p>
       {url && (caption?.length ?? 0) > 1024 && (
