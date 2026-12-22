@@ -40,12 +40,59 @@ interface TestLog {
     is_capi?: boolean
 }
 
-const EVENT_TYPES = [
-    { value: 'Lead', label: 'Lead', icon: User, description: 'When someone submits a form' },
-    { value: 'PageView', label: 'Page View', icon: Globe, description: 'When someone views a page' },
-    { value: 'Purchase', label: 'Purchase', icon: ShoppingCart, description: 'When a purchase is made' },
-    { value: 'ViewContent', label: 'View Content', icon: Eye, description: 'When someone views content' },
-    { value: 'CompleteRegistration', label: 'Registration', icon: CheckCircle2, description: 'When someone registers' },
+/** Events Meta understands, grouped so the list stays short to scan. `value` events carry an amount. */
+const EVENT_GROUPS: { title: string; events: { value: string; label: string; hint: string; amount?: boolean; source?: string }[] }[] = [
+    {
+        title: 'Your CRM funnel',
+        events: [
+            { value: 'Lead', label: 'Lead', hint: 'A new lead was added' },
+            { value: 'LeadQualified', label: 'Qualified', hint: 'A meeting was booked', source: 'system_generated' },
+            { value: 'Purchase', label: 'Purchase', hint: 'A deal was won', amount: true, source: 'system_generated' },
+        ],
+    },
+    {
+        title: 'Forms and contact',
+        events: [
+            { value: 'Contact', label: 'Contact', hint: 'Someone got in touch' },
+            { value: 'Schedule', label: 'Schedule', hint: 'A meeting or visit was booked' },
+            { value: 'SubmitApplication', label: 'Submit application', hint: 'An application was sent' },
+            { value: 'CompleteRegistration', label: 'Registration', hint: 'Someone signed up' },
+        ],
+    },
+    {
+        title: 'Website and store',
+        events: [
+            { value: 'PageView', label: 'Page view', hint: 'A page was opened' },
+            { value: 'ViewContent', label: 'View content', hint: 'A product or page was viewed' },
+            { value: 'Search', label: 'Search', hint: 'Something was searched' },
+            { value: 'FindLocation', label: 'Find location', hint: 'A store or branch was looked up' },
+            { value: 'CustomizeProduct', label: 'Customize product', hint: 'A product was customized' },
+            { value: 'AddToWishlist', label: 'Add to wishlist', hint: 'An item was saved', amount: true },
+            { value: 'AddToCart', label: 'Add to cart', hint: 'An item was added to the cart', amount: true },
+            { value: 'InitiateCheckout', label: 'Start checkout', hint: 'Checkout was started', amount: true },
+            { value: 'AddPaymentInfo', label: 'Add payment info', hint: 'Payment details were entered', amount: true },
+        ],
+    },
+    {
+        title: 'Plans and giving',
+        events: [
+            { value: 'Subscribe', label: 'Subscribe', hint: 'A paid plan was started', amount: true },
+            { value: 'StartTrial', label: 'Start trial', hint: 'A free trial began', amount: true },
+            { value: 'Donate', label: 'Donate', hint: 'A donation was made', amount: true },
+        ],
+    },
+]
+const EVENT_LIST = EVENT_GROUPS.flatMap(g => g.events)
+
+const ACTION_SOURCES = [
+    { value: 'website', label: 'Website' },
+    { value: 'system_generated', label: 'CRM (system generated)' },
+    { value: 'email', label: 'Email' },
+    { value: 'chat', label: 'Chat' },
+    { value: 'phone_call', label: 'Phone call' },
+    { value: 'physical_store', label: 'Store' },
+    { value: 'app', label: 'App' },
+    { value: 'other', label: 'Other' },
 ]
 
 interface PixelTestConsoleProps {
@@ -60,6 +107,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
     const [showCreateModal, setShowCreateModal] = useState(false)
     const [selectedPixelId, setSelectedPixelId] = useState<string>('')
     const [selectedEvent, setSelectedEvent] = useState<string>('Lead')
+    const [customEvent, setCustomEvent] = useState('')
     const [actionSource, setActionSource] = useState<string>('website')
     const [testEmail, setTestEmail] = useState<string>('test@example.com')
     const [testPhone, setTestPhone] = useState('+919876543210')
@@ -108,6 +156,9 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
         setLogs(prev => prev.map(l => l.id === id ? { ...l, ...updates } : l))
     }
 
+    const eventName = customEvent || selectedEvent
+    const showAmount = !customEvent && !!EVENT_LIST.find(e => e.value === selectedEvent)?.amount
+
     const handleSendTestEvent = async () => {
         if (!selectedPixelId) {
             toast({ title: 'No Pixel Selected', description: 'Please select or sync a pixel first.', variant: 'destructive' })
@@ -119,7 +170,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
 
         // 1. Log the CAPI attempt
         const logId = addLog({
-            event_name: selectedEvent,
+            event_name: eventName,
             pixel_id: selectedPixelId,
             status: 'pending',
             event_id: eventId,
@@ -135,16 +186,15 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
 
             const customData: Record<string, any> = {
                 event_source_url: 'https://leadbajaar.com/test-console',
-                content_name: `Test ${selectedEvent} from LeadBajaar Console`,
-                currency: testCurrency,
-                value: parseFloat(testValue) || 0,
+                content_name: `Test ${eventName} from LeadBajaar Console`,
+                ...(showAmount ? { currency: testCurrency, value: parseFloat(testValue) || 0 } : {}),
             }
 
             // Call our backend tracking endpoint (which forwards to CAPI)
             const result = await integrationApi.sendTestConversionEvent({
                 pixel_id: selectedPixelId,
                 test_event_code: testEventCode || 'TEST12345',
-                event_name: selectedEvent,
+                event_name: eventName,
                 event_data: {
                     ...customData,
                     action_source: actionSource
@@ -160,7 +210,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                 })
                 toast({
                     title: '✅ CAPI Event Sent!',
-                    description: `"${selectedEvent}" event sent to Meta. Events received: ${result.events_received ?? 1}`,
+                    description: `"${eventName}" event sent to Meta. Events received: ${result.events_received ?? 1}`,
                 })
             } else {
                 updateLog(logId, {
@@ -269,12 +319,12 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
     const clearLogs = () => setLogs([])
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-5 p-5">
             {/* ─── Top action bar ───────────────────────────────── */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h3 className="text-base font-bold">Pixel Manager</h3>
-                    <p className="text-xs text-text-secondary">{pixels.length} pixel{pixels.length !== 1 ? 's' : ''} connected</p>
+                    <h3 className="text-base font-bold">Test console</h3>
+                    <p className="text-xs text-text-secondary">Send an event to a pixel and see what Meta says. {pixels.length} pixel{pixels.length !== 1 ? 's' : ''} connected.</p>
                 </div>
                 <div className="flex gap-2">
                     <Button
@@ -360,47 +410,50 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                         )}
                                     </div>
 
-                                    {/* Action Source */}
-                                    <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-text-secondary">Action Source</Label>
-                                        <div className="grid grid-cols-2 gap-2">
-                                            {[
-                                                { label: 'Website', value: 'website', icon: Database },
-                                                { label: 'Store', value: 'physical_store', icon: Activity }
-                                            ].map(src => (
-                                                <button
-                                                    key={src.value}
-                                                    onClick={() => setActionSource(src.value)}
-                                                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all text-xs font-bold ${actionSource === src.value
-                                                        ? 'bg-primary text-white border-primary shadow-sm'
-                                                        : 'bg-muted text-text-secondary border-border hover:border-info-border '
-                                                        }`}
-                                                >
-                                                    <src.icon className="h-3 w-3 shrink-0" />
-                                                    {src.label}
-                                                </button>
-                                            ))}
+                                    {/* Event Type */}
+                                    <div className="space-y-2">
+                                        <Label className="text-xs font-bold text-text-secondary">Event</Label>
+                                        {EVENT_GROUPS.map(group => (
+                                            <div key={group.title}>
+                                                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">{group.title}</p>
+                                                <div className="flex flex-wrap gap-1.5">
+                                                    {group.events.map(evt => (
+                                                        <button
+                                                            key={evt.value}
+                                                            type="button"
+                                                            title={evt.hint}
+                                                            aria-pressed={!customEvent && selectedEvent === evt.value}
+                                                            onClick={() => { setSelectedEvent(evt.value); setCustomEvent(''); if (evt.source) setActionSource(evt.source) }}
+                                                            className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${!customEvent && selectedEvent === evt.value
+                                                                ? 'border-foreground bg-foreground text-background'
+                                                                : 'border-border text-text-secondary hover:text-foreground'}`}
+                                                        >
+                                                            {evt.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ))}
+                                        <div>
+                                            <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">Custom</p>
+                                            <Input
+                                                placeholder="Your own event name, e.g. DemoAttended"
+                                                value={customEvent}
+                                                onChange={e => setCustomEvent(e.target.value.replace(/[^A-Za-z0-9_]/g, '').slice(0, 40))}
+                                                className="h-8 text-xs font-mono"
+                                            />
                                         </div>
                                     </div>
 
-                                    {/* Event Type */}
+                                    {/* Action Source */}
                                     <div className="space-y-1.5">
-                                        <Label className="text-xs font-bold text-text-secondary">Event Type</Label>
-                                        <div className="grid grid-cols-2 gap-2">
-                                            {EVENT_TYPES.map(evt => (
-                                                <button
-                                                    key={evt.value}
-                                                    onClick={() => setSelectedEvent(evt.value)}
-                                                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all text-xs font-semibold ${selectedEvent === evt.value
-                                                        ? 'bg-primary text-white border-primary shadow-md'
-                                                        : 'bg-muted text-text-secondary border-border hover:border-info-border hover:bg-info-bg '
-                                                        }`}
-                                                >
-                                                    <evt.icon className="h-3.5 w-3.5 shrink-0" />
-                                                    {evt.label}
-                                                </button>
-                                            ))}
-                                        </div>
+                                        <Label className="text-xs font-bold text-text-secondary">Where it happened</Label>
+                                        <Select value={actionSource} onValueChange={setActionSource}>
+                                            <SelectTrigger className="h-8 bg-muted border-border text-xs"><SelectValue /></SelectTrigger>
+                                            <SelectContent>
+                                                {ACTION_SOURCES.map(a => <SelectItem key={a.value} value={a.value}>{a.label}</SelectItem>)}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
 
                                     {/* User Data */}
@@ -429,6 +482,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                     </div>
 
                                     {/* Custom Data */}
+                                    {showAmount && (
                                     <div className="grid grid-cols-2 gap-2">
                                         <div className="space-y-1">
                                             <Label className="text-xs text-text-secondary">Value</Label>
@@ -453,6 +507,7 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                                             </Select>
                                         </div>
                                     </div>
+                                    )}
 
                                     {/* Test Event Code */}
                                     <div className="space-y-1.5">
@@ -535,11 +590,9 @@ export function PixelTestConsole({ pixels, adAccounts, onRefreshPixels, isSyncin
                             {/* How it works */}
                             <Alert className="bg-info-bg border-info-border ">
                                 <Info className="h-4 w-4 text-primary" />
-                                <AlertTitle className="text-info font-bold text-xs">How Test Events Work</AlertTitle>
-                                <AlertDescription className="text-xs text-brand space-y-1 mt-1">
-                                    <p>1. Test events use a <strong>Test Event Code</strong> so they appear in Meta Events Manager → Test Events tab without polluting real data.</p>
-                                    <p>2. LeadBajaar sends the event server-side via CAPI and automatically hashes all PII.</p>
-                                    <p>3. Check your Meta Events Manager to see the event appear within ~30 seconds.</p>
+                                <AlertTitle className="text-info font-bold text-xs">Test events stay out of your real data</AlertTitle>
+                                <AlertDescription className="text-xs text-brand mt-1">
+                                    <p>Paste the code from Events Manager → Test events. The event is sent server-side with contact details hashed, and shows there within about 30 seconds.</p>
                                 </AlertDescription>
                             </Alert>
                         </div>

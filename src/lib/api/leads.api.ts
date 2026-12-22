@@ -74,6 +74,12 @@ export const updateLead = async (id: number, data: Partial<Lead>): Promise<Lead>
   return response.data;
 };
 
+/** Replaces the lead's notes with this text; an empty string clears them. */
+export const updateLeadNotes = async (id: number, notes: string): Promise<string | null> => {
+  const response = await api.patch(`/leads/${id}/notes`, { notes });
+  return response.data.notes;
+};
+
 export const updateLeadStage = async (id: number, stage: string, deal_value?: number, lost_reason?: string): Promise<Lead> => {
   const response = await api.patch(`/leads/${id}/stage`, { stage, deal_value, lost_reason });
   return response.data;

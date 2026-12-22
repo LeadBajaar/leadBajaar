@@ -16,7 +16,7 @@
 ## Chatbot flow builder
 - Visual builder for flows: messages, questions, buttons, branching, keyword triggers, hand-off to a human.
 - Separate builders for Cloud API and device-linked WhatsApp.
-- Welcome automation for new leads through the chatbot.
+- Welcome automation for new leads through the chatbot: an active flow with the trigger `@leadform` sends its first message to each new lead from a Facebook form or an inbound webhook. A Cloud API flow sends through the company's WhatsApp Business account; a flow built in the device (Evolution) builder sends its text from a connected Evolution number. If its own channel is not connected, a plain-text welcome uses the other one; a template needs the Cloud API. A lead who returns after 30 quiet days is welcomed again. A device-builder message, and the "Send WhatsApp" step of a workflow when sent from a linked number, can carry a picture, video, audio or document (upload it or paste a secure link): images up to 5 MB (JPG, PNG, WebP), video up to 16 MB (MP4, 3GP), audio up to 16 MB, documents up to 16 MB (PDF, Word, Excel, PowerPoint, TXT). The text becomes the caption (up to 1,024 characters; longer text follows as a separate message). If the file cannot be sent the text still goes. Cloud API flows carry media in the template header instead. Welcomes for other lead sources, and anything with conditions or waits, are built as workflows.
 - Platform admin can publish chatbot templates for customers to start from.
 
 ## AI replies on the device-linked number: controls

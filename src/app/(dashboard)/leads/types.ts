@@ -31,6 +31,9 @@ export interface Lead {
     color?: string;
   } | null;
   new_note?: string;
+  /** The newest note and how many there are, sent with the list. */
+  latest_note?: { body: string; stage: string | null; created_at: string } | null;
+  notes_count?: number;
   expected_close?: string | null;
 }
 
@@ -86,6 +89,15 @@ export const columns = [
   { id: 'created_at', label: 'Created At', icon: CalendarIcon },
   { id: 'notes', label: 'Notes', icon: MessageSquare },
   { id: 'actions', label: 'Actions' },
+];
+
+/** Columns offered in the leads table. Related fields are combined into one column; the rest live in the lead drawer. */
+export const tableColumns = [
+  { id: 'name', label: 'Lead', icon: User },
+  { id: 'contact', label: 'Contact', icon: Phone },
+  { id: 'notes', label: 'Notes', icon: MessageSquare },
+  { id: 'stage', label: 'Stage', icon: Tag },
+  { id: 'lastContact', label: 'Activity', icon: CalendarIcon },
 ];
 
 export const temperatureConfig: Record<TemperatureType, { color: string; icon: LucideIcon }> = {

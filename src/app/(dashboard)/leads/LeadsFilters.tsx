@@ -14,7 +14,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { MultiSelectFilter } from '@/components/ui/multi-select-filter'
 import { DateRangePicker } from "@/components/ui/date-range-picker"
 import { cn } from "@/lib/utils"
-import { sourceConfig, columns } from './types'
+import { sourceConfig, tableColumns as columns } from './types'
 import { DateRange } from "react-day-picker"
 import { integrationApi } from '@/lib/api'
 import { useUser } from '@/contexts/UserContext'

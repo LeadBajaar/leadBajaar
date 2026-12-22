@@ -345,6 +345,11 @@ Connecting Facebook, listing connected assets, and sending server-side events.
 | GET | `/facebook/conversion-api/configuration` | FacebookConversionApiController@getConfiguration | Login |
 | POST | `/facebook/conversion-api/configuration` | FacebookConversionApiController@updateConfiguration | Login |
 | GET | `/facebook/conversion-api/event-types` | FacebookConversionApiController@getEventTypes | Login |
+| POST | `/facebook/conversion-api/status` | FacebookConversionApiController@setStatus | Login |
+| DELETE | `/facebook/conversion-api/connections/{id}` | FacebookConversionApiController@destroyConnection | Login |
+| GET | `/meta/crm-events` | Meta\CrmEventsController@overview | Login |
+| POST | `/meta/crm-events/settings` | Meta\CrmEventsController@settings | Login (admin) |
+| POST | `/meta/crm-events/test` | Meta\CrmEventsController@test | Login (admin) |
 | POST | `/facebook/conversion-api/send-batch-events` | FacebookConversionApiController@sendBatchEvents | Login |
 | POST | `/facebook/conversion-api/send-event` | FacebookConversionApiController@sendEvent | Login |
 | POST | `/facebook/conversion-api/send-test-event` | FacebookConversionApiController@sendTestEvent | Login |
@@ -495,6 +500,8 @@ List, create, edit, import/export, bulk actions, notes, tags, tasks, stage chang
 | POST | `/leads/{lead}/activity` | LeadDetailController@logActivity | Login |
 | GET | `/leads/{lead}/detail` | LeadDetailController@show | Login |
 | PATCH | `/leads/{lead}/expected-close` | LeadDetailController@updateExpectedClose | Login |
+| GET | `/leads/{lead}/notes` | LeadDetailController@indexNotes | Login |
+| PATCH | `/leads/{lead}/notes` | LeadController@updateNotes | Login |
 | POST | `/leads/{lead}/notes` | LeadDetailController@storeNote | Login |
 | DELETE | `/leads/{lead}/notes/{note}` | LeadDetailController@destroyNote | Login |
 | PATCH | `/leads/{lead}/stage` | LeadController@updateStage | Login |

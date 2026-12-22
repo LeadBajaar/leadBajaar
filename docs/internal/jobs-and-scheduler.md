@@ -21,7 +21,7 @@ Defined in `routes/console.php` (and two finance tasks in `bootstrap/app.php`). 
 | When | Command | Purpose |
 |---|---|---|
 | Every minute | `workflows:run` | Wake waiting workflow runs; start timed triggers (no reply) |
-| Every 5 min | `meetings:send-reminders` | Email hosts 30 minutes before their meetings |
+| Every 5 min | `meetings:send-reminders` | Email hosts about meetings within 35 minutes; remind leads when the company turned that on |
 | Every 5 min | `meta:retry-failed-leads` | Retry Facebook leads that failed to save |
 | Every 15 min | `leads:auto-sync --hours=2 --strategies=recent` | Pull recent leads from Facebook |
 | Every 15 min | `meta:poll-leads` | Poll tracked page forms |
@@ -48,6 +48,7 @@ Manual-only commands: `leads:merge-duplicates`, `leads:normalize-phone-numbers`,
 | `AdvanceWorkflowRun` | Run the next step of a workflow run |
 | `SendWhatsAppMessage` | Send one WhatsApp Cloud message (templates to leads) |
 | `SendMeetingMessage` | Send meeting notifications |
+| `SendLeadCapiEvent` | Send one CRM event (Lead, LeadQualified, Purchase, stage) to Meta's Conversions API; 5 tries with backoff, drops events older than about 6 days |
 | `SendAutomationEmailJob` | Send a workflow email; enforces the monthly quota |
 | `SendCampaignEmailJob` | Send one campaign email to one recipient |
 | `SendPushNotificationJob` | Send push to a user's devices |

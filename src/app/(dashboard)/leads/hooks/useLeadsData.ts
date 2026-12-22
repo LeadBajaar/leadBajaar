@@ -24,27 +24,23 @@ export function useLeadsData(isMobile: boolean) {
   const [visibleColumns, setVisibleColumns] = useState<string[]>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const stored = window.localStorage.getItem('leads_visible_columns');
+        const stored = window.localStorage.getItem('leads_visible_columns_v5');
         if (stored) return JSON.parse(stored);
       } catch (e) {}
     }
     return [
       'name',
-      'agent',
-      'phone',
-      'stage',
-      'city',
-      'profession',
+      'contact',
       'notes',
-      'created_at',
-      'actions'
+      'stage',
+      'lastContact'
     ];
   });
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.setItem('leads_visible_columns', JSON.stringify(visibleColumns));
+        window.localStorage.setItem('leads_visible_columns_v5', JSON.stringify(visibleColumns));
       } catch (e) {}
     }
   }, [visibleColumns]);

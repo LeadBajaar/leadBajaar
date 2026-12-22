@@ -77,14 +77,14 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
             <DialogContent className="sm:max-w-[425px]">
                 <form onSubmit={handleSubmit}>
                     <DialogHeader>
-                        <DialogTitle>Add Meta Pixel Manually</DialogTitle>
+                        <DialogTitle>Connect your Meta dataset</DialogTitle>
                         <DialogDescription>
-                            Enter your Meta Pixel details to enable the Conversions API.
+                            Find these in Events Manager: pick your dataset, then Settings → Conversions API → Generate access token.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
-                            <Label htmlFor="name">Pixel Name</Label>
+                            <Label htmlFor="name">Name</Label>
                             <Input
                                 id="name"
                                 value={name}
@@ -94,7 +94,7 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
                             />
                         </div>
                         <div className="grid gap-2">
-                            <Label htmlFor="pixelId">Pixel ID</Label>
+                            <Label htmlFor="pixelId">Dataset ID (Pixel ID)</Label>
                             <Input
                                 id="pixelId"
                                 value={pixelId}
@@ -130,7 +130,7 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
                         </Button>
                         <Button type="submit" disabled={isLoading} className="bg-primary hover:bg-brand-hover text-white">
                             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Save Pixel
+                            Save and test connection
                         </Button>
                     </DialogFooter>
                 </form>

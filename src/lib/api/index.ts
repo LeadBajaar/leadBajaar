@@ -6,6 +6,7 @@ export * from './lead-detail.api';
 export * from './stages.api';
 export * from './deals.api';
 export * from './pipeline.api';
+export * from './metaCrm.api';
 export * from './integrations.api';
 export * from './messages.api';
 export * from './bookings.api';

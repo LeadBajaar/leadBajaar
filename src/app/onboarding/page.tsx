@@ -170,14 +170,24 @@ export default function OnboardingPage() {
   return (
     <div className="grid min-h-screen bg-background lg:grid-cols-[320px_minmax(0,1fr)]">
       {/* Progress rail */}
-      <aside className="hidden flex-col justify-between bg-shell-bg p-10 text-white lg:flex" style={{ backgroundImage: 'var(--crm-shell-gradient)' }}>
+      <aside className="hidden flex-col justify-between bg-[#1C1830] p-10 text-white lg:flex">
         <div>
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-sm.png" alt="" className="h-9 w-9 rounded-lg" />
             <span className="text-xl font-semibold tracking-tight">Lead<span className="text-[#FE4548]">Bajaar</span></span>
           </div>
-          <ol className="mt-14 flex flex-col" aria-label="Setup progress">
+          {step >= 1 && step <= 5 && (
+            <div className="mt-10">
+              <div className="flex items-center justify-between text-xs font-medium text-[#C9C6D6]">
+                <span>Setup progress</span><span className="tabular-nums text-white">{Math.round(((step - 1) / STEPS.length) * 100)}%</span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-[#FE4548] transition-all duration-500" style={{ width: `${((step - 1) / STEPS.length) * 100}%` }} />
+              </div>
+            </div>
+          )}
+          <ol className="mt-10 flex flex-col" aria-label="Setup progress">
             {STEPS.map((s, i) => {
               const done = step > i + 1
               const current = step === i + 1
@@ -188,7 +198,7 @@ export default function OnboardingPage() {
                     done ? 'border-[#FE4548] bg-[#FE4548] text-white' : current ? 'border-[#FE4548] text-white ring-4 ring-[#FE4548]/25' : 'border-[#2E2948] text-[#C9C6D6]/60')}>
                     {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : i + 1}
                   </span>
-                  <span className={cn('pt-0.5 text-sm font-medium transition-colors', current ? 'text-white' : done ? 'text-[#C9C6D6]' : 'text-[#C9C6D6]/60')}>{s.rail}</span>
+                  <span className={cn('pt-0.5 text-sm font-medium transition-colors', current ? 'text-white' : done ? 'text-[#C9C6D6]' : 'text-[#C9C6D6]/80')}>{s.rail}</span>
                 </li>
               )
             })}
@@ -217,12 +227,12 @@ export default function OnboardingPage() {
         )}
 
         <main className="flex flex-1 items-center justify-center px-6 pb-12 pt-6 sm:px-12">
-          <div key={step} className={cn('w-full max-w-xl', anim)}>
+          <div key={step} className={cn('w-full max-w-xl', step >= 1 && step <= 5 && 'rounded-xl border border-border bg-card p-6 sm:p-9', anim)}>
             {/* Welcome */}
             {step === 0 && (
               <section className="text-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo-sm.png" alt="LeadBajaar" className="mx-auto h-20 w-20 rounded-[22px] shadow-card" />
+                <img src="/logo-sm.png" alt="LeadBajaar" className="mx-auto h-16 w-16 rounded-[18px]" />
                 <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Welcome to LeadBajaar</h1>
                 <p className="mx-auto mt-3 max-w-md text-base text-text-secondary">
                   Answer a few quick questions and we will set up your workspace around the way you sell.

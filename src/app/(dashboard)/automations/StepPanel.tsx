@@ -4,6 +4,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Button, Checkbox, Dropdown, type DropdownOption, Field, TextArea, TextInput, Toggle } from '@/components/ds'
 import { DataText } from '@/components/messaging/DataText'
+import { MediaAttachment } from '@/components/messaging/MediaAttachment'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import type { DataField } from '@/lib/placeholders'
 import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes, allMeetings, NOTIFY_TO } from './workflows'
@@ -333,7 +334,10 @@ export function StepFields({ step, onChange, options, triggers, data }: {
               </>
             )}
             {config.provider === 'evolution' && (
-              <DataText label="Message" rows={6} maxLength={4000} fields={data} value={config.message ?? ''} onChange={(message) => set({ message })} />
+              <>
+                <DataText label="Message" rows={6} maxLength={4000} fields={data} value={config.message ?? ''} onChange={(message) => set({ message })} />
+                <MediaAttachment url={config.media_url} type={config.media_type} caption={config.message} onChange={set} />
+              </>
             )}
           </>
         )

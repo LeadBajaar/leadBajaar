@@ -1,6 +1,6 @@
 import api from './client'
 
-export type MeetingEvent = 'booked' | 'rescheduled' | 'cancelled'
+export type MeetingEvent = 'booked' | 'rescheduled' | 'cancelled' | 'reminder'
 
 export interface MeetingMessage {
   email: boolean
@@ -11,6 +11,10 @@ export interface MeetingMessage {
   text: string
   template_id: string | number | null
   template_name: string | null
+  /** Reminder only: off until the company switches it on. */
+  enabled?: boolean
+  /** Reminder only: minutes before the meeting. */
+  lead_minutes?: number
 }
 
 export interface MeetingMessages {

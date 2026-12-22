@@ -1,5 +1,7 @@
 'use client'
 
+import { MediaPreview } from '@/components/messaging/MediaPreview'
+import { CAPTION_MAX, checkMedia, isSecureLink, MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/whatsappMedia'
 import { useState, useCallback, useEffect, memo, useMemo, useRef } from 'react'
 import {
   ReactFlow,
@@ -126,11 +128,20 @@ const NodeProperties = memo(({
       const file = e.target.files?.[0]
       if (!file) return
 
+      // Refused here, before the upload, if WhatsApp would not take it.
+      const { problem } = checkMedia(file)
+      if (problem) {
+        toast({ title: 'This file cannot be used', description: problem, variant: 'destructive' })
+        if (fileInputRef.current) fileInputRef.current.value = ''
+        return
+      }
+
       try {
         setIsUploadingMedia(true)
         const formData = new FormData()
         formData.append('file', file)
         formData.append('folder', 'whatsapp-chat')
+        formData.append('purpose', 'whatsapp')
 
         let detectedType: 'image' | 'video' | 'audio' | 'document' = 'document'
         if (file.type.startsWith('image/')) detectedType = 'image'
@@ -262,7 +273,7 @@ const NodeProperties = memo(({
                   ref={fileInputRef}
                   className="hidden"
                   onChange={handleMediaUpload}
-                  accept="image/*,video/*,audio/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  accept={MEDIA_ACCEPT}
                 />
 
                 <Button
@@ -295,6 +306,14 @@ const NodeProperties = memo(({
                   </select>
                 </div>
               </div>
+              <MediaPreview url={data.media_url} type={data.media_type} />
+              {data.media_url && !isSecureLink(data.media_url) && (
+                <p className="text-xs font-medium text-destructive">The link must start with https:// or WhatsApp cannot fetch it.</p>
+              )}
+              <p className="text-xs text-text-tertiary">{MEDIA_HINT}.</p>
+              {data.media_url && content.length > CAPTION_MAX && (
+                <p className="text-xs text-text-tertiary">The text is longer than a caption ({CAPTION_MAX} characters), so it is sent as a separate message after the file.</p>
+              )}
             </div>
 
             <div>

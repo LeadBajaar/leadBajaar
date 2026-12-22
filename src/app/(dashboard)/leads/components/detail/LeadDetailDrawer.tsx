@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
 import {
-  Check, ChevronDown, ExternalLink, Mail, MessageCircle, Pencil, Phone, Plus, Trash2, Trophy, XCircle, Link2,
+  Check, ChevronDown, ExternalLink, Mail, MessageCircle, Phone, Plus, Trash2, Trophy, XCircle, Link2,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/ds'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
@@ -25,6 +25,7 @@ import type { Lead } from '../../types'
 import { useLeadDetail } from '../../[id]/useLeadDetail'
 import { ActivityCard, NotesCard, TagsCard, TasksCard } from './LeadPanels'
 import { useLostReason } from '../dialogs/LostReasonDialog'
+import { LeadDetailsForm } from './LeadDetailsForm'
 
 type Tab = 'overview' | 'deals' | 'activity' | 'notes' | 'tasks'
 
@@ -41,19 +42,10 @@ interface Props {
   onClose: () => void
   /** Called after anything that changes the lead so the list can refresh. */
   onChanged: () => void
-  onEdit?: (lead: Lead) => void
+  teamMembers?: any[]
 }
 
-function Fact({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="min-w-0 rounded-lg border border-border bg-muted/40 px-3 py-2">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-text-tertiary">{label}</p>
-      <p className="mt-0.5 truncate text-[13px] font-semibold text-foreground">{value}</p>
-    </div>
-  )
-}
-
-export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) {
+export function LeadDetailDrawer({ leadId, onClose, onChanged, teamMembers = [] }: Props) {
   const router = useRouter()
   const open = leadId !== null
   const [lead, setLead] = useState<Lead | null>(null)
@@ -154,7 +146,7 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
   const refreshAll = async () => { await Promise.all([reload(), api.refresh()]); onChanged() }
 
   const tabs = [
-    { value: 'overview' as const, label: 'Overview' },
+    { value: 'overview' as const, label: 'Details' },
     { value: 'deals' as const, label: 'Deals', count: deals.length },
     { value: 'activity' as const, label: 'Activity' },
     { value: 'notes' as const, label: 'Notes', count: notes.length },
@@ -200,11 +192,6 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                   {lead.email && (
                     <Button size="sm" variant="subtle" asChild className="h-8 w-auto gap-1.5 rounded-lg px-3 text-xs">
                       <a href={`mailto:${lead.email}`} onClick={() => touch('email')}><Mail className="h-3.5 w-3.5" />Email</a>
-                    </Button>
-                  )}
-                  {onEdit && (
-                    <Button size="sm" variant="subtle" className="h-8 w-auto gap-1.5 rounded-lg px-3 text-xs" onClick={() => onEdit(lead)}>
-                      <Pencil className="h-3.5 w-3.5" />Edit
                     </Button>
                   )}
                   <Button size="sm" variant="ghost" className="ml-auto h-8 w-auto gap-1.5 rounded-lg px-3 text-xs"
@@ -317,29 +304,11 @@ export function LeadDetailDrawer({ leadId, onClose, onChanged, onEdit }: Props) 
                   )}
                 </section>
 
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  <Fact label="Deal value" value={money(lead.deal_value)} />
-                  <Fact label="Paid" value={money(lead.paid_amount)} />
-                  <Fact label="Expected close" value={when(lead.expected_close)} />
-                  <Fact label="Owner" value={lead.agent?.name ?? 'Unassigned'} />
-                  <Fact label="Source" value={lead.source || '—'} />
-                  <Fact label="Last contact" value={when(lead.last_contact)} />
-                </div>
-
                 <UnderlineTabs tabs={tabs} value={tab} onChange={setTab} />
 
                 {tab === 'overview' && (
                   <div className="space-y-4">
-                    <div className="rounded-xl border border-border bg-card p-3.5 text-[13px]">
-                      <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-text-secondary">Contact</h3>
-                      <dl className="grid grid-cols-[90px_1fr] gap-y-1.5">
-                        <dt className="text-text-tertiary">Phone</dt><dd className="truncate font-medium">{lead.phone || '—'}</dd>
-                        <dt className="text-text-tertiary">Email</dt><dd className="truncate font-medium">{lead.email || '—'}</dd>
-                        <dt className="text-text-tertiary">Company</dt><dd className="truncate font-medium">{lead.company || '—'}</dd>
-                        <dt className="text-text-tertiary">City</dt><dd className="truncate font-medium">{lead.city || '—'}</dd>
-                        <dt className="text-text-tertiary">Created</dt><dd className="font-medium">{when(lead.created_at)}</dd>
-                      </dl>
-                    </div>
+                    <LeadDetailsForm lead={lead} teamMembers={teamMembers} onSaved={refreshAll} />
 
                     <TagsCard tags={detail?.tags ?? []} onAdd={api.addTag} onRemove={api.removeTag} />
 

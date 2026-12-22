@@ -42,6 +42,8 @@ import { PixelTestConsole } from '@/components/meta-capi/PixelTestConsole';
 import { ManualPixelDialog } from '@/components/meta-capi/ManualPixelDialog';
 import { useRouter } from 'next/navigation';
 import { PageHeader } from '@/components/page-header/PageHeader';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { CrmEventsSetup } from '@/components/meta-capi/CrmEventsSetup';
 
 interface CAPIMetrics {
   total_events: number;
@@ -63,6 +65,10 @@ interface ChartData {
 export default function MetaCapiHubPage() {
   const router = useRouter();
   const [pixels, setPixels] = useState<any[]>([]);
+  // Every saved connection, copies included, so a copy can be deleted. `pixels` has one per dataset.
+  const [connections, setConnections] = useState<any[]>([]);
+  const [toDelete, setToDelete] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [metrics, setMetrics] = useState<CAPIMetrics | null>(null);
   const [breakdown, setBreakdown] = useState<EventBreakdown[]>([]);
   const [chartData, setChartData] = useState<ChartData[]>([]);
@@ -70,6 +76,8 @@ export default function MetaCapiHubPage() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [adAccounts, setAdAccounts] = useState<any[]>([]);
   const [showManualPixelDialog, setShowManualPixelDialog] = useState(false);
+  // The setup panel above reads the same connection, so it reloads when the list below changes it.
+  const [setupKey, setSetupKey] = useState(0);
 
   useEffect(() => {
     fetchData();
@@ -79,7 +87,7 @@ export default function MetaCapiHubPage() {
     try {
       setLoading(true);
       const [configRes, metricsRes] = await Promise.all([
-        integrationApi.getConversionApiConfiguration(),
+        integrationApi.getConversionApiConfiguration(true),
         integrationApi.getMetaPixelRoiSummary(30)
       ]);
 
@@ -89,10 +97,17 @@ export default function MetaCapiHubPage() {
         pixel_id: c.pixel_id,
         name: c.page_name,
         ad_account_id: '',
-        is_active: c.is_configured
+        is_active: c.is_active !== false && c.is_configured
       }));
 
-      setPixels(manualPixels);
+      // The same dataset saved more than once shows as one row (an active copy wins), so a pick is never ambiguous.
+      const seen = new Map<string, any>();
+      manualPixels.forEach((p: any) => {
+        const kept = seen.get(p.pixel_id);
+        if (!kept || (!kept.is_active && p.is_active)) seen.set(p.pixel_id, p);
+      });
+      setPixels(Array.from(seen.values()));
+      setConnections(manualPixels);
       setMetrics(metricsRes.summary || null);
       setBreakdown(metricsRes.breakdown || []);
       setChartData(metricsRes.chart_data || []);
@@ -123,8 +138,8 @@ export default function MetaCapiHubPage() {
   return (
     <div className="flex flex-col flex-1 gap-4 sm:gap-5">
       <PageHeader
-        title="Meta Conversions API Hub"
-        description="Monitor server-side events, verify tracking accuracy, and optimize your Meta Ad performance."
+        title="Meta Conversions API"
+        description="Tell Meta which leads turn into meetings and sales, so your ads find more of them."
         icon={<Zap className="h-6 w-6 text-primary" />}
         actions={
           <Button 
@@ -133,11 +148,23 @@ export default function MetaCapiHubPage() {
             className="bg-card border-border text-text-tertiary hover:text-foreground rounded-lg font-semibold h-9 px-4 shadow-sm"
           >
             <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-            Refresh Data
+            Refresh
           </Button>
         }
       />
 
+      <Tabs defaultValue="setup" className="w-full">
+        <TabsList className="bg-muted p-1 rounded-xl">
+          <TabsTrigger value="setup" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Setup</TabsTrigger>
+          <TabsTrigger value="activity" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Activity</TabsTrigger>
+          <TabsTrigger value="advanced" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">Advanced</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="setup" className="mt-6">
+          <CrmEventsSetup key={setupKey} />
+        </TabsContent>
+
+        <TabsContent value="activity" className="mt-6 flex flex-col gap-4 sm:gap-5">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Stat 1: Total Events */}
         <div className="bg-card border border-border shadow-sm rounded-2xl p-5 flex flex-col gap-3 hover:shadow-md transition-all">
@@ -303,7 +330,10 @@ export default function MetaCapiHubPage() {
         </div>
       </div>
 
-      <Tabs defaultValue="tester" className="w-full">
+        </TabsContent>
+
+        <TabsContent value="advanced" className="mt-6">
+      <Tabs defaultValue="pixels" className="w-full">
         <TabsList className="bg-muted p-1 rounded-xl">
           <TabsTrigger value="tester" className="flex items-center gap-2 px-6 rounded-lg text-sm font-semibold data-[state=active]:bg-card dark:data-[state=active]:bg-shell-bg data-[state=active]:shadow-sm data-[state=active]:text-foreground dark:data-[state=active]:text-white transition-all">
             <Terminal className="h-4 w-4" />
@@ -318,7 +348,7 @@ export default function MetaCapiHubPage() {
         <TabsContent value="tester" className="mt-6">
           <div className="bg-card border border-border shadow-sm rounded-2xl overflow-hidden">
             <PixelTestConsole 
-              pixels={pixels} 
+              pixels={pixels.filter(p => p.is_active)} 
               adAccounts={adAccounts} 
               onRefreshPixels={fetchData} 
               isSyncingPixels={isSyncing} 
@@ -353,16 +383,21 @@ export default function MetaCapiHubPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border bg-card ">
-                    {pixels.length === 0 ? (
+                    {connections.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="px-4 py-8 text-center text-text-secondary ">
                           No pixels found. Click "Add Pixel" to configure one manually.
                         </td>
                       </tr>
                     ) : (
-                      pixels.map((pixel) => (
+                      connections.map((pixel) => (
                         <tr key={pixel.id} className="hover:bg-accent/50 transition-colors">
-                          <td className="px-4 py-4 font-semibold">{pixel.name}</td>
+                          <td className="px-4 py-4 font-semibold">
+                            {pixel.name}
+                            {connections.filter(c => c.pixel_id === pixel.pixel_id).length > 1 && (
+                              <span className="ml-2 rounded bg-warning-bg px-1.5 py-0.5 text-[10px] font-bold uppercase text-warning">Copy</span>
+                            )}
+                          </td>
                           <td className="px-4 py-4 font-mono text-text-secondary">{pixel.pixel_id}</td>
                           <td className="px-4 py-4 text-text-secondary">{pixel.ad_account_id}</td>
                           <td className="px-4 py-4">
@@ -382,15 +417,24 @@ export default function MetaCapiHubPage() {
                               )}
                               onClick={async () => {
                                 try {
-                                  await integrationApi.updateMetaPixel(pixel.id, { is_active: !pixel.is_active });
+                                  await integrationApi.setConversionApiStatus(pixel.id, !pixel.is_active);
                                   toast.success(`Pixel ${pixel.is_active ? 'disabled' : 'enabled'}`);
                                   fetchData();
+                                  setSetupKey(k => k + 1);
                                 } catch (err: any) {
                                   toast.error(err.message);
                                 }
                               }}
                             >
                               {pixel.is_active ? 'Disable' : 'Enable'}
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="ml-2 h-8 rounded-lg px-3 text-xs font-semibold text-destructive hover:bg-destructive-bg hover:text-destructive border-border hover:border-destructive-border"
+                              onClick={() => setToDelete(pixel)}
+                            >
+                              Delete
                             </Button>
                           </td>
                         </tr>
@@ -403,11 +447,51 @@ export default function MetaCapiHubPage() {
           </div>
         </TabsContent>
       </Tabs>
+        </TabsContent>
+      </Tabs>
+
+      <AlertDialog open={!!toDelete} onOpenChange={(open) => !open && !deleting && setToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this connection?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {toDelete?.name} ({toDelete?.pixel_id}) will stop sending events to Meta. Your leads and the events already sent are not affected.
+              {connections.filter(c => c.pixel_id === toDelete?.pixel_id).length > 1
+                ? ' Another saved copy of this dataset stays, so events keep flowing.'
+                : ' You can connect it again at any time.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleting}
+              className="bg-destructive text-destructive-foreground hover:opacity-90"
+              onClick={async (e) => {
+                e.preventDefault();
+                setDeleting(true);
+                try {
+                  await integrationApi.deleteConversionApiConnection(toDelete.id);
+                  toast.success('Connection deleted');
+                  setToDelete(null);
+                  fetchData();
+                  setSetupKey(k => k + 1);
+                } catch (err: any) {
+                  toast.error(err.message);
+                } finally {
+                  setDeleting(false);
+                }
+              }}
+            >
+              {deleting ? 'Deleting…' : 'Delete'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <ManualPixelDialog 
         open={showManualPixelDialog} 
         onClose={() => setShowManualPixelDialog(false)} 
-        onSuccess={fetchData} 
+        onSuccess={() => { fetchData(); setSetupKey(k => k + 1); }} 
       />
     </div>
   );

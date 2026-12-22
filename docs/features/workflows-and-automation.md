@@ -15,6 +15,8 @@ Lead created, stage changed, appointment status (booked, rescheduled, cancelled,
 Full detail, limits and troubleshooting: [workflow engine](../internal/workflow-engine.md).
 
 ## Ready-made workflows
+The Send WhatsApp step, when sent from a linked (device) number, takes an optional attachment: upload a file or paste a secure link. Limits: image 5 MB, video/audio/document 16 MB; the message is the caption. See [conversations and WhatsApp](conversations-and-whatsapp.md).
+
 Welcome new lead, meeting confirmation, reminder, follow-up and stage-change email ship as templates instead of hidden automatic messages, so customers can see and edit them.
 
 ## Background jobs the platform runs

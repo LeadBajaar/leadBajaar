@@ -79,7 +79,7 @@ export function NotesCard({ lead, notes, onAdd, onRemove, full }: {
             <div className="mt-2 flex items-center justify-between text-micro text-text-secondary">
               <span className="flex items-center gap-1.5">
                 <span className="flex h-4 w-4 items-center justify-center rounded-full bg-shell-bg text-xs font-bold text-white">{initialOf(n.author)}</span>
-                {n.author || 'Team'} · {stamp(n.created_at)}
+                {n.author || 'Team'} · {stamp(n.created_at)}{n.stage ? ` · ${n.stage}` : ''}
               </span>
               <button type="button" aria-label="Delete note" onClick={() => onRemove(n.id)} className="opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 focus:opacity-100">
                 <Trash2 className="h-3.5 w-3.5" />
