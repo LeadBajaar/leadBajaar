@@ -257,6 +257,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   return dot ? <span title={`${lead.status} lead`} className={cn('h-2 w-2 shrink-0 rounded-full', dot)} /> : null
                                 })()}
                                 {handleView ? (<button type="button" onClick={() => handleView(lead)} className="truncate text-left hover:text-brand hover:underline">{lead.name}</button>) : lead.name}
+                                {lead.is_repeat && <span title="Submitted again. Details are in the lead's activity." className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold leading-none text-text-secondary">Repeat</span>}
                                 {lead.is_incomplete ? (
                                   <TooltipProvider>
                                     <Tooltip>
@@ -334,7 +335,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           ) : column.id === 'lastContact' ? (
                             <div className="flex flex-col leading-tight tabular-nums">
                               <span className="text-xs text-foreground">{lead.last_contact ? format(new Date(lead.last_contact), 'dd MMM, yy') : 'No contact yet'}</span>
-                              <span className="text-xs text-text-tertiary">Added {format(new Date(lead.created_at), 'dd MMM, yy')}</span>
+                              <span className="text-xs text-text-tertiary">Added {format(new Date(lead.created_at), 'dd MMM, yy · h:mm a')}</span>
                             </div>
                           ) : column.id === 'deal_value' ? (
                             <div className="flex flex-col leading-tight tabular-nums">

@@ -108,6 +108,7 @@ const ACTIVITY_ICON: Record<string, { icon: React.ElementType; tone: Tone }> = {
   note: { icon: StickyNote, tone: 'warning' },
   task: { icon: ListChecks, tone: 'cyan' },
   stage_change: { icon: RefreshCw, tone: 'info' },
+  resubmitted: { icon: RefreshCw, tone: 'brand' },
   created: { icon: UserPlus, tone: 'brand' },
 }
 
