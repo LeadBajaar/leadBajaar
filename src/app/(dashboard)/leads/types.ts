@@ -34,6 +34,8 @@ export interface Lead {
   /** The newest note and how many there are, sent with the list. */
   latest_note?: { body: string; stage: string | null; created_at: string } | null;
   notes_count?: number;
+  /** Submitted again after first being added; its created date is the latest submission. */
+  is_repeat?: boolean;
   expected_close?: string | null;
 }
 
