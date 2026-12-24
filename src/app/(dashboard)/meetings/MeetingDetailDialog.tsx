@@ -67,13 +67,15 @@ function Person({ name, sub, email, phone }: { name: string; sub?: string; email
 }
 
 export function MeetingDetailDialog({
-  meeting, open, onOpenChange, onUpdate, onDelete, onReschedule, onMark, team = []
+  meeting, open, onOpenChange, onUpdate, onDelete, onRemove, onReschedule, onMark, team = []
 }: {
   meeting: Meeting | null
   open: boolean
   onOpenChange: (v: boolean) => void
   onUpdate?: (m: Meeting) => void | Promise<void>
   onDelete?: (id: number) => void | Promise<void>
+  /** Deletes a meeting that is already cancelled. */
+  onRemove?: (id: number) => void | Promise<void>
   onReschedule?: (id: number, date: string, time: string) => Promise<boolean>
   onMark: (id: number, status: 'completed' | 'no_show' | 'confirmed') => Promise<void>
   team: TeamMember[]
@@ -146,6 +148,8 @@ export function MeetingDetailDialog({
   const attendees = meeting.attendees ?? []
   // Group events and meetings that have ended cannot be moved or cancelled.
   const locked = isMeetingPast || attendees.length > 0
+  // A cancelled meeting is over: it can only be deleted, which takes it off the list.
+  const cancelled = meeting.status === 'cancelled'
   const hasHost = !!assignedTo && assignedTo.id !== 0
   const started = !!meeting.start_time && startsAt(meeting).getTime() <= Date.now()
   // Each booking of a group event is marked for its own attendee.
@@ -195,7 +199,7 @@ export function MeetingDetailDialog({
     if (!meeting) return
     setIsSubmitting(true)
     try {
-      await onDelete?.(meeting.id)
+      await (cancelled ? onRemove : onDelete)?.(meeting.id)
       onOpenChange(false)
     } finally {
       setIsSubmitting(false)
@@ -358,11 +362,11 @@ export function MeetingDetailDialog({
                 </>
               ) : isDeleting ? (
                 <div role="alert" className="space-y-2 rounded-xl border border-destructive-border bg-destructive-bg p-3">
-                  <p className="text-sm font-semibold text-destructive">Cancel this meeting?</p>
-                  <p className="text-xs text-destructive">This cannot be undone.</p>
+                  <p className="text-sm font-semibold text-destructive">{cancelled ? 'Delete this meeting?' : 'Cancel this meeting?'}</p>
+                  <p className="text-xs text-destructive">{cancelled ? 'It will be removed from your list.' : 'This cannot be undone.'}</p>
                   <div className="flex justify-end gap-2">
                     <Button variant="outline" size="sm" onClick={() => setIsDeleting(false)} disabled={isSubmitting}>Keep it</Button>
-                    <Button variant="dangerSolid" size="sm" onClick={handleConfirmDelete} loading={isSubmitting}>Yes, cancel</Button>
+                    <Button variant="dangerSolid" size="sm" onClick={handleConfirmDelete} loading={isSubmitting}>{cancelled ? 'Yes, delete' : 'Yes, cancel'}</Button>
                   </div>
                 </div>
               ) : (
@@ -372,6 +376,12 @@ export function MeetingDetailDialog({
                       <Video aria-hidden="true" />Join meeting
                     </a>
                   )}
+                  {cancelled ? (
+                    <>
+                      <p className="text-xs text-text-secondary">This meeting was cancelled.</p>
+                      {attendees.length === 0 && <Button variant="danger" className="w-full" onClick={handleDeleteClick}>Delete meeting</Button>}
+                    </>
+                  ) : (<>
                   {locked && (
                     <p className="text-xs text-text-secondary">
                       {isMeetingPast ? 'This meeting has already happened and can no longer be changed.' : 'Group events cannot be rescheduled or cancelled here.'}
@@ -379,6 +389,7 @@ export function MeetingDetailDialog({
                   )}
                   <Button variant="outline" className="w-full" onClick={() => setIsRescheduling(true)} disabled={locked}>Reschedule meeting</Button>
                   <Button variant="danger" className="w-full" onClick={handleDeleteClick} disabled={locked}>Cancel meeting</Button>
+                  </>)}
                 </>
               )}
             </div>

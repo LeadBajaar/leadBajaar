@@ -15,6 +15,7 @@ export interface EventType {
   max_bookings_per_invitee?: number | null
   invitee_booking_limit_timeframe?: 'ACTIVE' | 'PER_DAY' | 'PER_WEEK' | 'PER_MONTH'
   color?: string
+  created_at?: string
   questions: Question[]
   scheduling: {
     bufferBefore: number

@@ -69,6 +69,7 @@ function MeetingRow({ meeting, team, onSelect, onUpdate }: {
         </span>
         <span className="min-w-0 flex-1 space-y-0.5">
           <span className="flex flex-wrap items-center gap-2">
+            {meeting.eventType && <span aria-hidden="true" title={meeting.eventType.title} className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: meeting.eventType.color || '#4f46e5' }} />}
             <span className="truncate text-sm font-semibold text-foreground">{meeting.title}</span>
             {meeting.eventType?.title && meeting.eventType.title !== meeting.title && <Badge tone="info">{meeting.eventType.title}</Badge>}
             <span className="lg:hidden"><Badge tone={status.tone}>{status.label}</Badge></span>

@@ -719,27 +719,6 @@ export default function BookingPage() {
                       Redirecting you in a few seconds...
                     </p>
                   )}
-
-                  <Button
-                    onClick={() => {
-                      setShowSuccess(false);
-                      setBookingDetails(null);
-                      // Handle Redirection if configured
-                      if (eventType?.redirect_url) {
-                        window.location.href = eventType.redirect_url;
-                      } else {
-                        // Reset everything back to step 1
-                        setAnswers({});
-                        setSelectedDate(undefined);
-                        setSelectedTime(null);
-                        setStep(1);
-                        setCurrentQuestionIndex(0);
-                      }
-                    }}
-                    className="w-full max-w-md mx-auto bg-[var(--lb-navy)] text-white border-none rounded-full p-[13px] text-[14px] font-medium cursor-pointer tracking-[0.04em] uppercase hover:opacity-90 transition-opacity shadow-sm"
-                  >
-                    Done
-                  </Button>
                 </div>
               ) : step === 1 ? (
                 <>

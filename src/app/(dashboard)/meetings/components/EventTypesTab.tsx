@@ -22,6 +22,7 @@ import {
   Share2, ExternalLink, Copy, Check, Pencil,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { format } from 'date-fns'
 import { eventTypeService } from '@/services/event-types'
 import { EventType } from '@/types/events'
 import { useUser } from '@/contexts/UserContext'
@@ -172,11 +173,15 @@ export const EventTypesTab = () => {
           return (
             <li key={eventType.id} className="flex flex-col gap-2 px-4 py-3 hover:bg-muted md:flex-row md:items-center">
               <button type="button" onClick={edit} className="min-w-0 flex-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <span className="block truncate text-sm font-semibold text-foreground">{eventType.title}</span>
+                <span className="flex items-center gap-2">
+                  <span aria-hidden="true" title="Colour used for this link's meetings" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: eventType.color || '#4f46e5' }} />
+                  <span className="block truncate text-sm font-semibold text-foreground">{eventType.title}</span>
+                </span>
                 <span className="flex flex-wrap items-center gap-x-2 text-xs text-text-secondary">
                   <span>{eventType.duration} min</span>
                   <span>{eventType.type === 'group' ? 'Group' : 'One-on-one'}</span>
                   <span className="flex items-center gap-1"><LocIcon className="h-3.5 w-3.5" aria-hidden="true" />{locInfo.label}</span>
+                  {eventType.created_at && <span>Created {format(new Date(eventType.created_at), 'dd MMM yyyy, h:mm a')}</span>}
                 </span>
               </button>
 

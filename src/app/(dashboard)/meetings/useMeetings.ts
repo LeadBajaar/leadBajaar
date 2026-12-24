@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { deleteBooking, getBookings, rescheduleBooking, teamApi, updateBooking } from '@/lib/api'
+import { deleteBooking, getBookings, removeBooking, rescheduleBooking, teamApi, updateBooking } from '@/lib/api'
 import { toast } from 'sonner'
 import { groupRawBookings, mapBooking, type Meeting, type TeamMember } from './meetings'
 
@@ -230,6 +230,17 @@ export function useMeetings(activeTab: MeetingsTab) {
     }
   }
 
+  const handleMeetingRemove = async (id: number) => {
+    try {
+      await removeBooking(id)
+      const keep = (rows: any[]) => rows.filter(b => b.id !== id)
+      setRawBookings(prev => ({ upcoming: keep(prev.upcoming), history: keep(prev.history) }))
+      toast.success('Meeting deleted')
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to delete meeting')
+    }
+  }
+
   const handleMeetingReschedule = async (id: number, date: string, time: string) => {
     try {
       const meeting = [...meetings.upcoming, ...meetings.history].find(m => m.id === id)
@@ -258,6 +269,6 @@ export function useMeetings(activeTab: MeetingsTab) {
     searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     historyMonthFilter, setHistoryMonthFilter,
     loadMoreUpcoming, loadMoreHistory,
-    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule, handleMeetingMark,
+    handleMeetingUpdate, handleMeetingDelete, handleMeetingRemove, handleMeetingReschedule, handleMeetingMark,
   }
 }

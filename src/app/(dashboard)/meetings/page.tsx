@@ -48,7 +48,7 @@ export default function MeetingsPage() {
     searchQuery, setSearchQuery, statusFilter, setStatusFilter,
     historyMonthFilter, setHistoryMonthFilter,
     loadMoreUpcoming, loadMoreHistory,
-    handleMeetingUpdate, handleMeetingDelete, handleMeetingReschedule, handleMeetingMark,
+    handleMeetingUpdate, handleMeetingDelete, handleMeetingRemove, handleMeetingReschedule, handleMeetingMark,
   } = useMeetings(activeTab)
 
   useEffect(() => {
@@ -190,6 +190,7 @@ export default function MeetingsPage() {
           onOpenChange={setDialogOpen}
           onUpdate={handleMeetingUpdate}
           onDelete={handleMeetingDelete}
+          onRemove={handleMeetingRemove}
           onReschedule={handleMeetingReschedule}
           onMark={handleMeetingMark}
           team={team}
