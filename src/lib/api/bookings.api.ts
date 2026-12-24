@@ -9,6 +9,11 @@ export const deleteBooking = async (id: number): Promise<any> => {
   return api.delete(`/bookings/${id}`);
 };
 
+/** Takes a cancelled meeting off the list for good. */
+export const removeBooking = async (id: number): Promise<any> => {
+  return api.delete(`/bookings/${id}?remove=1`);
+};
+
 export const updateBooking = async (id: number, data: UpdateBookingDto): Promise<any> => {
   return api.put(`/bookings/${id}`, data);
 };
