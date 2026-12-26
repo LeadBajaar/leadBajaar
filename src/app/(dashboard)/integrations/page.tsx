@@ -396,6 +396,7 @@ export default function IntegrationsPage() {
   const [sheetCount, setSheetCount] = useState(0);
   const [zoomConnected, setZoomConnected] = useState(false);
   const [calendarConnected, setCalendarConnected] = useState(false);
+  const [sheetsAccess, setSheetsAccess] = useState(false);
   const [contactsOn, setContactsOn] = useState(false);
   const [leadSourcesOn, setLeadSourcesOn] = useState<string[]>([]);
   const [hookProviders, setHookProviders] = useState<string[]>([]);
@@ -450,7 +451,10 @@ export default function IntegrationsPage() {
       leadSourceApi.status("google-ads"),
       leadSourceApi.status("google-forms"),
     ]);
-    if (google.status === "fulfilled") setCalendarConnected(!!google.value.calendar);
+    if (google.status === "fulfilled") {
+      setCalendarConnected(!!google.value.calendar);
+      setSheetsAccess(!!google.value.sheets);
+    }
     if (contacts.status === "fulfilled") setContactsOn(!!contacts.value.sync?.is_active);
     setLeadSourcesOn(
       [
@@ -489,6 +493,9 @@ export default function IntegrationsPage() {
         denied: "You cancelled the Google connection.",
         scope_missing: "Google did not give access. Tick the box for this permission on Google's screen and try again.",
         invalid_state: "The connection expired. Please try again.",
+        already_linked: "This Google account is already connected to another LeadBajaar user. Disconnect it there first, or sign in with a different Google account.",
+        missing_code: "Google did not send back a sign-in code. Please try again.",
+        auth_failed: "Google sign-in failed on our side. Please try again, and contact support if it keeps happening.",
       };
       toast.error(messages[googleError] ?? "Could not connect Google. Please try again.");
       const feature = params.get("feature");
@@ -603,7 +610,7 @@ export default function IntegrationsPage() {
     if (id === 'email' || id === 'gmail') {
       return !!(emailConfig?.from_email && (emailConfig?.smtp_host || emailConfig?.aws_access_key_id));
     }
-    if (id === 'google_sheets') return sheetCount > 0;
+    if (id === 'google_sheets') return sheetsAccess || sheetCount > 0;
     if (id === 'google_calendar') return calendarConnected;
     if (id === 'google_contacts') return contactsOn;
     if (id === 'google_ads' || id === 'google_forms') return leadSourcesOn.includes(id);
