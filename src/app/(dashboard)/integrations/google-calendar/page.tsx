@@ -50,6 +50,7 @@ export default function GoogleCalendarPage() {
     try {
       await googleIntegrationApi.disconnectFeature("calendar");
       toast.success("Google Calendar disconnected");
+      window.dispatchEvent(new Event("integrationsUpdated"));
       await load();
     } catch (error) {
       toast.error((error as Error).message);

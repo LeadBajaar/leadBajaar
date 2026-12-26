@@ -1,4 +1,4 @@
-import { BookOpen, Blocks, Bot, BotMessageSquare, Bug, Building2, CalendarCheck, CirclePlay, ClipboardList, Cloud, CreditCard, Facebook, FileInput, Gauge, Inbox, Landmark, LayoutDashboard, LayoutTemplate, LineChart, Mail, MailCheck, Megaphone, MessageCircle, MessagesSquare, Share2, ShieldCheck, Terminal, Users, UsersRound, Webhook, Workflow, Zap } from 'lucide-react'
+import { BookOpen, Blocks, CalendarDays, Contact, Sheet, Bot, BotMessageSquare, Bug, Building2, CalendarCheck, CirclePlay, ClipboardList, Cloud, CreditCard, Facebook, FileInput, Gauge, Inbox, Landmark, LayoutDashboard, LayoutTemplate, LineChart, Mail, MailCheck, Megaphone, MessageCircle, MessagesSquare, Share2, ShieldCheck, Terminal, Users, UsersRound, Webhook, Workflow, Zap } from 'lucide-react'
 import type { NavItemDef, NavSection } from './types'
 
 /** Pinned, ungrouped entries at the top of the sidebar. */
@@ -59,6 +59,9 @@ export const sidebarSections: NavSection[] = [
       { name: 'Meta Conversion API', href: '/integrations/meta-capi', icon: Share2, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Webhooks', href: '/integrations/webhooks', icon: Webhook, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Email Marketing', href: '/integrations/email-marketing', icon: Mail, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
+      { name: 'Google Sheets', href: '/integrations/google-sheets', icon: Sheet, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
+      { name: 'Google Calendar', href: '/integrations/google-calendar', icon: CalendarDays, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
+      { name: 'Google Contacts', href: '/integrations/google-contacts', icon: Contact, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Facebook Auth', href: '/integrations/facebook-auth', icon: Facebook, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
     ],
   },

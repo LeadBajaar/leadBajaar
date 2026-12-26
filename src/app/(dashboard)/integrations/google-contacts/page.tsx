@@ -97,6 +97,7 @@ export default function GoogleContactsPage() {
                   run(async () => {
                     if (sync?.connected_by_you) await googleContactsApi.turnOff();
                     await googleIntegrationApi.disconnectFeature("contacts");
+                    window.dispatchEvent(new Event("integrationsUpdated"));
                   }, "Google Contacts disconnected")
                 }
               >
