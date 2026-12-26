@@ -11,8 +11,10 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 import { searchAll } from './search'
 
-export function DockPanel({ title, description, icon: Icon, onBack, onClose, footer, children }: {
-  title: string; description?: string; icon?: React.ElementType; onBack?: () => void; onClose: () => void; footer?: React.ReactNode; children: React.ReactNode
+export function DockPanel({ title, description, icon: Icon, onBack, onClose, footer, aside, children }: {
+  title: string; description?: string; icon?: React.ElementType; onBack?: () => void; onClose: () => void; footer?: React.ReactNode
+  /** Data to drag into the form: beside it when the panel is wide, above it when docked. */
+  aside?: (compact: boolean) => React.ReactNode; children: React.ReactNode
 }) {
   const [expanded, setExpanded] = useState(false)
   const Title = expanded ? DialogTitle : 'h2'
@@ -44,7 +46,18 @@ export function DockPanel({ title, description, icon: Icon, onBack, onClose, foo
           {!onBack && buttons}
         </div>
       </header>
-      <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
+      <div className="flex min-h-0 flex-1">
+        {aside && expanded && <div className="custom-scrollbar w-72 shrink-0 overflow-y-auto border-r border-border bg-muted p-4 max-md:hidden">{aside(false)}</div>}
+        <div className="custom-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
+          {aside && !expanded && (
+            <details open className="rounded-lg border border-border bg-muted p-3">
+              <summary className="cursor-pointer text-sm font-semibold text-foreground">Data you can use</summary>
+              <div className="custom-scrollbar mt-2 max-h-40 overflow-y-auto">{aside(true)}</div>
+            </details>
+          )}
+          {children}
+        </div>
+      </div>
       {footer && <footer className="flex items-center justify-end gap-2 border-t border-border p-3">{footer}</footer>}
     </>
   )

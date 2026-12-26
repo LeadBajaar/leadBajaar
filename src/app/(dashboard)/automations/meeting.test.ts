@@ -1,4 +1,4 @@
-import { newTrigger, standardOverlap, stepSummary, TEMPLATES, toFlow, triggerKeys, triggerName, triggerSummary, waitModes, type Options } from './workflows'
+import { newTrigger, standardOverlap, stepSummary, TEMPLATES, toDefinition, toFlow, triggerKeys, triggerName, triggerSummary, waitModes, type Options } from './workflows'
 import { dataFields } from '@/lib/placeholders'
 
 const options = { eventTypes: [{ value: 'demo', label: 'Demo call' }], sources: [], stages: [] } as unknown as Options
@@ -16,9 +16,9 @@ describe('meetings', () => {
   })
 
   it('offers meeting waits only when every trigger has a meeting', () => {
-    expect(modes('booked', 'rescheduled')).toEqual(['duration', 'before_start', 'after_end'])
-    expect(modes('completed')).toEqual(['duration', 'after_end'])
-    expect(waitModes([meeting('booked'), { type: 'lead_created', config: {} }]).map((m) => m.value)).toEqual(['duration'])
+    expect(modes('booked', 'rescheduled')).toEqual(['duration', 'time_of_day', 'before_start', 'meeting_day', 'after_end'])
+    expect(modes('completed')).toEqual(['duration', 'time_of_day', 'after_end'])
+    expect(waitModes([meeting('booked'), { type: 'lead_created', config: {} }]).map((m) => m.value)).toEqual(['duration', 'time_of_day'])
   })
 
   it('reminds by waiting until before the meeting, twice', () => {
@@ -61,5 +61,31 @@ describe('meetings', () => {
     expect(keys([meeting('booked')])).toContain('host_name')
     expect(keys([meeting('booked'), { type: 'lead_created', config: {} }])).not.toContain('meeting_time')
     expect(keys([{ type: 'whatsapp_message', config: {} }])).toContain('message')
+  })
+})
+
+describe('waits and triggers for a nurture funnel', () => {
+  it('reads a time of day and days before the meeting', () => {
+    const wait = (config: Record<string, unknown>) => ({ id: 'w', type: 'wait' as const, config })
+
+    expect(stepSummary(wait({ mode: 'time_of_day', time: '09:00', days: 1 }), options)).toBe('9:00 AM, 1 day later')
+    expect(stepSummary(wait({ mode: 'meeting_day', time: '19:00', days: 1 }), options)).toBe('7:00 PM, 1 day before the meeting')
+    expect(stepSummary(wait({ mode: 'meeting_day', time: '08:00', days: 0 }), options)).toBe('8:00 AM, on the day of the meeting')
+    expect(stepSummary(wait({ mode: 'before_start', amount: 3, unit: 'days' }), options)).toBe('Until 3 days before the meeting')
+  })
+
+  it('describes a weekly schedule and the data a payment brings', () => {
+    const schedule = { type: 'schedule' as const, config: { frequency: 'weekly', day: 'sunday', time: '10:00', stage: 'Nurture' } }
+
+    expect(triggerSummary(schedule, options)).toBe('Every Sunday at 10:00 AM, Lead stage: Nurture')
+    expect(dataFields([{ type: 'payment_received', config: {} }], false).map((d) => d.value)).toContain('payment_amount')
+    expect(dataFields([meeting('booked')], false).map((d) => d.value)).toEqual(expect.arrayContaining(['meeting_date', 'meeting_start']))
+  })
+
+  it('keeps stop-on-stage-change through a save', () => {
+    const flow = toFlow({ triggers: [], start: null, nodes: [], stop_on_stage_change: true })
+
+    expect(flow.stopOnStageChange).toBe(true)
+    expect(toFlow(toDefinition(flow)).stopOnStageChange).toBe(true)
   })
 })

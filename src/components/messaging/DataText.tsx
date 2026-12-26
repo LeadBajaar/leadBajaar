@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import { Plus } from 'lucide-react'
 import { Button, Field, TextArea, TextInput } from '@/components/ds'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import type { DataField } from '@/lib/placeholders'
+import { type DataField, previewText } from '@/lib/placeholders'
 
 export function DataText({ label, value, onChange, fields, rows, maxLength, placeholder }: {
   label: string; value: string; onChange: (v: string) => void; fields: DataField[]
@@ -35,6 +35,9 @@ export function DataText({ label, value, onChange, fields, rows, maxLength, plac
           return rows ? <TextArea {...props} rows={rows} /> : <TextInput {...props} />
         }}
       </Field>
+      {value.includes('{{') && (
+        <p className="whitespace-pre-line break-words rounded-md bg-muted px-2 py-1 text-xs text-text-secondary"><span className="font-semibold text-foreground">Example: </span>{previewText(value, fields)}</p>
+      )}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" aria-label={`Insert data into ${label.toLowerCase()}`}><Plus aria-hidden="true" />Insert data</Button>

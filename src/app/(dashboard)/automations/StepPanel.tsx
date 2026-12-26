@@ -7,7 +7,7 @@ import { DataText } from '@/components/messaging/DataText'
 import { MediaAttachment } from '@/components/messaging/MediaAttachment'
 import type { Config, Trigger, TriggerType } from '@/lib/api/workflows.api'
 import type { DataField } from '@/lib/placeholders'
-import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, operatorsFor, type Options, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes, allMeetings, NOTIFY_TO } from './workflows'
+import { CONDITION_FIELDS, type Filter, LEAD_FIELDS, MEETING_WHEN, newTrigger, WEEKDAYS, operatorsFor, type Options, type TemplateChoice, providerChoices, type Step, TRIGGERS, WAIT_MODES, waitModes, allMeetings, NOTIFY_TO } from './workflows'
 
 function Choose({ label, value, onChange, options, placeholder, empty }: {
   label: string; value: unknown; onChange: (v: string) => void; options: DropdownOption[]; placeholder: string; empty?: string
@@ -66,24 +66,46 @@ function MeetingFields({ trigger, onChange, options }: { trigger: Trigger; onCha
   )
 }
 
-/** How long to wait: a length of time, or up to a moment before or after the meeting. */
+/** A time of day with the days it is counted in, such as "9:00 AM, 1 day later" or "7:00 PM, 1 day before". */
+function ClockTime({ config, onChange, daysLabel }: { config: Config; onChange: (patch: Config) => void; daysLabel: string }) {
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      <Field label="At">
+        {(ids) => <TextInput {...ids} type="time" value={config.time ?? ''} onChange={(e) => onChange({ time: e.target.value })} />}
+      </Field>
+      <Field label={daysLabel}>
+        {(ids) => <TextInput {...ids} type="number" min={0} max={60} value={config.days ?? 0} onChange={(e) => onChange({ days: e.target.value === '' ? '' : Number(e.target.value) })} />}
+      </Field>
+    </div>
+  )
+}
+
+/** How long to wait: a length of time, a time of day, or up to a moment before or after the meeting. */
 function WaitFields({ config, onChange, triggers }: { config: Config; onChange: (patch: Config) => void; triggers: Trigger[] }) {
   const mode: string = config.mode ?? 'duration'
   const allowed = waitModes(triggers)
   const unfit = !allowed.some((m) => m.value === mode)
+  const clock = mode === 'time_of_day' || mode === 'meeting_day'
+  const meeting = mode !== 'duration' && mode !== 'time_of_day'
+  const pick = (next: string) => onChange({ mode: next, ...((next === 'time_of_day' || next === 'meeting_day') && { time: config.time ?? '09:00', days: config.days ?? (next === 'meeting_day' ? 1 : 0) }) })
 
   return (
     <>
-      {(allowed.length > 1 || unfit) && (
-        <Choose label="Wait" placeholder="Wait" value={mode} onChange={(next) => onChange({ mode: next })}
-          options={WAIT_MODES.filter((m) => m.value === mode || allowed.includes(m))} />
+      <Choose label="Wait" placeholder="Wait" value={mode} onChange={pick}
+        options={WAIT_MODES.filter((m) => m.value === mode || allowed.includes(m))} />
+      {allowed.length < WAIT_MODES.length && (
+        <p className="text-xs text-text-secondary">Waits counted from a meeting (such as 2 days before) appear when every trigger is a Meeting booked or rescheduled trigger.</p>
       )}
       {unfit && <p role="alert" className="text-xs text-destructive">The triggers of this workflow do not allow this wait. Change it, or the triggers.</p>}
-      <HowLong label="How long" config={config} onChange={onChange} />
-      {mode !== 'duration' && (
+      {clock
+        ? <ClockTime config={config} onChange={onChange} daysLabel={mode === 'meeting_day' ? 'Days before (0 = same day)' : 'Extra days (0 = next)'} />
+        : <HowLong label="How long" config={config} onChange={onChange} />}
+      {clock && <p className="text-xs text-text-secondary">Times are India time (IST).</p>}
+      {meeting && (
         <p className="text-xs text-text-secondary">
           If that time has already passed, the messages up to the next wait are not sent.
           {mode === 'before_start' && ' {{time_left}} in a message says how long is left.'}
+          {' '}The meeting&apos;s date and time ({'{{meeting_date}}'}, {'{{meeting_start}}'}) stay available in every step after.
         </p>
       )}
     </>
@@ -151,6 +173,23 @@ function TemplateValues({ values, slots, data, onChange }: {
   )
 }
 
+/** The file in a template's header, and what ends each of its link buttons. */
+function TemplateExtras({ template, config, data, onChange }: { template: TemplateChoice; config: Config; data: DataField[]; onChange: (patch: Config) => void }) {
+  const values: string[] = config.button_values ?? []
+  return (
+    <>
+      {template.header && (
+        <DataText label={`Header ${template.header} link`} rows={1} maxLength={2000} fields={data} value={config.header_url ?? ''} onChange={(header_url) => onChange({ header_url })} />
+      )}
+      {template.buttons?.map((text, i) => (
+        <DataText key={i} label={`End of the link of button "${text}"`} rows={1} maxLength={500} fields={data} value={values[i] ?? ''}
+          onChange={(next) => onChange({ button_values: template.buttons!.map((_, x) => (x === i ? next : values[x] ?? '')) })} />
+      ))}
+      {template.header && <p className="text-xs text-text-secondary">Paste a public https link to the {template.header}. Official templates with a header must have one.</p>}
+    </>
+  )
+}
+
 /** The name, then the meeting time when there is one: what a template usually asks for first. */
 const firstValues = (data: DataField[], slots?: number) => {
   const usual = ['name', 'meeting_time'].filter((key) => data.some((d) => d.value === key))
@@ -210,6 +249,22 @@ function Filters({ filters, config, onChange, options }: {
   )
 }
 
+/** When a scheduled workflow starts for the leads it picks. */
+function ScheduleFields({ config, onChange }: { config: Config; onChange: (c: Config) => void }) {
+  const weekly = config.frequency !== 'daily'
+  return (
+    <Section title="When">
+      <Dropdown placeholder="How often" value={config.frequency ?? 'weekly'} onChange={(frequency) => onChange({ ...config, frequency })}
+        options={[{ value: 'daily', label: 'Every day' }, { value: 'weekly', label: 'Every week' }]} />
+      {weekly && <Dropdown placeholder="Day" value={config.day ?? ''} onChange={(day) => onChange({ ...config, day })} options={WEEKDAYS} />}
+      <Field label="At">
+        {(ids) => <TextInput {...ids} type="time" value={config.time ?? ''} onChange={(e) => onChange({ ...config, time: e.target.value })} />}
+      </Field>
+      <p className="text-xs text-text-secondary">India time (IST). It starts for every lead matching the filters below, a few seconds apart. A lead already inside the workflow is not added twice.</p>
+    </Section>
+  )
+}
+
 export function TriggerFields({ trigger, onChange, options }: {
   trigger: Trigger; onChange: (t: Trigger) => void; options: Options
 }) {
@@ -235,6 +290,11 @@ export function TriggerFields({ trigger, onChange, options }: {
         <Section title={timed.title}>
           <HowLong label="How long" config={config} onChange={(patch) => set({ ...config, ...patch })} />
         </Section>
+      )}
+
+      {type === 'schedule' && <ScheduleFields config={config} onChange={set} />}
+      {type === 'payment_received' && (
+        <p className="text-xs text-text-secondary">Fires when you record a payment on a lead, or a payment webhook reports one. {'{{payment_amount}}'} is available in the steps.</p>
       )}
 
       {TRIGGERS[type].filters.length > 0 && (
@@ -325,12 +385,13 @@ export function StepFields({ step, onChange, options, triggers, data }: {
                 <Choose label="Template" placeholder="Choose a template" value={cloud ? config.template_id : config.template_name} options={templates}
                   onChange={(v) => {
                     const variables = firstValues(data, templates.find((t) => t.value === v)?.slots)
-                    set(cloud ? { template_id: Number(v), variables } : { template_name: v, variables })
+                    set(cloud ? { template_id: Number(v), variables, header_url: undefined, button_values: undefined } : { template_name: v, variables })
                   }}
                   empty={cloud ? 'No approved templates. Connect the official WhatsApp API first.' : 'No templates. Connect PayPerWA first.'} />
                 {(cloud ? config.template_id : config.template_name) && (
                   <TemplateValues values={config.variables ?? firstValues(data, chosen?.slots)} slots={chosen?.slots} data={data} onChange={(variables) => set({ variables })} />
                 )}
+                {cloud && chosen && <TemplateExtras template={chosen} config={config} data={data} onChange={set} />}
               </>
             )}
             {config.provider === 'evolution' && (

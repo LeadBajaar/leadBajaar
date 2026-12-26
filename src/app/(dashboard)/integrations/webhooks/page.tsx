@@ -70,6 +70,7 @@ export default function WebhooksPage() {
           events: ci.config?.events || ["lead.created"],
           isActive: ci.is_active,
           mapping: ci.config?.mapping || [],
+          kind: ci.config?.kind === "payment" ? "payment" : "lead",
           secret: ci.webhook_secret || "",
           enrichment: ci.config?.enrichment || { enabled: false }
         }));
@@ -203,6 +204,7 @@ export default function WebhooksPage() {
           url: webhook.url,
           events: webhook.events,
           mapping: webhook.mapping,
+          kind: (webhook as any).kind,
           secret: (webhook as any).secret,
           enrichment: (webhook as any).enrichment
         },
