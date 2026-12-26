@@ -48,10 +48,10 @@ export function GoogleAccountCard() {
     }
   }, [searchParams]);
 
-  const handleConnect = async (scope?: string) => {
+  const handleConnect = async (feature?: string) => {
     try {
       toast.loading('Redirecting to Google...', { id: 'google-connect' });
-      const url = await googleIntegrationApi.getConnectUrl(scope);
+      const url = await googleIntegrationApi.getConnectUrl(feature);
       toast.dismiss('google-connect');
       window.location.href = url;
     } catch (error: any) {
@@ -126,7 +126,7 @@ export function GoogleAccountCard() {
                 {status.contacts ? (
                   <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/contacts')}>
+                  <Button variant="outline" size="sm" onClick={() => handleConnect('contacts')}>
                     Connect
                   </Button>
                 )}
@@ -141,7 +141,7 @@ export function GoogleAccountCard() {
                 {status.calendar ? (
                   <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/calendar')}>
+                  <Button variant="outline" size="sm" onClick={() => handleConnect('calendar')}>
                     Connect
                   </Button>
                 )}
@@ -156,7 +156,7 @@ export function GoogleAccountCard() {
                 {status.gmail ? (
                   <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/gmail.send')}>
+                  <Button variant="outline" size="sm" onClick={() => handleConnect('gmail')}>
                     Connect
                   </Button>
                 )}
@@ -171,7 +171,7 @@ export function GoogleAccountCard() {
                 {status.drive ? (
                   <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('https://www.googleapis.com/auth/drive.file')}>
+                  <Button variant="outline" size="sm" onClick={() => handleConnect('drive')}>
                     Connect
                   </Button>
                 )}

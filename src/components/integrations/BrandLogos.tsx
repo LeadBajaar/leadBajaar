@@ -114,6 +114,17 @@ export function BrandLogo({ id, className = "h-7 w-7" }: { id: string; className
     );
   }
 
+  if (normId === "google_contacts") {
+    return (
+      <svg className={className} viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#E8F0FE" />
+        <circle cx="24" cy="24" r="16" fill="#1A73E8" />
+        <circle cx="24" cy="20" r="5" fill="white" />
+        <path d="M14.5 33c1.6-4.3 5.2-6.5 9.5-6.5s7.9 2.2 9.5 6.5c-2.6 2.6-5.8 4-9.5 4s-6.9-1.4-9.5-4z" fill="white" />
+      </svg>
+    );
+  }
+
   const logos: Record<string, string> = {
     whatsapp: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
     evolution: "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
@@ -124,6 +135,8 @@ export function BrandLogo({ id, className = "h-7 w-7" }: { id: string; className
     calendar: "https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_%282020%29.svg",
     gmail: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg",
     email: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg",
+    google_ads: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Ads_logo.svg",
+    google_forms: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Google_Forms_2020_Logo.svg",
     google_sheets: "https://upload.wikimedia.org/wikipedia/commons/3/30/Google_Sheets_logo_%282014-2020%29.svg",
     sheets: "https://upload.wikimedia.org/wikipedia/commons/3/30/Google_Sheets_logo_%282014-2020%29.svg",
     twilio: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Twilio-logo-red.svg",

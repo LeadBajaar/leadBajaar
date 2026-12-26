@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { api, integrationApi } from "@/lib/api";
+import { api, integrationApi, googleSheetsApi, googleContactsApi, googleIntegrationApi, leadSourceApi, zoomApi, outboundWebhookApi } from "@/lib/api";
 import { useErrorHandler } from "@/utils/useErrorHandler";
 import { useRouter } from "next/navigation";
 import { RoleGuard } from "@/components/RoleGuard";
@@ -83,6 +83,8 @@ interface IntegrationItem {
   category: "communication" | "lead_sources" | "productivity" | "marketing" | "payment" | "other";
   route?: string;
   isPopular?: boolean;
+  /** Has its own page that connects and disconnects it, so no placeholder record is saved. */
+  selfManaged?: boolean;
 }
 
 const popularIntegrationsList: IntegrationItem[] = [
@@ -113,8 +115,10 @@ const popularIntegrationsList: IntegrationItem[] = [
   {
     id: "google_calendar",
     name: "Google Calendar",
-    description: "Sync your meetings and appointments with Google Calendar.",
+    description: "Add booked meetings to your Google Calendar, and keep them updated when they move or cancel.",
     category: "productivity",
+    route: "/integrations/google-calendar",
+    selfManaged: true,
     isPopular: true,
   },
   {
@@ -137,14 +141,42 @@ const catalogIntegrations: IntegrationItem[] = [
   {
     id: "google_sheets",
     name: "Google Sheets",
-    description: "Export leads and data to Google Sheets automatically.",
+    description: "Add every new lead as a row in your Google Sheet automatically.",
     category: "productivity",
+    route: "/integrations/google-sheets",
+    selfManaged: true,
+  },
+  {
+    id: "google_contacts",
+    name: "Google Contacts",
+    description: "Save every new lead as a contact in your Google account.",
+    category: "productivity",
+    route: "/integrations/google-contacts",
+    selfManaged: true,
+  },
+  {
+    id: "google_ads",
+    name: "Google Ads Lead Forms",
+    description: "Receive leads from your Google Ads lead forms in real time.",
+    category: "lead_sources",
+    route: "/integrations/google-ads",
+    selfManaged: true,
+  },
+  {
+    id: "google_forms",
+    name: "Google Forms",
+    description: "Turn every Google Form answer into a lead.",
+    category: "lead_sources",
+    route: "/integrations/google-forms",
+    selfManaged: true,
   },
   {
     id: "zapier",
     name: "Zapier",
     description: "Connect with 5000+ apps and automate workflows.",
     category: "productivity",
+    route: "/integrations/zapier",
+    selfManaged: true,
   },
   {
     id: "twilio",
@@ -175,6 +207,8 @@ const catalogIntegrations: IntegrationItem[] = [
     name: "Pabbly Connect",
     description: "Automate tasks and connect your favorite applications.",
     category: "productivity",
+    route: "/integrations/pabbly",
+    selfManaged: true,
   },
   {
     id: "whatsapp",
@@ -253,8 +287,10 @@ const catalogIntegrations: IntegrationItem[] = [
   {
     id: "zoom",
     name: "Zoom",
-    description: "Auto-generate meeting links and track webinar attendees.",
+    description: "Create a Zoom meeting for every booking and send its link automatically.",
     category: "communication",
+    route: "/integrations/zoom",
+    selfManaged: true,
   },
   {
     id: "slack",
@@ -356,6 +392,14 @@ export default function IntegrationsPage() {
   const [requestToolName, setRequestToolName] = useState("");
   const [requestUseCase, setRequestUseCase] = useState("");
 
+  // Connection status of the integrations that have their own page
+  const [sheetCount, setSheetCount] = useState(0);
+  const [zoomConnected, setZoomConnected] = useState(false);
+  const [calendarConnected, setCalendarConnected] = useState(false);
+  const [contactsOn, setContactsOn] = useState(false);
+  const [leadSourcesOn, setLeadSourcesOn] = useState<string[]>([]);
+  const [hookProviders, setHookProviders] = useState<string[]>([]);
+
   // Meta Reconnect State
   const [metaConnectionStatus, setMetaConnectionStatus] = useState<{
     connected: boolean;
@@ -395,10 +439,70 @@ export default function IntegrationsPage() {
     }
   };
 
+  const fetchOwnPageStatuses = async () => {
+    // Each can fail on its own (for example an agent may not manage them): the card then just shows "not connected".
+    const [sheets, zoom, hooks, google, contacts, ads, forms] = await Promise.allSettled([
+      googleSheetsApi.overview(),
+      zoomApi.status(),
+      outboundWebhookApi.list(),
+      googleIntegrationApi.getStatus(),
+      googleContactsApi.overview(),
+      leadSourceApi.status("google-ads"),
+      leadSourceApi.status("google-forms"),
+    ]);
+    if (google.status === "fulfilled") setCalendarConnected(!!google.value.calendar);
+    if (contacts.status === "fulfilled") setContactsOn(!!contacts.value.sync?.is_active);
+    setLeadSourcesOn(
+      [
+        ads.status === "fulfilled" && ads.value.enabled && ads.value.is_active ? "google_ads" : null,
+        forms.status === "fulfilled" && forms.value.enabled && forms.value.is_active ? "google_forms" : null,
+      ].filter((x): x is string => !!x)
+    );
+    if (sheets.status === "fulfilled") {
+      setSheetCount(sheets.value.syncs.filter((s) => s.is_active).length);
+    }
+    if (zoom.status === "fulfilled") setZoomConnected(zoom.value.connected);
+    if (hooks.status === "fulfilled") {
+      setHookProviders(hooks.value.subscriptions.filter((h) => h.is_active).map((h) => h.provider));
+    }
+  };
+
   useEffect(() => {
+    // Google sends the browser back here after the person allows (or refuses) access.
+    const params = new URLSearchParams(window.location.search);
+    const googleError = params.get("google_error");
+    if (params.get("google_connected") === "true") {
+      toast.success("Google connected");
+      // Back from Google: go on to the page of the feature that was being connected.
+      const pages: Record<string, string> = {
+        sheets: "/integrations/google-sheets",
+        calendar: "/integrations/google-calendar",
+        contacts: "/integrations/google-contacts",
+      };
+      const page = pages[params.get("feature") ?? ""];
+      if (page) {
+        router.replace(page);
+        return;
+      }
+    } else if (googleError) {
+      const messages: Record<string, string> = {
+        denied: "You cancelled the Google connection.",
+        scope_missing: "Google did not give access. Tick the box for this permission on Google's screen and try again.",
+        invalid_state: "The connection expired. Please try again.",
+      };
+      toast.error(messages[googleError] ?? "Could not connect Google. Please try again.");
+      const feature = params.get("feature");
+      if (googleError === "scope_missing" && feature) {
+        router.replace(`/integrations/google-${feature}`);
+        return;
+      }
+    }
+    if (params.has("google_connected") || googleError) window.history.replaceState({}, "", "/integrations");
+
     fetchConnectedIntegrations();
     fetchWebhooks();
     fetchEmailConfig();
+    fetchOwnPageStatuses();
 
     const checkMetaStatus = async () => {
       try {
@@ -499,6 +603,12 @@ export default function IntegrationsPage() {
     if (id === 'email' || id === 'gmail') {
       return !!(emailConfig?.from_email && (emailConfig?.smtp_host || emailConfig?.aws_access_key_id));
     }
+    if (id === 'google_sheets') return sheetCount > 0;
+    if (id === 'google_calendar') return calendarConnected;
+    if (id === 'google_contacts') return contactsOn;
+    if (id === 'google_ads' || id === 'google_forms') return leadSourcesOn.includes(id);
+    if (id === 'zoom') return zoomConnected;
+    if (id === 'zapier' || id === 'pabbly') return hookProviders.includes(id);
     if (id === 'leadform' || id === 'facebook_auth') {
       return metaConnectionStatus?.connected ?? false;
     }
@@ -514,6 +624,11 @@ export default function IntegrationsPage() {
 
   const handleIntegrationCardAction = (item: IntegrationItem) => {
     const isConnected = isIntegrationConnected(item.id);
+
+    if (item.selfManaged && item.route) {
+      router.push(item.route);
+      return;
+    }
 
     if (isConnected) {
       if (item.route) {
@@ -739,7 +854,7 @@ export default function IntegrationsPage() {
                           <DropdownMenuItem onClick={() => handleIntegrationCardAction(item)}>
                             {isConnected ? "Manage Integration" : "Connect"}
                           </DropdownMenuItem>
-                          {isConnected && (
+                          {isConnected && !item.selfManaged && (
                             <DropdownMenuItem
                               onClick={() => handleDeactivateRequest(item.id)}
                               className="text-destructive"
@@ -849,7 +964,7 @@ export default function IntegrationsPage() {
                           <DropdownMenuItem onClick={() => handleIntegrationCardAction(item)}>
                             {isConnected ? "Manage Integration" : "Connect"}
                           </DropdownMenuItem>
-                          {isConnected && (
+                          {isConnected && !item.selfManaged && (
                             <DropdownMenuItem
                               onClick={() => handleDeactivateRequest(item.id)}
                               className="text-destructive"

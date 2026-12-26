@@ -1130,15 +1130,284 @@ export const googleIntegrationApi = {
     }
   },
 
-  getConnectUrl: async (scope?: string): Promise<any> => {
+  /** Stops using one Google feature and keeps the others connected. */
+  disconnectFeature: async (feature: string): Promise<void> => {
     try {
-      const response = await api.get('/google/connect', { params: { scope } });
+      await api.delete(`/google/features/${feature}`);
+    } catch (error) {
+      throw new Error((error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to disconnect');
+    }
+  },
+
+  /** feature: sheets | calendar | contacts | gmail | drive. The server decides what to ask Google for. */
+  getConnectUrl: async (feature?: string): Promise<string> => {
+    try {
+      const response = await api.get('/google/connect', { params: { feature } });
       return response.data.url;
     } catch (error: any) {
       const message = error.response?.data?.message || 'Failed to get connection URL';
       throw new Error(message);
     }
   }
+};
+
+type ApiFailure = { response?: { data?: { message?: string; errors?: Record<string, string[]> } } };
+
+const messageOf = (error: unknown, fallback: string): Error =>
+  new Error((error as ApiFailure)?.response?.data?.message || fallback);
+
+// Google Sheets: every new lead becomes a row
+export interface GoogleSheetSync {
+  id: number;
+  spreadsheet_id: string;
+  title: string | null;
+  sheet_name: string;
+  url: string;
+  columns: string[];
+  is_active: boolean;
+  rows_synced: number;
+  last_synced_at: string | null;
+  last_error: string | null;
+}
+
+export interface GoogleSheetsOverview {
+  google_connected: boolean;
+  sheets_access: boolean;
+  email: string | null;
+  default_columns: string[];
+  available_columns: { key: string; label: string }[];
+  syncs: GoogleSheetSync[];
+}
+
+export const googleSheetsApi = {
+  overview: async (): Promise<GoogleSheetsOverview> => {
+    try {
+      return (await api.get('/google/sheets')).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to load Google Sheets');
+    }
+  },
+  connect: async (body: { spreadsheet?: string; create_new?: boolean; title?: string; sheet_name?: string; columns?: string[] }): Promise<GoogleSheetSync> => {
+    try {
+      return (await api.post('/google/sheets', body)).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to connect the sheet');
+    }
+  },
+  setActive: async (id: number, is_active: boolean): Promise<GoogleSheetSync> => {
+    try {
+      return (await api.patch(`/google/sheets/${id}`, { is_active })).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to update the sheet');
+    }
+  },
+  exportLeads: async (id: number): Promise<string> => {
+    try {
+      return (await api.post(`/google/sheets/${id}/export`)).data.message;
+    } catch (error) {
+      throw messageOf(error, 'Failed to start the export');
+    }
+  },
+  remove: async (id: number): Promise<void> => {
+    try {
+      await api.delete(`/google/sheets/${id}`);
+    } catch (error) {
+      throw messageOf(error, 'Failed to disconnect the sheet');
+    }
+  },
+};
+
+// Zoom: a real meeting for every Zoom booking
+export interface ZoomStatus {
+  configured: boolean;
+  connected: boolean;
+  email: string | null;
+  name: string | null;
+}
+
+export const zoomApi = {
+  status: async (): Promise<ZoomStatus> => {
+    try {
+      return (await api.get('/zoom/status')).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to load Zoom status');
+    }
+  },
+  getConnectUrl: async (): Promise<string> => {
+    try {
+      return (await api.get('/zoom/connect')).data.url;
+    } catch (error) {
+      throw messageOf(error, 'Failed to start the Zoom connection');
+    }
+  },
+  disconnect: async (): Promise<void> => {
+    try {
+      await api.delete('/zoom/disconnect');
+    } catch (error) {
+      throw messageOf(error, 'Failed to disconnect Zoom');
+    }
+  },
+};
+
+// Zapier, Pabbly or any URL that is told about leads and meetings
+export type OutboundWebhookProvider = 'zapier' | 'pabbly' | 'custom';
+
+export interface OutboundWebhook {
+  id: number;
+  name: string;
+  provider: OutboundWebhookProvider;
+  url: string;
+  events: string[];
+  is_active: boolean;
+  failure_count: number;
+  last_status: number | null;
+  last_error: string | null;
+  last_triggered_at: string | null;
+  secret: string;
+}
+
+export const outboundWebhookApi = {
+  list: async (): Promise<{ events: { key: string; label: string }[]; subscriptions: OutboundWebhook[] }> => {
+    try {
+      return (await api.get('/outbound-webhooks')).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to load webhooks');
+    }
+  },
+  create: async (body: { name: string; provider: OutboundWebhookProvider; url: string; events: string[] }): Promise<OutboundWebhook> => {
+    try {
+      return (await api.post('/outbound-webhooks', body)).data;
+    } catch (error) {
+      const data = (error as ApiFailure)?.response?.data;
+      const first = data?.errors && Object.values(data.errors)[0];
+      throw new Error(first?.[0] || data?.message || 'Failed to create the webhook');
+    }
+  },
+  update: async (id: number, body: Partial<Pick<OutboundWebhook, 'name' | 'url' | 'events' | 'is_active'>>): Promise<OutboundWebhook> => {
+    try {
+      return (await api.patch(`/outbound-webhooks/${id}`, body)).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to update the webhook');
+    }
+  },
+  test: async (id: number): Promise<{ ok: boolean; message: string }> => {
+    try {
+      return (await api.post(`/outbound-webhooks/${id}/test`)).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to send the test');
+    }
+  },
+  remove: async (id: number): Promise<void> => {
+    try {
+      await api.delete(`/outbound-webhooks/${id}`);
+    } catch (error) {
+      throw messageOf(error, 'Failed to delete the webhook');
+    }
+  },
+};
+
+
+// Google Contacts: new leads are saved as contacts
+export interface GoogleContactsOverview {
+  google_connected: boolean;
+  contacts_access: boolean;
+  email: string | null;
+  sync: null | {
+    is_active: boolean;
+    contacts_synced: number;
+    last_synced_at: string | null;
+    last_error: string | null;
+    connected_by_you: boolean;
+  };
+}
+
+export const googleContactsApi = {
+  overview: async (): Promise<GoogleContactsOverview> => {
+    try {
+      return (await api.get('/google/contacts')).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to load Google Contacts');
+    }
+  },
+  enable: async (): Promise<void> => {
+    try {
+      await api.post('/google/contacts');
+    } catch (error) {
+      throw messageOf(error, 'Failed to turn on Google Contacts');
+    }
+  },
+  setActive: async (is_active: boolean): Promise<void> => {
+    try {
+      await api.patch('/google/contacts', { is_active });
+    } catch (error) {
+      throw messageOf(error, 'Failed to update Google Contacts');
+    }
+  },
+  exportLeads: async (): Promise<string> => {
+    try {
+      return (await api.post('/google/contacts/export')).data.message;
+    } catch (error) {
+      throw messageOf(error, 'Failed to start sending');
+    }
+  },
+  turnOff: async (): Promise<void> => {
+    try {
+      await api.delete('/google/contacts');
+    } catch (error) {
+      throw messageOf(error, 'Failed to turn off Google Contacts');
+    }
+  },
+};
+
+// Google Ads lead forms and Google Forms: lead sources that arrive by webhook
+export type LeadSourceKind = 'google-ads' | 'google-forms';
+
+export interface LeadSourceStatus {
+  enabled: boolean;
+  is_active?: boolean;
+  uuid?: string;
+  google_key?: string | null;
+  received?: number;
+  test_received?: number;
+  last_received_at?: string | null;
+}
+
+export const leadSourceApi = {
+  status: async (kind: LeadSourceKind): Promise<LeadSourceStatus> => {
+    try {
+      return (await api.get(`/lead-sources/${kind}`)).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to load this lead source');
+    }
+  },
+  enable: async (kind: LeadSourceKind): Promise<LeadSourceStatus> => {
+    try {
+      return (await api.post(`/lead-sources/${kind}`)).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to turn this on');
+    }
+  },
+  setActive: async (kind: LeadSourceKind, is_active: boolean): Promise<LeadSourceStatus> => {
+    try {
+      return (await api.patch(`/lead-sources/${kind}`, { is_active })).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to update');
+    }
+  },
+  rotateKey: async (): Promise<LeadSourceStatus> => {
+    try {
+      return (await api.post('/lead-sources/google-ads/rotate-key')).data;
+    } catch (error) {
+      throw messageOf(error, 'Failed to make a new key');
+    }
+  },
+  remove: async (kind: LeadSourceKind): Promise<void> => {
+    try {
+      await api.delete(`/lead-sources/${kind}`);
+    } catch (error) {
+      throw messageOf(error, 'Failed to disconnect');
+    }
+  },
 };
 
 // Subscription API

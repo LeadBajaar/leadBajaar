@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { zoomApi } from '@/lib/api'
 import { TabsContent } from "@/components/ui/tabs"
 import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -36,6 +38,14 @@ const COLORS = [
 ]
 
 export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
+  // Only asked when the type uses Zoom; unknown until the answer comes back.
+  const [zoomConnected, setZoomConnected] = useState<boolean | null>(null)
+  const usesZoom = eventType.location === 'video' && eventType.video_platform === 'zoom'
+  useEffect(() => {
+    if (!usesZoom) return
+    zoomApi.status().then((s) => setZoomConnected(s.connected)).catch(() => setZoomConnected(null))
+  }, [usesZoom])
+
   return (
     <TabsContent value="basic" className="mt-0 outline-none">
       <div className="space-y-4">
@@ -185,6 +195,12 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
                       <SelectItem value="teams">Microsoft Teams</SelectItem>
                     </SelectContent>
                   </Select>
+                  {eventType.video_platform === 'zoom' && zoomConnected === false && (
+                    <p className="text-xs text-warning">
+                      Zoom is not connected, so bookings will have no meeting link.{' '}
+                      <Link href="/integrations/zoom" className="underline font-semibold">Connect Zoom</Link>
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -255,4 +271,3 @@ export const BasicInfoTab = ({ eventType, setEventType, errors }: Props) => {
     </TabsContent>
   )
 }
- 
