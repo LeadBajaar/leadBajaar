@@ -30,6 +30,8 @@ export default function GoogleSheetsPage() {
   const [columns, setColumns] = useState<string[]>([]);
   const [toRemove, setToRemove] = useState<GoogleSheetSync | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [askDisconnectGoogle, setAskDisconnectGoogle] = useState(false);
+  const [disconnectingGoogle, setDisconnectingGoogle] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -113,6 +115,20 @@ export default function GoogleSheetsPage() {
     }
   };
 
+  const disconnectGoogle = async () => {
+    setDisconnectingGoogle(true);
+    try {
+      await googleIntegrationApi.disconnectFeature("sheets");
+      toast.success("Google Sheets disconnected");
+      setAskDisconnectGoogle(false);
+      await load();
+    } catch (error) {
+      toast.error((error as Error).message);
+    } finally {
+      setDisconnectingGoogle(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
@@ -152,6 +168,11 @@ export default function GoogleSheetsPage() {
                 ? "Your Google account is connected, but it has not allowed access to Google Sheets yet."
                 : "Connect your Google account and allow access to Google Sheets."}
             </div>
+          )}
+          {ready && (
+            <Button variant="outline" size="sm" onClick={() => setAskDisconnectGoogle(true)} className="shrink-0 text-destructive hover:text-destructive">
+              Disconnect Google Sheets
+            </Button>
           )}
           {!ready && (
             <Button onClick={connectGoogle} disabled={connecting} className="bg-primary hover:bg-primary text-white font-bold shrink-0">
@@ -261,6 +282,16 @@ export default function GoogleSheetsPage() {
             ))}
           </div>
         )}
+
+        <DeleteConfirmationModal
+          isOpen={askDisconnectGoogle}
+          onOpenChange={setAskDisconnectGoogle}
+          onConfirm={disconnectGoogle}
+          isLoading={disconnectingGoogle}
+          title="Disconnect Google Sheets"
+          description="LeadBajaar stops adding leads to your spreadsheets. Your sheet links are kept, and the spreadsheets and their rows stay as they are. Your other Google features keep working."
+          confirmText="Disconnect"
+        />
 
         <DeleteConfirmationModal
           isOpen={!!toRemove}
