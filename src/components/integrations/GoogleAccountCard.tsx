@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { googleIntegrationApi } from '@/lib/api';
 import { Badge } from '@/components/ui/badge';
-import { Mail, Calendar, Users, HardDrive, CheckCircle2, XCircle, LogOut } from 'lucide-react';
+import { Calendar, Users, CheckCircle2, XCircle, LogOut } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSearchParams } from 'next/navigation';
 
@@ -12,8 +12,6 @@ interface GoogleStatus {
   email: string | null;
   contacts: boolean;
   calendar: boolean;
-  gmail: boolean;
-  drive: boolean;
 }
 
 export function GoogleAccountCard() {
@@ -142,36 +140,6 @@ export function GoogleAccountCard() {
                   <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
                 ) : (
                   <Button variant="outline" size="sm" onClick={() => handleConnect('calendar')}>
-                    Connect
-                  </Button>
-                )}
-              </div>
-
-              {/* Gmail */}
-              <div className="flex items-center justify-between p-3 border border-border rounded-lg">
-                <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-text-secondary" />
-                  <span className="font-medium text-sm">Gmail</span>
-                </div>
-                {status.gmail ? (
-                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
-                ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('gmail')}>
-                    Connect
-                  </Button>
-                )}
-              </div>
-
-              {/* Drive */}
-              <div className="flex items-center justify-between p-3 border border-border rounded-lg opacity-75">
-                <div className="flex items-center gap-3">
-                  <HardDrive className="h-5 w-5 text-text-secondary" />
-                  <span className="font-medium text-sm">Google Drive</span>
-                </div>
-                {status.drive ? (
-                  <Badge className="bg-success-bg text-success border-success-border">Connected</Badge>
-                ) : (
-                  <Button variant="outline" size="sm" onClick={() => handleConnect('drive')}>
                     Connect
                   </Button>
                 )}

@@ -1139,7 +1139,7 @@ export const googleIntegrationApi = {
     }
   },
 
-  /** feature: sheets | calendar | contacts | gmail | drive. The server decides what to ask Google for. */
+  /** feature: sheets | calendar | contacts. The server decides what to ask Google for. */
   getConnectUrl: async (feature?: string): Promise<string> => {
     try {
       const response = await api.get('/google/connect', { params: { feature } });
