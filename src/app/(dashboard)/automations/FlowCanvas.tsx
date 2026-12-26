@@ -19,7 +19,8 @@ import { DockPanel, Picker, type PickerItem } from './DockPanel'
 import { StepFields, TriggerFields } from './StepPanel'
 import { RunningBorder, type NodeState, type TestView } from './TestRun'
 import { APPS, STEPS, TRIGGERS, insertStep, listAt, removeStep, splitOf, withListAt, missingFilter, newStep, newTrigger, stepSummary, triggerName, triggerSummary, type AppKey, type Flow, type Options, type Step, type Path, MEETING_ACTIONS, triggerKeys, triggerLabel, waitModes, toDefinition } from './workflows'
-import { dataFields } from '@/lib/placeholders'
+import { dataGroups } from '@/lib/placeholders'
+import { DataTray } from '@/components/messaging/DataTray'
 
 const CARD = 300
 const CARD_HEIGHT = 72
@@ -33,6 +34,9 @@ const triggerItem = (key: string): PickerItem => {
   return { key, label: triggerLabel(key), icon, keywords: hint }
 }
 const stepItem = (key: StepType): PickerItem => ({ key, label: STEPS[key].label, icon: STEPS[key].icon })
+
+/** The steps with a text box that data can be dragged into. */
+const WRITES: StepType[] = ['send_whatsapp', 'send_email', 'notify_team', 'create_task', 'add_note']
 
 const TRIGGER_TYPES = Object.keys(TRIGGERS) as TriggerType[]
 const TRIGGER_GROUPS = [...new Set(TRIGGER_TYPES.flatMap((t) => TRIGGERS[t].group ?? []))]
@@ -48,7 +52,7 @@ const meetingActions = (triggers: Trigger[]) => {
     items: Object.entries(MEETING_ACTIONS).map(([key, a]): PickerItem => ({
       key, label: a.label, icon: a.icon,
       keywords: 'wait before after meeting appointment',
-      ...(!allowed.includes(a.mode) && { disabled: a.mode === 'before_start' ? 'Needs a Meeting booked or rescheduled trigger' : 'Needs a meeting trigger' }),
+      ...(!allowed.includes(a.mode) && { disabled: a.mode === 'after_end' ? 'Needs a meeting trigger' : 'Needs a Meeting booked or rescheduled trigger' }),
     })),
   }
 }
@@ -396,13 +400,14 @@ function Canvas({ flow, onChange, options, test }: Props) {
     }
     if (editing?.kind === 'step') {
       const { path, at, isNew, draft } = editing
+      const groups = dataGroups(triggers, toDefinition(flow).nodes.some((n) => n.config.mode === 'before_start'))
       if (!isNew && !listAt(steps, path).some((s) => s.id === draft.id)) return null
       return (
-        <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close}
+        <DockPanel title={STEPS[draft.type].label} icon={STEPS[draft.type].icon} onClose={close} aside={WRITES.includes(draft.type) ? (compact) => <DataTray groups={groups} compact={compact} /> : undefined}
           onBack={isNew ? () => open({ kind: 'pickStep', path, at }) : undefined}
           footer={footer('Save action step', () => saveStep(path, at, isNew, draft))}>
           <StepFields step={draft} options={options} triggers={triggers}
-            data={dataFields(triggers, toDefinition(flow).nodes.some((n) => n.config.mode === 'before_start'))} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
+            data={groups.flatMap((g) => g.fields)} onChange={(next) => open({ kind: 'step', path, at, isNew, draft: next })} />
         </DockPanel>
       )
     }

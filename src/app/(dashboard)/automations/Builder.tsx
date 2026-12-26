@@ -253,7 +253,12 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
                       <Toggle label="Stop when the lead replies" checked={!!flow.stopOnReply} onCheckedChange={(on) => change({ ...flow, stopOnReply: on })} />
                       <p className="text-sm text-text-secondary">A WhatsApp reply after a message from this workflow ends it for that lead. Publish to apply.</p>
                     </div>
+                    <div>
+                      <Toggle label="Stop when the lead moves to another stage" checked={!!flow.stopOnStageChange} onCheckedChange={(on) => change({ ...flow, stopOnStageChange: on })} />
+                      <p className="text-sm text-text-secondary">If the lead&apos;s stage changes while they wait here, this workflow ends for them. A change made by this workflow itself does not count. Publish to apply.</p>
+                    </div>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
+                      <li>If a lead replies STOP on WhatsApp, no more WhatsApp messages from workflows are sent to them (START allows them again).</li>
                       <li>A lead cannot be in this workflow twice at the same time, except once for each of their meetings.</li>
                       <li>If a message cannot be sent, the log says why and the next steps still run.</li>
                       <li>Editing does not change the path of leads already inside.</li>

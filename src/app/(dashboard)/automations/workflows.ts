@@ -1,6 +1,6 @@
 /* What each trigger and step is called, what it needs, and how a definition maps to the list on screen. */
 import {
-  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, ClipboardList, Clock, Facebook, Hand, ListTodo, Mail, MailOpen, Phone, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
+  ArrowRightLeft, Bell, CalendarCheck, CalendarClock, CalendarRange, ClipboardList, Clock, Facebook, IndianRupee, Hand, ListTodo, Mail, MailOpen, Phone, MailX, MessageCircleOff, MousePointerClick, PenLine, Split, StickyNote, Tag, UserCheck, UserPlus, Webhook,
 } from 'lucide-react'
 import { type ChoiceNote, WhatsAppIcon } from '@/components/ds'
 import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefinition, WorkflowRun } from '@/lib/api/workflows.api'
@@ -8,7 +8,7 @@ import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefiniti
 /** An if_else holds its two paths; it is always the last step of the main list. */
 export interface Step { id: string; type: StepType; config: Config; yes?: Step[]; no?: Step[] }
 export type Path = 'main' | 'yes' | 'no'
-export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean }
+export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean; stopOnStageChange?: boolean }
 
 export interface Options {
   stages: string[]
@@ -16,13 +16,16 @@ export interface Options {
   channels: Partial<Record<string, Connection>>
   emailTemplates: { value: string; label: string }[]
   eventTypes: { value: string; label: string }[]
-  cloudTemplates: { value: string; label: string; slots?: number }[]
+  cloudTemplates: TemplateChoice[]
   payperwaTemplates: { value: string; label: string; slots?: number }[]
   facebookForms: { value: string; label: string }[]
   websiteForms: { value: string; label: string }[]
   webhooks: { value: string; label: string }[]
   team: { value: string; label: string }[]
 }
+
+/** An approved template: how many values it asks for, the file its header needs, and its link buttons. */
+export interface TemplateChoice { value: string; label: string; slots?: number; header?: string; buttons?: string[] }
 
 export type Connection = 'connected' | 'partly' | 'none'
 
@@ -36,7 +39,7 @@ export interface Choice { value: string; label: string }
 
 /** A setting that narrows when a trigger fires. Without `choices` it is typed in. */
 export interface Filter {
-  key: 'stage' | 'source' | 'event_type_id' | 'status' | 'form_id' | 'integration_id' | 'channel' | 'keyword' | 'url' | 'contact'
+  key: 'stage' | 'source' | 'event_type_id' | 'status' | 'form_id' | 'integration_id' | 'channel' | 'keyword' | 'url' | 'contact' | 'tag'
   label: string
   placeholder?: string
   required?: boolean
@@ -54,10 +57,12 @@ export const MEETING_WHEN = [
   { value: 'no_show', label: 'Lead is marked as a no-show', title: 'Meeting no-show' },
 ]
 
-/* A wait is a length of time unless it is counted from the meeting that started the run. */
+/* A wait is a length of time, a time of day, or counted from the meeting that started the run. */
 export const WAIT_MODES = [
   { value: 'duration', label: 'For a length of time' },
-  { value: 'before_start', label: 'Until before the meeting starts' },
+  { value: 'time_of_day', label: 'Until a time of day (for example next day 9 AM)' },
+  { value: 'before_start', label: 'Until some time before the meeting starts (1 day, 2 hours...)' },
+  { value: 'meeting_day', label: 'Until a time of day, some days before the meeting (2 days before, 7 PM)' },
   { value: 'after_end', label: 'Until after the meeting ends' },
 ]
 
@@ -76,7 +81,7 @@ export const NOTIFY_TO = [
 export function waitModes(triggers: Trigger[]) {
   const meetings = allMeetings(triggers)
   const upcoming = meetings && triggers.every((t) => t.config.status === 'booked' || t.config.status === 'rescheduled')
-  return WAIT_MODES.filter((m) => m.value === 'duration' || (m.value === 'before_start' ? upcoming : meetings))
+  return WAIT_MODES.filter((m) => ['duration', 'time_of_day'].includes(m.value) || (['before_start', 'meeting_day'].includes(m.value) ? upcoming : meetings))
 }
 
 interface Time { amount: number | ''; unit: string }
@@ -93,6 +98,7 @@ const CHANNEL: Filter = {
   key: 'channel', label: 'Received on',
   choices: () => [{ value: 'device', label: 'Evolution' }, { value: 'cloud', label: 'Official WhatsApp API' }],
 }
+const TAG: Filter = { key: 'tag', label: 'Lead tag', placeholder: 'Any tag' }
 const LINK: Filter = { key: 'url', label: 'Link contains', placeholder: 'Any link' }
 
 export type AppKey = 'facebook' | 'whatsapp' | 'website' | 'webhooks' | 'email'
@@ -129,6 +135,8 @@ export const TRIGGERS: Record<TriggerType, {
   email_opened: { label: 'Email opened', hint: 'Fires the first time a lead opens an email', app: 'email', icon: MailOpen, filters: [STAGE, SOURCE] },
   email_clicked: { label: 'Email link clicked', hint: 'Fires the first time a lead clicks a link in an email', app: 'email', icon: MousePointerClick, filters: [LINK, STAGE] },
   contact_logged: { label: 'You contacted the lead', hint: 'Fires when you call, message or email a lead', group: 'Contact', icon: Phone, filters: [CONTACT, STAGE] },
+  payment_received: { label: 'Payment received', hint: 'Fires when a payment is recorded for a lead, by you or by a payment webhook', group: 'Payments', icon: IndianRupee, filters: [WEBHOOK, STAGE, SOURCE] },
+  schedule: { label: 'On a schedule', hint: 'Starts for every matching lead each day or week, such as a Sunday broadcast', group: 'Schedule', icon: CalendarRange, initial: { frequency: 'weekly', day: 'sunday', time: '10:00' }, filters: [STAGE, SOURCE, TAG] },
   email_unsubscribed: { label: 'Email unsubscribed', hint: 'Fires when a lead unsubscribes', app: 'email', icon: MailX, filters: [STAGE] },
 }
 
@@ -249,7 +257,7 @@ export function toFlow(definition: WorkflowDefinition | null | undefined): Flow 
   }
   const steps = walk(definition?.start)
   const triggers = definition?.triggers ?? (definition?.trigger ? [definition.trigger] : [])
-  return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }) }
+  return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }), ...(definition?.stop_on_stage_change && { stopOnStageChange: true }) }
 }
 
 const toNodes = (steps: Step[]): WorkflowDefinition['nodes'] => steps.flatMap(({ yes, no, ...step }, i) =>
@@ -262,6 +270,7 @@ export const toDefinition = (flow: Flow): WorkflowDefinition => ({
   start: flow.steps[0]?.id ?? null,
   nodes: toNodes(flow.steps),
   ...(flow.stopOnReply && { stop_on_reply: true }),
+  ...(flow.stopOnStageChange && { stop_on_stage_change: true }),
 })
 
 /** The If / else a list of steps ends in, if it has one. */
@@ -286,17 +295,27 @@ export const fingerprint = (definition: WorkflowDefinition | null | undefined) =
 export const hasUnpublishedChanges = (w: Workflow) =>
   w.status === 'published' && !!w.published_version && fingerprint(w.draft_definition) !== fingerprint(w.published_version.definition)
 
+/** "19:00" as "7:00 PM". */
+export const showTime = (time: unknown) => {
+  const [h, m] = String(time ?? '').split(':').map(Number)
+  return Number.isNaN(h) || Number.isNaN(m) ? 'Choose a time' : `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
+}
+
+export const WEEKDAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map((d) => ({ value: d, label: d[0].toUpperCase() + d.slice(1) }))
+
 /** "1 day", "10 minutes". */
 const duration = ({ amount, unit }: Time) => `${amount} ${amount === 1 ? unit.replace(/s$/, '') : unit}`
 
 export function triggerSummary(trigger: Trigger, options: Options): string {
   const { type, config } = trigger
   const { timed, meeting, filters } = TRIGGERS[type]
+  const when = type === 'schedule' ? [`${config.frequency === 'daily' ? 'Every day' : `Every ${WEEKDAYS.find((d) => d.value === config.day)?.label ?? '?'}`} at ${showTime(config.time)}`] : []
   const parts = filters.flatMap((f) => {
     const value = config[f.key]
     if (!value) return f.required ? [`Choose: ${f.label.toLowerCase()}`] : []
     return [`${f.label}: ${f.choices?.(options).find((c) => c.value === String(value))?.label ?? value}`]
   })
+  parts.unshift(...when)
   if (timed) parts.unshift(config.amount ? `${duration(config as Time)} ${timed.suffix}` : 'Choose how long')
   // The card's title says what happened to the meeting; here is which booking event.
   if (meeting) {
@@ -315,6 +334,8 @@ export function stepSummary({ type, config }: Step, options: Options): string {
     return field && operator && config.value !== '' ? `${field.label} ${field.value === 'tag' ? `${value} ${operator.label}` : `${operator.label} ${value}`}` : 'Choose the condition'
   }
   if (type === 'wait') {
+    if (config.mode === 'time_of_day') return `${showTime(config.time)}${config.days ? `, ${config.days} ${config.days === 1 ? 'day' : 'days'} later` : ', the next time it is that time'}`
+    if (config.mode === 'meeting_day') return `${showTime(config.time)}, ${config.days ? `${config.days} ${config.days === 1 ? 'day' : 'days'} before the meeting` : 'on the day of the meeting'}`
     const length = config.amount ? duration(config as Time) : `? ${config.unit}`
     if (config.mode === 'before_start') return `Until ${length} before the meeting`
     return config.mode === 'after_end' ? `Until ${length} after the meeting` : length
@@ -365,6 +386,10 @@ export const MEETING_ACTIONS = {
   meeting_reminder: {
     label: 'Meeting reminder', icon: CalendarClock, mode: 'before_start',
     steps: [wait(1, 'days', 'before_start'), say('Hi {{first_name}}, your meeting starts in {{time_left}}, at {{meeting_time}}.')],
+  },
+  meeting_day_reminder: {
+    label: 'Reminder the day before', icon: CalendarRange, mode: 'meeting_day',
+    steps: [['wait', { mode: 'meeting_day', time: '19:00', days: 1 }] as [StepType, Config], say('Hi {{first_name}}, a reminder: your meeting is tomorrow, {{meeting_date}} at {{meeting_start}}.')],
   },
   meeting_followup: {
     label: 'Meeting follow-up', icon: CalendarCheck, mode: 'after_end',

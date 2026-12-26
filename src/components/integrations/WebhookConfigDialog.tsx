@@ -56,6 +56,8 @@ interface WebhookConfig {
   events: string[];
   isActive: boolean;
   mapping: WebhookMapping[];
+  /** What it reports: a new lead (the default) or a payment for a lead already in the CRM. */
+  kind?: "lead" | "payment";
   uuid?: string;
   secret?: string;
   webhook_secret?: string;
@@ -267,6 +269,30 @@ export function WebhookConfigDialog({
                     }}
                   />
                 </div>
+
+                {/* What the webhook reports */}
+                {webhookId && (
+                  <div className="space-y-1.5">
+                    <Label className="text-xs font-bold text-foreground ">What does this webhook report?</Label>
+                    <Select
+                      value={activeWebhook.kind === "payment" ? "payment" : "lead"}
+                      onValueChange={(kind) => setWebhooks((prev) => prev.map((w) => (w.id === webhookId ? { ...w, kind: kind as "lead" | "payment" } : w)))}
+                    >
+                      <SelectTrigger className="h-8.5 bg-card border-border rounded-xl text-xs font-medium">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent position="popper" className="z-[200] bg-card border-border ">
+                        <SelectItem value="lead" className="text-xs">A new lead</SelectItem>
+                        <SelectItem value="payment" className="text-xs">A payment for an existing lead</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {activeWebhook.kind === "payment" && (
+                      <p className="text-xs text-text-secondary ">
+                        Map the customer&apos;s phone (or email) and the amount paid, in rupees, to <strong>Deal Value</strong>. The payment is added to the lead, and workflows with a Payment received trigger start. No lead is created or moved. Set your payment gateway to call this only when a payment succeeds.
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* Mapping Section */}
                 <div className="space-y-3 pt-1">

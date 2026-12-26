@@ -2,7 +2,7 @@ import api from './client'
 
 export type TriggerType = 'lead_created' | 'stage_changed' | 'appointment_status' | 'no_reply' | 'manual'
   | 'facebook_lead' | 'website_form' | 'webhook_received' | 'whatsapp_message'
-  | 'email_opened' | 'email_clicked' | 'email_unsubscribed' | 'contact_logged'
+  | 'email_opened' | 'email_clicked' | 'email_unsubscribed' | 'contact_logged' | 'payment_received' | 'schedule'
 export type StepType = 'send_whatsapp' | 'send_email' | 'change_stage' | 'wait'
   | 'assign_lead' | 'notify_team' | 'create_task' | 'update_tag' | 'call_webhook' | 'add_note' | 'update_field' | 'if_else'
 export type Config = Record<string, any>
@@ -21,6 +21,8 @@ export interface WorkflowDefinition {
   nodes: WorkflowNode[]
   /** A WhatsApp reply from the lead ends their run. */
   stop_on_reply?: boolean
+  /** Moving the lead to another stage ends their run. */
+  stop_on_stage_change?: boolean
 }
 
 export interface Workflow {
