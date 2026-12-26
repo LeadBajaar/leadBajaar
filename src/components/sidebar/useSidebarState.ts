@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { integrationApi, evolutionApi } from '@/lib/api'
+import { integrationApi, evolutionApi, googleIntegrationApi } from '@/lib/api'
 import { useUser } from '@/contexts/UserContext'
 import { NavItemDef } from './types'
 
@@ -20,6 +20,7 @@ export function useSidebarState(setMobileOpen?: (open: boolean) => void) {
   const [emailEnabled, setEmailEnabled] = useState(false)
   const [fbAuthEnabled, setFbAuthEnabled] = useState(false)
   const [evolutionEnabled, setEvolutionEnabled] = useState(false)
+  const [googleFeatures, setGoogleFeatures] = useState({ sheets: false, calendar: false, contacts: false })
 
   useEffect(() => {
     setIsAdminImpersonating(!!localStorage.getItem('admin_token'))
@@ -63,6 +64,14 @@ export function useSidebarState(setMobileOpen?: (open: boolean) => void) {
       } catch (e) {
         // ignore
       }
+
+      // Google Sheets, Calendar and Contacts show once that feature has been connected.
+      try {
+        const google = await googleIntegrationApi.getStatus()
+        setGoogleFeatures({ sheets: !!google?.sheets, calendar: !!google?.calendar, contacts: !!google?.contacts })
+      } catch {
+        setGoogleFeatures({ sheets: false, calendar: false, contacts: false })
+      }
     }
     
     checkIntegrations()
@@ -95,6 +104,9 @@ export function useSidebarState(setMobileOpen?: (open: boolean) => void) {
     if (item.name === 'Webhooks' && !webhooksEnabled) return false
     if (item.name === 'Email Marketing' && !emailEnabled) return false
     if (item.name === 'Facebook Auth' && !fbAuthEnabled) return false
+    if (item.name === 'Google Sheets' && !googleFeatures.sheets) return false
+    if (item.name === 'Google Calendar' && !googleFeatures.calendar) return false
+    if (item.name === 'Google Contacts' && !googleFeatures.contacts) return false
     if ((item.name === 'Campaigns' || item.name === 'Performance') && !fbAuthEnabled) return false
     
     // Filter evolution features based on enabled status

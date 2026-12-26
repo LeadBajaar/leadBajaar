@@ -120,6 +120,7 @@ export default function GoogleSheetsPage() {
     try {
       await googleIntegrationApi.disconnectFeature("sheets");
       toast.success("Google Sheets disconnected");
+      window.dispatchEvent(new Event("integrationsUpdated"));
       setAskDisconnectGoogle(false);
       await load();
     } catch (error) {
