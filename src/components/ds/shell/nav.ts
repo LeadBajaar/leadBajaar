@@ -1,6 +1,5 @@
 import { BarChart3, Building2, CalendarDays, CircleHelp, Globe, Home, Layers, Megaphone, MessagesSquare, Settings, ShieldCheck, Users, Zap, type LucideIcon } from 'lucide-react'
 import type { UserRole, UserType } from '@/contexts/UserContext'
-import { metaExtrasEnabled } from '@/lib/metaReview'
 
 /** Integration that must be connected before an item shows. */
 export type Connection = 'lbForms' | 'whatsapp' | 'leadForms' | 'metaCapi' | 'webhooks' | 'email' | 'fbAuth' | 'evolution'
@@ -43,7 +42,7 @@ export const navGroups: NavGroup[] = [
     { label: 'Campaigns', href: '/ads/campaigns', roles: ALL, types: TENANTS, requires: 'fbAuth' },
     { label: 'Performance', href: '/ads/performance', roles: ALL, types: TENANTS, requires: 'fbAuth' },
     { label: 'Email marketing', href: '/integrations/email-marketing', roles: MANAGERS, types: TENANTS, feature: 'integrations', requires: 'email' },
-    ...(metaExtrasEnabled ? [{ label: 'Pixels and CAPI', href: '/integrations/meta-capi', roles: MANAGERS, types: TENANTS, feature: 'integrations', requires: 'metaCapi' as const }] : []),
+    { label: 'Pixels and CAPI', href: '/integrations/meta-capi', roles: MANAGERS, types: TENANTS, feature: 'integrations', requires: 'metaCapi' },
   ] },
   { label: 'Sites & Forms', icon: Globe, area: 'main', links: [
     { label: 'LB Forms', href: '/lb-forms', roles: MANAGERS, types: TENANTS, feature: 'integrations', requires: 'lbForms' },

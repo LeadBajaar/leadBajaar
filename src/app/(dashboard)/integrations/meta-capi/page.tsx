@@ -41,7 +41,6 @@ import {
 import { PixelTestConsole } from '@/components/meta-capi/PixelTestConsole';
 import { ManualPixelDialog } from '@/components/meta-capi/ManualPixelDialog';
 import { useRouter } from 'next/navigation';
-import { metaExtrasEnabled } from '@/lib/metaReview';
 import { PageHeader } from '@/components/page-header/PageHeader';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { CrmEventsSetup } from '@/components/meta-capi/CrmEventsSetup';
@@ -63,7 +62,7 @@ interface ChartData {
   count: number;
 }
 
-function MetaCapiHub() {
+export default function MetaCapiHubPage() {
   const router = useRouter();
   const [pixels, setPixels] = useState<any[]>([]);
   // Every saved connection, copies included, so a copy can be deleted. `pixels` has one per dataset.
@@ -496,14 +495,4 @@ function MetaCapiHub() {
       />
     </div>
   );
-}
-
-/** Not part of the current Meta App Review: the page is closed until the feature is switched on. */
-export default function MetaCapiHubPage() {
-  const router = useRouter();
-  useEffect(() => {
-    if (!metaExtrasEnabled) router.replace('/integrations');
-  }, [router]);
-  if (!metaExtrasEnabled) return null;
-  return <MetaCapiHub />;
 }
