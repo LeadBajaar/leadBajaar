@@ -6,7 +6,8 @@ import { format } from 'date-fns'
 import { RefreshCw } from 'lucide-react'
 import { Badge, Button, Panel, ScreenState, SidePanel } from '@/components/ds'
 import { workflowsApi, type WorkflowLog, type WorkflowRun } from '@/lib/api/workflows.api'
-import { RUN_STATUS, STEPS } from './workflows'
+import { type Options, RUN_STATUS, STEPS, stepSummary } from './workflows'
+import { upcomingSteps, type Upcoming } from './upcoming'
 
 const when = (value: string) => format(new Date(value), 'd MMM, h:mm a')
 const LOG = {
@@ -58,7 +59,43 @@ function PagedList<T extends { id: number }>({ fetch, empty, row }: {
   )
 }
 
-export function EnrollmentHistory({ workflowId }: { workflowId: number }) {
+/** What a step will send or do, in a few words. */
+function detail(step: Upcoming, options: Options): string {
+  const { config, type } = step
+  if (type === 'send_whatsapp') {
+    if (config.provider === 'cloud') return options.cloudTemplates.find((t) => t.value === String(config.template_id))?.label ?? 'Template message'
+    if (config.provider === 'payperwa') return config.template_name || 'Template message'
+    return String(config.message ?? '').slice(0, 60)
+  }
+  return stepSummary({ id: step.id, type, config }, options)
+}
+
+function Upcoming({ run, options }: { run: WorkflowRun; options: Options }) {
+  const { steps, split } = upcomingSteps(run, run.version?.definition)
+  if (!steps.length && !split) return null
+
+  return (
+    <div className="mt-5 space-y-2">
+      <h4 className="text-sm font-semibold text-foreground">Coming up</h4>
+      <ol className="space-y-2">
+        {steps.map((step) => (
+          <li key={step.id} className="space-y-0.5 rounded-lg border border-dashed border-border p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-foreground">{STEPS[step.type]?.label ?? step.type}</span>
+              <span className="text-xs text-text-secondary">
+                {step.at ? when(step.at.toISOString()) : step.waitingFor ? `After: ${stepSummary({ id: 'w', type: 'wait', config: step.waitingFor }, options)}` : 'After the wait'}
+              </span>
+            </div>
+            {detail(step, options) && <p className="break-words text-sm text-text-secondary">{detail(step, options)}</p>}
+          </li>
+        ))}
+      </ol>
+      {split && <p className="text-xs text-text-secondary">What follows depends on the condition, so it is not listed.</p>}
+    </div>
+  )
+}
+
+export function EnrollmentHistory({ workflowId, options }: { workflowId: number; options: Options }) {
   const [open, setOpen] = useState<WorkflowRun | null>(null)
   const fetch = useCallback((page: number) => workflowsApi.runs(workflowId, page), [workflowId])
 
@@ -107,6 +144,7 @@ export function EnrollmentHistory({ workflowId }: { workflowId: number }) {
               ))}
             </ol>
           )}
+        {open?.logs && <Upcoming run={open} options={options} />}
       </SidePanel>
     </>
   )

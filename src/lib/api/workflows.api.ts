@@ -23,6 +23,8 @@ export interface WorkflowDefinition {
   stop_on_reply?: boolean
   /** Moving the lead to another stage ends their run. */
   stop_on_stage_change?: boolean
+  /** The stops above also reach leads already waiting, who started before they were turned on. */
+  stops_apply_to_queued?: boolean
 }
 
 export interface Workflow {
@@ -41,11 +43,15 @@ export interface WorkflowRun {
   id: number
   status: 'waiting' | 'running' | 'completed' | 'failed' | 'cancelled'
   wake_at: string | null
+  /** The step the run does next, once it wakes. */
+  current_node_id?: string | null
   created_at: string
   context: { test?: boolean } | null
   /** How many steps did nothing; the run's logs say why. */
   skipped_count?: number
   lead: { id: number; name: string; phone: string | null } | null
+  /** Only when one run is fetched: the workflow as this run started it. */
+  version?: { definition: WorkflowDefinition }
   logs?: { id: number; node_id: string; type: StepType; status: 'ok' | 'skipped' | 'failed'; message: string; created_at: string }[]
 }
 
