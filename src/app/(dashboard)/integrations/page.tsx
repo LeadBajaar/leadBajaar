@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { metaExtrasEnabled } from "@/lib/metaReview";
 import { loadMetaConnection, metaReconnectUrl, needsMetaReconnect, type MetaConnectionStatus } from "@/lib/metaConnection";
 import { api, integrationApi, googleSheetsApi, googleContactsApi, googleIntegrationApi, leadSourceApi, zoomApi, outboundWebhookApi } from "@/lib/api";
 import { useErrorHandler } from "@/utils/useErrorHandler";
@@ -232,13 +233,13 @@ const catalogIntegrations: IntegrationItem[] = [
     category: "lead_sources",
     route: "/integrations/facebook-lead-forms",
   },
-  {
+  ...(metaExtrasEnabled ? [{
     id: "facebook_conversion_api",
     name: "Meta Conversion API",
     description: "Track conversions with Facebook Conversion API for better attribution.",
     category: "marketing",
     route: "/integrations/meta-capi",
-  },
+  } as IntegrationItem] : []),
   {
     id: "lb_forms",
     name: "LB Forms",

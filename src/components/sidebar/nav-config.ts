@@ -1,5 +1,6 @@
 import { BookOpen, Blocks, CalendarDays, Contact, Sheet, Bot, BotMessageSquare, Bug, Building2, CalendarCheck, CirclePlay, ClipboardList, Cloud, CreditCard, Facebook, FileInput, Gauge, Inbox, Landmark, LayoutDashboard, LayoutTemplate, LineChart, Mail, MailCheck, Megaphone, MessageCircle, MessagesSquare, Share2, ShieldCheck, Terminal, Users, UsersRound, Webhook, Workflow, Zap } from 'lucide-react'
 import type { NavItemDef, NavSection } from './types'
+import { metaExtrasEnabled } from '@/lib/metaReview'
 
 /** Pinned, ungrouped entries at the top of the sidebar. */
 export const mainNav: NavItemDef[] = [
@@ -56,7 +57,7 @@ export const sidebarSections: NavSection[] = [
       { name: 'WhatsApp Cloud API', href: '/integrations/whatsapp', icon: Cloud, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'WhatsApp (Evolution)', href: '/integrations/evolution', icon: MessageCircle, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Facebook Lead Forms', href: '/integrations/facebook-lead-forms', icon: FileInput, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
-      { name: 'Meta Conversion API', href: '/integrations/meta-capi', icon: Share2, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
+      ...(metaExtrasEnabled ? [{ name: 'Meta Conversion API', href: '/integrations/meta-capi', icon: Share2, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' } as NavItemDef] : []),
       { name: 'Webhooks', href: '/integrations/webhooks', icon: Webhook, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Email Marketing', href: '/integrations/email-marketing', icon: Mail, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
       { name: 'Google Sheets', href: '/integrations/google-sheets', icon: Sheet, roles: ['Super Admin', 'Admin', 'Manager'], types: ['agency', 'super_admin', 'individual'], feature: 'integrations' },
