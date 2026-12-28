@@ -163,7 +163,7 @@ export default function VerificationReportPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                             <div className="space-y-2">
                                 <h4 className="text-xs font-bold uppercase tracking-widest text-brand">Security Layer</h4>
-                                <p className="text-xs text-text-tertiary leading-relaxed">AES-256-GCM encryption for Page and System tokens in the <code className="text-text-tertiary">integrations</code> table.</p>
+                                <p className="text-xs text-text-tertiary leading-relaxed">AES-256-CBC encryption (with an HMAC integrity check) for the user and Page tokens we store.</p>
                             </div>
                             <div className="space-y-2">
                                 <h4 className="text-xs font-bold uppercase tracking-widest text-brand">Reliability Layer</h4>

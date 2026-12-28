@@ -102,11 +102,11 @@ public function hashData($data) {
                                 <div className="p-8 rounded-2xl bg-card border border-border space-y-6 shadow-sm">
                                     <div className="flex items-center gap-4 text-sm font-bold text-foreground flex-1">
                                         <CheckCircle2 className="w-5 h-5 text-success" />
-                                        <span>At-Rest Encryption: AES-256-GCM architecture.</span>
+                                        <span>At-Rest Encryption: AES-256-CBC with an HMAC integrity check.</span>
                                     </div>
                                     <div className="flex items-center gap-4 text-sm font-bold text-foreground flex-1">
                                         <CheckCircle2 className="w-5 h-5 text-success" />
-                                        <span>Strict Scopes: We request the required permissions including <code>ads_management</code>, <code>ads_read</code>, and <code>leads_retrieval</code>.</span>
+                                        <span>Strict Scopes: We request only the permissions this app is reviewed for, including <code>ads_management</code> and <code>leads_retrieval</code>.</span>
                                     </div>
                                     <div className="relative rounded-xl overflow-hidden border border-border bg-muted p-4 font-mono text-xs text-text-secondary ">
                                         {encryptionNote}

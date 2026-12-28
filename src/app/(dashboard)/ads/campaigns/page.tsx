@@ -27,6 +27,12 @@ import { toast } from "sonner";
 import { getAdAccounts, getCampaigns, updateCampaignStatus, updateAdSetBudget, deleteObject } from "@/lib/api/ads.api";
 import { AdAccount, Campaign } from "@/lib/api/types/ads.types";
 
+/**
+ * Editing a campaign's budget is switched off: the save call went to a route that does not exist, and the campaign
+ * list does not carry the budget. Turn it back on once budgets are read and saved at ad-set level.
+ */
+const BUDGET_EDITING = false;
+
 export default function CampaignManagerPage() {
   const router = useRouter();
   const [adAccounts, setAdAccounts] = useState<AdAccount[]>([]);
@@ -309,6 +315,8 @@ export default function CampaignManagerPage() {
                               </>
                             )}
                           </div>
+                        ) : !BUDGET_EDITING ? (
+                          <span className="font-semibold text-foreground">{fmtBudget(campaign.daily_budget ?? campaign.lifetime_budget)}</span>
                         ) : (
                           <Button 
                             variant="ghost"
