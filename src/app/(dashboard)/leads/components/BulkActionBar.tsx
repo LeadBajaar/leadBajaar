@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { ChevronDown, FileDown, Flame, Layers, MessageCircle, Trash2, X } from 'lucide-react'
+import { ChevronDown, FileDown, Flame, Layers, MessageCircle, Trash2, Workflow, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -23,13 +23,15 @@ interface BulkActionBarProps {
   onStage: (stage: string) => void
   onTemperature: (status: 'Hot' | 'Warm' | 'Cold') => void
   onBroadcast: () => void
+  /** Only given to people who can manage workflows. */
+  onAddToWorkflow?: () => void
   onExport: () => void
   onDelete: () => void
 }
 
 /** What can be done with the leads that are ticked. Stays in view while the list scrolls. */
 export function BulkActionBar({
-  count, pageCount, stages, busy, onClear, onSelectPage, onStage, onTemperature, onBroadcast, onExport, onDelete,
+  count, pageCount, stages, busy, onClear, onSelectPage, onStage, onTemperature, onBroadcast, onAddToWorkflow, onExport, onDelete,
 }: BulkActionBarProps) {
   return (
     <div
@@ -86,6 +88,11 @@ export function BulkActionBar({
         <Button variant="subtle" size="sm" onClick={onBroadcast} disabled={busy} className="gap-1.5">
           <MessageCircle className="h-3.5 w-3.5 text-success" aria-hidden="true" />Broadcast
         </Button>
+        {onAddToWorkflow && (
+          <Button variant="subtle" size="sm" onClick={onAddToWorkflow} disabled={busy} className="gap-1.5">
+            <Workflow className="h-3.5 w-3.5 text-brand" aria-hidden="true" />Add to workflow
+          </Button>
+        )}
         <Button variant="subtle" size="sm" onClick={onExport} disabled={busy} className="gap-1.5">
           <FileDown className="h-3.5 w-3.5 text-info" aria-hidden="true" />Export
         </Button>
