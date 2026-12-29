@@ -167,7 +167,7 @@ export default function CampaignManagerPage() {
       {/* Header */}
       <PageHeader
         title="Campaign Manager"
-        description="Pause, resume, and manage budgets via Meta Ads API"
+        description="Create, pause and resume campaigns via Meta Ads API"
         actions={
           <>
             {adAccounts.length > 1 && (
