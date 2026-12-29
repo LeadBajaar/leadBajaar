@@ -3,7 +3,9 @@ import { IntegrationConfig } from './types/integrations.types';
 
 export const formatMetaErrorMessage = (error: any, defaultMessage: string): string => {
   try {
-    const errorData = error.response?.data?.error || error.response?.data;
+    // The API client wraps failures as { message, status, raw: <the original error> }, so look inside `raw` too.
+    const data = error.response?.data ?? error.raw?.response?.data;
+    const errorData = data?.error || data;
 
     if (errorData) {
       if (typeof errorData === 'object') {
