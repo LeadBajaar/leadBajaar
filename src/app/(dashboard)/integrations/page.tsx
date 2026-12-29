@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { loadMetaConnection, metaReconnectUrl, needsMetaReconnect, type MetaConnectionStatus } from "@/lib/metaConnection";
 import { api, integrationApi, googleSheetsApi, googleContactsApi, googleIntegrationApi, leadSourceApi, zoomApi, outboundWebhookApi } from "@/lib/api";
 import { useErrorHandler } from "@/utils/useErrorHandler";
 import { useRouter } from "next/navigation";
@@ -402,11 +403,7 @@ export default function IntegrationsPage() {
   const [hookProviders, setHookProviders] = useState<string[]>([]);
 
   // Meta Reconnect State
-  const [metaConnectionStatus, setMetaConnectionStatus] = useState<{
-    connected: boolean;
-    needs_reconnect?: boolean;
-    status?: string;
-  } | null>(null);
+  const [metaConnectionStatus, setMetaConnectionStatus] = useState<MetaConnectionStatus | null>(null);
   const [isReconnecting, setIsReconnecting] = useState(false);
 
   const fetchConnectedIntegrations = async () => {
@@ -511,15 +508,9 @@ export default function IntegrationsPage() {
     fetchEmailConfig();
     fetchOwnPageStatuses();
 
-    const checkMetaStatus = async () => {
-      try {
-        const res = await (integrationApi as any).get('/meta/status');
-        if (res?.data) setMetaConnectionStatus(res.data);
-      } catch {
-        // ignore
-      }
-    };
-    checkMetaStatus();
+    loadMetaConnection(integrationApi).then((status) => {
+      if (status) setMetaConnectionStatus(status);
+    });
 
     const handleUpdate = () => {
       fetchConnectedIntegrations();
@@ -713,8 +704,7 @@ export default function IntegrationsPage() {
   const handleReconnectMeta = async () => {
     setIsReconnecting(true);
     try {
-      const res = await (integrationApi as any).get('/meta/connect');
-      const authUrl = res?.data?.auth_url ?? res?.auth_url;
+      const authUrl = await metaReconnectUrl(integrationApi);
       if (authUrl) window.location.href = authUrl;
     } catch {
       toast.error('Could not start Facebook reconnection. Please try again.');
@@ -763,8 +753,7 @@ export default function IntegrationsPage() {
       <div className="w-full min-h-full pb-0">
         
         {/* Meta Expired Alert */}
-        {metaConnectionStatus && metaConnectionStatus.connected === false &&
-          metaConnectionStatus.status !== 'deletion_pending' && (
+        {needsMetaReconnect(metaConnectionStatus) && (
           <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-warning-border bg-warning-bg px-4 py-3 text-sm">
             <div className="flex items-center gap-2 text-warning ">
               <AlertCircle className="h-4 w-4 shrink-0" />

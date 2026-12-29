@@ -8,7 +8,7 @@ import type { Config, StepType, Trigger, TriggerType, Workflow, WorkflowDefiniti
 /** An if_else holds its two paths; it is always the last step of the main list. */
 export interface Step { id: string; type: StepType; config: Config; yes?: Step[]; no?: Step[] }
 export type Path = 'main' | 'yes' | 'no'
-export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean; stopOnStageChange?: boolean }
+export interface Flow { triggers: Trigger[]; steps: Step[]; stopOnReply?: boolean; stopOnStageChange?: boolean; stopsApplyToQueued?: boolean }
 
 export interface Options {
   stages: string[]
@@ -257,7 +257,7 @@ export function toFlow(definition: WorkflowDefinition | null | undefined): Flow 
   }
   const steps = walk(definition?.start)
   const triggers = definition?.triggers ?? (definition?.trigger ? [definition.trigger] : [])
-  return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }), ...(definition?.stop_on_stage_change && { stopOnStageChange: true }) }
+  return { triggers: triggers.map(readTrigger), steps, ...(definition?.stop_on_reply && { stopOnReply: true }), ...(definition?.stop_on_stage_change && { stopOnStageChange: true }), ...(definition?.stops_apply_to_queued && { stopsApplyToQueued: true }) }
 }
 
 const toNodes = (steps: Step[]): WorkflowDefinition['nodes'] => steps.flatMap(({ yes, no, ...step }, i) =>
@@ -271,6 +271,7 @@ export const toDefinition = (flow: Flow): WorkflowDefinition => ({
   nodes: toNodes(flow.steps),
   ...(flow.stopOnReply && { stop_on_reply: true }),
   ...(flow.stopOnStageChange && { stop_on_stage_change: true }),
+  ...(flow.stopsApplyToQueued && { stops_apply_to_queued: true }),
 })
 
 /** The If / else a list of steps ends in, if it has one. */

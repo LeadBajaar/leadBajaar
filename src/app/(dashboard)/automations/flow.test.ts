@@ -23,3 +23,16 @@ describe('If / else', () => {
     expect(removeStep(steps, 'if').map((s) => s.id)).toEqual(['a', 'b'])
   })
 })
+
+describe('stop settings', () => {
+  it('keep every setting, including applying to leads already waiting, through saving and loading', () => {
+    const flow = { triggers: [], steps: [note('a')], stopOnReply: true, stopOnStageChange: true, stopsApplyToQueued: true }
+    const definition = toDefinition(flow)
+    expect(definition).toMatchObject({ stop_on_reply: true, stop_on_stage_change: true, stops_apply_to_queued: true })
+    expect(toFlow(definition)).toMatchObject({ stopOnReply: true, stopOnStageChange: true, stopsApplyToQueued: true })
+  })
+
+  it('leave the setting out when it is off', () => {
+    expect(toDefinition({ triggers: [], steps: [note('a')], stopOnReply: true })).not.toHaveProperty('stops_apply_to_queued')
+  })
+})

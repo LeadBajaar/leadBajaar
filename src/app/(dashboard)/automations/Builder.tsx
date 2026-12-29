@@ -241,7 +241,7 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
         ) : (
           <div className="custom-scrollbar h-full overflow-y-auto p-3 sm:p-6">
             <div className="mx-auto max-w-3xl space-y-3">
-              {tab === 'enrollment' && <EnrollmentHistory key={runsKey} workflowId={id} />}
+              {tab === 'enrollment' && <EnrollmentHistory key={runsKey} workflowId={id} options={options} />}
               {tab === 'logs' && <ExecutionLogs key={runsKey} workflowId={id} />}
               {tab === 'settings' && (
                 <Panel title="Settings">
@@ -256,6 +256,10 @@ export function Builder({ id, onBack }: { id: number; onBack: () => void }) {
                     <div>
                       <Toggle label="Stop when the lead moves to another stage" checked={!!flow.stopOnStageChange} onCheckedChange={(on) => change({ ...flow, stopOnStageChange: on })} />
                       <p className="text-sm text-text-secondary">If the lead&apos;s stage changes while they wait here, this workflow ends for them. A change made by this workflow itself does not count. Publish to apply.</p>
+                    </div>
+                    <div>
+                      <Toggle label="Also apply to leads already in this workflow" checked={!!flow.stopsApplyToQueued} disabled={!flow.stopOnReply && !flow.stopOnStageChange} onCheckedChange={(on) => change({ ...flow, stopsApplyToQueued: on })} />
+                      <p className="text-sm text-text-secondary">Leads who entered before these stops were turned on keep their old rules unless this is on. With it on, they are stopped too. Publish to apply.</p>
                     </div>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-text-secondary">
                       <li>If a lead replies STOP on WhatsApp, no more WhatsApp messages from workflows are sent to them (START allows them again).</li>

@@ -84,6 +84,8 @@ import { LeadsDialogsRenderer } from './components/dialogs/LeadsDialogsRenderer'
 import { useLeadsPageDialogs } from './hooks/useLeadsPageDialogs'
 import { useLeadsBulkActions } from './hooks/useLeadsBulkActions'
 import { BulkActionBar } from './components/BulkActionBar'
+import { AddToWorkflowDialog } from './components/dialogs/AddToWorkflowDialog'
+import { useUser } from '@/contexts/UserContext'
 import type { NotesPatch } from './components/InlineCells'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { useLeadsData } from './hooks/useLeadsData'
@@ -150,6 +152,8 @@ export default function LeadsPage() {
   const [viewLeadId, setViewLeadId] = useState<number | null>(null);
   const [selectedLeads, setSelectedLeads] = useState<number[]>([]);
   const [showBulkDelete, setShowBulkDelete] = useState(false);
+  const [showAddToWorkflow, setShowAddToWorkflow] = useState(false);
+  const { hasRole } = useUser();
   const router = useRouter();
 
   // Notification and webhook links point here with ?id= or ?leadId=.
@@ -693,6 +697,7 @@ export default function LeadsPage() {
             onStage={handleBulkStageChange}
             onTemperature={handleBulkStatusChange}
             onBroadcast={() => setShowBroadcastDialog(true)}
+            onAddToWorkflow={hasRole(['Admin', 'Super Admin']) ? () => setShowAddToWorkflow(true) : undefined}
             onExport={() => setShowExportDialog(true)}
             onDelete={() => setShowBulkDelete(true)}
           />
@@ -829,6 +834,13 @@ export default function LeadsPage() {
       />
 
       {dialogs.lostDialog}
+
+      <AddToWorkflowDialog
+        open={showAddToWorkflow}
+        onOpenChange={setShowAddToWorkflow}
+        leadIds={selectedLeads}
+        onDone={() => setSelectedLeads([])}
+      />
 
       <AlertDialog open={showBulkDelete} onOpenChange={setShowBulkDelete}>
         <AlertDialogContent>

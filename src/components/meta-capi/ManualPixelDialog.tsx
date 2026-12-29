@@ -99,6 +99,7 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
                                 id="pixelId"
                                 value={pixelId}
                                 onChange={(e) => setPixelId(e.target.value)}
+                                autoComplete="off"
                                 placeholder="e.g. 1234567890"
                                 required
                             />
@@ -110,6 +111,7 @@ export function ManualPixelDialog({ open, onClose, onSuccess }: ManualPixelDialo
                                 type="password"
                                 value={accessToken}
                                 onChange={(e) => setAccessToken(e.target.value)}
+                                autoComplete="new-password"
                                 placeholder="Paste your CAPI access token"
                                 required
                             />

@@ -23,9 +23,25 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 import { getAdAccounts, getCampaigns, updateCampaignStatus, updateAdSetBudget, deleteObject } from "@/lib/api/ads.api";
 import { AdAccount, Campaign } from "@/lib/api/types/ads.types";
+
+/**
+ * Editing a campaign's budget is switched off: the save call went to a route that does not exist, and the campaign
+ * list does not carry the budget. Turn it back on once budgets are read and saved at ad-set level.
+ */
+const BUDGET_EDITING = false;
 
 export default function CampaignManagerPage() {
   const router = useRouter();
@@ -40,6 +56,8 @@ export default function CampaignManagerPage() {
   const [editingBudget, setEditingBudget] = useState<string | null>(null);
   const [budgetInput, setBudgetInput] = useState<string>("");
   const [savingBudgetId, setSavingBudgetId] = useState<string | null>(null);
+  // Campaign waiting for the user's "delete" confirmation
+  const [campaignToDelete, setCampaignToDelete] = useState<Campaign | null>(null);
 
   useEffect(() => {
     loadAdAccounts();
@@ -103,8 +121,7 @@ export default function CampaignManagerPage() {
   };
 
   const handleDelete = async (campaign: Campaign) => {
-    if (!confirm(`Are you sure you want to permanently delete campaign "${campaign.name}"? This action cannot be undone.`)) return;
-    
+    setCampaignToDelete(null);
     setTogglingId(campaign.id);
     try {
       await deleteObject(campaign.id);
@@ -161,7 +178,7 @@ export default function CampaignManagerPage() {
       {/* Header */}
       <PageHeader
         title="Campaign Manager"
-        description="Pause, resume, and manage budgets via Meta Ads API"
+        description="Create, pause and resume campaigns via Meta Ads API"
         actions={
           <>
             {adAccounts.length > 1 && (
@@ -309,6 +326,8 @@ export default function CampaignManagerPage() {
                               </>
                             )}
                           </div>
+                        ) : !BUDGET_EDITING ? (
+                          <span className="font-semibold text-foreground">{fmtBudget(campaign.daily_budget ?? campaign.lifetime_budget)}</span>
                         ) : (
                           <Button 
                             variant="ghost"
@@ -365,7 +384,7 @@ export default function CampaignManagerPage() {
                           </Button>
                           <Button
                             variant="outline"
-                            onClick={() => handleDelete(campaign)}
+                            onClick={() => setCampaignToDelete(campaign)}
                             disabled={togglingId === campaign.id}
                             className="h-8 w-8 p-0 border-destructive-border bg-destructive-bg text-destructive hover:bg-destructive-bg transition-colors"
                             title="Delete Campaign"
@@ -382,6 +401,26 @@ export default function CampaignManagerPage() {
           )}
         </div>
       )}
+
+      <AlertDialog open={!!campaignToDelete} onOpenChange={(open) => { if (!open) setCampaignToDelete(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete campaign?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the campaign &quot;{campaignToDelete?.name}&quot; from Meta, along with its ad sets and ads. This cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-red-600 text-white hover:bg-red-700"
+              onClick={() => campaignToDelete && handleDelete(campaignToDelete)}
+            >
+              Delete campaign
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

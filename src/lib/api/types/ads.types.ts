@@ -43,6 +43,8 @@ export interface CreateCampaignDto {
   name: string;
   objective?: string;
   status?: string;
+  special_ad_categories?: string[];
+  special_ad_category_country?: string[];
 }
 
 export interface CreateAdSetDto {
@@ -51,6 +53,7 @@ export interface CreateAdSetDto {
   daily_budget?: number;
   lifetime_budget?: number;
   billing_event?: string;
+  optimization_goal?: string;
   promoted_object?: any;
   destination_type?: string;
   targeting?: any;
